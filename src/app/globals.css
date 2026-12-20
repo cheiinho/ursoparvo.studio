@@ -238,6 +238,12 @@ button {
   max-width: 1080px;
 }
 
+/* Chrome that spans the viewport: shares the left gutter with the content
+   and puts its right-hand controls at the right gutter on every page. */
+.site-container--full {
+  max-width: none;
+}
+
 .skip-link {
   position: absolute;
   top: var(--space-4);
@@ -315,6 +321,9 @@ button {
   align-items: center;
   /* Hit areas are 44px; zero gap keeps the glyphs close without looking sparse */
   gap: 0;
+  /* Let the 44px hit area overhang the gutter so the 18px glyph, not its
+     padding, lines up with the right edge, as the logo does on the left. */
+  margin-inline-end: calc((18px - 44px) / 2);
 }
 
 .nav-link {

@@ -32,7 +32,7 @@ export default function PublicShell({
     <div className="shell">
       <SkipLink label={skipLink} />
       <header className="site-header">
-        <div className="site-container site-container--wide site-header__inner">
+        <div className="site-container site-container--full site-header__inner">
           <MotionLink
             href={HOME_PATH[lang]}
             className="site-header__home"
