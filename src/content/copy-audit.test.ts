@@ -2,8 +2,6 @@ import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
-import { en as flowEn } from "@/content/project-flow/en";
-import { pt as flowPt } from "@/content/project-flow/pt";
 
 const EM_DASH = "\u2014";
 
@@ -64,11 +62,7 @@ function stringsOf(value: unknown, path = ""): Array<{ path: string; text: strin
 
 describe("user-facing copy", () => {
   const live = [...stringsOf(dictPt, "dict.pt"), ...stringsOf(dictEn, "dict.en")];
-  const corpus = [
-    ...live,
-    ...stringsOf(flowPt, "flow.pt"),
-    ...stringsOf(flowEn, "flow.en"),
-  ];
+  const corpus = live;
 
   it("does not use em dashes", () => {
     const hits = corpus.filter(({ text }) => text.includes(EM_DASH));
