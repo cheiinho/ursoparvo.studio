@@ -1,23 +1,7 @@
-import { MotionA, MotionLink, press } from "@/components/ui-motion";
-import ThemeToggle from "@/components/ThemeToggle";
+import { MotionA, press } from "@/components/ui-motion";
 import { SITE } from "@/content/site";
-import type { ThemeDict } from "@/content/dict/types";
 
-type PublicFooterProps = {
-  langHref: string;
-  langLabel: string;
-  langAria: string;
-  langHrefLang: string;
-  theme: ThemeDict;
-};
-
-export default function PublicFooter({
-  langHref,
-  langLabel,
-  langAria,
-  langHrefLang,
-  theme,
-}: PublicFooterProps) {
+export default function PublicFooter() {
   const year = new Date().getFullYear();
 
   return (
@@ -27,16 +11,6 @@ export default function PublicFooter({
           <span className="site-footer__brand">© {year} {SITE.name}</span>
         </p>
         <div className="site-footer__links">
-          <MotionLink
-            href={langHref}
-            className="site-footer__item"
-            aria-label={langAria}
-            lang={langHrefLang}
-            hrefLang={langHrefLang}
-            {...press}
-          >
-            {langLabel}
-          </MotionLink>
           <MotionA
             href={`mailto:${SITE.email}`}
             className="site-footer__item"
@@ -44,7 +18,6 @@ export default function PublicFooter({
           >
             {SITE.email}
           </MotionA>
-          <ThemeToggle labels={theme} />
         </div>
       </div>
     </footer>

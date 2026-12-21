@@ -3,7 +3,10 @@ import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
 import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
+import Image from "next/image";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
+import { BEAR_LOGO } from "@/constants/bear";
 import MobileMenu from "@/components/MobileMenu";
 import { HOME_PATH, PROJECT_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
@@ -45,6 +48,15 @@ export default function PublicShell({
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
           <Link href={HOME_PATH[lang]} className="site-header__home">
+            <Image
+              src={BEAR_LOGO.src}
+              alt=""
+              width={BEAR_LOGO.width}
+              height={BEAR_LOGO.height}
+              className="site-header__logo"
+              priority
+            />
+            {/* The visible name is the link's name (WCAG 2.5.3); the bear is decorative. */}
             <span className="site-wordmark">
               <span className="site-wordmark__name">{SITE.wordmark[0]}</span>{" "}
               <span>{SITE.wordmark[1]}</span>
@@ -63,6 +75,16 @@ export default function PublicShell({
                 </Link>
               ))}
             </div>
+            <Link
+              href={langHref}
+              className="site-header__lang"
+              aria-label={untranslated ? header.langAriaHome : header.langAria}
+              lang={header.langHrefLang}
+              hrefLang={header.langHrefLang}
+            >
+              {header.langLabel}
+            </Link>
+            <ThemeToggle labels={theme} />
             <MobileMenu
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
@@ -76,13 +98,7 @@ export default function PublicShell({
       <main id="conteudo-principal" className="shell-main">
         {children}
       </main>
-      <PublicFooter
-        langHref={langHref}
-        langLabel={header.langLabel}
-        langAria={untranslated ? header.langAriaHome : header.langAria}
-        langHrefLang={header.langHrefLang}
-        theme={theme}
-      />
+      <PublicFooter />
     </div>
   );
 }

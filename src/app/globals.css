@@ -434,6 +434,26 @@ time {
   }
 }
 
+.site-header__logo {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.site-header__lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-header__lang:hover {
+  color: var(--text);
+}
+
 .site-header__home {
   display: inline-flex;
   align-items: center;
