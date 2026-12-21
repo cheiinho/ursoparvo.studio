@@ -17,7 +17,7 @@ export default function NotFound() {
       langHref={HOME_PATH.en}
     >
       <div className="site-container hero-block">
-        <p className="type-display">{pt.notFound.heading}</p>
+        <h1 className="type-display">{pt.notFound.heading}</h1>
         <Link href={HOME_PATH.pt} className="text-link type-corpo">
           {pt.notFound.action}
         </Link>

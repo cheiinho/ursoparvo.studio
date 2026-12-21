@@ -42,3 +42,11 @@ const PROJECTS: readonly Project[] = [
 export function projectsByKind(kind: ProjectKind): readonly Project[] {
   return PROJECTS.filter((project) => project.kind === kind);
 }
+
+/** The published product case study that follows `slug`, wrapping round. */
+export function nextProduct(slug: string): Project | undefined {
+  const published = projectsByKind("product").filter((project) => project.href);
+  if (published.length < 2) return undefined;
+  const index = published.findIndex((project) => project.slug === slug);
+  return published[(index + 1) % published.length];
+}

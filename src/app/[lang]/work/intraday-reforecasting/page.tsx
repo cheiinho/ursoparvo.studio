@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Announcer } from "@/components/intraday/Announcer";
 import IntradayCaseStudy from "@/components/intraday/IntradayCaseStudy";
+import CaseStudyNext from "@/components/CaseStudyNext";
 import PublicShell from "@/components/PublicShell";
 import { getIntradayContent } from "@/content/intraday";
 import { getDict } from "@/content/dict";
@@ -51,6 +52,7 @@ export default async function IntradayWorkPage({ params }: PageParams) {
       <Announcer>
         <IntradayCaseStudy content={content} />
       </Announcer>
+      <CaseStudyNext lang="en" current="intraday-reforecasting" />
     </PublicShell>
   );
 }

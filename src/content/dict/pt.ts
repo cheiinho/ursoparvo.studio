@@ -28,6 +28,8 @@ export const pt: Dict = {
     productEmpty: "Ainda não há casos de produto publicados.",
     graphicEmpty: "O trabalho seleccionado de identidade e grafismo será publicado aqui.",
     openCaseStudy: "Abrir caso de estudo",
+    nextCase: "Próximo caso de estudo",
+    allWork: "Todo o trabalho",
     metaTitle: "UrsoParvo Studio",
     metaDescription:
       "Estúdio de desenho visual em Coimbra. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",

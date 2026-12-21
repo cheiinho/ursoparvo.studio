@@ -47,6 +47,9 @@ export type Dict = {
     productEmpty: string;
     graphicEmpty: string;
     openCaseStudy: string;
+    /** Closing links at the end of a case study. */
+    nextCase: string;
+    allWork: string;
     metaTitle: string;
     metaDescription: string;
   };
