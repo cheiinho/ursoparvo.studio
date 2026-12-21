@@ -4,6 +4,8 @@ export type HeaderDict = {
   studioLabel: string;
   /** Section navigation: product case studies and graphic work. */
   sectionsLabel: string;
+  menuOpen: string;
+  menuClose: string;
   productNav: string;
   graphicNav: string;
   langLabel: string;

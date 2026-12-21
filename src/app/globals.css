@@ -1171,3 +1171,111 @@ a.form-submit {
   align-items: center;
   gap: var(--space-4) var(--space-8);
 }
+
+/* Mobile header: the bear, the theme toggle and one menu. From 768px the
+   wordmark, the sections and the studio cross return and the menu goes. */
+.mobile-menu__panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  padding: var(--space-4) var(--container-gutter) var(--space-8);
+  background: var(--surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.site-header:has(.mobile-menu__panel:not([hidden])) {
+  background: var(--surface);
+}
+
+.mobile-menu__panel[hidden] {
+  display: none;
+}
+
+.mobile-menu__panel ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-title);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--text);
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+
+.mobile-menu__link[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.menu-glyph,
+.menu-glyph::before,
+.menu-glyph::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text);
+  transition: transform var(--dur-theme) var(--ease-standard), opacity var(--dur-theme) var(--ease-standard);
+}
+
+.menu-glyph {
+  position: relative;
+}
+
+.menu-glyph::before,
+.menu-glyph::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-glyph::before {
+  top: -6px;
+}
+
+.menu-glyph::after {
+  top: 6px;
+}
+
+.menu-glyph.is-open {
+  background: transparent;
+}
+
+.menu-glyph.is-open::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-glyph.is-open::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 767.98px) {
+  .site-wordmark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-header__sections,
+  .site-header__studio {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-menu {
+    display: none;
+  }
+}

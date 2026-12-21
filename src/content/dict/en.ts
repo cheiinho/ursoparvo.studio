@@ -12,6 +12,8 @@ export const en: Dict = {
     homeAria: "Urso-Parvo Studio, back to the start",
     studioLabel: "Studio",
     sectionsLabel: "Sections",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
     productNav: "Product",
     graphicNav: "Graphic",
     langLabel: "PT",
