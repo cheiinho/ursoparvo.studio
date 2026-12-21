@@ -16,6 +16,8 @@ export type Project = {
   };
   /** The product colour used on its cover tile. */
   accent?: string;
+  /** Photographic texture behind the cover mock (public path, free licence). */
+  texture?: string;
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
   /** Set when the case study is written in one language only. */
@@ -51,6 +53,7 @@ const PROJECTS: readonly Project[] = [
       },
     },
     accent: "#1c69d4",
+    texture: "/images/work/texture-carpool.webp",
     href: CARPOOL_PATH,
   },
   {
@@ -77,6 +80,7 @@ const PROJECTS: readonly Project[] = [
       },
     },
     accent: "#5b1fe0",
+    texture: "/images/work/texture-intraday-reforecasting.webp",
     href: INTRADAY_PATH,
   },
 ];

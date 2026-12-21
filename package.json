@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
-    "fonts:check": "python3 scripts/check-fonts.py"
+    "test": "vitest run"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",

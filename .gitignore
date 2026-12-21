@@ -55,7 +55,3 @@ next-env.d.ts
 /docs/**/*carpool*research*.pdf
 /docs/**/*Source_Pack*.pdf
 /docs/**/*Case_Study_Source*.pdf
-
-# FK trial files are personal-use only and strip accents: never commit them
-*Trial*.otf
-*Trial*.woff2

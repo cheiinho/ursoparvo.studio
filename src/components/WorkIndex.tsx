@@ -36,6 +36,15 @@ export function ProductCards({
         return (
           <li key={project.slug} className="product-card" style={style}>
             <div className="product-card__cover" aria-hidden="true">
+              {project.texture ? (
+                <Image
+                  src={project.texture}
+                  alt=""
+                  fill
+                  sizes="(min-width: 900px) 520px, 100vw"
+                  className="product-card__texture"
+                />
+              ) : null}
               {cover ? (
                 <Image
                   src={`/images/work/${cover}-${lang}.webp`}

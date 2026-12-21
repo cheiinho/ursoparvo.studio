@@ -36,7 +36,7 @@
   --primary-soft: #f1ebff;
 }
 
-/* Every element inside a mockup is FK Grotesk Neue, whatever page styles it
+/* Every element inside a mockup is Inter, whatever page styles it
    carries; figures are tabular so columns of numbers line up. */
 .mock {
   font-variant-numeric: tabular-nums lining-nums;

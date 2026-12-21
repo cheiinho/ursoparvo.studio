@@ -140,12 +140,12 @@
 }
 
 .cp-cover__title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   font-size: clamp(3rem, 1.9rem + 4.9vw, 6rem);
-  font-weight: var(--fw-serif);
+  font-weight: var(--fw-semibold);
   line-height: 0.95;
   letter-spacing: -0.025em;
 }

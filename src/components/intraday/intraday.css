@@ -117,9 +117,9 @@
 .ix-hero__title {
   margin: 0;
   max-width: 14em;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2.75rem, 1.8rem + 4.8vw, 6rem);
-  font-weight: var(--fw-serif);
+  font-weight: var(--fw-semibold);
   line-height: 0.95;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -319,7 +319,7 @@
 
 .ix-facts dt {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -503,7 +503,7 @@
   gap: 0.6rem;
   margin: 0;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--p-ink);
 }
@@ -543,7 +543,7 @@
   border-left: 1px solid var(--p-line);
   color: var(--p-ink);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pwin__tools {
@@ -562,7 +562,7 @@
   background: var(--p-accent-soft);
   color: var(--p-accent-ink);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -632,7 +632,7 @@
 .ppanel__title {
   margin: 0;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--p-muted);
@@ -733,7 +733,7 @@
 .pnav button.is-current {
   background: var(--p-accent-soft);
   color: var(--p-accent-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pnav button.is-current .pglyph {
@@ -766,7 +766,7 @@
 
 .psystem strong {
   color: var(--p-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .psystem__dot {
@@ -859,7 +859,7 @@
 
 .pbanner__text {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pbanner__actions {
@@ -901,7 +901,7 @@
 .psurface__title h4 {
   margin: 0;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--p-ink);
@@ -941,7 +941,7 @@
 .peyebrow {
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--p-muted);
@@ -967,7 +967,7 @@
   margin: 0;
   color: var(--p-muted);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pbar {
@@ -995,7 +995,7 @@
 .pfocus__title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-accent-ink);
 }
 
@@ -1020,7 +1020,7 @@
 
 .pmetric__value strong {
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--p-accent-ink);
@@ -1055,7 +1055,7 @@
   color: var(--p-accent-ink);
   font: inherit;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -1261,7 +1261,7 @@
   background: #fffaf0;
   color: var(--p-warn);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1284,7 +1284,7 @@
 .pchart__tip-time {
   margin: 0;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--p-ink);
   font-variant-numeric: tabular-nums;
@@ -1318,7 +1318,7 @@
 
 .pchart__ylabel {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--p-muted);
@@ -1459,7 +1459,7 @@
   background: var(--p-raised);
   color: var(--p-muted);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1494,7 +1494,7 @@
 .pissue__queue {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1542,7 +1542,7 @@
 
 .pfacts dt {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--p-muted);
@@ -1591,7 +1591,7 @@
 .phero__label {
   margin: 0;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1620,7 +1620,7 @@
 }
 
 .psetting__label {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1649,7 +1649,7 @@
 .intraday-schedule__title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1691,7 +1691,7 @@
   background: var(--p-raised);
   color: var(--p-muted);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1757,7 +1757,7 @@
 }
 
 .intraday-schedcards li span:first-child {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1794,7 +1794,7 @@
 .intraday-kicker {
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--p-muted);
@@ -1832,7 +1832,7 @@
   margin: 0;
   font-family: inherit;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.7;
@@ -1840,9 +1840,9 @@
 
 .ix-notes__lede {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  font-weight: var(--fw-serif);
+  font-weight: var(--fw-semibold);
   line-height: 1.22;
   letter-spacing: -0.012em;
   text-wrap: balance;
@@ -1878,7 +1878,7 @@
 .ix-ledger__label h3 {
   margin: 0;
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -1941,7 +1941,7 @@
   align-items: center;
   min-height: 52px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
