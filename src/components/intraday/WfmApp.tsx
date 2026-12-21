@@ -142,7 +142,14 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                 </li>
               ))}
             </ul>
-            <Button type="button" variant="ghost" onClick={() => setPanel(false)}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                setPanel(false);
+                bellRef.current?.focus();
+              }}
+            >
               {two.close}
             </Button>
           </div>

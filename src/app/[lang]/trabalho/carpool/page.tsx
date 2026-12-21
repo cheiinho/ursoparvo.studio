@@ -48,6 +48,7 @@ export default async function CarpoolTrabalhoPage({ params }: PageParams) {
 
   return (
     <PublicShell
+      section="product"
       lang="pt"
       header={dict.header}
       skipLink={dict.skipLink}

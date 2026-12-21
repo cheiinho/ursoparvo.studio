@@ -140,11 +140,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
       ) : null}
 
       <div className="pbar">
-        <div className="pseg" aria-hidden="true">
-          <span className="is-on">Contact volume offered</span>
-          <span>Handle time</span>
-          <span>Staff</span>
-        </div>
+        <p className="pseg">Contact volume offered</p>
         {updated ? (
           <label className={`ptoggle${showPrevious ? " is-on" : ""}`}>
             <input

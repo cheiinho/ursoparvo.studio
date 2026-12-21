@@ -1,4 +1,5 @@
 import type { IntradayContent, Solution } from "@/content/intraday/types";
+import MockGuide from "@/components/case/MockGuide";
 import WfmApp from "./WfmApp";
 import { ExperienceProvider } from "./store";
 
@@ -37,6 +38,8 @@ export default function Scene({ content, solution, position }: Props) {
           <span aria-hidden="true">↓</span>
           {solution.look}
         </p>
+
+        <MockGuide title={content.frame.explore} steps={solution.explore} />
 
         <ExperienceProvider view={solution.view}>
           <WfmApp content={content} />

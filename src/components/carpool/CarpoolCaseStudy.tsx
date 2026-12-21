@@ -1,6 +1,7 @@
 import "../case/evidence-tag.css";
 import "./carpool.css";
 
+import Proposal from "@/components/case/Proposal";
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
 import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
@@ -216,6 +217,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
                       scene: finding.scene,
                       captionFound: finding.captionFound,
                       captionExplored: finding.captionExplored,
+                      explore: finding.explore,
                     }}
                     ui={c.ui}
                     labels={L}
@@ -223,6 +225,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
                       label: `${c.findings.viewLabel}: ${finding.title}`,
                       found: c.findings.viewFound,
                       explored: c.findings.viewExplored,
+                      guide: c.findings.exploreTitle,
                     }}
                   />
                 </div>
@@ -369,6 +372,15 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Proposal: what would show the recommendations work */}
+      <div className="cp-section">
+        <Proposal
+          id="proposal"
+          content={c.proposal}
+          headingClass="type-heading cp-heading cp-heading--large"
+        />
+      </div>
 
       {/* Reflection */}
       <section id="reflection" className="cp-section cp-reflection" aria-labelledby="reflection-title">

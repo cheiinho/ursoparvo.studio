@@ -1,3 +1,4 @@
+import type { ProposalContent } from "@/components/case/Proposal";
 /**
  * Carpool case study content.
  *
@@ -31,6 +32,8 @@ export type Finding = {
   scene: FindingScene;
   captionFound: string;
   captionExplored: string;
+  /** Steps that operate the figure, each naming a real control. */
+  explore: readonly string[];
 };
 
 export type Participant = {
@@ -101,6 +104,7 @@ export type CarpoolContent = {
     viewLabel: string;
     viewFound: string;
     viewExplored: string;
+    exploreTitle: string;
     items: readonly Finding[];
   };
   review: {
@@ -130,6 +134,7 @@ export type CarpoolContent = {
     chain: readonly string[];
     note: string;
   };
+  proposal: ProposalContent;
   outcome: {
     kicker: string;
     statement: string;

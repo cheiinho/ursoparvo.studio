@@ -26,6 +26,16 @@ export const STUDIO_PATH: Record<Lang, string> = {
   en: "/en/studio",
 };
 
+export const PRODUCT_PATH: Record<Lang, string> = {
+  pt: "/pt/produto",
+  en: "/en/product",
+};
+
+export const GRAPHIC_PATH: Record<Lang, string> = {
+  pt: "/pt/grafico",
+  en: "/en/graphic",
+};
+
 export const PROJECT_PATH: Record<Lang, string> = {
   pt: "/pt/projecto",
   en: "/en/project",

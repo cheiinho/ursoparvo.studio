@@ -11,6 +11,9 @@ export const pt: Dict = {
     logoAlt: "Urso-Parvo Studio",
     homeAria: "Urso-Parvo Studio, voltar ao início",
     studioLabel: "Estúdio",
+    sectionsLabel: "Secções",
+    productNav: "Produto",
+    graphicNav: "Gráfico",
     langLabel: "EN",
     langAria: "EN, view this page in English",
     langAriaHome: "EN, home page in English",
@@ -25,12 +28,16 @@ export const pt: Dict = {
     ctaLabel: "Falar sobre um projecto",
     studioLabel: "Conhecer o estúdio",
     productLabel: "Produto",
-    graphicLabel: "Grafismo",
+    graphicLabel: "Gráfico",
     productEmpty: "Ainda não há casos de produto publicados.",
+    productIntro: "Casos de estudo de UX research e product design, do problema à evidência que o sustenta.",
+    graphicIntro: "Identidade visual, grafismo e direcção de arte.",
+    sectionLink: "Ver secção",
+    projectFacts: { context: "Contexto", problem: "Problema", nature: "Natureza" },
     graphicEmpty: "O trabalho seleccionado de identidade e grafismo será publicado aqui.",
     openCaseStudy: "Abrir caso de estudo",
     nextCase: "Próximo caso de estudo",
-    allWork: "Todo o trabalho",
+    allWork: "Todos os casos de produto",
     metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Estúdio de desenho visual em Coimbra. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
@@ -64,6 +71,28 @@ export const pt: Dict = {
     metaTitle: "Estúdio · Urso-Parvo Studio",
     metaDescription:
       "Uma identidade não é uma tendência. Estúdio de desenho visual em Coimbra.",
+  },
+
+  product: {
+    title: "Produto",
+    lede: "Dois casos de estudo de produto. Cada um mostra o problema, a evidência disponível, as decisões e aquilo que ficou por validar. Os ecrãs são reconstruções exploráveis.",
+    metaTitle: "Produto · Urso-Parvo Studio",
+    metaDescription: "Casos de estudo de UX research e product design do Urso-Parvo Studio.",
+  },
+
+  graphic: {
+    title: "Gráfico",
+    lede: "Identidade visual, grafismo e direcção de arte.",
+    status: "O trabalho seleccionado ainda não está publicado. Cada projecto entra aqui com a sua própria apresentação, separado dos casos de produto.",
+    disciplines: ["Identidade visual", "Grafismo", "Direcção de arte"],
+    contact: "Falar sobre um projecto",
+    metaTitle: "Gráfico · Urso-Parvo Studio",
+    metaDescription: "Identidade visual, grafismo e direcção de arte do Urso-Parvo Studio.",
+  },
+
+  caseKit: {
+    exploreTitle: "Como explorar",
+    proposal: "Proposta",
   },
 
   contact: {

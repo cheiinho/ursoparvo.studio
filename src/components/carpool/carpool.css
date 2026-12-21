@@ -493,6 +493,7 @@
 }
 
 .cp-finding__title {
+  font-family: var(--font-title);
   font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem);
   font-weight: var(--fw-bold);
   line-height: 1;

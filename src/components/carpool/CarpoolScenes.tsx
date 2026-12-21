@@ -1,5 +1,6 @@
 "use client";
 
+import MockGuide from "@/components/case/MockGuide";
 import { useEffect, useId, useRef, useState } from "react";
 import { Badge } from "@/components/mock/ui/badge";
 import { Button } from "@/components/mock/ui/button";
@@ -13,10 +14,10 @@ import type {
 type Mode = "found" | "explored";
 
 type FigureProps = {
-  finding: Pick<Finding, "scene" | "captionFound" | "captionExplored">;
+  finding: Pick<Finding, "scene" | "captionFound" | "captionExplored" | "explore">;
   ui: SceneCopy;
   labels: Record<EvidenceKind, string>;
-  view: { label: string; found: string; explored: string };
+  view: { label: string; found: string; explored: string; guide: string };
 };
 
 /**
@@ -31,6 +32,7 @@ export function FindingFigure({ finding, ui, labels, view }: FigureProps) {
 
   return (
     <figure className={`cp-figure cp-figure--${mode}`} aria-describedby={captionId}>
+      <MockGuide title={view.guide} steps={finding.explore} />
       <div className="cp-figure__bar">
         <span className={`evidence-tag evidence-tag--${kind}`}>{labels[kind]}</span>
         <div className="cp-switch" role="group" aria-label={view.label}>
@@ -486,11 +488,12 @@ function RulesFound({ ui }: { ui: SceneCopy }) {
 
 function RulesExplored({ ui }: { ui: SceneCopy }) {
   const t = ui.rules.explored;
+  const noticeId = useId();
   return (
     <div className="cp-ui">
       <div className="cp-ui__panel">
-        <p className="cp-msg cp-msg--info">{t.notice}</p>
-        <Button type="button" className="self-start" aria-disabled="true">
+        <p id={noticeId} className="cp-msg cp-msg--info">{t.notice}</p>
+        <Button type="button" className="self-start" aria-disabled="true" aria-describedby={noticeId}>
           {t.reserve}
         </Button>
       </div>
