@@ -1,6 +1,7 @@
 import "../case/evidence-tag.css";
 import "./carpool.css";
 
+import Proposal from "@/components/case/Proposal";
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
 import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
@@ -20,7 +21,7 @@ function Section({
   id,
   kicker,
   title,
-  titleClass = "cp-statement",
+  titleClass = "type-display cp-statement",
   tag,
   children,
   className = "",
@@ -117,7 +118,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         id="research"
         kicker={c.research.kicker}
         title={c.research.headline}
-        titleClass="cp-heading"
+        titleClass="type-heading cp-heading"
         tag={<Tag kind="research" labels={L} />}
       >
         <p className="cp-body type-lede">{c.research.intro}</p>
@@ -140,7 +141,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
       <Section
         id="turning"
         className="cp-turning"
-        titleClass="cp-display"
+        titleClass="type-display cp-display"
         kicker={c.turning.kicker}
         title={c.turning.statement}
         tag={<Tag kind="research" labels={L} />}
@@ -159,7 +160,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         id="findings"
         kicker={c.findings.kicker}
         title={c.findings.headline}
-        titleClass="cp-heading"
+        titleClass="type-heading cp-heading"
       >
         <p className="cp-body type-lede">{c.findings.intro}</p>
         <ol className="cp-findings">
@@ -216,6 +217,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
                       scene: finding.scene,
                       captionFound: finding.captionFound,
                       captionExplored: finding.captionExplored,
+                      explore: finding.explore,
                     }}
                     ui={c.ui}
                     labels={L}
@@ -223,6 +225,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
                       label: `${c.findings.viewLabel}: ${finding.title}`,
                       found: c.findings.viewFound,
                       explored: c.findings.viewExplored,
+                      guide: c.findings.exploreTitle,
                     }}
                   />
                 </div>
@@ -237,7 +240,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         id="review"
         kicker={c.review.kicker}
         title={c.review.headline}
-        titleClass="cp-heading"
+        titleClass="type-heading cp-heading"
         tag={<Tag kind="research" labels={L} />}
       >
         <p className="cp-body type-lede">{c.review.intro}</p>
@@ -289,7 +292,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         id="scope"
         kicker={c.scope.kicker}
         title={c.scope.headline}
-        titleClass="cp-heading"
+        titleClass="type-heading cp-heading"
         tag={<Tag kind="inference" labels={L} />}
       >
         <div className="cp-scope">
@@ -317,7 +320,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         id="investment"
         kicker={c.investment.kicker}
         title={c.investment.statement}
-        titleClass="cp-heading cp-heading--large"
+        titleClass="type-heading cp-heading cp-heading--large"
         tag={<Tag kind="context" labels={L} />}
       >
         <ol className="cp-invest">
@@ -331,7 +334,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
       {/* 09 Outcome */}
       <section id="outcome" className="cp-section cp-outcome" aria-labelledby="outcome-title">
         <p className="cp-kicker type-meta">{c.outcome.kicker}</p>
-        <h2 id="outcome-title" className="cp-display">
+        <h2 id="outcome-title" className="type-display cp-display">
           {c.outcome.statement}
         </h2>
         <div className="cp-shift">
@@ -369,6 +372,15 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Proposal: what would show the recommendations work */}
+      <div className="cp-section">
+        <Proposal
+          id="proposal"
+          content={c.proposal}
+          headingClass="type-heading cp-heading cp-heading--large"
+        />
+      </div>
 
       {/* Reflection */}
       <section id="reflection" className="cp-section cp-reflection" aria-labelledby="reflection-title">

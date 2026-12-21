@@ -35,6 +35,10 @@ export const intradayEn: IntradayContent = {
         statement: "A single switch on the queue, and no detection settings anywhere.",
         line: "Thresholds, period counts and volume cutoffs stay inside the system. The customer decides which queues may be reforecast, not how detection works.",
         look: "The switch sits under the settings the queue already had.",
+        explore: [
+          "Use the Turn on reforecast switch. The badge at the top changes between Reforecast on and Reforecast off.",
+          "Open Existing queue settings. The queue’s earlier settings sit there unchanged: reforecast adds no detection settings.",
+        ],
         view: { phase: 3, place: "configurations", reforecastOn: true },
       },
       {
@@ -43,6 +47,11 @@ export const intradayEn: IntradayContent = {
         statement: "The run announces itself on the pages the forecast lives on, and in the notification centre.",
         line: "A planner reading the schedule would otherwise watch numbers move with no explanation. Quiet checks say nothing; only a real run speaks.",
         look: "The banner names the affected queue and the period. The bell carries the same notice, unread.",
+        explore: [
+          "Read the banner. It names the affected queue and period while the run is in progress.",
+          "Open Notifications, top right. The same notice is there, unread. Close notifications returns you to the bell.",
+          "Tick Apply filter. The Orders queue, which the run does not touch, leaves the forecast.",
+        ],
         view: { phase: 4, place: "forecast" },
       },
       {
@@ -51,6 +60,10 @@ export const intradayEn: IntradayContent = {
         statement: "When the run finishes the new line is the forecast, and the notice points at what to check.",
         line: "Completion is not the end of the task. The planner still has to decide whether the day is staffed for the new numbers.",
         look: "The state reads Forecast updated, and the banner leads to the issue.",
+        explore: [
+          "The status strip now reads Forecast updated, and the banner says the run completed.",
+          "Select Forecasting issues in the banner to open the issue it points to.",
+        ],
         view: { phase: 5, place: "forecast" },
       },
       {
@@ -59,6 +72,10 @@ export const intradayEn: IntradayContent = {
         statement: "The original forecast is kept as a baseline, so the planner can put the two lines side by side.",
         line: "A replaced number on its own is not an explanation. Seeing what it replaced is how the planner judges the size of the change.",
         look: "The dashed line is the forecast this one replaced. Turn the comparison off to lose it.",
+        explore: [
+          "Turn Show previous forecast off and on. The dashed line is the forecast this one replaced.",
+          "Open the values under the chart to read both lines as a table.",
+        ],
         view: { phase: 5, place: "forecast", showPrevious: true },
       },
       {
@@ -67,6 +84,10 @@ export const intradayEn: IntradayContent = {
         statement: "From the issue, one action opens the affected period on the forecast, and another opens it on the schedule.",
         line: "Knowing the forecast changed is not enough to act. The planner needs the hour, and the people already on shift in it.",
         look: "Either button moves you, and keyboard focus, straight to 10:00 to 11:00.",
+        explore: [
+          "Select Show this period on the forecast, or Show this period on the schedule. Focus moves to the 10:00 to 11:00 heading.",
+          "Use Forecasting issues to come back, or move with the navigation on the left.",
+        ],
         view: { phase: 5, place: "issues", nav: true },
       },
     ],
@@ -316,7 +337,134 @@ export const intradayEn: IntradayContent = {
       "From 11:00 the current forecast is the working line. Actuals are shown only for 10:00 to 11:00.",
     scenarioSummary: "Planned contacts, with actuals only when volume is selected.",
   },
+  proposal: {
+    label: "Proposal",
+    heading: "What would show it works",
+    lede: "Not part of the original project. This is a proposal for how the feature should be measured and tested once it exists. No results exist, so none are shown.",
+    metricsTitle: "Metrics",
+    columns: {
+      metric: "Metric",
+      question: "Question it answers",
+      formula: "How it is calculated",
+      source: "Data needed",
+      caveat: "Read with care",
+    },
+    metrics: [
+      {
+        name: "Accuracy gain after a run",
+        question: "Did the new forecast describe the rest of the day better than the line it replaced?",
+        formula: "Error = sum of |actual − forecast| ÷ sum of actual, over the periods after the run. Gain = baseline error − new error, in percentage points.",
+        source: "New forecast, kept baseline and actual volume, per period.",
+        caveat: "The product already keeps the baseline, so no new data is needed. Low-volume queues give noisy errors.",
+      },
+      {
+        name: "Notice reach",
+        question: "Did a planner see the run before the affected period started?",
+        formula: "Runs whose notice or issue was opened before the period starts ÷ all runs, in %.",
+        source: "Event log: run completed, notice opened, issue opened.",
+        caveat: "Opening a notice is not understanding it.",
+      },
+      {
+        name: "Time to the period",
+        question: "How long from the run finishing to the planner opening the affected period?",
+        formula: "Median of (period opened − run completed), in minutes.",
+        source: "Event log.",
+        caveat: "A long time can mean a busy planner, not a lost one.",
+      },
+      {
+        name: "Decision after a run",
+        question: "Did the new forecast lead to a staffing decision?",
+        formula: "Runs followed by a schedule change, or a recorded “no change”, in the affected period ÷ all runs.",
+        source: "Schedule change log, and the “Reviewed, no change” action proposed below.",
+        caveat: "Without that action, a correct decision to do nothing cannot be told apart from not noticing.",
+      },
+      {
+        name: "Queues allowed, and turned off",
+        question: "Do customers trust the feature enough to keep it on?",
+        formula: "Queues with reforecast on ÷ eligible queues. Queues turned off after being on, per month.",
+        source: "Configuration log.",
+        caveat: "A turn-off has many causes. Each one is worth a follow-up conversation.",
+      },
+    ],
+    planTitle: "Usability test plan",
+    plan: [
+      {
+        label: "Question",
+        value: "Can planners tell that the forecast changed on its own, where and by how much, and reach the affected period without help?",
+      },
+      {
+        label: "Method",
+        value: "Moderated remote sessions on the prototype, thinking aloud. A first-click test on the banner and the notification as a cheaper follow-up.",
+      },
+      {
+        label: "Who takes part",
+        value: "5 to 8 resource planners who staff the same day, from at least 3 customer companies. Five sessions find most problems within one user group; more than one company keeps one company's routine from passing for everyone's.",
+      },
+      {
+        label: "Tasks",
+        value: [
+          "It is 11:00. Something changed on Support. What changed, and why?",
+          "Find the hours affected, and who is already on shift.",
+          "How different is the new forecast from this morning's?",
+          "Make sure this cannot happen on the Orders queue.",
+        ],
+      },
+      {
+        label: "Success",
+        value: "Done without help. The planner names the period and says the change was automatic. Per task: success, time on task, errors, and a one-question ease rating.",
+      },
+      {
+        label: "What it decides",
+        value: "If the banner is missed, test its placement against the notification. If the comparison is misread, test a labelled difference instead of two lines. If task 4 fails, rename the switch.",
+      },
+    ],
+    loop: {
+      title: "Following it with customers once live",
+      intro: "Mechanisms considered for an ongoing loop between planners, customer admins and the product team. Each is judged against the brief: the new forecast is the forecast, automatically.",
+      columns: { mechanism: "Mechanism", verdict: "Verdict", why: "Why" },
+      rows: [
+        {
+          mechanism: "Run log per queue and day",
+          verdict: "Recommend",
+          why: "When it ran, which periods, and the line it replaced. Planners and admins have to explain a changed number later, and reporting already receives the new forecast. The baseline exists, so this is mostly a view.",
+        },
+        {
+          mechanism: "“Reviewed, no change” on the issue",
+          verdict: "Recommend",
+          why: "Makes doing nothing a visible decision, and makes the Decision metric honest.",
+        },
+        {
+          mechanism: "“Was this run useful?” on the completed notice",
+          verdict: "Recommend, small",
+          why: "The only direct signal of trust. Optional, one tap, sent with the run, so the model team can look at that case.",
+        },
+        {
+          mechanism: "Approval before a run applies",
+          verdict: "Not as the default",
+          why: "Holding the new forecast for approval delays the correction it exists for. The material mentions a manual mode but never shows it: an open question, not a decision.",
+        },
+        {
+          mechanism: "Comments on a period",
+          verdict: "Defer",
+          why: "Could help shift handover. Nothing in the material asks for it.",
+        },
+        {
+          mechanism: "Design reviews with customer companies, with a decision log",
+          verdict: "Recommend, for the design process",
+          why: "Customer feedback was gathered before the build, but what it changed was not recorded. A fixed cadence with a log of what was shown, what changed and why keeps it traceable.",
+        },
+      ],
+    },
+    sourcesTitle: "Sources:",
+    sources: [
+      {
+        label: "Nielsen Norman Group, Why you only need to test with 5 users",
+        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      },
+    ],
+  },
   frame: {
+    explore: "How to explore",
     region: "Reconstructed product",
     product: "Workforce management",
     reconstruction: "Reconstructed UI",

@@ -389,6 +389,7 @@
 }
 
 .ix-scene__label {
+  font-family: var(--font-title);
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.15rem);
   line-height: 1.1;
@@ -905,33 +906,11 @@
   max-width: 52em;
 }
 
+/* The metric shown. A label, not a control: the prototype only shows volume. */
 .pseg {
-  display: inline-flex;
-  align-items: stretch;
-  border: 1px solid var(--p-line-strong);
-  border-radius: var(--p-r-md);
-  background: var(--p-surface);
-  overflow: hidden;
-}
-
-.pseg span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 0.8rem;
-  border-right: 1px solid var(--p-line);
+  margin: 0;
   color: var(--p-muted);
   font-size: 0.82rem;
-  white-space: nowrap;
-}
-
-.pseg span:last-child {
-  border-right: 0;
-}
-
-.pseg .is-on {
-  background: var(--p-accent-soft);
-  color: var(--p-accent-ink);
   font-weight: 650;
 }
 
@@ -2236,4 +2215,19 @@
 .ix-hero__meta dt,
 .ix-toc__label {
   color: var(--ix-accent);
+}
+
+/* ------------------------------------------------------------- proposal */
+
+.ix-proposal {
+  width: 100%;
+  max-width: var(--ix-max);
+  margin-inline: auto;
+  padding-inline: var(--ix-gutter);
+  padding-block: clamp(3rem, 8vh, 5.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.ix-proposal .ix-stage__heading {
+  margin: 0;
 }

@@ -118,6 +118,7 @@ export const carpoolPt: CarpoolContent = {
     recommendationLabel: "Recomendação",
     viewLabel: "Ver",
     viewFound: "Como estava",
+    exploreTitle: "Como explorar",
     viewExplored: "Exploração",
     items: [
       {
@@ -137,6 +138,11 @@ export const carpoolPt: CarpoolContent = {
         implication: "O difícil não era escolher um carro. Era descobrir quando algum carro podia ser usado, por tentativa e erro.",
         recommendation: "Procurar pela data em que o carro é preciso, sugerir as próximas datas livres e criar uma lista de espera.",
         scene: "availability",
+        explore: [
+          "Em Como estava, escolha dias no calendário de Setembro. Cada tentativa diz se há algum carro livre.",
+          "Mude para Exploração. A pesquisa começa por quando precisa do carro e devolve a próxima opção utilizável.",
+          "Marque a caixa da lista de espera para ver a confirmação.",
+        ],
         captionFound: "Reconstrução: escolher dias um a um até encontrar um carro livre.",
         captionExplored: "Exploração: começar pelas datas e receber a próxima opção utilizável.",
       },
@@ -151,6 +157,10 @@ export const carpoolPt: CarpoolContent = {
         implication: "Um formulário fazia dois trabalhos diferentes, e servia mal o flexível.",
         recommendation: "Deixar as pessoas dizer para que é a reserva e adaptar as opções.",
         scene: "intent",
+        explore: [
+          "Como estava é uma imagem fixa do único formulário que servia as duas necessidades.",
+          "Mude para Exploração e escolha Trabalho ou Lazer. As perguntas mudam com o motivo da viagem.",
+        ],
         captionFound: "Reconstrução: um formulário para duas necessidades muito diferentes.",
         captionExplored: "Exploração: o motivo da viagem decide o que é pedido.",
       },
@@ -165,6 +175,10 @@ export const carpoolPt: CarpoolContent = {
         implication: "Uma vaga livre no calendário nem sempre era um carro que podia sair.",
         recommendation: "Mostrar o estado e o tempo estimado de carregamento, e incluir esse tempo no que pode ser reservado.",
         scene: "readiness",
+        explore: [
+          "Como estava é uma imagem fixa: o calendário mostra um intervalo livre.",
+          "Mude para Exploração e mova o controlo de hora. O carro passa de Devolvido a Pronto, e o estado acompanha.",
+        ],
         captionFound: "Reconstrução: o calendário mostra uma vaga livre.",
         captionExplored: "Exploração: o carro mostra quando estará realmente pronto. Horas ilustrativas.",
       },
@@ -179,6 +193,10 @@ export const carpoolPt: CarpoolContent = {
         implication: "É fiabilidade do serviço, não só UX de cancelamento. Meses de planeamento podiam falhar semanas antes da viagem.",
         recommendation: "Explicar o motivo, oferecer alternativas e colocar a pessoa numa lista de espera.",
         scene: "cancellation",
+        explore: [
+          "Carregue em Seguinte para avançar pelos meses de uma reserva. Recomeçar volta ao início.",
+          "Faça-o em Como estava e depois em Exploração: a mesma anulação chega sem, e depois com, motivo e alternativas.",
+        ],
         captionFound: "Reconstrução: meses de espera, depois um cancelamento sem mais nada.",
         captionExplored: "Exploração: o mesmo cancelamento, com motivo e caminho a seguir.",
       },
@@ -199,6 +217,10 @@ export const carpoolPt: CarpoolContent = {
         implication: "O sistema conhecia a regra, e a reserva, antes da pessoa.",
         recommendation: "Mostrar limites antes do compromisso, mostrar as próximas reservas por omissão e registar o levantamento e a entrega reais.",
         scene: "rules",
+        explore: [
+          "Em Como estava, carregue em Reservar. A regra só aparece como erro. Tentar de novo repõe o ecrã.",
+          "Mude para Exploração. A regra aparece antes do botão, o botão fica indisponível até 22 Set, e as reservas futuras estão listadas.",
+        ],
         captionFound: "Reconstrução: a regra aparece depois de Reservar, e o histórico esconde o ano seguinte.",
         captionExplored: "Exploração: a regra vem primeiro, e o histórico responde à pergunta real.",
       },
@@ -303,6 +325,95 @@ export const carpoolPt: CarpoolContent = {
       "A mesma falta de disponibilidade",
     ],
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Não se calcula aqui nenhum custo ou poupança.",
+  },
+  proposal: {
+    label: "Proposta",
+    heading: "O que mostraria que as recomendações funcionam",
+    lede: "Não faz parte da investigação. É uma proposta de como medir e testar as recomendações, se forem construídas. Não existem resultados, por isso nenhum é mostrado.",
+    metricsTitle: "Métricas",
+    columns: {
+      metric: "Métrica",
+      question: "Pergunta a que responde",
+      formula: "Como se calcula",
+      source: "Dados necessários",
+      caveat: "Cuidados de leitura",
+    },
+    metrics: [
+      {
+        name: "Tempo até uma reserva utilizável",
+        question: "Quanto tempo demora a conseguir um carro que se possa mesmo usar?",
+        formula: "Mediana de (reserva confirmada − primeira pesquisa), em minutos, separando trabalho e lazer.",
+        source: "Registos de pesquisa e de reserva.",
+        caveat: "As pesquisas de lazer são flexíveis por natureza. Compare cada motivo consigo próprio.",
+      },
+      {
+        name: "Pesquisas que acabam em reserva",
+        question: "As pessoas encontram carro?",
+        formula: "Sessões com reserva ÷ sessões com pesquisa, por motivo, em %.",
+        source: "Registos de pesquisa e de reserva.",
+        caveat: "Uma taxa baixa pode ser capacidade da frota e não a interface. Foi essa a principal conclusão da investigação.",
+      },
+      {
+        name: "Anulações pelo serviço",
+        question: "Com que frequência o serviço falha uma reserva, e com quanta antecedência?",
+        formula: "Reservas anuladas pelo serviço ÷ todas as reservas. Antecedência mediana, em dias.",
+        source: "Registos de reserva com motivo de anulação.",
+        caveat: "Exige um motivo registado, que a investigação encontrou em falta.",
+      },
+      {
+        name: "Recusas por regra depois de Reservar",
+        question: "As pessoas conhecem as regras antes de se comprometerem?",
+        formula: "Reservas recusadas por uma regra ÷ tentativas de reserva, em %.",
+        source: "Registo de erros.",
+        caveat: "Deve aproximar-se de zero se as regras aparecerem primeiro.",
+      },
+      {
+        name: "Devolução real face à planeada",
+        question: "Conhece-se o tempo necessário para preparar os carros?",
+        formula: "Mediana de (devolução real − devolução planeada), e a parte devolvida com atraso.",
+        source: "Horas reais de levantamento e devolução.",
+        caveat: "Hoje não são registadas. Registá-las é, por si, uma recomendação.",
+      },
+    ],
+    planTitle: "Plano de teste",
+    plan: [
+      {
+        label: "Pergunta",
+        value: "Os ecrãs explorados permitem encontrar um carro utilizável e perceber porquê quando não há nenhum?",
+      },
+      {
+        label: "Método",
+        value: "Sessões moderadas com tarefas sobre as explorações e, depois, um diário de duas semanas de reservas reais, para ver a capacidade e não só os ecrãs.",
+      },
+      {
+        label: "Participantes",
+        value: "5 pessoas que reservam para lazer e 5 que reservam para trabalho. A investigação encontrou duas tarefas diferentes, por isso cada uma é um grupo. A equipa da frota é entrevistada, como já estava previsto.",
+      },
+      {
+        label: "Tarefas",
+        value: [
+          "Encontre o próximo fim-de-semana livre nos próximos três meses.",
+          "Reserve um carro para uma viagem de trabalho numa dada manhã.",
+          "A sua reserva foi anulada. O que pode fazer agora?",
+          "Pode reservar um segundo carro? Quando?",
+        ],
+      },
+      {
+        label: "Sucesso",
+        value: "Concluída sem ajuda. O participante sabe dizer quando o carro estará pronto e porque é que uma reserva é recusada.",
+      },
+      {
+        label: "O que decide",
+        value: "Onde as tarefas passam e as reservas continuam a falhar, o problema é capacidade. Segue para a equipa da frota, não para a lista de melhorias da interface.",
+      },
+    ],
+    sourcesTitle: "Fontes:",
+    sources: [
+      {
+        label: "Nielsen Norman Group, Why you only need to test with 5 users",
+        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      },
+    ],
   },
   outcome: {
     kicker: "09 · Resultado",

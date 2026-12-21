@@ -1,3 +1,4 @@
+import type { ProposalContent } from "@/components/case/Proposal";
 export type EvidenceKind =
   | "requirement"
   | "designDecision"
@@ -39,6 +40,8 @@ export type Solution = {
   line: string;
   /** The single thing to look at in the screen below. */
   look: string;
+  /** Steps that operate the screen, each naming a real control. */
+  explore: readonly string[];
   view: SceneView;
 };
 
@@ -200,7 +203,9 @@ export type IntradayContent = {
     compareSummary: string;
     scenarioSummary: string;
   };
+  proposal: ProposalContent;
   frame: {
+    explore: string;
     region: string;
     product: string;
     reconstruction: string;

@@ -7,7 +7,8 @@ import { MotionLink, press } from "@/components/ui-motion";
 import { BEAR_LOGO } from "@/constants/bear";
 import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
-import { HOME_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { GRAPHIC_PATH, HOME_PATH, PRODUCT_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
   lang: Lang;
@@ -20,6 +21,10 @@ type PublicShellProps = {
   untranslated?: boolean;
   /** When true, the + control becomes a close cross back to home. */
   studioOpen?: boolean;
+  /** The section the page belongs to, marked as current in the header. */
+  section?: "product" | "graphic";
+  /** True on the section's own index page, false inside it (a case study). */
+  sectionIndex?: boolean;
   children: React.ReactNode;
 };
 
@@ -31,6 +36,8 @@ export default function PublicShell({
   langHref,
   untranslated = false,
   studioOpen = false,
+  section,
+  sectionIndex = false,
   children,
 }: PublicShellProps) {
   return (
@@ -41,23 +48,39 @@ export default function PublicShell({
           <MotionLink
             href={HOME_PATH[lang]}
             className="site-header__home"
-            aria-label={header.homeAria}
             {...press}
           >
             <Image
               src={BEAR_LOGO.src}
-              alt={header.logoAlt}
+              alt=""
               width={BEAR_LOGO.width}
               height={BEAR_LOGO.height}
               className="site-header__logo"
               priority
             />
-            <span className="site-wordmark" aria-hidden="true">
-              <span className="site-wordmark__name">{SITE.wordmark[0]}</span>
+            {/* The visible name is the link's name (WCAG 2.5.3); the bear is decorative. */}
+            <span className="site-wordmark">
+              <span className="site-wordmark__name">{SITE.wordmark[0]}</span>{" "}
               <span>{SITE.wordmark[1]}</span>
             </span>
           </MotionLink>
-          <nav className="site-header__nav">
+          <nav className="site-header__sections" aria-label={header.sectionsLabel}>
+            <Link
+              href={PRODUCT_PATH[lang]}
+              className="site-header__section"
+              aria-current={section === "product" ? (sectionIndex ? "page" : "true") : undefined}
+            >
+              {header.productNav}
+            </Link>
+            <Link
+              href={GRAPHIC_PATH[lang]}
+              className="site-header__section"
+              aria-current={section === "graphic" ? (sectionIndex ? "page" : "true") : undefined}
+            >
+              {header.graphicNav}
+            </Link>
+          </nav>
+          <nav className="site-header__nav" aria-label={header.studioLabel}>
             <ThemeToggle labels={theme} />
             <MotionLink
               href={studioOpen ? HOME_PATH[lang] : STUDIO_PATH[lang]}

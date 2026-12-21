@@ -1,3 +1,4 @@
+import Proposal from "@/components/case/Proposal";
 import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
@@ -175,6 +176,14 @@ export default function IntradayCaseStudy({ content }: Props) {
           </More>
         </div>
       </section>
+
+      <div className="ix-proposal">
+        <Proposal
+          id="proposal"
+          content={content.proposal}
+          headingClass="ix-stage__heading"
+        />
+      </div>
     </article>
   );
 }

@@ -117,6 +117,7 @@ export const carpoolEn: CarpoolContent = {
     recommendationLabel: "Recommendation",
     viewLabel: "View",
     viewFound: "As found",
+    exploreTitle: "How to explore",
     viewExplored: "Exploration",
     items: [
       {
@@ -135,6 +136,11 @@ export const carpoolEn: CarpoolContent = {
         implication: "The hard part was not choosing a car. It was discovering when any car could be used, by trial and error.",
         recommendation: "Search by when a car is needed, suggest the next free dates, and add a waiting list.",
         scene: "availability",
+        explore: [
+          "In As found, pick days in the September calendar. Each try says whether any car is free.",
+          "Switch to Exploration. The search starts from when you need a car and returns the next usable option.",
+          "Tick the waiting-list box to see the confirmation.",
+        ],
         captionFound: "Reconstruction: picking days one by one to find a free car.",
         captionExplored: "Exploration: start from the dates, get the next usable option.",
       },
@@ -149,6 +155,10 @@ export const carpoolEn: CarpoolContent = {
         implication: "One form was doing two different jobs, and served the flexible one badly.",
         recommendation: "Let people say what the booking is for, and tailor the options to it.",
         scene: "intent",
+        explore: [
+          "As found is a still of the one form both needs had to use.",
+          "Switch to Exploration and choose Work or Leisure. The questions change with the purpose of the trip.",
+        ],
         captionFound: "Reconstruction: one form for two very different needs.",
         captionExplored: "Exploration: the purpose of the trip decides what is asked.",
       },
@@ -163,6 +173,10 @@ export const carpoolEn: CarpoolContent = {
         implication: "A free slot in the calendar did not always mean a car that could leave.",
         recommendation: "Show charging status and estimated time, and build recharge time into what can be booked.",
         scene: "readiness",
+        explore: [
+          "As found is a still: the calendar shows a free slot.",
+          "Switch to Exploration and move the Time slider. The car goes from Returned to Ready, and the status follows.",
+        ],
         captionFound: "Reconstruction: the calendar shows a free slot.",
         captionExplored: "Exploration: the car shows when it will actually be ready. Times are illustrative.",
       },
@@ -177,6 +191,10 @@ export const carpoolEn: CarpoolContent = {
         implication: "This is service reliability, not only cancellation UX. Months of planning could fail weeks before the trip.",
         recommendation: "Explain the reason, offer alternatives, and put the person on a waiting list.",
         scene: "cancellation",
+        explore: [
+          "Press Next to move through the months of one reservation. Start again resets it.",
+          "Do it in As found, then in Exploration: the same cancellation arrives without, then with, a reason and alternatives.",
+        ],
         captionFound: "Reconstruction: months of waiting, then a cancellation with nothing else.",
         captionExplored: "Exploration: the same cancellation, with a reason and a way forward.",
       },
@@ -197,6 +215,10 @@ export const carpoolEn: CarpoolContent = {
         implication: "The system knew the rule, and the booking, before the person did.",
         recommendation: "Show limits before commitment, show upcoming bookings by default, and log actual pick-up and return.",
         scene: "rules",
+        explore: [
+          "In As found, press Reserve. The rule appears only as an error. Try again resets it.",
+          "Switch to Exploration. The rule is stated before the button, the button stays unavailable until 22 Sep, and upcoming bookings are listed.",
+        ],
         captionFound: "Reconstruction: the rule appears after Reserve, and the history hides next year.",
         captionExplored: "Exploration: the rule comes first, and the history answers the real question.",
       },
@@ -301,6 +323,95 @@ export const carpoolEn: CarpoolContent = {
       "Same availability constraint",
     ],
     note: "The 6 to 12 month estimate is project context, not a research figure. No cost or saving is calculated here.",
+  },
+  proposal: {
+    label: "Proposal",
+    heading: "What would show the recommendations work",
+    lede: "Not part of the research. A proposal for how the recommendations should be measured and tested if they are built. No results exist, so none are shown.",
+    metricsTitle: "Metrics",
+    columns: {
+      metric: "Metric",
+      question: "Question it answers",
+      formula: "How it is calculated",
+      source: "Data needed",
+      caveat: "Read with care",
+    },
+    metrics: [
+      {
+        name: "Time to a usable booking",
+        question: "How long does it take to get a car that can actually be used?",
+        formula: "Median of (booking confirmed − first search), in minutes, split by work and leisure.",
+        source: "Search and booking logs.",
+        caveat: "Leisure searches are flexible by nature. Compare each purpose with itself.",
+      },
+      {
+        name: "Searches that end in a booking",
+        question: "Do people find a car?",
+        formula: "Sessions with a booking ÷ sessions with a search, by purpose, in %.",
+        source: "Search and booking logs.",
+        caveat: "A low rate can be fleet capacity, not the interface. That was the research's main finding.",
+      },
+      {
+        name: "Cancellations by the service",
+        question: "How often does the service fail a booking, and with how much notice?",
+        formula: "Bookings cancelled by the service ÷ all bookings. Median notice, in days.",
+        source: "Booking records with a cancellation reason.",
+        caveat: "Needs a recorded reason, which the research found missing.",
+      },
+      {
+        name: "Rule refusals after Reserve",
+        question: "Do people learn the rules before they commit?",
+        formula: "Reservations refused by a rule ÷ reservation attempts, in %.",
+        source: "Error log.",
+        caveat: "Should fall close to zero if the rules are shown first.",
+      },
+      {
+        name: "Actual against planned return",
+        question: "Is the time needed to prepare cars known?",
+        formula: "Median of (actual return − planned return), and the share returned late.",
+        source: "Actual pick-up and return times.",
+        caveat: "These are not recorded today. Recording them is a recommendation of its own.",
+      },
+    ],
+    planTitle: "Test plan",
+    plan: [
+      {
+        label: "Question",
+        value: "Do the explored screens let employees find a usable car, and understand why when there is none?",
+      },
+      {
+        label: "Method",
+        value: "Moderated task-based sessions on the explorations, then a two-week diary of real bookings, so capacity is seen as well as the screens.",
+      },
+      {
+        label: "Participants",
+        value: "5 people who book for leisure and 5 who book for work. The research found two different jobs, so each is its own group. The fleet team is interviewed, as already planned.",
+      },
+      {
+        label: "Tasks",
+        value: [
+          "Find the next free weekend in the next three months.",
+          "Book a car for a work trip on a given morning.",
+          "Your booking has been cancelled. What can you do now?",
+          "Can you book a second car? When?",
+        ],
+      },
+      {
+        label: "Success",
+        value: "Done without help. The participant can say when the car will be ready, and why a booking is refused.",
+      },
+      {
+        label: "What it decides",
+        value: "Where the tasks pass and bookings still fail, the problem is capacity. It goes to the fleet team, not to the interface backlog.",
+      },
+    ],
+    sourcesTitle: "Sources:",
+    sources: [
+      {
+        label: "Nielsen Norman Group, Why you only need to test with 5 users",
+        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      },
+    ],
   },
   outcome: {
     kicker: "09 · Outcome",

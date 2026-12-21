@@ -11,6 +11,9 @@ export const en: Dict = {
     logoAlt: "Urso-Parvo Studio",
     homeAria: "Urso-Parvo Studio, back to the start",
     studioLabel: "Studio",
+    sectionsLabel: "Sections",
+    productNav: "Product",
+    graphicNav: "Graphic",
     langLabel: "PT",
     langAria: "PT, ver esta página em português",
     langAriaHome: "PT, página inicial em português",
@@ -27,10 +30,14 @@ export const en: Dict = {
     productLabel: "Product",
     graphicLabel: "Graphic",
     productEmpty: "No product case studies published yet.",
+    productIntro: "UX research and product design case studies, from the problem to the evidence behind it.",
+    graphicIntro: "Visual identity, graphic design and art direction.",
+    sectionLink: "View section",
+    projectFacts: { context: "Context", problem: "Problem", nature: "Nature" },
     graphicEmpty: "Selected identity and graphic work will be published here.",
     openCaseStudy: "Open case study",
     nextCase: "Next case study",
-    allWork: "All work",
+    allWork: "All product case studies",
     metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Visual design studio in Coimbra. Identity, graphic design, art direction, and product research when needed.",
@@ -63,6 +70,28 @@ export const en: Dict = {
     },
     metaTitle: "Studio · Urso-Parvo Studio",
     metaDescription: "An identity is not a trend. Visual design studio in Coimbra.",
+  },
+
+  product: {
+    title: "Product",
+    lede: "Two product case studies. Each one shows the problem, the evidence there is, the decisions, and what was left to validate. The screens are explorable reconstructions.",
+    metaTitle: "Product · Urso-Parvo Studio",
+    metaDescription: "UX research and product design case studies by Urso-Parvo Studio.",
+  },
+
+  graphic: {
+    title: "Graphic",
+    lede: "Visual identity, graphic design and art direction.",
+    status: "Selected work is not published yet. Each project will arrive here with its own presentation, kept apart from the product case studies.",
+    disciplines: ["Visual identity", "Graphic design", "Art direction"],
+    contact: "Talk about a project",
+    metaTitle: "Graphic · Urso-Parvo Studio",
+    metaDescription: "Visual identity, graphic design and art direction by Urso-Parvo Studio.",
+  },
+
+  caseKit: {
+    exploreTitle: "How to explore",
+    proposal: "Proposal",
   },
 
   contact: {

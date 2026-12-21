@@ -1,0 +1,119 @@
+.proposal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.proposal__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 44rem;
+}
+
+.proposal__head h2,
+.proposal__lede,
+.proposal__intro,
+.proposal__sources {
+  margin: 0;
+}
+
+.proposal__lede,
+.proposal__intro {
+  max-width: 44rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.proposal__subhead {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.proposal__scroll {
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  border-radius: 8px;
+}
+
+.proposal__scroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.proposal__table {
+  width: 100%;
+  min-width: 48rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.proposal__table th,
+.proposal__table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.proposal__table thead th {
+  font-weight: var(--fw-medium);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.proposal__table tbody th {
+  font-weight: var(--fw-medium);
+  min-width: 10rem;
+}
+
+.proposal__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.proposal__plan {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.proposal__plan > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+@media (min-width: 768px) {
+  .proposal__plan > div {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.proposal__plan dt {
+  font-weight: var(--fw-medium);
+}
+
+.proposal__plan dd {
+  margin: 0;
+  max-width: 44rem;
+  line-height: 1.6;
+}
+
+.proposal__plan ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.proposal__sources {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}

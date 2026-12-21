@@ -7,6 +7,15 @@ export type Project = {
   kind: ProjectKind;
   title: { pt: string; en: string };
   meta: { pt: string; en: string };
+  /** Editorial facts for the product index. Only what the case study documents. */
+  facts?: {
+    year: string;
+    context: { pt: string; en: string };
+    problem: { pt: string; en: string };
+    nature: { pt: string; en: string };
+  };
+  /** The product colour used on its cover tile. */
+  accent?: string;
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
   /** Set when the case study is written in one language only. */
@@ -26,6 +35,22 @@ const PROJECTS: readonly Project[] = [
       pt: "UX research · Um problema de reservas que era um problema de capacidade do serviço",
       en: "UX research · A booking problem that turned out to be a service-capacity problem",
     },
+    facts: {
+      year: "2024",
+      context: {
+        pt: "Serviço interno de reserva de carros da empresa, para lazer e trabalho.",
+        en: "An internal company-car booking service, for leisure and for work.",
+      },
+      problem: {
+        pt: "Encontrar um carro utilizável era difícil. A causa principal era a disponibilidade e a preparação da frota, não só a interface.",
+        en: "Finding a usable car was hard. The main cause was fleet availability and preparation, not only the interface.",
+      },
+      nature: {
+        pt: "UX research e design de serviço: inquérito contextual, 5 entrevistas, avaliação heurística, personas.",
+        en: "UX research and service design: contextual inquiry, 5 interviews, expert review, personas.",
+      },
+    },
+    accent: "#1c69d4",
     href: CARPOOL_PATH,
   },
   {
@@ -36,6 +61,22 @@ const PROJECTS: readonly Project[] = [
       pt: "Product design · Uma previsão que muda sozinha, visível e verificável (em inglês)",
       en: "Product design · A forecast that changes by itself, made visible and inspectable",
     },
+    facts: {
+      year: "2023",
+      context: {
+        pt: "Gestão de força de trabalho para contact centres.",
+        en: "Workforce management for contact centres.",
+      },
+      problem: {
+        pt: "A previsão do dia podia ser substituída sem o planeador pedir. Tinha de ser permitida, visível e verificável.",
+        en: "The day's forecast could be replaced without the planner asking. It had to be allowed, visible and inspectable.",
+      },
+      nature: {
+        pt: "Product design: fluxo, estados do sistema e protótipo de alta fidelidade (em inglês).",
+        en: "Product design: flow, system states and a high-fidelity prototype.",
+      },
+    },
+    accent: "#5b1fe0",
     href: { pt: INTRADAY_PATH.en, en: INTRADAY_PATH.en },
     writtenIn: "en",
   },
