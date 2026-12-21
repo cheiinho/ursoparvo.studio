@@ -1,4 +1,4 @@
-/* One design layer for every product mockup (shadcn tokens, light only).
+/* One design layer for every product mockup (shadcn tokens, light and dark).
    Each product sets only its primary colour, so both read as one family. */
 
 .mock {
@@ -34,6 +34,36 @@
 .mock--intraday {
   --primary: #5b1fe0;
   --primary-soft: #f1ebff;
+}
+
+/* Dark mode: the mockups follow the site onto black. */
+.dark .mock {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #141414;
+  --card-foreground: #f5f5f5;
+  --primary: #f5f5f5;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --destructive: #f87171;
+  --border: #2e2e2e;
+  --input: #404040;
+  color-scheme: dark;
+}
+
+.dark .mock--carpool {
+  --primary: #7db3ff;
+  --primary-foreground: #0a0a0a;
+  --primary-soft: #122338;
+}
+
+.dark .mock--intraday {
+  --primary: #b49cff;
+  --primary-foreground: #0a0a0a;
+  --primary-soft: #241a3d;
 }
 
 /* Every element inside a mockup is Inter, whatever page styles it

@@ -6,10 +6,10 @@ import { intradayEn } from "./en";
 describe("intraday frame stylesheet", () => {
   const css = readFileSync(new URL("../../components/intraday/intraday.css", import.meta.url), "utf8");
 
-  it("does not let the dark theme retint the product frame", () => {
-    // The frame takes its colours from the shared mockup layer, which is light only.
+  it("lets the product frame follow the site theme", () => {
+    // The frame takes its colours from the shared mockup layer, light and dark.
     const mock = readFileSync(new URL("../../components/mock/mock.css", import.meta.url), "utf8");
-    assert.equal(/\.dark\s+\.(intraday-ui|mock)/.test(css + mock), false);
+    assert.match(mock, /\.dark \.mock\s*\{[^}]*color-scheme:\s*dark/);
     assert.match(css, /\.intraday-ui\s*\{[^}]*background:\s*var\(--background\)/);
     assert.match(mock, /\.mock\s*\{[^}]*--background:\s*#ffffff/i);
     assert.match(mock, /\.mock\s*\{[^}]*color-scheme:\s*light/);

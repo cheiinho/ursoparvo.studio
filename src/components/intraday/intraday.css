@@ -4,16 +4,16 @@
    never retints an interface that is presented as a reconstruction. */
 
 .intraday {
-  /* Light, with a vivid violet accent. Dark mode keeps the same violet on deep plum. */
-  --ix-plum: #f6f2ff;
-  --ix-plum-deep: #fbf9ff;
-  --ix-stage-end: #f0e9ff;
-  --ix-lilac: #ebe2ff;
-  --ix-cream: #1a1033;
-  --ix-on-plum: #1a1033;
+  /* Surfaces follow the site theme: white or black, with one field grey. */
+  --ix-plum: var(--surface);
+  --ix-plum-deep: var(--surface);
+  --ix-stage-end: var(--surface);
+  --ix-lilac: var(--field);
+  --ix-cream: var(--text);
+  --ix-on-plum: var(--text);
   --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
   --ix-accent: #5b1fe0;
-  --ix-problem-ink: #1a1033;
+  --ix-problem-ink: var(--text);
 
   --ix-space-1: 4px;
   --ix-space-2: 8px;
@@ -36,14 +36,7 @@
 }
 
 .dark .intraday {
-  --ix-plum: #1e1238;
-  --ix-plum-deep: #190f30;
-  --ix-stage-end: #120a24;
-  --ix-lilac: #2a1b4d;
-  --ix-cream: #f4eeff;
-  --ix-on-plum: #f4eeff;
   --ix-accent: #b49cff;
-  --ix-problem-ink: #f1ebff;
 }
 
 /* ---------------------------------------------------------------- product */
@@ -77,6 +70,35 @@
   --p-tap: 36px;
 
   overflow-wrap: anywhere;
+}
+
+.dark .intraday-ui {
+  --p-raised: #1a1a1a;
+  --p-ink-2: #d4d4d8;
+  --p-accent-ink: #c9b8ff;
+  --p-warn: #fcd34d;
+  --p-warn-bg: #2a2310;
+  --p-warn-line: #5c4a12;
+  --p-ok: #86efac;
+  --p-ok-bg: #12261a;
+  --p-ok-line: #1f4d2e;
+}
+
+.dark .intraday-schedgrid .is-shift {
+  background: #1f2a30;
+  box-shadow: inset 0 0 0 1px var(--p-surface);
+}
+
+.dark .intraday-schedgrid .is-shift.is-affected {
+  background-color: #3a2f12;
+}
+
+.dark .pchart__band {
+  background: var(--p-warn-bg);
+}
+
+.dark .pbanner__icon {
+  color: #0a0a0a;
 }
 
 .intraday-field {

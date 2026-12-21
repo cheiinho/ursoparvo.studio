@@ -18,8 +18,8 @@
   /* Brand blue: fills carry white text; the ink variant is for text */
   --cp-accent: #1c69d4;
   --cp-accent-ink: #1c69d4;
-  --cp-accent-soft: #eaf2fd;
-  --cp-ui-bg: #ffffff;
+  --cp-accent-soft: var(--field);
+  --cp-ui-bg: var(--surface);
 
   display: flex;
   flex-direction: column;
@@ -37,8 +37,7 @@
   --cp-info-bg: #1b2a3a;
   --cp-accent: #1c69d4;
   --cp-accent-ink: #7db3ff;
-  --cp-accent-soft: #122338;
-  --cp-ui-bg: #1d1b18;
+
 }
 
 .cp p,
@@ -589,7 +588,7 @@
 
 .cp-switch button[aria-pressed="true"] {
   background: var(--cp-accent);
-  color: #ffffff;
+  color: var(--primary-foreground, #ffffff);
 }
 
 .cp-switch button:focus-visible,
@@ -633,6 +632,16 @@
   border-radius: 0.75rem;
   background: var(--muted);
 }
+
+.dark .cp-figure__stage {
+  --cp-ok: #86efac;
+  --cp-ok-bg: #12261a;
+  --cp-bad: #fca5a5;
+  --cp-bad-bg: #2a1414;
+  --cp-warn: #fcd34d;
+  --cp-warn-bg: #2a2310;
+}
+
 
 .cp-figure__caption {
   color: var(--text-secondary);
@@ -899,7 +908,7 @@
 
 .cp-cal__day.is-selected {
   background: var(--cp-accent);
-  color: #ffffff;
+  color: var(--primary-foreground, #ffffff);
   text-decoration: none;
 }
 
@@ -958,7 +967,7 @@
 
 .cp-radio input:checked + span {
   background: var(--cp-accent);
-  color: #ffffff;
+  color: var(--primary-foreground, #ffffff);
   border-color: var(--cp-accent);
 }
 
