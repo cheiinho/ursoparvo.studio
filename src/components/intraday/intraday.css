@@ -183,34 +183,6 @@
   color: var(--ix-on-plum);
 }
 
-.ix-hero__meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--ix-space-6);
-  margin: clamp(0.5rem, 2vh, 1.5rem) 0 0;
-  padding-top: var(--ix-space-6);
-  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
-  max-width: 68rem;
-}
-
-.ix-hero__meta div {
-  display: grid;
-  gap: 0.35rem;
-  align-content: start;
-}
-
-.ix-hero__meta dt {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--ix-on-plum-soft);
-}
-
-.ix-hero__meta dd {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
 /* The whole navigation of the page: five links, named after the solutions. */
 
 .ix-toc {
@@ -1979,11 +1951,6 @@
     font-size: clamp(2.6rem, 13vw, 3.6rem);
   }
 
-  .ix-hero__meta {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
   .ix-stage__inner {
     padding-inline: 1rem;
   }
@@ -2107,7 +2074,6 @@
 
 /* Section labels carry the accent, so the page reads violet, not grey */
 .ix-hero__kicker,
-.ix-hero__meta dt,
 .ix-toc__label {
   color: var(--ix-accent);
 }
@@ -2137,7 +2103,6 @@
 /* Labels read as plain text: sentence case, normal tracking. */
 .ix-hero__kicker,
 .ix-summary dt,
-.ix-hero__meta dt,
 .ix-toc__label,
 .intraday-kicker,
 .ix-notes__kicker,

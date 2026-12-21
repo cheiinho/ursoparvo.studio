@@ -50,7 +50,7 @@ export default async function HomePage({ params }: PageParams) {
         <h1 id="cases" className="work-head type-overline">
           {dict.header.workNav}
         </h1>
-        <ProductCards lang={lang} headingLevel="h2" />
+        <ProductCards lang={lang} />
       </section>
     </PublicShell>
   );

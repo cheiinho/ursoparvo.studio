@@ -10,6 +10,8 @@ export type Project = {
   /** Editorial facts for the product index. Only what the case study documents. */
   facts?: {
     year: string;
+    sector: { pt: string; en: string };
+    role: { pt: string; en: string };
     context: { pt: string; en: string };
     problem: { pt: string; en: string };
     nature: { pt: string; en: string };
@@ -35,6 +37,8 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2024",
+      sector: { pt: "Indústria automóvel", en: "Automotive" },
+      role: { pt: "UX research, design de serviço", en: "UX research, service design" },
       context: {
         pt: "Serviço interno de reserva de carros da empresa, para lazer e trabalho.",
         en: "An internal company-car booking service, for leisure and for work.",
@@ -60,6 +64,8 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2023",
+      sector: { pt: "Software de contact centre", en: "Contact centre software" },
+      role: { pt: "Product design", en: "Product design" },
       context: {
         pt: "Gestão de força de trabalho para contact centres.",
         en: "Workforce management for contact centres.",

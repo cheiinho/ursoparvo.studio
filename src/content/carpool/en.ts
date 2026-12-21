@@ -25,13 +25,15 @@ export const carpoolEn: CarpoolContent = {
     subtitle: "When the problem isn’t the platform.",
     lead: "Employees could book company cars through an internal service. The plan was a new booking platform. The research found that the dominant constraint was vehicle availability and operational readiness, not the interface alone.",
     facts: [
-      { term: "Discipline", detail: "UX research, service design" },
+      { term: "Sector", detail: "Automotive · internal product" },
+      { term: "Year", detail: "2024" },
+      { term: "Role", detail: "UX research, service design" },
       {
         term: "Methods",
         detail: "Contextual inquiry, 5 user interviews, expert review, personas",
       },
       {
-        term: "Delivered",
+        term: "Delivery",
         detail: "5 findings with recommendations, a service model, 3 personas",
       },
       { term: "Users", detail: "Employees booking for leisure or for work, and the team preparing the fleet" },

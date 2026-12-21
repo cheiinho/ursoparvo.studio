@@ -2,6 +2,7 @@ import CasePhoto from "@/components/case/CasePhoto";
 import "../case/evidence-tag.css";
 import "./carpool.css";
 
+import CaseSpec from "@/components/case/CaseSpec";
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
 import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
@@ -62,14 +63,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </h1>
         <p className="cp-cover__lead type-lede">{c.cover.lead}</p>
 
-        <dl className="cp-facts">
-          {c.cover.facts.map((fact) => (
-            <div key={fact.term}>
-              <dt className="type-meta">{fact.term}</dt>
-              <dd>{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <CaseSpec rows={c.cover.facts} />
 
         <div className="cp-result">
           <p className="cp-result__label type-meta">{c.cover.resultLabel}</p>
