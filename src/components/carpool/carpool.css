@@ -1538,3 +1538,26 @@
   margin-top: var(--space-4);
   color: var(--text-secondary);
 }
+
+/* ——— Narrow screens: the participant table must reflow at 320px ——— */
+
+.cp-people {
+  min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .cp-people th,
+  .cp-people td {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .cp-people thead th {
+    font-size: 0.75rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .cp-people tbody th {
+    white-space: normal;
+  }
+}
