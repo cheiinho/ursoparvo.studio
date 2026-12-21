@@ -337,6 +337,66 @@ export const intradayEn: IntradayContent = {
       "From 11:00 the current forecast is the working line. Actuals are shown only for 10:00 to 11:00.",
     scenarioSummary: "Planned contacts, with actuals only when volume is selected.",
   },
+  caseUi: {
+    domain: "Domain",
+    surfaces: "Surfaces",
+    surfacesValue: "Forecast, Team schedule, Insights, Configurations",
+    anonymity: "Anonymity",
+    sessionsMore: "What the sessions did not settle",
+    notDocumented: "Not documented",
+    briefMore: "The brief, the rules and what design did not decide",
+  },
+  ui: {
+    places: {
+      forecast: "Forecast",
+      issues: "Forecasting issues",
+      teamSchedule: "Team schedule",
+      insights: "Insights",
+      configurations: "Configurations",
+    },
+    queue: "Support",
+    contrastQueue: "Orders",
+    dateLabel: "Tuesday 6 June 2023",
+    to: "to",
+    today: "Today",
+    week: "Week",
+    open: "Open",
+    all: "All",
+    signal: "Signal",
+    contactVolume: "Contact volume",
+    volumeOffered: "Contact volume offered",
+    account: "Account",
+    day: "Day",
+    viewForecast: "View forecast",
+    reforecast: "Reforecast",
+    reforecastOn: "Reforecast on",
+    reforecastOff: "Reforecast off",
+    queueOptions: [
+      {
+        title: "Minimum staffing",
+        control: "Schedule agents to work when there is no interaction volume",
+        helper: "If enabled, agents will be scheduled to work when there is no interaction volume on the queue.",
+      },
+      {
+        title: "Concurrent interaction handling",
+        control: "Enable simultaneous interactions",
+        helper:
+          "If enabled, agents can be set on the agent properties page to handle multiple interactions on this queue simultaneously.",
+      },
+      {
+        title: "Collect live metrics from the contact centre",
+        control: "Enable collection of live metrics",
+        helper:
+          "If enabled, live metrics are collected every 15 min. For external queues, this setting should be disabled.",
+      },
+      {
+        title: "Business hours",
+        control: "Enable business hours",
+        helper:
+          "If enabled, interaction volume offered is 0 outside business hours for an immediate queue. For a deferred queue, staffing requirements are not placed outside business hours. If disabled, the queue is always available.",
+      },
+    ],
+  },
   proposal: {
     label: "Proposal",
     heading: "What would show it works",

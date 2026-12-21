@@ -58,7 +58,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Intraday Reforecasting", en: "Intraday Reforecasting" },
     meta: {
-      pt: "Product design · Uma previsão que muda sozinha, visível e verificável (em inglês)",
+      pt: "Product design · Uma previsão que muda sozinha, visível e verificável",
       en: "Product design · A forecast that changes by itself, made visible and inspectable",
     },
     facts: {
@@ -72,13 +72,12 @@ const PROJECTS: readonly Project[] = [
         en: "The day's forecast could be replaced without the planner asking. It had to be allowed, visible and inspectable.",
       },
       nature: {
-        pt: "Product design: fluxo, estados do sistema e protótipo de alta fidelidade (em inglês).",
+        pt: "Product design: fluxo, estados do sistema e protótipo de alta fidelidade.",
         en: "Product design: flow, system states and a high-fidelity prototype.",
       },
     },
     accent: "#5b1fe0",
-    href: { pt: INTRADAY_PATH.en, en: INTRADAY_PATH.en },
-    writtenIn: "en",
+    href: INTRADAY_PATH,
   },
 ];
 

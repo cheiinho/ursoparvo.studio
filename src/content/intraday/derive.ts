@@ -50,10 +50,10 @@ export function presentNames(start: string, end: string): string[] {
   return dataset.people.filter((person) => isPresent(person, start, end)).map((person) => person.name);
 }
 
-export function periodSpan(start: string, end: string): string {
-  return `${start} to ${end}`;
+export function periodSpan(start: string, end: string, to = "to"): string {
+  return `${start} ${to} ${end}`;
 }
 
-export function affectedPeriodLabel(prefix: string, start: string, end: string): string {
-  return `${prefix}, ${periodSpan(start, end)}`;
+export function affectedPeriodLabel(prefix: string, start: string, end: string, to = "to"): string {
+  return `${prefix}, ${periodSpan(start, end, to)}`;
 }

@@ -62,7 +62,7 @@ Convenções deste relatório:
 | P2 | Não havia navegação por secções; Produto e Gráfico só existiam na homepage | Cabeçalho com logótipo, tema e "+" | Todos os visitantes | 3 | Resolvido: navegação Produto · Gráfico com `aria-current` |
 | P3 | O nome acessível do logótipo não continha o texto visível (WCAG 2.5.3) | axe `label-content-name-mismatch` em todas as páginas | Utilizadores de comando por voz | 3 | Resolvido: o nome vem do texto visível e o urso é decorativo |
 | P4 | A secção Gráfico não tem trabalho publicado | Nenhum projecto `graphic` nos dados | Clientes de identidade | 3 | **Aberto**: falta conteúdo real |
-| P5 | O caso Intraday só existe em inglês | Rota só em `/en` | Visitantes PT | 2 | Aberto: assinalado como "(em inglês)" |
+| P5 | O caso Intraday só existe em inglês | Rota só em `/en` | Visitantes PT | 2 | Resolvido: versão PT completa em `/pt/trabalho/intraday-reforecasting`, incluindo a interface do mockup |
 | P6 | Os títulos de achados e de cenas não usavam Sfizia | Inspecção visual | Coerência visual | 1 | Resolvido |
 
 ### B.2 Carpool
@@ -314,7 +314,6 @@ Critérios:
 |---|---|---|---|
 | Alta | Secção Gráfico sem projectos | Não há trabalho gráfico no repositório; inventar está excluído | Imagens e textos de 3 a 6 projectos reais |
 | Alta | Nenhuma solução testada com utilizadores | Exige participantes reais | Executar os planos propostos |
-| Média | Intraday só em inglês | Tradução não pedida nesta fase | Tradução PT do conteúdo |
 | Média | Sem teste com leitor de ecrã real | Sem ferramentas no contentor | Sessão manual com NVDA ou VoiceOver |
 | Média | Explicação da causa de cada reprevisão | Os limiares do modelo não estão documentados | Definição do modelo; depois, desenho |
 | Baixa | Tabelas da Proposta deslocam-se na horizontal em mobile | Escolha de legibilidade; a região é acessível | Vista empilhada por linha em ecrãs estreitos |

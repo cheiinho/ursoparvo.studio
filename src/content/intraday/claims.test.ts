@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { intradayEn } from "./en";
+import { intradayPt } from "./pt";
 
 const EM_DASH = "\u2014";
 
@@ -53,7 +54,7 @@ function stringsOf(value: unknown): string[] {
 }
 
 describe("intraday claims", () => {
-  const strings = stringsOf(intradayEn);
+  const strings = [...stringsOf(intradayEn), ...stringsOf(intradayPt)];
 
   it("does not use an em dash", () => {
     const hits = strings.filter((text) => text.includes(EM_DASH));
@@ -62,10 +63,14 @@ describe("intraday claims", () => {
 
   it("keeps the target sentence and no other 10% string", () => {
     const hits = strings.filter((text) => text.includes("10%"));
-    assert.deepEqual(hits, [intradayEn.target.body]);
+    assert.deepEqual(hits, [intradayEn.target.body, intradayPt.target.body]);
     assert.equal(
       intradayEn.target.body,
       "Target, not a result. The brief asked for a 10% improvement in intraday accuracy over the original forecast. Nothing in the material shows that this was measured.",
+    );
+    assert.equal(
+      intradayPt.target.body,
+      "Um alvo, não um resultado. O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original. Nada no material mostra que isso foi medido.",
     );
   });
 
