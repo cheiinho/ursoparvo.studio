@@ -25,13 +25,15 @@ export const carpoolPt: CarpoolContent = {
     subtitle: "Quando o problema não é a plataforma.",
     lead: "Os colaboradores podiam reservar carros da empresa num serviço interno. O plano era uma nova plataforma de reservas. A pesquisa mostrou que a principal restrição era a disponibilidade das viaturas e a sua preparação, e não apenas a interface.",
     facts: [
-      { term: "Disciplina", detail: "UX research, design de serviço" },
+      { term: "Setor", detail: "Indústria automóvel · produto interno" },
+      { term: "Ano", detail: "2024" },
+      { term: "Papel", detail: "UX research, design de serviço" },
       {
         term: "Métodos",
         detail: "Inquérito contextual, 5 entrevistas, avaliação heurística, personas",
       },
       {
-        term: "Entregue",
+        term: "Entrega",
         detail: "5 conclusões com recomendações, um modelo de serviço, 3 personas",
       },
       { term: "Utilizadores", detail: "Colaboradores que reservam para lazer ou trabalho, e a equipa que prepara a frota" },

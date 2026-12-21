@@ -134,6 +134,14 @@ export const intradayPt: IntradayContent = {
       "A previsão podia mudar sem o planeador pedir. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     title: en.cover.title,
     domain: "Gestão de força de trabalho para contact centres.",
+    spec: [
+      { term: "Setor", detail: "Software de contact centre · SaaS B2B" },
+      { term: "Ano", detail: "2023, 2.º trimestre" },
+      { term: "Papel", detail: "Product design" },
+      { term: "Métodos", detail: "Fluxo, estados do sistema, protótipo de alta fidelidade" },
+      { term: "Entrega", detail: "Caminho especificado e prototipado: verificação, aviso e problemas de previsão" },
+      { term: "Utilizadores", detail: "Planeadores de recursos" },
+    ],
     anonymity: "A empresa não é nomeada. Os ecrãs do produto nesta página são reconstruções. Os números são ilustrativos.",
     transition: "Essa mudança só importa se a previsão for aquilo a partir do qual o dia é dimensionado.",
     summary: [

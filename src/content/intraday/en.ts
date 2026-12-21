@@ -129,6 +129,14 @@ export const intradayEn: IntradayContent = {
       "The forecast could change without the planner asking. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     title: "Intraday Reforecasting",
     domain: "Workforce management for contact centres.",
+    spec: [
+      { term: "Sector", detail: "Contact centre software · B2B SaaS" },
+      { term: "Year", detail: "2023, Q2" },
+      { term: "Role", detail: "Product design" },
+      { term: "Methods", detail: "Flow, system states, high-fidelity prototype" },
+      { term: "Delivery", detail: "A specified, prototyped path: check, notice and forecast issues" },
+      { term: "Users", detail: "Resource planners" },
+    ],
     anonymity:
       "The company is not named. Product screens on this page are reconstructions. Numbers are illustrative.",
     transition: "That change only matters if the forecast is what the day is staffed from.",

@@ -1,11 +1,8 @@
-/* The guide sits on the frame's top edge, so it reads as part of the demo. */
+/* The guide is plain text above the demo: no box of its own. */
 .mock-guide {
   display: grid;
   gap: 0.5rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
-  border-radius: 8px;
-  background: var(--surface);
+  padding: 0;
   color: var(--text);
   font-size: 0.875rem;
   line-height: 1.5;

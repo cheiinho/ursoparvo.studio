@@ -161,29 +161,6 @@
   max-width: 40rem;
 }
 
-.cp-facts {
-  display: grid;
-  gap: var(--space-4) var(--space-8);
-  padding-block: var(--space-6);
-  border-block: 1px solid var(--cp-rule);
-}
-
-.cp-facts dt {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-1);
-}
-
-.cp-facts dd {
-  font-size: var(--fs-corpo);
-  line-height: var(--lh-nota);
-}
-
-@media (min-width: 768px) {
-  .cp-facts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .cp-result {
   display: grid;
   gap: var(--space-2);
@@ -507,8 +484,11 @@
 
 @media (min-width: 960px) {
   .cp-finding__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--space-12);
+  }
+
+  .cp-finding__text {
+    max-width: 46rem;
   }
 }
 
@@ -573,13 +553,6 @@
   display: grid;
   gap: var(--space-3);
   min-width: 0;
-}
-
-@media (min-width: 960px) {
-  .cp-figure {
-    position: sticky;
-    top: var(--space-8);
-  }
 }
 
 .cp-figure__bar {
@@ -652,9 +625,22 @@
   --fw-medium: 500;
   --fw-bold: 600;
 
-  padding: var(--space-4);
+  display: grid;
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
   border-radius: 0.75rem;
   background: var(--muted);
+}
+
+.cp-figure__stage > * {
+  width: 100%;
+  max-width: 34rem;
+}
+
+@media (min-width: 768px) {
+  .cp-figure__stage {
+    padding: var(--space-16) var(--space-8);
+  }
 }
 
 .dark .cp-figure__stage {
@@ -666,7 +652,6 @@
   --cp-warn-bg: #2a2310;
 }
 
-
 .cp-figure__caption {
   color: var(--text-secondary);
 }
@@ -677,14 +662,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-5, 20px);
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   background: var(--card);
   color: var(--text);
-  font-size: var(--fs-nota);
+  font-size: var(--fs-corpo);
   line-height: var(--lh-nota);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+@media (min-width: 768px) {
+  .cp-ui {
+    gap: var(--space-6);
+    padding: var(--space-8);
+  }
 }
 
 .cp-ui__title {

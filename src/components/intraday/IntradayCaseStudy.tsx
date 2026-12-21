@@ -1,4 +1,5 @@
 import CasePhoto from "@/components/case/CasePhoto";
+import CaseSpec from "@/components/case/CaseSpec";
 import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
@@ -22,7 +23,6 @@ export default function IntradayCaseStudy({ content }: Props) {
     <article className="intraday">
       <header id="cover" className="intraday-field intraday-field--system ix-hero">
         <div className="ix-hero__inner">
-          <p className="ix-hero__kicker">{content.cover.kicker}</p>
           <h1 className="ix-hero__title">{content.cover.title}</h1>
           <p className="ix-hero__thesis">{content.cover.thesis}</p>
           <dl className="ix-summary">
@@ -33,20 +33,8 @@ export default function IntradayCaseStudy({ content }: Props) {
               </div>
             ))}
           </dl>
-          <dl className="ix-hero__meta">
-            <div>
-              <dt>{content.caseUi.domain}</dt>
-              <dd>{content.cover.domain}</dd>
-            </div>
-            <div>
-              <dt>{content.caseUi.surfaces}</dt>
-              <dd>{content.caseUi.surfacesValue}</dd>
-            </div>
-            <div>
-              <dt>{content.caseUi.anonymity}</dt>
-              <dd>{content.cover.anonymity}</dd>
-            </div>
-          </dl>
+          <CaseSpec rows={content.cover.spec} className="ix-hero__spec" />
+          <p className="ix-hero__note">{content.cover.anonymity}</p>
           <nav className="ix-toc" aria-label={content.experience.label}>
             <p className="ix-toc__label">{content.experience.label}</p>
             <ol className="ix-toc__list">
