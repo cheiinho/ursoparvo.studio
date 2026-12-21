@@ -128,13 +128,6 @@
   gap: clamp(1.25rem, 3vh, 2rem);
 }
 
-.ix-hero__kicker {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--ix-on-plum-soft);
-}
-
 .ix-hero__title {
   margin: 0;
   max-width: 14em;
@@ -2073,7 +2066,6 @@
 }
 
 /* Section labels carry the accent, so the page reads violet, not grey */
-.ix-hero__kicker,
 .ix-toc__label {
   color: var(--ix-accent);
 }
@@ -2101,7 +2093,6 @@
 }
 
 /* Labels read as plain text: sentence case, normal tracking. */
-.ix-hero__kicker,
 .ix-summary dt,
 .ix-toc__label,
 .intraday-kicker,

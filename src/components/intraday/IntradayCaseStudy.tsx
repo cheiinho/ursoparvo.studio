@@ -23,7 +23,6 @@ export default function IntradayCaseStudy({ content }: Props) {
     <article className="intraday">
       <header id="cover" className="intraday-field intraday-field--system ix-hero">
         <div className="ix-hero__inner">
-          <p className="ix-hero__kicker">{content.cover.kicker}</p>
           <h1 className="ix-hero__title">{content.cover.title}</h1>
           <p className="ix-hero__thesis">{content.cover.thesis}</p>
           <dl className="ix-summary">
