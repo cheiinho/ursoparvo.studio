@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { describe, it } from "vitest";
+import {
+  bestTile,
+  CLOSINGS,
+  COLUMNS,
+  COMPOSITIONS,
+  COUNTS,
+  FORMAT_LIST,
+  FORMATS,
+  gridHeight,
+  heightOf,
+  kept,
+  TALL_TRIO,
+  TILE_FORMATS,
+  type Format,
+} from "./layout";
+import { MEDIA, STARTING_MEDIA } from "./media";
+
+/** Eighteenths of a column: every format in either trio is a whole number of them. */
+const UNIT = 18;
+
+/** Counts the ways `trio` fills three columns with 2 to 8 tiles and no gap. */
+function countClosings(trio: readonly Format[]) {
+  const limit = COLUMNS * UNIT;
+  const sizes = trio.flatMap((format) =>
+    [1, 2, 3].map((span) => ({
+      span,
+      h: (span * UNIT * FORMATS[format][1]) / FORMATS[format][0],
+      portrait: FORMATS[format][1] > FORMATS[format][0],
+    })),
+  );
+  const total: Record<number, number> = {};
+  const portraits: Record<number, number> = {};
+  const heights = [0, 0, 0];
+
+  // Always fill the highest, leftmost gap, so each arrangement is counted once.
+  const place = (tiles: number, portrait: boolean) => {
+    const y = Math.min(...heights);
+    if (tiles >= 2 && heights.every((height) => height === y)) {
+      total[tiles] = (total[tiles] ?? 0) + 1;
+      if (portrait) portraits[tiles] = (portraits[tiles] ?? 0) + 1;
+    }
+    if (tiles === 8) return;
+    const x = heights.indexOf(y);
+    for (const size of sizes) {
+      if (x + size.span > COLUMNS || y + size.h > limit) continue;
+      if (heights.slice(x, x + size.span).some((height) => height !== y)) continue;
+      heights.fill(y + size.h, x, x + size.span);
+      place(tiles + 1, portrait || size.portrait);
+      heights.fill(y, x, x + size.span);
+    }
+  };
+  place(0, false);
+
+  const sum = (counts: Record<number, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
+  return {
+    total: sum(total),
+    portrait: sum(portraits),
+    counts: Object.keys(portraits).map(Number),
+    two: total[2] ?? 0,
+  };
+}
+
+describe("gallery layout", () => {
+  for (const count of COUNTS) {
+    const slots = COMPOSITIONS[count];
+
+    it(`closes ${count} tiles on three columns with no gap or overlap`, () => {
+      assert.equal(slots.length, count);
+      const cells = new Set<string>();
+      for (const { format, column, top, span } of slots) {
+        const h = heightOf(format, span);
+        assert.ok(Number.isInteger(h));
+        assert.ok(column + span <= COLUMNS);
+        for (let row = top; row < top + h; row += 1) {
+          for (let col = column; col < column + span; col += 1) {
+            const key = `${row}/${col}`;
+            assert.ok(!cells.has(key), `overlap at ${key}`);
+            cells.add(key);
+          }
+        }
+      }
+      assert.equal(cells.size, COLUMNS * gridHeight(slots));
+    });
+
+    it(`keeps ${count} tiles in reading order`, () => {
+      const order = slots.map((s) => s.top * 10 + s.column);
+      assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    });
+
+    it(`opens ${count} tiles with distinct media, one per slot, video included`, () => {
+      const media = STARTING_MEDIA[count];
+      assert.equal(media.length, count);
+      assert.equal(new Set(media).size, count);
+      assert.ok(media.some((id) => MEDIA[id].kind === "video"));
+      // The defaults never trim a file more than the worst case the page quotes.
+      media.forEach((id, i) => assert.ok(kept(MEDIA[id].format, slots[i].format) > 0.84, id));
+    });
+  }
+
+  it("counts the closings the case study quotes", () => {
+    const { two, ...chosen } = countClosings(TILE_FORMATS);
+    const { two: twoTall, ...tall } = countClosings(TALL_TRIO);
+    assert.deepEqual(chosen, CLOSINGS.chosen);
+    assert.deepEqual(tall, CLOSINGS.tall);
+    assert.equal(two, CLOSINGS.withTwoTiles);
+    assert.equal(twoTall, CLOSINGS.withTwoTiles);
+  });
+
+  it("trims both trios equally at worst, and no other trio less", () => {
+    const worst = (trio: readonly Format[]) =>
+      Math.min(...FORMAT_LIST.map((source) => kept(source, bestTile(source, trio))));
+    const best = 27 / 32;
+    assert.ok(Math.abs(worst(TILE_FORMATS) - best) < 1e-9);
+    assert.ok(Math.abs(worst(TALL_TRIO) - best) < 1e-9);
+    for (const a of FORMAT_LIST) {
+      for (const b of FORMAT_LIST) {
+        for (const c of FORMAT_LIST) assert.ok(worst([a, b, c]) <= best + 1e-9);
+      }
+    }
+  });
+});

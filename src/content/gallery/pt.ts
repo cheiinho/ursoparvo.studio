@@ -1,0 +1,292 @@
+import type { GalleryContent } from "./types";
+
+export const galleryPt: GalleryContent = {
+  meta: {
+    title: "Galeria global · Caso de estudo de UI e design system · Urso-Parvo Studio",
+    description:
+      "Caso de estudo de um componente de galeria para todos os mercados de um fabricante automóvel: três formatos, três colunas, de 3 a 8 tiles, e uma lista no telemóvel.",
+  },
+  labels: {
+    context: "Contexto do projecto",
+    inference: "Interpretação",
+    reconstruction: "Interface reconstruída",
+    exploration: "Exploração de design",
+  },
+  cover: {
+    kicker: "Caso de estudo · Design system",
+    title: "Galeria global",
+    subtitle: "Um componente no lugar de uma galeria por mercado.",
+    lead: "Cada mercado de um fabricante automóvel mostrava fotografia e vídeo numa galeria diferente. O trabalho foi desenhar uma só, que qualquer mercado pudesse montar com o seu próprio conteúdo.",
+    facts: [
+      { term: "Setor", detail: "Indústria automóvel · sites públicos" },
+      { term: "Papel", detail: "UI design, na equipa de User Interface Design" },
+      { term: "Âmbito", detail: "Um componente para uso global, na Europa e no resto do mundo" },
+      { term: "Com quem", detail: "Design System, Marketing e Desenvolvimento" },
+      { term: "Grelha", detail: "Masonry de 3 colunas, lista em telemóvel" },
+      { term: "Restrição", detail: "O software da Adobe em que os sites eram montados" },
+      { term: "Entrega", detail: "Componente em Figma: o tile, as composições e o comportamento" },
+    ],
+    resultLabel: "Resultado",
+    result:
+      "Quem monta a página escolhe quantos tiles quer, de 3 a 8, e associa o conteúdo. A composição já está resolvida.",
+    disclosure:
+      "Os detalhes do cliente foram anonimizados. O componente desta página foi reconstruído em código para o portfólio, com fotografias de banco e sem a marca do cliente. Não é o ficheiro original nem o código do cliente.",
+  },
+  contents: {
+    label: "Nesta página",
+    items: [
+      { id: "problem", label: "Problema" },
+      { id: "challenge", label: "Desafio" },
+      { id: "build", label: "Construção" },
+      { id: "formats", label: "Formatos" },
+      { id: "compositions", label: "Composições" },
+      { id: "component", label: "Protótipo" },
+      { id: "outcome", label: "Resultado" },
+    ],
+  },
+  problem: {
+    kicker: "Problema",
+    title: "A mesma marca, uma galeria diferente em cada mercado.",
+    body: "Não havia um componente comum. As galerias tinham crescido em separado, com formatos, proporções e comportamentos próprios.",
+    beforeLabel: "Antes",
+    afterLabel: "Depois",
+    market: "Mercado",
+    sketches: {
+      carousel: "Carrossel",
+      uniform: "Grelha uniforme",
+      list: "Lista",
+      hero: "Destaque e miniaturas",
+    },
+    caption: "Esquema ilustrativo da fragmentação. Não reproduz a galeria de nenhum mercado em concreto.",
+    costsTitle: "O que a fragmentação custa",
+    costs: [
+      {
+        title: "À marca",
+        detail: "A mesma campanha muda de aspecto quando muda de país.",
+      },
+      {
+        title: "A quem monta páginas",
+        detail: "Cada galeria tem as suas regras, e a composição volta a ser decidida à mão.",
+      },
+      {
+        title: "A quem mantém",
+        detail: "Uma correcção tem de ser feita tantas vezes quantas as galerias que existem.",
+      },
+    ],
+  },
+  challenge: {
+    kicker: "Desafio",
+    title: "Flexível para os mercados, possível no software.",
+    body: "A galeria tinha de receber fotografia e vídeo em autoplay, com overline, headline e descrição, e abrir cada peça em grande. Tinha também de caber no que o software da Adobe permitia. Três equipas ajudaram a encontrar esse limite.",
+    teams: [
+      {
+        title: "Design System",
+        detail: "A criação do componente em Figma: primeiro o tile, depois as composições feitas com ele.",
+      },
+      {
+        title: "Marketing",
+        detail: "A validação do conteúdo: que fotografias, vídeos e textos a galeria ia realmente receber.",
+      },
+      {
+        title: "Desenvolvimento",
+        detail: "Até onde se podia ir, dadas as limitações do software usado na altura.",
+      },
+    ],
+  },
+  build: {
+    kicker: "Construção",
+    title: "Do tile à lista, em cinco passos.",
+    body: "O tile foi desenhado primeiro, sozinho. Tudo o resto é esse tile repetido, com duas regras: três colunas no ecrã largo, uma lista no telemóvel.",
+    play: "Reproduzir",
+    pause: "Parar",
+    steps: [
+      { title: "O tile", detail: "Fotografia ou vídeo, com overline, headline e descrição. Os três textos são opcionais." },
+      { title: "Três formatos", detail: "2:3, 1:1 e 3:2. O mesmo tile muda de proporção, nunca de regras." },
+      { title: "Três colunas", detail: "A grelha é sempre esta. Um tile ocupa uma ou duas colunas." },
+      { title: "A composição fecha", detail: "Os tiles sobem até encaixar e as três colunas acabam na mesma linha." },
+      { title: "A lista", detail: "No telemóvel fica uma coluna. A ordem e os formatos são os mesmos." },
+    ],
+  },
+  formats: {
+    kicker: "Formatos",
+    title: "Seis formatos de origem, três na grelha.",
+    body: "O conteúdo podia chegar em seis proporções. Numa grelha masonry de três colunas, misturá-las todas deixa buracos no fundo. A pergunta era quais três bastam para receber as seis.",
+    tableLabel: "Altura de cada formato numa coluna, e o tile que o recebe",
+    decimal: ",",
+    headers: {
+      format: "Origem",
+      height: "Altura, em sextos da coluna",
+      tile: "Tile",
+      kept: "Imagem visível",
+    },
+    compareTitle: "2:3 ou 9:16 para a vertical?",
+    compareBody:
+      "Os dois trios cortam o mesmo no pior caso. A diferença está na grelha. A conta percorre todas as formas de encher três colunas com 2 a 8 tiles, sem buracos e sem passar de um quadrado em altura.",
+    compareHeaders: {
+      trio: "Trio",
+      worst: "Imagem visível, pior caso",
+      closings: "Composições que fecham",
+      portrait: "Com um tile vertical",
+      counts: "Nestas quantidades",
+    },
+    conclusion:
+      "O 1:1, o 3:2 e o 2:3 têm alturas inteiras: 6, 4 e 9 sextos. Por isso encaixam uns nos outros em qualquer quantidade de 3 a 8. O 9:16 só fecha quando as três colunas têm um cada. Continua a ser aceite como origem: aparece cortado para 2:3 na grelha e inteiro na galeria aberta.",
+  },
+  compositions: {
+    kicker: "Composições",
+    title: "Seis composições, de 3 a 8 tiles.",
+    body: "Cada quantidade tem uma composição pronta. O mínimo é 3 porque, com três colunas, dois tiles destes formatos nunca fecham.",
+    tiles: "{n} tiles",
+    device: "Ver todos em",
+    deviceNotes: {
+      phone: "Uma coluna. Os tiles descem pela ordem dos números.",
+      tablet: "Três colunas, a mesma composição mais estreita.",
+      desktop: "Três colunas, a composição completa.",
+    },
+    rule: "Os números mostram a ordem de leitura. É a mesma na grelha, na lista e no teclado. Como o formato também não muda, a mesma imagem serve nos dois ecrãs.",
+  },
+  demo: {
+    kicker: "Protótipo",
+    title: "Montar uma galeria.",
+    body: "Um protótipo funcional do componente, do lado de quem monta a página e do lado de quem a visita.",
+    stepsTitle: "Como explorar",
+    steps: [
+      "Escolha o número de tiles. Os que ficam mudam de lugar e a composição fecha.",
+      "Escolha um tile no mapa. Troque o media, edite os textos ou retire os que não precisa.",
+      "Mude de dispositivo, ou arraste a largura, para ver as três colunas passarem a uma lista.",
+      "Carregue num tile da galeria para o abrir em grande.",
+    ],
+  },
+  behaviour: {
+    kicker: "Comportamento",
+    title: "As regras que viajam com o componente.",
+    items: [
+      {
+        title: "Três colunas ou uma",
+        detail: "Não há estados intermédios. A decisão depende da largura do componente e não da do ecrã, por isso funciona também dentro de uma coluna estreita.",
+      },
+      {
+        title: "O autoplay pode parar",
+        detail: "Os vídeos correm sem som e só quando estão visíveis. Um botão pára todos. Quem pede menos movimento ao sistema começa com eles parados.",
+      },
+      {
+        title: "O texto cede à imagem",
+        detail: "Overline e headline ficam sempre no tile. A descrição sai quando o tile é estreito e aparece inteira na galeria aberta, onde há espaço para línguas mais longas.",
+      },
+      {
+        title: "A galeria aberta não corta",
+        detail: "Cada ficheiro aparece na proporção de origem. O recorte é só da grelha.",
+      },
+      {
+        title: "Funciona com teclado",
+        detail: "Tab percorre os tiles pela ordem visual, as setas mudam de peça, Escape fecha e devolve o foco ao tile.",
+      },
+    ],
+  },
+  outcome: {
+    kicker: "Resultado",
+    title: "O componente ficou feito e seguiu para desenvolvimento.",
+    body: "A entrega foi um componente único, pensado para uso global: um tile, três formatos e um número de peças à escolha. O que antes se decidia em cada mercado passou a estar decidido no componente.",
+    limitsTitle: "O que este caso não afirma",
+    limits: [
+      "A participação no projecto terminou antes do lançamento. Não há dados sobre a adopção nem sobre os mercados que o usam.",
+      "As contas dos formatos e as seis composições foram refeitas para esta página. Podem diferir das do ficheiro original.",
+      "As regras de comportamento descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
+    ],
+  },
+  ui: {
+    count: "Número de tiles",
+    device: "Dispositivo",
+    devices: { phone: "Telemóvel", tablet: "Tablet", desktop: "Computador" },
+    width: "Largura do componente",
+    grid: "3 colunas",
+    list: "Lista",
+    measure: "{width} px",
+    chooseTile: "Tile a editar",
+    tile: "Tile",
+    media: "Media",
+    photo: "Foto",
+    video: "Vídeo",
+    parts: { overline: "Subtítulo / overline", headline: "Headline", description: "Descrição" },
+    partsLegend: "O tile leva",
+    fit: "Origem {source} num tile {tile}: {kept}% da imagem visível.",
+    pause: "Parar vídeos",
+    play: "Reproduzir vídeos",
+    gallery: "Galeria",
+    preview: "Pré-visualização",
+    open: "Abrir em grande",
+    close: "Fechar",
+    previous: "Anterior",
+    next: "Seguinte",
+    of: "de",
+    credit: "Fotografias: Unsplash. Os vídeos são fotografias com movimento de câmara.",
+    library: {
+      headlight: {
+        overline: "Exterior, pormenor",
+        headline: "Luz de presença",
+        description: "A assinatura luminosa vista de perto, com a garagem quase às escuras.",
+        alt: "Farol dianteiro aceso de um carro cinzento, numa garagem escura.",
+      },
+      coupe: {
+        overline: "Exterior, perfil",
+        headline: "Coupé na cidade",
+        description: "O vermelho contra a pedra clara. De lado, lê-se a linha inteira do tejadilho.",
+        alt: "Coupé vermelho estacionado em frente a um edifício de pedra clara.",
+      },
+      canyon: {
+        overline: "Viagem, primeira etapa",
+        headline: "Estrada do desfiladeiro",
+        description: "A estrada entra a direito pela rocha vermelha. Ao fundo, a montanha marca o fim da etapa.",
+        alt: "Estrada de duas faixas a entrar num desfiladeiro de rocha vermelha.",
+      },
+      street: {
+        overline: "Cidade, fim da tarde",
+        headline: "Hora de ponta",
+        description: "As luzes dos carros desfocam-se na avenida quando o sol desce entre os prédios.",
+        alt: "Avenida ao pôr-do-sol com luzes de carros desfocadas.",
+      },
+      beetle: {
+        overline: "Garagem, anos de estrada",
+        headline: "Um clássico",
+        description: "A pintura laranja tem marcas e ninguém as quer esconder.",
+        alt: "Carro clássico laranja estacionado em frente a uma casa.",
+      },
+      parking: {
+        overline: "Estacionamento",
+        headline: "Vista de cima",
+        description: "De cima, os carros são só ritmo: cheio, vazio, cheio.",
+        alt: "Parque de estacionamento visto de cima, com carros e lugares vazios.",
+      },
+      road: {
+        overline: "Viagem, planície",
+        headline: "Sempre em frente",
+        description: "Uma recta até às montanhas, sem ninguém à frente.",
+        alt: "Estrada recta e vazia a atravessar uma planície até às montanhas.",
+      },
+      sunset: {
+        overline: "Exterior, três quartos",
+        headline: "Última luz",
+        description: "O sol passa por cima do capô e apaga quase tudo menos a silhueta.",
+        alt: "Coupé preto num parque vazio, ao pôr-do-sol.",
+      },
+      convertible: {
+        overline: "Exterior, perfil",
+        headline: "Capota aberta",
+        description: "Um descapotável branco à sombra das árvores, pronto a sair.",
+        alt: "Descapotável branco estacionado à sombra de árvores.",
+      },
+      driver: {
+        overline: "Interior, fim do dia",
+        headline: "Ao volante",
+        description: "O painel acende-se quando a luz lá fora desce. As mãos já sabem o caminho.",
+        alt: "Pessoa a conduzir ao fim do dia, vista do banco de trás.",
+      },
+      city: {
+        overline: "Viagem, hora azul",
+        headline: "Entrada na cidade",
+        description: "Os faróis desenham as faixas numa exposição longa, à chegada.",
+        alt: "Rastos de luz de carros numa via rápida, com a cidade ao fundo.",
+      },
+    },
+  },
+};
