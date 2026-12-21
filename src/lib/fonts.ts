@@ -1,22 +1,19 @@
-import localFont from "next/font/local";
+import { Recursive } from "next/font/google";
 
 /**
- * Strichpunkt Sans (SIL OFL 1.1, licence in public/fonts/strichpunkt/OFL.txt):
- * the only typeface. One variable file with a weight axis (400 to 900) and a
- * width axis (100 to 200). Titles take weight; text stays at 400.
- * There is no italic, so emphasis comes from weight, not slant.
+ * Recursive (SIL OFL 1.1): the site's only family. One variable font with
+ * five axes; the site uses three voices from it:
+ * - text: Linear (CASL 0), proportional (MONO 0);
+ * - titles: Casual (CASL 1), heavy, for the studio's voice;
+ * - labels, years, numbers: Mono (MONO 1).
+ * The interactive mockups use Geist instead (see components/mock).
  */
-export const strichpunkt = localFont({
-  src: [
-    {
-      path: "../../public/fonts/strichpunkt/StrichpunktSans-Variable.woff2",
-      weight: "400 900",
-      style: "normal",
-    },
-  ],
+export const recursive = Recursive({
+  subsets: ["latin", "latin-ext"],
+  axes: ["CASL", "MONO", "CRSV", "slnt"],
   variable: "--font-brand",
   display: "swap",
 });
 
 /** Font variables for every root <html>. */
-export const fontVariables = strichpunkt.variable;
+export const fontVariables = recursive.variable;

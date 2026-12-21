@@ -14,8 +14,6 @@ export function ProductSection({ dict, lang }: { dict: Dict; lang: Lang }) {
       <div className="site-container site-container--wide work-bleed">
         <ProductCards
           lang={lang}
-          facts={dict.home.projectFacts}
-          openLabel={dict.home.openCaseStudy}
           headingLevel="h2"
         />
       </div>

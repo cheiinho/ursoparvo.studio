@@ -372,6 +372,7 @@ export const intradayEn: IntradayContent = {
     contrastQueue: "Orders",
     dateLabel: "Tuesday 6 June 2023",
     to: "to",
+    locale: "en-GB",
     today: "Today",
     week: "Week",
     open: "Open",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Layers, PenTool } from "lucide-react";
 import PublicShell from "@/components/PublicShell";
 import { MotionLink } from "@/components/ui-motion";
 import { GraphicList, ProductCards } from "@/components/WorkIndex";
@@ -68,25 +69,23 @@ export default async function HomePage({ params }: PageParams) {
             <div className="work-section__head">
               <h2 id="home-product" className="work-section__title type-meta">
                 <Link href={PRODUCT_PATH[lang]} className="work-section__link">
+                  <Layers size={18} aria-hidden="true" />
                   {dict.home.productLabel}
                 </Link>
               </h2>
-              <p className="type-nota text-secondary">{dict.home.productIntro}</p>
             </div>
             <ProductCards
               lang={lang}
-              facts={dict.home.projectFacts}
-              openLabel={dict.home.openCaseStudy}
             />
           </section>
           <section className="work-section" aria-labelledby="home-graphic">
             <div className="work-section__head">
               <h2 id="home-graphic" className="work-section__title type-meta">
                 <Link href={GRAPHIC_PATH[lang]} className="work-section__link">
+                  <PenTool size={18} aria-hidden="true" />
                   {dict.home.graphicLabel}
                 </Link>
               </h2>
-              <p className="type-nota text-secondary">{dict.home.graphicIntro}</p>
             </div>
             <GraphicList lang={lang} empty={dict.home.graphicEmpty} />
           </section>

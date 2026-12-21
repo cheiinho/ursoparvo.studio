@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import { fontVariables, strichpunkt } from "@/lib/fonts";
+import { fontVariables, recursive } from "@/lib/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -18,7 +18,7 @@ export default function GlobalError({
 
   return (
     <html lang="pt-PT" className={fontVariables}>
-      <body className={strichpunkt.className}>
+      <body className={recursive.className}>
         <div
           className="flex min-h-dvh flex-col items-center justify-center gap-6"
           style={{ padding: "var(--space-6)" }}

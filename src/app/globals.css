@@ -3,8 +3,8 @@
 :root {
   --font-title: var(--font-brand), system-ui, sans-serif;
   /*
-   * Typographic system: Strichpunkt Sans only (variable, 400 to 900).
-   * Contrast comes from weight, scale, tracking, measure and rhythm. No italic.
+   * Typographic system: Recursive only. Linear for text, Casual for titles,
+   * Mono for labels and numbers. The mockups use Geist.
    */
   --fw-regular: 400;
   --fw-medium: 500;
@@ -28,7 +28,7 @@
   --lh-nota: 1.45;
   --lh-label: 1.4;
 
-  --track-display: -0.018em;
+  --track-display: -0.02em;
   --track-heading: -0.015em;
   --track-lede: -0.008em;
   --track-corpo: -0.004em;
@@ -146,7 +146,7 @@ body {
   color: var(--text);
   font-family: var(--font-brand), system-ui, sans-serif;
   font-weight: var(--fw-regular);
-  font-synthesis: none;
+  font-variation-settings: "CASL" 0, "MONO" 0;
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -171,6 +171,7 @@ button {
 /* Titles: the same family, heavier */
 .type-display {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-size: var(--fs-display);
   font-weight: var(--fw-display);
   line-height: var(--lh-display);
@@ -181,6 +182,7 @@ button {
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-size: var(--fs-heading);
   font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
@@ -227,9 +229,9 @@ button {
   letter-spacing: var(--track-nota);
 }
 
-/* Second voice within the same family: weight, as there is no italic */
+/* Second voice within the same family: Recursive's cursive italic */
 .type-italic {
-  font-weight: var(--fw-medium);
+  font-variation-settings: "CASL" 1, "slnt" -15, "CRSV" 1;
 }
 
 .text-secondary {
@@ -388,6 +390,7 @@ button {
 
 .site-wordmark__name {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-weight: var(--fw-bold);
 }
 
@@ -700,14 +703,9 @@ button.site-footer__item:hover {
   max-width: 40rem;
 }
 
-/* Statement band: the menu's black and yellow (inverted in dark mode) opens the page */
+/* Statement: large Casual title, short line under it */
 .home-band {
-  --text: var(--menu-fg);
-  --text-secondary: var(--menu-fg);
-  margin-top: calc(var(--space-6) * -1);
-  padding-block: var(--space-12) var(--space-16);
-  background: var(--menu-bg);
-  color: var(--menu-fg);
+  padding-block: var(--space-8) var(--space-12);
 }
 
 .home-band .home-lead {
@@ -796,9 +794,8 @@ button.site-footer__item:hover {
   text-underline-offset: 4px;
 }
 
-.work-section__link::after {
-  content: " →";
-  white-space: pre;
+.work-section__link {
+  gap: var(--space-2);
 }
 
 /* Product cards: a cover in the product's colour, then the documented facts */
@@ -827,38 +824,68 @@ button.site-footer__item:hover {
 }
 
 .product-card__cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-  min-height: 8rem;
-  padding: var(--space-6);
+  aspect-ratio: 16 / 10;
+  padding: var(--space-8) 0 0 var(--space-8);
   background: var(--card-accent);
-  color: #fff;
+  overflow: hidden;
 }
 
-.product-card__year {
-  font-size: var(--fs-nota);
-  letter-spacing: 0.04em;
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px 0 0 0;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+  transform-origin: top left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.product-card__kind {
-  font-family: var(--font-title);
-  font-weight: var(--fw-bold);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  line-height: 1.1;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card:hover .product-card__image {
+    transform: scale(1.03);
+  }
 }
 
 .product-card__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-6);
   flex: 1;
 }
 
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.product-card__year::before {
+  content: "·";
+  margin-right: var(--space-2);
+}
+
 .product-card__title {
   margin: 0;
+}
+
+.product-card__line {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.product-card__arrow {
+  margin-left: auto;
+  color: var(--text-secondary);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.product-card:hover .product-card__arrow {
+  color: var(--text);
+  transform: translate(2px, -2px);
 }
 
 .product-card__link {
@@ -886,32 +913,6 @@ button.site-footer__item:hover {
 
 .product-card__link:focus-visible {
   outline: none;
-}
-
-.product-card__facts {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.product-card__facts dt {
-  color: var(--text-secondary);
-}
-
-.product-card__facts dd {
-  margin: 0;
-  font-size: var(--fs-nota);
-  line-height: 1.5;
-}
-
-.product-card__action {
-  margin: auto 0 0;
-  color: var(--text-secondary);
-}
-
-.product-card:hover .product-card__action {
-  color: var(--text);
 }
 
 .graphic-index {
@@ -1311,6 +1312,7 @@ a.form-submit {
 
 .mobile-menu__label {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-size: clamp(3rem, 15vw, 5rem);
   font-weight: var(--fw-display);
   line-height: 1.1;
@@ -1429,4 +1431,14 @@ a.form-submit {
   .mobile-menu {
     display: none;
   }
+}
+
+/* Mono voice: labels, years and numbering */
+.type-meta,
+.type-label,
+.product-card__year,
+.mobile-menu__num,
+.cp-kicker,
+.ix-hero__kicker {
+  font-variation-settings: "MONO" 1, "CASL" 0;
 }

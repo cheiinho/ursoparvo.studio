@@ -118,6 +118,7 @@
   margin: 0;
   max-width: 14em;
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-size: clamp(3rem, 9vw, 7.5rem);
   font-weight: 700;
   line-height: 0.92;
@@ -372,6 +373,7 @@
 
 .ix-stage__heading {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   margin: 0;
   font-size: clamp(2rem, 4.4vw, 3rem);
   line-height: 1.04;
@@ -423,6 +425,7 @@
 
 .ix-scene__label {
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.15rem);
   line-height: 1.1;
@@ -909,6 +912,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Scope switches (decorative): a small segmented control */
+.psurface__scope .pseg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+}
+
+.psurface__scope .pseg span {
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+}
+
+.psurface__scope .pseg .is-on {
+  background: var(--p-surface);
+  color: var(--p-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
 .psurface__aside {
@@ -1818,6 +1842,7 @@
 .ix-notes__lede {
   margin: 0;
   font-family: var(--font-title);
+  font-variation-settings: "CASL" 1;
   font-size: clamp(1.25rem, 2.2vw, 1.85rem);
   font-weight: 700;
   line-height: 1.2;

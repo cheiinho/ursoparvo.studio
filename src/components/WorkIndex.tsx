@@ -1,25 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Car, ChartLine, Layers, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { projectLink, projectsByKind } from "@/data/projects";
-import type { Dict } from "@/content/dict/types";
 import type { Lang } from "@/lib/i18n";
 
-type Facts = Dict["home"]["projectFacts"];
+const COVER_ICON: Record<string, LucideIcon> = {
+  carpool: Car,
+  "intraday-reforecasting": ChartLine,
+};
 
 /**
- * Product case studies as editorial cards: a cover in the product's colour,
- * then context, problem and nature, all taken from the case study itself.
+ * Product case studies as image cards: the product's colour with a picture of
+ * its reconstructed mockup, then the kind, year, title and one line.
  * The title is the only link; the whole card is its hit area.
  */
 export function ProductCards({
   lang,
-  facts,
-  openLabel,
   headingLevel = "h3",
 }: {
   lang: Lang;
-  facts: Facts;
-  openLabel: string;
   headingLevel?: "h2" | "h3";
 }) {
   const Heading = headingLevel;
@@ -30,13 +30,30 @@ export function ProductCards({
       {items.map((project) => {
         const link = projectLink(project, lang);
         const style = { "--card-accent": project.accent ?? "var(--text)" } as CSSProperties;
+        const [kind, line] = project.meta[lang].split(" · ");
+        const Icon = COVER_ICON[project.slug] ?? Layers;
+        const cover = project.slug in COVER_ICON ? project.slug : null;
         return (
           <li key={project.slug} className="product-card" style={style}>
             <div className="product-card__cover" aria-hidden="true">
-              <span className="product-card__year">{project.facts?.year}</span>
-              <span className="product-card__kind">{project.meta[lang].split(" · ")[0]}</span>
+              {cover ? (
+                <Image
+                  src={`/images/work/${cover}-${lang}.webp`}
+                  alt=""
+                  width={1200}
+                  height={960}
+                  sizes="(min-width: 900px) 480px, 100vw"
+                  className="product-card__image"
+                />
+              ) : null}
             </div>
             <div className="product-card__body">
+              <p className="product-card__meta type-meta">
+                <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                <span>{kind}</span>
+                <span className="product-card__year">{project.facts?.year}</span>
+                {link ? <ArrowUpRight className="product-card__arrow" size={22} aria-hidden="true" /> : null}
+              </p>
               <Heading className="product-card__title type-heading">
                 {link ? (
                   <Link href={link.href} hrefLang={link.hrefLang} className="product-card__link">
@@ -46,27 +63,7 @@ export function ProductCards({
                   project.title[lang]
                 )}
               </Heading>
-              {project.facts ? (
-                <dl className="product-card__facts">
-                  <div>
-                    <dt className="type-meta">{facts.context}</dt>
-                    <dd>{project.facts.context[lang]}</dd>
-                  </div>
-                  <div>
-                    <dt className="type-meta">{facts.problem}</dt>
-                    <dd>{project.facts.problem[lang]}</dd>
-                  </div>
-                  <div>
-                    <dt className="type-meta">{facts.nature}</dt>
-                    <dd>{project.facts.nature[lang]}</dd>
-                  </div>
-                </dl>
-              ) : null}
-              {link ? (
-                <p className="product-card__action type-meta" aria-hidden="true">
-                  {openLabel} →
-                </p>
-              ) : null}
+              <p className="product-card__line">{line}</p>
             </div>
           </li>
         );

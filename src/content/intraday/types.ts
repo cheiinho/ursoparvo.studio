@@ -223,6 +223,8 @@ export type IntradayContent = {
     contrastQueue: string;
     dateLabel: string;
     to: string;
+    /** Locale for numbers in the mockup. */
+    locale: string;
     today: string;
     week: string;
     open: string;

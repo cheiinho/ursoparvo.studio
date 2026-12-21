@@ -35,3 +35,9 @@
   --primary: #5b1fe0;
   --primary-soft: #f1ebff;
 }
+
+/* Every element inside a mockup is Geist, whatever page styles it carries. */
+.mock.mock *:not(svg, svg *) {
+  font-family: inherit;
+  font-variation-settings: normal;
+}
