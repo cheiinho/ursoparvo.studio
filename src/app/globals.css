@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --font-title: var(--font-display), Georgia, serif;
+  --font-title: var(--font-brand), system-ui, sans-serif;
   /*
-   * Typographic system — Nudica only.
-   * Contrast comes from weight, scale, italic, tracking, measure, and rhythm.
-   * Loaded cuts: 400 / 400 italic / 500 / 700 via next/font → --font-brand.
+   * Typographic system: Strichpunkt Sans only (variable, 400 to 900).
+   * Contrast comes from weight, scale, tracking, measure and rhythm. No italic.
    */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 700;
+  --fw-display: 800;
 
   --fs-display: clamp(2.75rem, 1.35rem + 5.75vw, 5.5rem);
   --fs-heading: clamp(1.5rem, 1.2rem + 1.35vw, 2.125rem);
@@ -20,19 +20,19 @@
   --fs-label: 0.8125rem;
   --fs-meta: 0.8125rem;
 
-  --lh-display: 0.94;
-  --lh-heading: 1.02;
+  --lh-display: 1;
+  --lh-heading: 1.08;
   --lh-lede: 1.45;
   --lh-corpo: 1.55;
   --lh-project: 1.05;
   --lh-nota: 1.45;
   --lh-label: 1.4;
 
-  --track-display: -0.042em;
-  --track-heading: -0.028em;
+  --track-display: -0.018em;
+  --track-heading: -0.015em;
   --track-lede: -0.008em;
   --track-corpo: -0.004em;
-  --track-project: -0.03em;
+  --track-project: -0.015em;
   --track-nota: 0;
   --track-label: 0.05em;
   --track-nav: 0.01em;
@@ -146,6 +146,7 @@ body {
   color: var(--text);
   font-family: var(--font-brand), system-ui, sans-serif;
   font-weight: var(--fw-regular);
+  font-synthesis: none;
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -167,11 +168,11 @@ button {
   outline-offset: 2px;
 }
 
-/* Titles — Sfizia; Nudica stays the text face */
+/* Titles: the same family, heavier */
 .type-display {
   font-family: var(--font-title);
   font-size: var(--fs-display);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-display);
   line-height: var(--lh-display);
   letter-spacing: var(--track-display);
   text-wrap: balance;
@@ -210,7 +211,6 @@ button {
   font-weight: var(--fw-regular);
   line-height: var(--lh-nota);
   letter-spacing: var(--track-nota);
-  font-feature-settings: "tnum";
 }
 
 .type-label {
@@ -225,13 +225,11 @@ button {
   font-weight: var(--fw-regular);
   line-height: var(--lh-nota);
   letter-spacing: var(--track-nota);
-  font-feature-settings: "tnum";
 }
 
-/* Second voice within the same family */
+/* Second voice within the same family: weight, as there is no italic */
 .type-italic {
-  font-style: italic;
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
 }
 
 .text-secondary {
@@ -378,7 +376,7 @@ button {
   height: 44px;
 }
 
-/* Wordmark: "Urso-Parvo" in Sfizia, "Studio" in the text face */
+/* Wordmark: "Urso-Parvo" heavy, "Studio" regular */
 .site-wordmark {
   display: inline-flex;
   align-items: baseline;
@@ -718,10 +716,11 @@ button.site-footer__item:hover {
 }
 
 .home-band .home-lead .type-display {
-  font-size: clamp(2.75rem, 1.5rem + 6vw, 6.5rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.25rem + 4.5vw, 5rem);
+  font-weight: var(--fw-display);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  max-width: 16ch;
 }
 
 .home-band .home-lead .type-lede {
@@ -1305,25 +1304,24 @@ a.form-submit {
 
 .mobile-menu__num {
   padding-top: 0.9em;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
 }
 
 .mobile-menu__label {
   font-family: var(--font-title);
-  font-size: clamp(3.25rem, 17vw, 6rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 15vw, 5rem);
+  font-weight: var(--fw-display);
+  line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.mobile-menu__link[aria-current] .mobile-menu__label {
-  font-style: italic;
 }
 
 @media (hover: hover) {
   .mobile-menu__link:hover .mobile-menu__label {
-    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
   }
 }
 

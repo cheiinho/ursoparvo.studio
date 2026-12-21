@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { ThemeScript } from "@/components/ThemeScript";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
-import { fontVariables, nudica } from "@/lib/fonts";
+import { fontVariables, strichpunkt } from "@/lib/fonts";
 import { hasLang, HTML_LANG, type Lang } from "@/lib/i18n";
 import "../globals.css";
 
@@ -57,7 +57,7 @@ export default async function RootLayout({
       className={`h-full scroll-smooth ${fontVariables}`}
       suppressHydrationWarning
     >
-      <body className={`${nudica.className} relative min-h-full antialiased`}>
+      <body className={`${strichpunkt.className} relative min-h-full antialiased`}>
         <ThemeScript />
         {children}
       </body>

@@ -121,7 +121,7 @@
   font-size: clamp(3rem, 9vw, 7.5rem);
   font-weight: 700;
   line-height: 0.92;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -295,7 +295,7 @@
   margin: 0 0 0.7rem;
   font-size: clamp(1rem, 1.7vw, 1.2rem);
   line-height: 1.55;
-  font-style: italic;
+  font-weight: 500;
 }
 
 .ix-story cite {
@@ -998,7 +998,7 @@
 .pmetric__value strong {
   font-size: 2rem;
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--p-accent-ink);
   line-height: 1.1;
@@ -1977,7 +1977,7 @@
 }
 
 .ix-more__story {
-  font-style: italic;
+  font-weight: 500;
   color: var(--text) !important;
 }
 

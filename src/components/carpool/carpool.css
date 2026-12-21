@@ -76,7 +76,7 @@
 .cp-statement {
   font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   max-width: 18ch;
 }
 
@@ -105,7 +105,7 @@
 
 .cp-disclosure {
   color: var(--text-secondary);
-  font-style: italic;
+  font-weight: 500;
   max-width: var(--measure-lede);
 }
 
@@ -147,7 +147,7 @@
   font-size: clamp(3.5rem, 2rem + 7vw, 7.5rem);
   font-weight: var(--fw-bold);
   line-height: 0.9;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
 }
 
 .cp-cover__subtitle {
@@ -450,7 +450,7 @@
 .cp-quote blockquote p {
   font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
   line-height: 1.3;
-  font-style: italic;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -497,7 +497,7 @@
   font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem);
   font-weight: var(--fw-bold);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   margin-bottom: var(--space-8) !important;
 }
 
