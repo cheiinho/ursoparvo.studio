@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { domain } from "@/content/intraday/derive";
 
 export type ChartPoint = {
@@ -25,8 +25,25 @@ type Props = {
   region: string;
 };
 
-const WIDTH = 640;
-const HEIGHT = 340;
+/* Two drawing sizes: a squarer chart for phones, a wider one for desktop, so
+   the axis text stays near the same size on screen. */
+const NARROW = { width: 640, height: 340 };
+const WIDE = { width: 1000, height: 340 };
+const WIDE_QUERY = "(min-width: 900px)";
+
+function subscribeWide(onChange: () => void): () => void {
+  const media = window.matchMedia(WIDE_QUERY);
+  if (media.addEventListener) media.addEventListener("change", onChange);
+  else media.addListener(onChange);
+  return () => {
+    if (media.removeEventListener) media.removeEventListener("change", onChange);
+    else media.removeListener(onChange);
+  };
+}
+
+function isWide(): boolean {
+  return window.matchMedia(WIDE_QUERY).matches;
+}
 const PAD_L = 64;
 const PAD_R = 40;
 const PAD_T = 20;
@@ -70,6 +87,8 @@ function axisMax(value: number): number {
 
 export default function ForecastChart({ axis, series, band, yLabel, region }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const wide = useSyncExternalStore(subscribeWide, isWide, () => false);
+  const { width: WIDTH, height: HEIGHT } = wide ? WIDE : NARROW;
   const [focus, setFocus] = useState<string | null>(null);
   const values = series.flatMap((item) =>
     item.points.flatMap((point) => (point.value === null ? [] : [point.value])),
