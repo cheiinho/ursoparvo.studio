@@ -1,0 +1,37 @@
+/* One design layer for every product mockup (shadcn tokens, light only).
+   Each product sets only its primary colour, so both read as one family. */
+
+.mock {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --destructive: #b91c1c;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: var(--primary);
+
+  color-scheme: light;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.mock--carpool {
+  --primary: #1c69d4;
+  --primary-soft: #eaf2fd;
+}
+
+.mock--intraday {
+  --primary: #5b1fe0;
+  --primary-soft: #f1ebff;
+}

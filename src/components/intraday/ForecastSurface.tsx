@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/mock/ui/button";
 import { dataset } from "@/content/intraday/dataset";
 import { affectedPeriodLabel } from "@/content/intraday/derive";
 import type { IntradayContent } from "@/content/intraday/types";
@@ -131,10 +132,10 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
               {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end)}
             </h4>
           </div>
-          <button type="button" className="pbtn pbtn--quiet" onClick={() => setPlace("issues")}>
+          <Button type="button" variant="ghost" onClick={() => setPlace("issues")}>
             <Glyph name="back" />
             Forecasting issues
-          </button>
+          </Button>
         </div>
       ) : null}
 

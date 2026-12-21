@@ -48,38 +48,34 @@
 
 /* ---------------------------------------------------------------- product */
 
+/* Product tokens point at the shared mockup layer (src/components/mock/mock.css) */
 .intraday-ui {
-  background: #ffffff;
-  color: #141a1f;
-  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
 
-  --p-bg: #f5f6f7;
-  --p-surface: #ffffff;
-  --p-raised: #fafbfb;
-  --p-line: #e3e7ea;
-  --p-line-strong: #d0d6db;
-  --p-ink: #141a1f;
-  --p-ink-2: #343d46;
-  --p-muted: #57616b;
-  --p-accent: #5b1fe0;
+  --p-bg: var(--muted);
+  --p-surface: var(--card);
+  --p-raised: #fafafa;
+  --p-line: var(--border);
+  --p-line-strong: var(--input);
+  --p-ink: var(--foreground);
+  --p-ink-2: #27272a;
+  --p-muted: var(--muted-foreground);
+  --p-accent: var(--primary);
   --p-accent-ink: #4614b8;
-  --p-accent-soft: #f1ebff;
-  --p-warn: #8a5a00;
-  --p-warn-bg: #fdf5e6;
-  --p-warn-line: #ecd9ae;
-  --p-ok: #0e6b42;
-  --p-ok-bg: #eaf7f0;
-  --p-ok-line: #bfe3ce;
-  --p-focus: #141a1f;
-  --p-r-sm: 4px;
-  --p-r-md: 8px;
-  --p-r-lg: 14px;
-  --p-tap: 40px;
+  --p-accent-soft: var(--primary-soft);
+  --p-warn: #a16207;
+  --p-warn-bg: #fefce8;
+  --p-warn-line: #fde68a;
+  --p-ok: #15803d;
+  --p-ok-bg: #f0fdf4;
+  --p-ok-line: #bbf7d0;
+  --p-focus: var(--ring);
+  --p-r-sm: calc(var(--radius) - 2px);
+  --p-r-md: var(--radius);
+  --p-r-lg: 0.75rem;
+  --p-tap: 36px;
 
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 
@@ -98,27 +94,6 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-}
-
-.ix-hero__mark {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  width: min(70%, 60rem);
-  height: clamp(5.5rem, 15vh, 9.5rem);
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-}
-
-.ix-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto -10% -60% 30%;
-  height: 120%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--ix-accent) 26%, transparent), transparent 70%);
-  z-index: -1;
-  pointer-events: none;
 }
 
 .ix-hero__inner {
@@ -343,7 +318,7 @@
 /* ------------------------------------------------------------- solutions */
 
 .ix-stage {
-  background: linear-gradient(180deg, var(--ix-plum-deep) 0%, var(--ix-stage-end) 100%);
+  background: var(--ix-plum-deep);
   padding-block: clamp(3.5rem, 9vh, 6rem);
   color: var(--ix-on-plum);
 }
@@ -476,12 +451,10 @@
 .pwin {
   display: flex;
   flex-direction: column;
-  border: 1px solid color-mix(in srgb, var(--ix-on-plum) 14%, transparent);
+  border: 1px solid var(--border);
   border-radius: var(--p-r-lg);
   background: var(--p-bg);
-  box-shadow:
-    0 40px 80px -40px color-mix(in srgb, var(--ix-accent) 45%, transparent),
-    0 2px 0 rgba(255, 255, 255, 0.05) inset;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   overflow: hidden;
 }
 
@@ -513,7 +486,7 @@
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 5px;
-  background: linear-gradient(140deg, #8b5cff, var(--p-accent-ink));
+  background: var(--p-accent);
   box-shadow: 0 1px 2px rgba(70, 20, 184, 0.35);
 }
 
@@ -1241,7 +1214,7 @@
 .pchart__tick {
   fill: #5d6670;
   font-size: 13px;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: inherit;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2284,18 +2257,6 @@
   }
 }
 
-/* Decorative forecast line behind the cover */
-.ix-hero__band {
-  fill: color-mix(in srgb, var(--ix-accent) 9%, transparent);
-}
-
-.ix-hero__previous {
-  stroke: color-mix(in srgb, var(--ix-on-plum) 28%, transparent);
-}
-
-.ix-hero__next {
-  stroke: color-mix(in srgb, var(--ix-accent) 75%, transparent);
-}
 
 /* Section labels carry the accent, so the page reads violet, not grey */
 .ix-hero__kicker,

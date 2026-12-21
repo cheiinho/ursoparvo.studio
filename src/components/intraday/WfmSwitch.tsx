@@ -1,3 +1,8 @@
+"use client";
+
+import { useId } from "react";
+import { Switch } from "@/components/mock/ui/switch";
+
 type Props = {
   checked: boolean;
   onChange: (next: boolean) => void;
@@ -15,22 +20,25 @@ export default function WfmSwitch({
   labelledBy,
   disabled = false,
 }: Props) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      className={`pswitch${checked ? " is-on" : ""}`}
-      aria-checked={checked}
+  const id = useId();
+  const control = (
+    <Switch
+      id={id}
+      checked={checked}
+      onCheckedChange={onChange}
       aria-describedby={describedBy}
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : label}
       disabled={disabled}
-      onClick={() => onChange(!checked)}
-    >
-      <span className="pswitch__track" aria-hidden="true">
-        <span className="pswitch__thumb" />
-      </span>
-      {labelledBy ? null : <span className="pswitch__text">{label}</span>}
-    </button>
+    />
+  );
+  if (labelledBy) return control;
+  return (
+    <span className="inline-flex items-center gap-2">
+      {control}
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+    </span>
   );
 }

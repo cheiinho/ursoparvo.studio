@@ -1,5 +1,7 @@
 "use client";
 
+import { mockClass } from "@/components/mock/frame";
+import { Button } from "@/components/mock/ui/button";
 import { useEffect, useRef } from "react";
 import { dataset } from "@/content/intraday/dataset";
 import { affectedPeriodLabel, isPresent, periodSpan } from "@/content/intraday/derive";
@@ -83,7 +85,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     phase < 4 ? [two.nothingToReport] : phase === 4 ? [two.start] : [two.completed, two.start];
 
   return (
-    <div className="intraday-ui pwin" aria-label={content.frame.region}>
+    <div className={`intraday-ui pwin ${mockClass("intraday")}`} aria-label={content.frame.region}>
       <header className="pwin__bar">
         <p className="pwin__brand">
           <span className="pwin__mark" aria-hidden="true" />
@@ -126,23 +128,23 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                     </p>
                   ) : null}
                   {phase >= 5 && index === 0 ? (
-                    <button
+                    <Button
                       type="button"
-                      className="pbtn pbtn--quiet ppanel__cta"
+                      variant="ghost" className="ppanel__cta"
                       onClick={() => {
                         setPanel(false);
                         go("forecast");
                       }}
                     >
                       View forecast
-                    </button>
+                    </Button>
                   ) : null}
                 </li>
               ))}
             </ul>
-            <button type="button" className="pbtn pbtn--quiet" onClick={() => setPanel(false)}>
+            <Button type="button" variant="ghost" onClick={() => setPanel(false)}>
               {two.close}
-            </button>
+            </Button>
           </div>
         ) : null}
       </header>
@@ -200,22 +202,22 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       />
                       {two.applyFilter}
                     </label>
-                    <button type="button" className="pbtn" disabled aria-describedby="preview-reason">
+                    <Button type="button" variant="outline" disabled aria-describedby="preview-reason">
                       {two.preview}
-                    </button>
+                    </Button>
                     <p id="preview-reason" className="phelp">
                       {two.previewReason}
                     </p>
                     {place === "insights" ? (
-                      <button type="button" className="pbtn" onClick={() => go("insights")}>
+                      <Button type="button" variant="outline" onClick={() => go("insights")}>
                         {two.checkInsights}
-                      </button>
+                      </Button>
                     ) : null}
                   </>
                 ) : place === "issues" ? null : (
-                  <button type="button" className="pbtn pbtn--primary" onClick={() => go("issues")}>
+                  <Button type="button" onClick={() => go("issues")}>
                     Forecasting issues
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -247,10 +249,10 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       )}
                     </h4>
                   </div>
-                  <button type="button" className="pbtn pbtn--quiet" onClick={() => go("issues")}>
+                  <Button type="button" variant="ghost" onClick={() => go("issues")}>
                     <Glyph name="back" />
                     Forecasting issues
-                  </button>
+                  </Button>
                 </div>
               ) : null}
               <ScheduleList

@@ -7,9 +7,12 @@ describe("intraday frame stylesheet", () => {
   const css = readFileSync(new URL("../../components/intraday/intraday.css", import.meta.url), "utf8");
 
   it("does not let the dark theme retint the product frame", () => {
-    assert.equal(/\.dark\s+\.intraday-ui/.test(css), false);
-    assert.match(css, /\.intraday-ui\s*\{[^}]*background:\s*#ffffff/i);
-    assert.match(css, /\.intraday-ui\s*\{[^}]*color-scheme:\s*light/);
+    // The frame takes its colours from the shared mockup layer, which is light only.
+    const mock = readFileSync(new URL("../../components/mock/mock.css", import.meta.url), "utf8");
+    assert.equal(/\.dark\s+\.(intraday-ui|mock)/.test(css + mock), false);
+    assert.match(css, /\.intraday-ui\s*\{[^}]*background:\s*var\(--background\)/);
+    assert.match(mock, /\.mock\s*\{[^}]*--background:\s*#ffffff/i);
+    assert.match(mock, /\.mock\s*\{[^}]*color-scheme:\s*light/);
   });
 
   it("keeps Insights free of the forecast chart", () => {

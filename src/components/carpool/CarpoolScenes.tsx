@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Badge } from "@/components/mock/ui/badge";
+import { Button } from "@/components/mock/ui/button";
+import { mockClass } from "@/components/mock/frame";
 import type {
   EvidenceKind,
   Finding,
@@ -43,7 +46,7 @@ export function FindingFigure({ finding, ui, labels, view }: FigureProps) {
           ))}
         </div>
       </div>
-      <div className="cp-figure__stage">
+      <div className={`cp-figure__stage ${mockClass("carpool")}`}>
         <Scene scene={finding.scene} mode={mode} ui={ui} />
       </div>
       <figcaption id={captionId} className="cp-figure__caption type-nota">
@@ -150,19 +153,19 @@ function AvailabilityFound({ ui }: { ui: SceneCopy }) {
           <ul className="cp-ui__rows">
             <li>
               <span>{v.compact1}</span>
-              <span className="cp-state cp-state--bad">{t.noVehicle}</span>
+              <Badge variant="destructive">{t.noVehicle}</Badge>
             </li>
             <li>
               <span>{v.compact2}</span>
               {free ? (
-                <span className="cp-state cp-state--ok">{t.bookable}</span>
+                <Badge variant="success">{t.bookable}</Badge>
               ) : (
-                <span className="cp-state cp-state--bad">{t.noVehicle}</span>
+                <Badge variant="destructive">{t.noVehicle}</Badge>
               )}
             </li>
             <li>
               <span>{v.estate}</span>
-              <span className="cp-state cp-state--muted">{t.noDates}</span>
+              <Badge variant="secondary">{t.noDates}</Badge>
             </li>
           </ul>
         )}
@@ -237,7 +240,7 @@ function IntentFound({ ui }: { ui: SceneCopy }) {
         {t.fields.map((field) => (
           <li key={field}>
             <span>{field}</span>
-            <span className="cp-ui__input" aria-hidden="true" />
+            <span className="block h-9 rounded-md border border-input bg-background shadow-xs" aria-hidden="true" />
           </li>
         ))}
       </ul>
@@ -331,8 +334,8 @@ function ReadinessExplored({ ui }: { ui: SceneCopy }) {
     <div className="cp-ui">
       <p className="cp-ui__title">{ui.vehicles.car07}</p>
       <div className="cp-ui__tags">
-        <span className="cp-state cp-state--muted">{t.availableTag}</span>
-        <span className="cp-state cp-state--ok">{t.readyTag}</span>
+        <Badge variant="secondary">{t.availableTag}</Badge>
+        <Badge variant="success">{t.readyTag}</Badge>
       </div>
 
       <div className={`cp-ready cp-ready--${current.tone}`} aria-live="polite">
@@ -397,13 +400,9 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
         ))}
       </ol>
 
-      <button
-        type="button"
-        className="cp-ui__button"
-        onClick={() => setStep((s) => (s >= last ? 0 : s + 1))}
-      >
+      <Button type="button" className="self-start" onClick={() => setStep((s) => (s >= last ? 0 : s + 1))}>
         {step >= last ? t.restart : t.next}
-      </button>
+      </Button>
 
       <div aria-live="polite">
         {cancelled ? (
@@ -464,19 +463,14 @@ function RulesFound({ ui }: { ui: SceneCopy }) {
             <p className="cp-msg cp-msg--bad cp-msg__title" role="alert">
               {t.error}
             </p>
-            <button
-              ref={button}
-              type="button"
-              className="cp-ui__button cp-ui__button--quiet"
-              onClick={() => toggle(false)}
-            >
+            <Button ref={button} type="button" variant="outline" className="self-start" onClick={() => toggle(false)}>
               {t.reset}
-            </button>
+            </Button>
           </>
         ) : (
-          <button ref={button} type="button" className="cp-ui__button" onClick={() => toggle(true)}>
+          <Button ref={button} type="button" className="self-start" onClick={() => toggle(true)}>
             {t.reserve}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -496,9 +490,9 @@ function RulesExplored({ ui }: { ui: SceneCopy }) {
     <div className="cp-ui">
       <div className="cp-ui__panel">
         <p className="cp-msg cp-msg--info">{t.notice}</p>
-        <button type="button" className="cp-ui__button" aria-disabled="true">
+        <Button type="button" className="self-start" aria-disabled="true">
           {t.reserve}
-        </button>
+        </Button>
       </div>
 
       <div className="cp-ui__panel">
@@ -507,7 +501,7 @@ function RulesExplored({ ui }: { ui: SceneCopy }) {
         <ul className="cp-ui__rows">
           <li>
             <span>{t.upcomingItem}</span>
-            <span className="cp-state cp-state--ok">{t.status}</span>
+            <Badge variant="success">{t.status}</Badge>
           </li>
         </ul>
       </div>

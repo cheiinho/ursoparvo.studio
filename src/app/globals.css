@@ -103,6 +103,27 @@
   --color-text-secondary: var(--text-secondary);
   --color-accent: var(--accent);
   --font-sans: var(--font-brand), system-ui, sans-serif;
+
+  /* shadcn tokens, used only inside product mockups (.mock) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-mock: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 *,
@@ -608,7 +629,12 @@ button.site-footer__item:hover {
 
 .work-bleed {
   width: 100%;
-  padding-block: var(--space-8) var(--space-16);
+  padding-block: 0 var(--space-16);
+}
+
+/* The work list follows the statement closely, not at the shell's section gap */
+.home-lead + .work-bleed {
+  margin-top: calc(var(--space-12) - var(--space-24));
 }
 
 .home-lead {
@@ -620,9 +646,10 @@ button.site-footer__item:hover {
   max-width: 40rem;
 }
 
+/* Compact statement: the product work is the first thing on screen */
 .home-lead .type-display {
   margin: 0;
-  max-width: 12ch;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   text-wrap: balance;
 }
 

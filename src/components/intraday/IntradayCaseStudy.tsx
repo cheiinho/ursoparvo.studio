@@ -1,34 +1,10 @@
 import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
-import { dataset } from "@/content/intraday/dataset";
 import type { IntradayContent } from "@/content/intraday/types";
 import "./intraday.css";
 
 type Props = { content: IntradayContent };
-
-const MARK_W = 1200;
-const MARK_H = 260;
-
-/** The hero line is the dataset, drawn as a brand mark. No labels, no values. */
-function heroPaths() {
-  const rows = dataset.quarters;
-  const peak = Math.max(...rows.map((row) => Math.max(row.previous, row.next ?? 0)));
-  const x = (index: number) => (index / (rows.length - 1)) * MARK_W;
-  const y = (value: number) => MARK_H - (value / peak) * (MARK_H - 24) - 12;
-  const previous = rows.map((row, index) => `${x(index).toFixed(1)},${y(row.previous).toFixed(1)}`);
-  const next = rows
-    .map((row, index) => (row.next === null ? null : `${x(index).toFixed(1)},${y(row.next).toFixed(1)}`))
-    .filter((point): point is string => point !== null);
-  const startIndex = rows.findIndex((row) => row.time === dataset.affected.start);
-  const endIndex = rows.findIndex((row) => row.time === dataset.affected.end);
-  return {
-    previous: previous.join(" "),
-    next: next.join(" "),
-    bandX: x(startIndex),
-    bandW: x(endIndex) - x(startIndex),
-  };
-}
 
 function More({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -40,22 +16,9 @@ function More({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export default function IntradayCaseStudy({ content }: Props) {
-  const mark = heroPaths();
-
   return (
     <article className="intraday">
       <header id="cover" className="intraday-field intraday-field--system ix-hero">
-        <svg
-          className="ix-hero__mark"
-          viewBox={`0 0 ${MARK_W} ${MARK_H}`}
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <rect x={mark.bandX} y="0" width={mark.bandW} height={MARK_H} className="ix-hero__band" />
-          <polyline points={mark.previous} fill="none" className="ix-hero__previous" strokeWidth="2" />
-          <polyline points={mark.next} fill="none" className="ix-hero__next" strokeWidth="3" />
-        </svg>
         <div className="ix-hero__inner">
           <p className="ix-hero__kicker">{content.cover.kicker}</p>
           <h1 className="ix-hero__title">{content.cover.title}</h1>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/mock/ui/badge";
 import { dataset } from "@/content/intraday/dataset";
 import type { IntradayContent } from "@/content/intraday/types";
 import WfmSwitch from "./WfmSwitch";
@@ -43,7 +44,7 @@ export default function ConfigSurface({ content }: { content: IntradayContent })
           <p className="peyebrow">Configurations. {one.queueLabel}</p>
           <h4>{dataset.queue}</h4>
         </div>
-        <p className="pchip">{reforecastOn ? "Reforecast on" : "Reforecast off"}</p>
+        <Badge variant="secondary">{reforecastOn ? "Reforecast on" : "Reforecast off"}</Badge>
       </header>
 
       <form className="pform" onSubmit={(event) => event.preventDefault()}>
