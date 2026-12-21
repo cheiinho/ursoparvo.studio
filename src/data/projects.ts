@@ -14,10 +14,6 @@ export type Project = {
     problem: { pt: string; en: string };
     nature: { pt: string; en: string };
   };
-  /** The product colour used on its cover tile. */
-  accent?: string;
-  /** Photographic texture behind the cover mock (public path, free licence). */
-  texture?: string;
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
   /** Set when the case study is written in one language only. */
@@ -52,8 +48,6 @@ const PROJECTS: readonly Project[] = [
         en: "UX research and service design: contextual inquiry, 5 interviews, expert review, personas.",
       },
     },
-    accent: "#1c69d4",
-    texture: "/images/work/texture-carpool.webp",
     href: CARPOOL_PATH,
   },
   {
@@ -79,8 +73,6 @@ const PROJECTS: readonly Project[] = [
         en: "Product design: flow, system states and a high-fidelity prototype.",
       },
     },
-    accent: "#5b1fe0",
-    texture: "/images/work/texture-intraday-reforecasting.webp",
     href: INTRADAY_PATH,
   },
 ];
