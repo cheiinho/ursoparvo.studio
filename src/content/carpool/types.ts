@@ -1,3 +1,11 @@
+/**
+ * Carpool case study content.
+ *
+ * Every claim is tagged with the kind of evidence behind it, so the page can
+ * label it. Research evidence comes from the 2024 UX research report; project
+ * context comes from the designer; reconstructions and explorations are
+ * fictional interfaces built from documented behaviour.
+ */
 export type EvidenceKind =
   | "research"
   | "context"
@@ -5,241 +13,250 @@ export type EvidenceKind =
   | "reconstruction"
   | "exploration";
 
+export type FindingScene =
+  | "availability"
+  | "intent"
+  | "readiness"
+  | "cancellation"
+  | "rules";
+
+export type Finding = {
+  id: string;
+  title: string;
+  /** Documented observations, research evidence only. */
+  evidence: readonly string[];
+  quote?: { text: string; lang?: string; note?: string };
+  implication: string;
+  recommendation: string;
+  scene: FindingScene;
+  captionFound: string;
+  captionExplored: string;
+};
+
+export type Participant = {
+  id: string;
+  /** null when the participant gave no count ("many times"). */
+  bookings: number | null;
+  bookingsText?: string;
+  cancellations: number;
+  fines: number;
+};
+
 export type CarpoolContent = {
   meta: { title: string; description: string };
-  disclosure: string;
   labels: Record<EvidenceKind, string>;
   cover: {
-    eyebrow: string;
+    kicker: string;
     title: string;
     subtitle: string;
-    meta: string;
-    thesis: string;
+    lead: string;
+    facts: readonly { term: string; detail: string }[];
+    resultLabel: string;
+    result: string;
+    disclosure: string;
   };
+  contents: { label: string; items: readonly { id: string; label: string }[] };
   brief: {
-    kicker: string;
-    headline: string;
-    line: string;
-  };
-  snapshot: {
-    kicker: string;
-    title: string;
-    intro: string;
-    note: string;
-    service: { title: string; body: string };
-    people: {
-      title: string;
-      caveat: string;
-      items: readonly {
-        id: string;
-        name: string;
-        role: string;
-        need: string;
-      }[];
-    };
-    research: {
-      title: string;
-      methods: readonly string[];
-    };
-    constraint: {
-      title: string;
-      statement: string;
-      support: string;
-      capacity: string;
-    };
-    ux: {
-      title: string;
-      signals: readonly string[];
-    };
-    ops: {
-      title: string;
-      signals: readonly string[];
-    };
-    intents: {
-      title: string;
-      caption: string;
-      workLabel: string;
-      leisureLabel: string;
-      workNeed: string;
-      leisureNeed: string;
-    };
-    readiness: {
-      title: string;
-      available: string;
-      ready: string;
-      line: string;
-    };
-    lifecycle: {
-      title: string;
-      caption: string;
-      steps: readonly string[];
-      bookingHint: string;
-    };
-    cancelPath: {
-      title: string;
-      steps: readonly string[];
-      note: string;
-    };
-  };
-  assumption: {
     kicker: string;
     statement: string;
     body: string;
-    nodes: readonly string[];
-    bridge: string;
-    contextNote: string;
+    chainLabel: string;
+    chain: readonly string[];
+    turn: string;
   };
-  investigation: {
+  research: {
     kicker: string;
     headline: string;
-    line: string;
-    methods: readonly { title: string; detail: string }[];
+    intro: string;
+    activities: readonly { title: string; detail: string }[];
+    participantsTitle: string;
+    participantsIntro: string;
+    headers: {
+      participant: string;
+      bookings: string;
+      cancellations: string;
+      fines: string;
+    };
+    participantPrefix: string;
+    participants: readonly Participant[];
+    participantsSummary: string;
     caveat: string;
-    voice: string;
   };
-  personas: {
+  turning: {
+    kicker: string;
+    statement: string;
+    quote: string;
+    /** Set when the quote is not in the page language. */
+    quoteLang?: string;
+    quoteSource: string;
+    body: string;
+  };
+  findings: {
+    kicker: string;
     headline: string;
-    line: string;
-    items: readonly {
-      name: string;
-      role: string;
-      need: string;
-      lens: string;
-    }[];
+    intro: string;
+    evidenceLabel: string;
+    implicationLabel: string;
+    recommendationLabel: string;
+    viewLabel: string;
+    viewFound: string;
+    viewExplored: string;
+    items: readonly Finding[];
   };
-  availability: {
+  review: {
     kicker: string;
-    statement: string;
-    after: string;
-    line: string;
-  };
-  wait: {
-    kicker: string;
-    statement: string;
-    line: string;
-    attribution: string;
-  };
-  readiness: {
-    kicker: string;
-    statement: string;
-    line: string;
-  };
-  intents: {
-    kicker: string;
-    statement: string;
-    line: string;
-  };
-  rules: {
-    kicker: string;
-    statement: string;
-    line: string;
-  };
-  history: {
-    kicker: string;
-    statement: string;
-    line: string;
-  };
-  usage: {
-    kicker: string;
-    statement: string;
-    line: string;
-    note: string;
-  };
-  turningPoint: {
-    kicker: string;
-    statement: string;
-    qualifier: string;
-    shift: string;
+    headline: string;
+    intro: string;
+    themes: readonly { title: string; examples: readonly string[] }[];
   };
   service: {
     kicker: string;
     statement: string;
+    body: string;
     steps: readonly string[];
-    diagramNote: string;
+    screenIndex: number;
+    screenLabel: string;
+    note: string;
   };
-  software: {
+  scope: {
     kicker: string;
     headline: string;
     could: { title: string; items: readonly string[] };
     couldNot: { title: string; items: readonly string[] };
-    closing: string;
   };
   investment: {
     kicker: string;
-    headline: string;
-    line: string;
-    contextNote: string;
-    chainA: readonly string[];
-    chainB: readonly string[];
-    close: string;
-  };
-  explorations: {
-    kicker: string;
-    headline: string;
-    intro: string;
-    items: readonly { title: string; detail: string }[];
+    statement: string;
+    chain: readonly string[];
+    note: string;
   };
   outcome: {
     kicker: string;
-    climax: string;
-    headline: string;
-    line: string;
+    statement: string;
     beforeLabel: string;
-    afterLabel: string;
     before: string;
+    afterLabel: string;
     after: string;
-    arc: readonly { label: string; text: string }[];
+    body: string;
+    deliveredTitle: string;
+    delivered: readonly string[];
+    nextTitle: string;
+    next: readonly string[];
+    nextNote: string;
   };
   reflection: {
-    headline: string;
-    body: readonly string[];
+    kicker: string;
+    paragraphs: readonly string[];
+    limitsTitle: string;
+    limits: readonly string[];
   };
-  interact: {
-    selectDate: string;
-    vehicles: string;
-    noAvailability: string;
-    fewerOptions: string;
-    tryAnotherDay: string;
-    dayLabels: readonly string[];
-    vehicleOpen: string;
-    vehicleClosed: string;
-    scrubHint: string;
-    booked: string;
-    monthsPass: string;
-    stillBooked: string;
-    twentyDays: string;
-    cancelled: string;
-    noReason: string;
-    noAlternative: string;
-    playReady: string;
-    stepReturn: string;
-    stepInspection: string;
-    stepCharging: string;
-    stepReady: string;
-    availableTag: string;
-    readyTag: string;
-    workMode: string;
-    leisureMode: string;
-    workNeed: string;
-    leisureNeed: string;
-    reserve: string;
-    lateRule: string;
-    earlyRule: string;
-    tryAgain: string;
-    showBefore: string;
-    tabUpcoming: string;
-    tabActive: string;
-    tabCompleted: string;
-    tabCancelled: string;
-    statusOpen: string;
-    statusCompleted: string;
-    statusCancelled: string;
-    scheduled: string;
-    actual: string;
-    pickup: string;
-    returnLabel: string;
-    illustrative: string;
-    zoomHint: string;
-    platformNode: string;
+  ui: SceneCopy;
+};
+
+/** Micro-copy for the reconstructed and exploratory interfaces. */
+export type SceneCopy = {
+  vehicles: {
+    compact1: string;
+    compact2: string;
+    estate: string;
+    car07: string;
+  };
+  availability: {
+    found: {
+      title: string;
+      month: string;
+      weekdays: readonly string[];
+      weekendNote: string;
+      pickDay: string;
+      tried: string;
+      usable: string;
+      noVehicle: string;
+      noDates: string;
+      bookable: string;
+    };
+    explored: {
+      title: string;
+      question: string;
+      from: string;
+      fromValue: string;
+      to: string;
+      toValue: string;
+      resultTitle: string;
+      result: string;
+      resultMeta: string;
+      waitlist: string;
+      waitlistOn: string;
+    };
+  };
+  intent: {
+    found: {
+      title: string;
+      fields: readonly string[];
+      workNeed: string;
+      leisureNeed: string;
+      mismatch: string;
+    };
+    explored: {
+      question: string;
+      work: string;
+      leisure: string;
+      workFields: readonly { label: string; value: string }[];
+      workResult: string;
+      leisureQuery: string;
+      leisureResults: readonly string[];
+    };
+  };
+  readiness: {
+    found: { title: string; free: string; note: string };
+    explored: {
+      time: string;
+      steps: readonly {
+        time: string;
+        state: string;
+        detail: string;
+        tone: "warn" | "info" | "ok";
+      }[];
+      availableTag: string;
+      readyTag: string;
+      readyAt: string;
+    };
+  };
+  cancellation: {
+    timeline: readonly { when: string; text: string }[];
+    next: string;
+    restart: string;
+    found: { message: string; missing: readonly string[] };
+    explored: {
+      message: string;
+      reason: string;
+      alternativesTitle: string;
+      alternatives: readonly string[];
+      waitlist: string;
+    };
+  };
+  rules: {
+    found: {
+      reserveTitle: string;
+      reserve: string;
+      error: string;
+      reset: string;
+      historyTitle: string;
+      filter: string;
+      empty: string;
+      hidden: string;
+    };
+    explored: {
+      notice: string;
+      reserve: string;
+      historyTitle: string;
+      upcoming: string;
+      upcomingItem: string;
+      status: string;
+      timesTitle: string;
+      planned: string;
+      actual: string;
+      pickup: string;
+      dropoff: string;
+    };
   };
 };
