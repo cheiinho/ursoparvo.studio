@@ -1,4 +1,3 @@
-import type { ProposalContent } from "@/components/case/Proposal";
 export type EvidenceKind =
   | "requirement"
   | "designDecision"
@@ -215,7 +214,6 @@ export type IntradayContent = {
     notDocumented: string;
     briefMore: string;
   };
-  proposal: ProposalContent;
   /** Fixed labels of the reconstructed product, in the page language. */
   ui: {
     places: Record<PlaceId, string>;

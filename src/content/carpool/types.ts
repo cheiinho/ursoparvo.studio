@@ -1,4 +1,3 @@
-import type { ProposalContent } from "@/components/case/Proposal";
 /**
  * Carpool case study content.
  *
@@ -134,7 +133,6 @@ export type CarpoolContent = {
     chain: readonly string[];
     note: string;
   };
-  proposal: ProposalContent;
   outcome: {
     kicker: string;
     statement: string;

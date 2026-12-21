@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getDict } from "@/content/dict";
 import { nextProduct, projectLink } from "@/data/projects";
-import { PRODUCT_PATH, PROJECT_PATH, type Lang } from "@/lib/i18n";
+import { HOME_PATH, PROJECT_PATH, type Lang } from "@/lib/i18n";
 
 type CaseStudyNextProps = {
   lang: Lang;
@@ -34,7 +34,7 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
           <Link href={PROJECT_PATH[lang]} className="home-cta">
             {dict.ctaLabel}
           </Link>
-          <Link href={PRODUCT_PATH[lang]} className="home-close__studio type-corpo">
+          <Link href={HOME_PATH[lang]} className="home-close__studio type-corpo">
             {dict.allWork}
           </Link>
         </div>

@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/", destination: "/pt", permanent: true },
+      // Section pages folded into the home
+      { source: "/pt/produto", destination: "/pt", permanent: true },
+      { source: "/pt/grafico", destination: "/pt", permanent: true },
+      { source: "/en/product", destination: "/en", permanent: true },
+      { source: "/en/graphic", destination: "/en", permanent: true },
       { source: "/pt/studio", destination: "/pt/estudio", permanent: true },
       { source: "/en/estudio", destination: "/en/studio", permanent: true },
       { source: "/pt/project", destination: "/pt/projecto", permanent: true },

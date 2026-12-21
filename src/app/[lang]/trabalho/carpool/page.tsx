@@ -48,13 +48,11 @@ export default async function CarpoolTrabalhoPage({ params }: PageParams) {
 
   return (
     <PublicShell
-      section="product"
       lang="pt"
       header={dict.header}
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={CARPOOL_PATH.en}
-      studioOpen
     >
       <CarpoolCaseStudy content={content} />
       <CaseStudyNext lang="pt" current="carpool" />

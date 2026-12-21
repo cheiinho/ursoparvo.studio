@@ -43,13 +43,11 @@ export default async function IntradayWorkPage({ params }: PageParams) {
 
   return (
     <PublicShell
-      section="product"
       lang="en"
       header={dict.header}
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={INTRADAY_PATH.pt}
-      studioOpen
     >
       <Announcer>
         <IntradayCaseStudy content={content} />

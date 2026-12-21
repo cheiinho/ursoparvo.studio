@@ -401,31 +401,7 @@
   font-weight: var(--fw-bold);
 }
 
-.cp-marks {
-  display: none;
-  gap: 3px;
-}
-
-.cp-marks span {
-  width: 8px;
-  height: 18px;
-  border-radius: 2px;
-}
-
-.cp-marks--booking span {
-  background: var(--cp-accent);
-}
-
 /* Cancellations are hollow, so the difference is shape, not only colour */
-.cp-marks--cancel span {
-  border: 2px solid var(--cp-bad);
-}
-
-@media (min-width: 560px) {
-  .cp-marks {
-    display: inline-flex;
-  }
-}
 
 .cp-people__summary {
   font-size: var(--fs-lede);
@@ -723,39 +699,6 @@
   border-bottom: 0;
 }
 
-.cp-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding: 0.1rem 0.5rem;
-  border-radius: 4px;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-}
-
-.cp-state--ok {
-  color: var(--cp-ok);
-  background: var(--cp-ok-bg);
-}
-
-.cp-state--ok::before {
-  content: "✓";
-}
-
-.cp-state--bad {
-  color: var(--cp-bad);
-  background: var(--cp-bad-bg);
-}
-
-.cp-state--bad::before {
-  content: "✕";
-}
-
-.cp-state--muted {
-  color: var(--text-secondary);
-  background: var(--field);
-}
-
 .cp-ui__counter {
   display: flex;
   gap: var(--space-8);
@@ -836,31 +779,6 @@
   font-weight: var(--fw-medium);
 }
 
-.cp-ui__button {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  border: 0;
-  border-radius: 6px;
-  background: var(--cp-accent);
-  color: #ffffff;
-  font: inherit;
-  font-weight: var(--fw-medium);
-  cursor: pointer;
-}
-
-.cp-ui__button[aria-disabled="true"] {
-  background: var(--field);
-  color: var(--text-secondary);
-  cursor: not-allowed;
-}
-
-.cp-ui__button--quiet {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--cp-rule-strong);
-}
-
 .cp-ui__chip {
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--cp-rule-strong);
@@ -906,13 +824,6 @@
 
 .cp-ui__form li:first-child {
   grid-column: 1 / -1;
-}
-
-.cp-ui__input {
-  display: block;
-  height: 36px;
-  border: 1px solid var(--cp-rule-strong);
-  border-radius: 4px;
 }
 
 .cp-ui__tags {

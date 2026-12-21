@@ -80,30 +80,3 @@ export function ProductCards({
     </ul>
   );
 }
-
-/** Published graphic work. Until there is some, the section says so plainly. */
-export function GraphicList({ lang, empty }: { lang: Lang; empty: string }) {
-  const items = projectsByKind("graphic");
-  if (items.length === 0) {
-    return <p className="work-section__empty type-nota text-secondary">{empty}</p>;
-  }
-  return (
-    <ul className="graphic-list">
-      {items.map((project) => {
-        const link = projectLink(project, lang);
-        return (
-          <li key={project.slug}>
-            {link ? (
-              <Link href={link.href} hrefLang={link.hrefLang} className="text-link">
-                {project.title[lang]}
-              </Link>
-            ) : (
-              project.title[lang]
-            )}
-            <span className="type-nota text-secondary"> · {project.meta[lang]}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}

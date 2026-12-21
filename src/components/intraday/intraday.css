@@ -749,55 +749,6 @@
 
 /* ----------------------------------------------------------- system strip */
 
-.psystem {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  position: relative;
-  /* keeps the running indicator inside the strip as it sweeps */
-  overflow: hidden;
-  padding: 0.6rem 1.25rem;
-  background: var(--p-surface);
-  border-bottom: 1px solid var(--p-line);
-  font-size: 0.82rem;
-  color: var(--p-muted);
-}
-
-.psystem strong {
-  color: var(--p-ink);
-  font-weight: 600;
-}
-
-.psystem__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--p-muted);
-}
-
-.psystem--inProgress .psystem__dot {
-  background: var(--p-warn);
-}
-
-.psystem--updated .psystem__dot {
-  background: var(--p-ok);
-}
-
-.psystem__meta {
-  color: var(--p-muted);
-}
-
-.psystem__bar {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, var(--p-warn), transparent);
-  animation: psystem-run 1.6s linear infinite;
-}
-
 @keyframes psystem-run {
   from {
     transform: translateX(-100%);
@@ -1042,55 +993,6 @@
 
 /* ---------------------------------------------------------------- buttons */
 
-.pbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 42px;
-  padding: 0 0.95rem;
-  border: 1px solid var(--p-line-strong);
-  border-radius: var(--p-r-md);
-  background: var(--p-surface);
-  color: var(--p-accent-ink);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-}
-
-.pbtn:hover:not(:disabled) {
-  background: var(--p-accent-soft);
-  border-color: #a9c4d4;
-}
-
-.pbtn:disabled {
-  color: var(--p-muted);
-  background: var(--p-raised);
-  cursor: default;
-}
-
-.pbtn--primary {
-  background: var(--p-accent-ink);
-  border-color: var(--p-accent-ink);
-  color: #ffffff;
-}
-
-.pbtn--primary:hover:not(:disabled) {
-  background: #123f56;
-  border-color: #123f56;
-}
-
-.pbtn--quiet {
-  border-color: transparent;
-  background: transparent;
-  font-weight: 500;
-}
-
-.pbtn--quiet:hover:not(:disabled) {
-  background: var(--p-accent-soft);
-}
-
 .pcheck {
   display: inline-flex;
   align-items: center;
@@ -1148,8 +1050,7 @@
   outline-offset: 2px;
 }
 
-.ptoggle__track,
-.pswitch__track {
+.ptoggle__track {
   position: relative;
   width: 36px;
   height: 20px;
@@ -1159,8 +1060,7 @@
   transition: background-color 160ms ease;
 }
 
-.ptoggle__thumb,
-.pswitch__thumb {
+.ptoggle__thumb {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -1172,37 +1072,12 @@
   transition: transform 160ms ease;
 }
 
-.ptoggle.is-on .ptoggle__track,
-.pswitch.is-on .pswitch__track {
+.ptoggle.is-on .ptoggle__track {
   background: var(--p-accent-ink);
 }
 
-.ptoggle.is-on .ptoggle__thumb,
-.pswitch.is-on .pswitch__thumb {
+.ptoggle.is-on .ptoggle__thumb {
   transform: translateX(16px);
-}
-
-.pswitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  justify-self: start;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--p-ink);
-  font: inherit;
-  font-weight: 500;
-}
-
-.pswitch:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.pswitch__text {
-  font-size: 0.85rem;
 }
 
 /* ------------------------------------------------------------------ chart */
@@ -1341,42 +1216,6 @@
   color: var(--p-ink-2);
 }
 
-.pchart__key {
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--p-accent);
-  flex: none;
-}
-
-.pchart__key--current,
-.pchart__key--next {
-  background: var(--pchart-current);
-}
-
-.pchart__key--previous {
-  background: var(--pchart-previous);
-}
-
-.pchart__key.is-dashed {
-  background: repeating-linear-gradient(90deg, var(--pchart-previous) 0 5px, transparent 5px 9px);
-}
-
-.pchart__key--actual {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--pchart-actual);
-}
-
-.pchart__key--band {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: rgba(138, 90, 0, 0.14);
-  border: 1px dashed rgba(138, 90, 0, 0.6);
-}
-
 /* ------------------------------------------------------------------ table */
 
 .pvalues {
@@ -1496,25 +1335,6 @@
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--p-ink);
-}
-
-.pchip {
-  margin: 0;
-  padding: 0.22rem 0.55rem;
-  border: 1px solid var(--p-line-strong);
-  border-radius: 999px;
-  background: var(--p-raised);
-  color: var(--p-muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.pchip--period {
-  border-color: var(--p-warn-line);
-  background: var(--p-warn-bg);
-  color: var(--p-warn);
-  font-variant-numeric: tabular-nums;
 }
 
 .pissue__body {
@@ -2171,9 +1991,8 @@
     width: auto;
   }
 
-  .psystem,
   .pbanner,
-  .psurface {
+.psurface {
     padding-inline: 0.9rem;
   }
 
@@ -2189,15 +2008,6 @@
     grid-column: 1;
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .pbanner__actions .pbtn,
-  .pactions .pbtn {
-    width: 100%;
-  }
-
-  .pactions .pbtn .pglyph {
-    display: none;
   }
 
   .psurface__head {
@@ -2253,10 +2063,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .psystem__bar {
-    animation: none;
-    display: none;
-  }
 
   .pbanner,
   .pfocus,
@@ -2265,25 +2071,9 @@
   }
 }
 
-
 /* Section labels carry the accent, so the page reads violet, not grey */
 .ix-hero__kicker,
 .ix-hero__meta dt,
 .ix-toc__label {
   color: var(--ix-accent);
-}
-
-/* ------------------------------------------------------------- proposal */
-
-.ix-proposal {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-  padding-block: clamp(3rem, 8vh, 5.5rem);
-  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-}
-
-.ix-proposal .ix-stage__heading {
-  margin: 0;
 }
