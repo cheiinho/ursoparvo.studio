@@ -27,7 +27,7 @@ export const carpoolEn: CarpoolContent = {
     facts: [
       { term: "Sector", detail: "Automotive · internal product" },
       { term: "Year", detail: "2024" },
-      { term: "Role", detail: "UX research, service design" },
+      { term: "Role", detail: "UX research, Service design", tags: true },
       {
         term: "Methods",
         detail: "Contextual inquiry, 5 user interviews, expert review, personas",

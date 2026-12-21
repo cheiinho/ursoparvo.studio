@@ -89,7 +89,7 @@ export type IntradayContent = {
     anonymity: string;
     transition: string;
     /** Spec sheet: the same fields as every case. Only what the case documents. */
-    spec: Array<{ term: string; detail: string }>;
+    spec: Array<{ term: string; detail: string; tags?: boolean }>;
     /** At-a-glance summary for a quick read. Only what the case documents. */
     summary: Array<{ term: string; detail: string }>;
   };

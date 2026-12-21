@@ -371,8 +371,6 @@
 
 .ix-scene__head {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 clamp(1rem, 3vw, 2rem);
   align-items: start;
 }
 

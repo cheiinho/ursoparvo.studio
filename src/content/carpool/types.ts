@@ -54,7 +54,7 @@ export type CarpoolContent = {
     title: string;
     subtitle: string;
     lead: string;
-    facts: readonly { term: string; detail: string }[];
+    facts: readonly { term: string; detail: string; tags?: boolean }[];
     resultLabel: string;
     result: string;
     disclosure: string;

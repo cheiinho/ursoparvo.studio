@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Tags from "@/components/case/Tags";
 import { projectLink, projectsByKind } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
@@ -40,7 +41,9 @@ export function ProductCards({ lang }: { lang: Lang }) {
                 )}
               </th>
               <td role="cell" className="work-table__sector">{project.facts?.sector[lang]}</td>
-              <td role="cell" className="work-table__role">{project.facts?.role[lang]}</td>
+              <td role="cell" className="work-table__role">
+                {project.facts ? <Tags items={project.facts.role[lang].split(", ")} /> : null}
+              </td>
               <td role="cell" className="work-table__year">{project.facts?.year}</td>
             </tr>
           );
