@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PublicFooter from "@/components/PublicFooter";
+import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { MotionLink, press } from "@/components/ui-motion";
@@ -31,7 +32,7 @@ export default function PublicShell({
   return (
     <div className="shell">
       <SkipLink label={skipLink} />
-      <header className="site-header">
+      <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
           <MotionLink
             href={HOME_PATH[lang]}
@@ -66,7 +67,7 @@ export default function PublicShell({
             </MotionLink>
           </nav>
         </div>
-      </header>
+      </SiteHeader>
       <main id="conteudo-principal" className="shell-main">
         {children}
       </main>

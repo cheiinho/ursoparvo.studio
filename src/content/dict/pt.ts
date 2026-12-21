@@ -12,7 +12,7 @@ export const pt: Dict = {
     homeAria: "UrsoParvo Studio, voltar ao início",
     studioLabel: "Estúdio",
     langLabel: "EN",
-    langAria: "View this page in English",
+    langAria: "EN, view this page in English",
     langHrefLang: "en",
   },
 

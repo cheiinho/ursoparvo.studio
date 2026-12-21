@@ -114,6 +114,8 @@
 html {
   overflow-x: hidden;
   scrollbar-gutter: stable;
+  /* Anchors and keyboard focus land below the fixed header, not under it */
+  scroll-padding-top: var(--header-offset);
 }
 
 body {
@@ -278,6 +280,31 @@ button {
   padding-top: calc(var(--space-8) + env(safe-area-inset-top, 0px));
   padding-bottom: var(--space-6);
   pointer-events: none;
+  transition:
+    transform var(--dur-reveal) var(--ease-out),
+    padding var(--dur-reveal) var(--ease-out),
+    background-color var(--dur-theme) var(--ease-standard),
+    box-shadow var(--dur-theme) var(--ease-standard);
+}
+
+/* Once the page has scrolled, the header either leaves or sits on an opaque
+   surface: it never floats over text or over a focused control. */
+.site-header[data-state="shown"] {
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
+  padding-bottom: var(--space-3);
+  background: var(--surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
+  pointer-events: auto;
+}
+
+.site-header[data-state="hidden"] {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .site-header a,

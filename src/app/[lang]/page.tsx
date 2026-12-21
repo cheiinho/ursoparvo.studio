@@ -47,7 +47,7 @@ export default async function HomePage({ params }: PageParams) {
       langHref={HOME_PATH[OTHER_LANG[lang]]}
     >
       <header className="site-container home-lead">
-        <p className="type-display">{dict.home.statement}</p>
+        <h1 className="type-display">{dict.home.statement}</h1>
         <p className="type-lede measure text-secondary">{dict.home.lede}</p>
       </header>
       <div className="site-container work-bleed">
