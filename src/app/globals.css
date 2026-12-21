@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --font-title: var(--font-display), Georgia, serif;
   /*
    * Typographic system — Nudica only.
    * Contrast comes from weight, scale, italic, tracking, measure, and rhythm.
@@ -168,7 +169,7 @@ button {
 
 /* Titles — Sfizia; Nudica stays the text face */
 .type-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-title);
   font-size: var(--fs-display);
   font-weight: var(--fw-bold);
   line-height: var(--lh-display);
@@ -178,7 +179,7 @@ button {
 
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-title);
   font-size: var(--fs-heading);
   font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
@@ -328,19 +329,16 @@ button {
 .site-header__home {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-3);
   min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
 }
 
 .site-header__logo {
   display: block;
   width: auto;
   height: 44px;
-}
-
-.site-header__home {
-  gap: var(--space-3);
-  color: var(--text);
-  text-decoration: none;
 }
 
 /* Wordmark: "Urso-Parvo" in Sfizia, "Studio" in the text face */
@@ -354,13 +352,8 @@ button {
 }
 
 .site-wordmark__name {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 700;
-}
-
-.site-wordmark__studio {
-  font-family: var(--font-brand), system-ui, sans-serif;
-  font-weight: var(--fw-regular);
+  font-family: var(--font-title);
+  font-weight: var(--fw-bold);
 }
 
 @media (min-width: 768px) {

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import { nudica, sfizia } from "@/lib/fonts";
+import { fontVariables, nudica } from "@/lib/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -17,7 +17,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="pt-PT" className={`${nudica.variable} ${sfizia.variable}`}>
+    <html lang="pt-PT" className={fontVariables}>
       <body className={nudica.className}>
         <div
           className="flex min-h-dvh flex-col items-center justify-center gap-6"

@@ -46,9 +46,11 @@ export const nudica = localFont({
 export const sfizia = localFont({
   src: [
     { path: "../../public/fonts/sfizia/Sfizia-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/sfizia/Sfizia-Italic.woff2", weight: "400", style: "italic" },
     { path: "../../public/fonts/sfizia/Sfizia-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-display",
   display: "swap",
 });
+
+/** Font variables for every root <html>. */
+export const fontVariables = `${nudica.variable} ${sfizia.variable}`;
