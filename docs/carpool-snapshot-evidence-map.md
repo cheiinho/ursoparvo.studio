@@ -16,8 +16,8 @@ Evidence types:
 | CONTENT | SOURCE | EVIDENCE TYPE | CONFIDENCE | UI TREATMENT |
 |---|---|---|---|---|
 | Employee benefit / internal vehicle reservation | Analysis §01; PDF benefit framing | DOCUMENTED | High | Service panel one-liner |
-| Leisure and Work booking categories | Analysis §01; Stronghold; UI | DOCUMENTED | High | Service + Work/Leisure |
-| Electric leisure / hybrid work cars | Stronghold context | DOCUMENTED | High | Optional detail under service (short) |
+| Leisure and Work booking categories | Analysis §01; fleet team; UI | DOCUMENTED | High | Service + Work/Leisure |
+| Electric leisure / hybrid work cars | fleet team context | DOCUMENTED | High | Optional detail under service (short) |
 
 ## People
 
@@ -32,7 +32,7 @@ Evidence types:
 
 | CONTENT | SOURCE | EVIDENCE TYPE | CONFIDENCE | UI TREATMENT |
 |---|---|---|---|---|
-| Contextual inquiry (ops / Stronghold concerns) | PDF Stronghold; Analysis §02.1 | DOCUMENTED | High | Research method chip |
+| Contextual inquiry (ops / fleet team concerns) | PDF fleet team; Analysis §02.1 | DOCUMENTED | High | Research method chip |
 | Leisure-user interviews (Users I–V) | Analysis §02.2 | DOCUMENTED | High | Research method chip |
 | Personas | Analysis §02.3 | DOCUMENTED | High | Research method chip |
 | Expert review of live product | Analysis §02.4 | DOCUMENTED | High | Research method chip |
@@ -65,12 +65,12 @@ Evidence types:
 
 | CONTENT | SOURCE | EVIDENCE TYPE | CONFIDENCE | UI TREATMENT |
 |---|---|---|---|---|
-| Charging time | Stronghold; Finding 4 | DOCUMENTED | High | Ops signal |
-| Vehicle inspection | Stronghold; Finding 4 | DOCUMENTED | High | Ops signal |
+| Charging time | fleet team; Finding 4 | DOCUMENTED | High | Ops signal |
+| Vehicle inspection | fleet team; Finding 4 | DOCUMENTED | High | Ops signal |
 | Maintenance (can cancel bookings) | User IV; Analysis §01 | DOCUMENTED | High | Ops signal |
-| Vehicle condition | Stronghold scenarios; User V | DOCUMENTED | High | Ops signal |
-| Reservation limitations (e.g. one active) | Stronghold; expert; policy | DOCUMENTED | High | Ops signal |
-| Pickup and return processes | Stronghold context | DOCUMENTED | High | Ops signal |
+| Vehicle condition | fleet team scenarios; User V | DOCUMENTED | High | Ops signal |
+| Reservation limitations (e.g. one active) | fleet team; expert; policy | DOCUMENTED | High | Ops signal |
+| Pickup and return processes | fleet team context | DOCUMENTED | High | Ops signal |
 
 ## Work vs leisure
 
@@ -85,7 +85,7 @@ Evidence types:
 
 | CONTENT | SOURCE | EVIDENCE TYPE | CONFIDENCE | UI TREATMENT |
 |---|---|---|---|---|
-| Conceptual chain User→…→Next user | Synthesis of Stronghold + booking + Finding 4 | INTERPRETATION | Medium | Flow; caption “conceptual service model” |
+| Conceptual chain User→…→Next user | Synthesis of fleet team + booking + Finding 4 | INTERPRETATION | Medium | Flow; caption “conceptual service model” |
 | Booking is one node, not the whole system | Inference from primary constraint + ops | INTERPRETATION | High | Highlight booking node |
 
 ## Explicitly excluded

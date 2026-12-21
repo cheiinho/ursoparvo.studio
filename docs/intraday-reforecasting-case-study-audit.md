@@ -990,7 +990,7 @@ Must not appear in the public case study:
 - Filenames of the source PDFs in the public page.
 - The Figma file id, in public copy.
 - Real operational numbers, if any were hiding in the prototype. The visible numbers are placeholders or inconsistent demo data; treat all of them as non-public anyway, and replace them.
-- "Talkdesk" is already rejected by the site's copy check for studio copy. The case study content must be held to that even if the current test does not scan case-study files.
+- "the client" is already rejected by the site's copy check for studio copy. The case study content must be held to that even if the current test does not scan case-study files.
 
 Allowed:
 

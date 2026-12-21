@@ -1166,7 +1166,7 @@ Unknowns sit as four lines under the outcome, not as a second essay:
 
 The public page may say: product design, Q2 2023, workforce management for contact centres, resource planner, forecast, queue, the mechanics in this specification, the reconstruction, the illustrative data, the editorial palette.
 
-The public page may not say: the employer, Cobalt, internal programme or product names, the engineer named in the requirements, logos, customer names, real account data, internal ids, source filenames, the Figma address, prototype dates, phone numbers, names copied from screenshots.
+The public page may not say: the employer, [internal codename], internal programme or product names, the engineer named in the requirements, logos, customer names, real account data, internal ids, source filenames, the Figma address, prototype dates, phone numbers, names copied from screenshots.
 
 Greyharbour, Support, Orders, and the six shift names are fiction. They stay labelled illustrative.
 

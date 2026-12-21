@@ -763,7 +763,7 @@ The build fails if any string contains, case-insensitive, a pattern on this list
 - threshold is, eight week, eight-week, percentile, multiplied by
 - twice a day, one hour between
 - detected handle time, detected absence, detected absenteeism
-- Talkdesk, Cobalt, Avalon, apollo
+- the client, [internal codename], [internal codename], [internal codename]
 
 Do not ban the bare word "shipped". The specification's line "Whether this control shipped is not known." must remain. A pattern that rejects that sentence would pressure the build to delete the caveat.
 

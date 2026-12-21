@@ -41,7 +41,7 @@ A UX research project that uncovered the difference between a booking problem an
 | 03 | `assumption` | State the starting hypothesis without claiming foresight | **The booking experience looked like the problem** | Build a better platform → improve booking → improve access. Reasonable. Incomplete. A booking UI is where frustration appears; it is not always where the constraint lives. | **PROJECT CONTEXT** (Source Pack §02–03) | Setup | Typographic sequence (assumption chain) |
 | 04 | `investigation` | Show methods without theatre | **We investigated the service, not only the screens** | Contextual inquiry (ops pick-up/drop-off), leisure-user research, personas (leisure / work / ops), expert review of the live product. Strongest on leisure; work + deeper ops flagged as next steps. | **PRIMARY EVIDENCE** (PDF methods; Analysis §02) | Method | V2 methods diagram |
 | 05 | `experience` | Accumulate user evidence before the twist | **Finding a car was harder than booking one** | Users hunted for open days, planned months ahead, hit unexplained cancellations, fought history filters, and sometimes stopped using the benefit. Interface failures were real too — both were true at once. | **PRIMARY EVIDENCE** (Users I–V; Finding 2) | Evidence | V3 availability reconstruction |
-| 06 | `service` | Reveal the layer behind the UI | **The calendar could imply a slot. Operations decided whether it was real.** | Electric leisure cars need charge time. Inspection before next use. Maintenance can cancel plans. Short gaps fail more often. | **PRIMARY EVIDENCE** (Stronghold p.5; Finding 4) | Deepen | V5 readiness / service diagram |
+| 06 | `service` | Reveal the layer behind the UI | **The calendar could imply a slot. Operations decided whether it was real.** | Electric leisure cars need charge time. Inspection before next use. Maintenance can cancel plans. Short gaps fail more often. | **PRIMARY EVIDENCE** (fleet team p.5; Finding 4) | Deepen | V5 readiness / service diagram |
 | 07 | `turning-point` | Deliver the contradiction | **Unavailability was primary. Usability was secondary.** | Expert review could fill pages with UI defects. The research still ordered the constraint: vehicle unavailability first. That does not exonerate the product — it reorders the problem. Moving question: from “how do we improve booking?” to “what makes a booking true?” | **PRIMARY EVIDENCE** (User III p.8) + **INFERENCE** (arc) | Pivot | Full-width typographic statement (qualified) |
 | 08 | `findings` | Organise evidence into five unequal patterns | **Five patterns. Not equal weight.** | Intro: availability + readiness centre the story; the others amplify. Then five sub-blocks (see §1.1). | **PRIMARY EVIDENCE** | Structure | V3–V7 as each finding needs |
 | 09 | `software-boundary` | Separate Level 1 vs Level 2 | **What software could help — and what it could not solve alone** | Could: discovery, rules timing, status, history, readiness *if data exists*, intent split. Could not alone: fleet capacity, charge physics, inspection capacity, service reliability. | **INFERENCE** grounded in evidence (Final §09; Source Pack §16) | Clarify | Two-column list (editorial, not fake KPI) |
@@ -198,7 +198,7 @@ USER DEMAND
 **Label on diagram:**  
 `CONCEPTUAL MODEL · derived from research (PRIMARY EVIDENCE: charging, inspection, maintenance constraints) · sequence simplified (INFERENCE)`
 
-**Do not claim:** this is the documented Stronghold SOP order, staffing model, or SLA.
+**Do not claim:** this is the documented fleet team SOP order, staffing model, or SLA.
 
 **Pair with V5** so “Available ≠ Ready” is felt, not only argued.
 
@@ -210,7 +210,7 @@ Appear **only after** the turning point (section 11), and/or as clearly labelled
 
 | Exploration | Addresses | Page treatment |
 |---|---|---|
-| Availability-first booking | f01 | Mini frame in V9 + optional R1 after |
+| Availability-first booking | f01 | the client brand frame in V9 + optional R1 after |
 | Waiting list / release notification | f01, f04 | Mention + one frame; ops feasibility unknown |
 | Work / leisure intent | f02 | R2 exploration |
 | Readiness / charging visibility | f03 | R3 conceptual states |
@@ -238,7 +238,7 @@ challenged the case for a UI-first rebuild · changed the investment question ·
 - [ ] No original screenshots from research or production  
 - [ ] No employee names, IDs, faces, licence numbers  
 - [ ] No real plates, emails, internal URLs, Confluence/login chrome  
-- [ ] Employer / internal team / tool names cleared or anonymised (CTW, Stronghold, Pulsar, production app title)  
+- [ ] Employer / internal team / tool names cleared or anonymised (the company, fleet team, Pulsar, production app title)  
 - [ ] Quotes paraphrased or cleared; no participant re-identification  
 - [ ] Every fake UI labelled RECONSTRUCTED UI or DESIGN EXPLORATION  
 - [ ] 6–12 months labelled PROJECT CONTEXT  
@@ -431,7 +431,7 @@ Target: **WCAG 2.2 AA** (Source Pack §36).
 
 ### Do not include in metadata
 
-Employer legal name, internal product codenames, employee names, “CTW”, downloadable research.
+Employer legal name, internal product codenames, employee names, “the company”, downloadable research.
 
 ---
 
@@ -503,7 +503,7 @@ A stranger should leave understanding:
 | Route | `/pt/trabalho/carpool` + `/en/work/carpool` |
 | Visual count | 8 major; priority keep V3, V5, V6, V7, V8 |
 | Quotes | Prefer paraphrase; originals only if cleared |
-| Stronghold / employer naming | Anonymise by default (“operations team”) |
+| fleet team / employer naming | Anonymise by default (“operations team”) |
 
 ---
 
