@@ -187,8 +187,6 @@
 .cp-result {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-6);
-  background: var(--cp-accent-soft);
   max-width: 46rem;
 }
 

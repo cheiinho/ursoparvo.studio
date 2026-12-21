@@ -53,7 +53,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   brief: {
-    kicker: "01 · O brief",
+    kicker: "O brief",
     statement: "O plano era investir numa nova plataforma.",
     body: "A entrega prevista era de seis a doze meses. Antes de a desenhar, a pesquisa olhou para o serviço com que as pessoas realmente tinham dificuldades.",
     chainLabel: "A hipótese",
@@ -65,7 +65,7 @@ export const carpoolPt: CarpoolContent = {
     turn: "A pesquisa testou esta cadeia em vez de desenhar à volta dela.",
   },
   research: {
-    kicker: "02 · Pesquisa",
+    kicker: "Pesquisa",
     headline: "Quatro entradas no mesmo serviço",
     intro: "Cada método olhou para um lado diferente do serviço: quem prepara os carros, quem os reserva e o produto entre os dois.",
     activities: [
@@ -108,7 +108,7 @@ export const carpoolPt: CarpoolContent = {
       "Uma amostra pequena, qualitativa e só de lazer. Entrevistas a quem reserva para trabalho e à equipa da frota ficaram como próximos passos.",
   },
   turning: {
-    kicker: "03 · Ponto de viragem",
+    kicker: "Ponto de viragem",
     statement: "A interface não era o gargalo.",
     quote: "The interface is not a problem as long as vehicles are available.",
     quoteLang: "en",
@@ -116,7 +116,7 @@ export const carpoolPt: CarpoolContent = {
     body: "A interface tinha problemas reais, e a avaliação heurística regista-os. Mas quando não havia carro livre, um ecrã melhor não criava um. A indisponibilidade das viaturas era o principal problema. A usabilidade vinha a seguir.",
   },
   findings: {
-    kicker: "04 · Cinco conclusões",
+    kicker: "Cinco conclusões",
     headline: "O que a pesquisa encontrou, e o que recomendou",
     intro: "Cada conclusão mostra o problema como estava, reconstruído a partir da pesquisa, e uma exploração da recomendação. Alterne entre os dois.",
     evidenceLabel: "Evidência",
@@ -196,7 +196,7 @@ export const carpoolPt: CarpoolContent = {
           "Houve reservas canceladas sem explicação, resposta ou alternativa, para vários utilizadores.",
           "Algumas reservas eram canceladas porque o carro tinha de ir para reparação.",
         ],
-        implication: "É fiabilidade do serviço, não só UX de cancelamento. Meses de planeamento podiam falhar semanas antes da viagem.",
+        implication: "É um problema de fiabilidade do serviço, mais do que de cancelamento. Meses de planeamento podiam falhar semanas antes da viagem.",
         recommendation: "Explicar o motivo, oferecer alternativas e colocar a pessoa numa lista de espera.",
         scene: "cancellation",
         explore: [
@@ -233,7 +233,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "05 · Avaliação heurística",
+    kicker: "Avaliação heurística",
     headline: "Os problemas de interface eram reais",
     intro: "A avaliação encontrou muitos problemas individuais. Agrupados, cabem em quatro temas.",
     themes: [
@@ -272,7 +272,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   service: {
-    kicker: "06 · O serviço por trás do ecrã",
+    kicker: "O serviço por trás do ecrã",
     statement: "Reservar era um passo de um serviço mais longo.",
     body: "Cada passo depois da reserva depende de um carro físico, de uma equipa e de tempo. O ecrã só mostrava um deles.",
     steps: [
@@ -293,7 +293,7 @@ export const carpoolPt: CarpoolContent = {
     note: "Modelo conceptual derivado da pesquisa. Não é um procedimento oficial.",
   },
   scope: {
-    kicker: "07 · Limites",
+    kicker: "Limites",
     headline: "O que o software podia ajudar, e o que não resolvia sozinho",
     could: {
       title: "O software podia ajudar",
@@ -321,7 +321,7 @@ export const carpoolPt: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "08 · A pergunta de investimento",
+    kicker: "A pergunta de investimento",
     statement: "Se a restrição está fora da interface, reconstruir a interface pode não a resolver.",
     chain: [
       "6 a 12 meses",
@@ -333,7 +333,7 @@ export const carpoolPt: CarpoolContent = {
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Não se calcula aqui nenhum custo ou poupança.",
   },
   outcome: {
-    kicker: "09 · Resultado",
+    kicker: "Resultado",
     statement: "A decisão de design mais valiosa foi decidir o que precisava de ser resolvido primeiro.",
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",

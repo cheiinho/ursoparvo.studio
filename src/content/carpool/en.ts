@@ -53,7 +53,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   brief: {
-    kicker: "01 · The brief",
+    kicker: "The brief",
     statement: "The plan was to invest in a new platform.",
     body: "The expected delivery was roughly six to twelve months. Before designing it, the research looked at the service people were actually struggling with.",
     chainLabel: "The assumption",
@@ -65,7 +65,7 @@ export const carpoolEn: CarpoolContent = {
     turn: "The research tested that chain instead of designing around it.",
   },
   research: {
-    kicker: "02 · Research",
+    kicker: "Research",
     headline: "Four ways into the same service",
     intro: "Each method looked at a different side of the service: the people preparing the cars, the people booking them, and the product in between.",
     activities: [
@@ -108,14 +108,14 @@ export const carpoolEn: CarpoolContent = {
       "A small, qualitative and leisure-only sample. Interviews with work users and the fleet team were planned as next steps.",
   },
   turning: {
-    kicker: "03 · Turning point",
+    kicker: "Turning point",
     statement: "The interface wasn’t the bottleneck.",
     quote: "The interface is not a problem as long as vehicles are available.",
     quoteSource: "Interview notes, User III",
     body: "The interface had real problems, and the expert review lists them. But when no car was free, a better screen could not create one. Vehicle unavailability was the primary challenge. Usability was secondary.",
   },
   findings: {
-    kicker: "04 · Five findings",
+    kicker: "Five findings",
     headline: "What the research found, and what it recommended",
     intro: "Each finding shows the problem as it was, rebuilt from the research, and an exploration of the recommendation. Switch between them.",
     evidenceLabel: "Evidence",
@@ -194,7 +194,7 @@ export const carpoolEn: CarpoolContent = {
           "Reservations were cancelled without explanation, response or alternative, for several users.",
           "Bookings were sometimes cancelled because a car had to go for repair.",
         ],
-        implication: "This is service reliability, not only cancellation UX. Months of planning could fail weeks before the trip.",
+        implication: "This is a service reliability problem more than a cancellation one. Months of planning could fail weeks before the trip.",
         recommendation: "Explain the reason, offer alternatives, and put the person on a waiting list.",
         scene: "cancellation",
         explore: [
@@ -231,7 +231,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "05 · Expert review",
+    kicker: "Expert review",
     headline: "The interface problems were real",
     intro: "The review found many individual issues. Grouped, they fall into four themes.",
     themes: [
@@ -270,7 +270,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   service: {
-    kicker: "06 · The service behind the screen",
+    kicker: "The service behind the screen",
     statement: "Booking was one step in a longer service.",
     body: "Every step after the booking depends on a physical car, a team and time. The screen only ever showed one of them.",
     steps: [
@@ -291,7 +291,7 @@ export const carpoolEn: CarpoolContent = {
     note: "Conceptual model derived from the research. Not an official procedure.",
   },
   scope: {
-    kicker: "07 · Boundaries",
+    kicker: "Boundaries",
     headline: "What software could help with, and what it could not solve alone",
     could: {
       title: "Software could help",
@@ -319,7 +319,7 @@ export const carpoolEn: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "08 · The investment question",
+    kicker: "The investment question",
     statement: "If the constraint sits outside the interface, rebuilding the interface may not solve it.",
     chain: [
       "6 to 12 months",
@@ -331,7 +331,7 @@ export const carpoolEn: CarpoolContent = {
     note: "The 6 to 12 month estimate is project context, not a research figure. No cost or saving is calculated here.",
   },
   outcome: {
-    kicker: "09 · Outcome",
+    kicker: "Outcome",
     statement: "The most valuable design decision was deciding what needed to be solved first.",
     beforeLabel: "The question before",
     before: "How do we build a better booking platform?",

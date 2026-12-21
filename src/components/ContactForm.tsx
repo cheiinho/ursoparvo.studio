@@ -156,8 +156,6 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
         type="submit"
         className="form-submit"
         disabled={status === "sending"}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.97 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
         {status === "sending" ? dict.sending : dict.submit}

@@ -1115,16 +1115,6 @@ a.form-submit {
   text-decoration-color: currentColor;
 }
 
-.case-next__arrow {
-  transition: transform var(--dur-micro) var(--ease-standard);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .case-next__link:hover .case-next__arrow {
-    transform: translateX(4px);
-  }
-}
-
 .case-next__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1354,4 +1344,10 @@ a.form-submit {
 .cp-kicker,
 .ix-hero__kicker {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Labels read as plain text: sentence case, normal tracking. */
+.type-overline {
+  text-transform: none;
+  letter-spacing: 0;
 }

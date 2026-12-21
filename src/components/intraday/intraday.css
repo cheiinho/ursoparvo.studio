@@ -170,9 +170,6 @@
   display: grid;
   gap: 0.4rem;
   align-content: start;
-  padding: var(--ix-space-6);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--ix-on-plum) 8%, transparent);
 }
 
 .ix-summary dt {
@@ -2183,4 +2180,16 @@
     animation: none;
     display: none;
   }
+}
+
+/* Labels read as plain text: sentence case, normal tracking. */
+.ix-hero__kicker,
+.ix-summary dt,
+.ix-hero__meta dt,
+.ix-toc__label,
+.intraday-kicker,
+.ix-notes__kicker,
+.ix-more > summary {
+  text-transform: none;
+  letter-spacing: 0;
 }

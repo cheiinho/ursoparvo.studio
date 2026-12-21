@@ -23,9 +23,6 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
             <span className="type-meta text-secondary">{dict.nextCase}</span>
             <span className="case-next__title type-heading">
               {next.title[lang]}
-              <span className="case-next__arrow" aria-hidden="true">
-                →
-              </span>
             </span>
             <span className="type-nota text-secondary">{next.meta[lang]}</span>
           </Link>

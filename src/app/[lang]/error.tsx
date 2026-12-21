@@ -42,8 +42,6 @@ export default function Error({
         type="button"
         className="form-submit"
         onClick={() => reset()}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.97 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
         {strings.tryAgain}
