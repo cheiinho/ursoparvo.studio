@@ -53,7 +53,7 @@ export default async function CarpoolWorkPage({ params }: PageParams) {
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={CARPOOL_PATH.pt}
-      current="work"
+      studioOpen
     >
       <CarpoolCaseStudy content={content} />
       <CaseStudyNext lang="en" current="carpool" />

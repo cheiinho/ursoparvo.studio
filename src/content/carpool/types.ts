@@ -76,13 +76,9 @@ export type CarpoolContent = {
       bookings: string;
       cancellations: string;
       fines: string;
-      /** Value axis title in the chart. */
-      count: string;
     };
     participantPrefix: string;
     participants: readonly Participant[];
-    /** Says which bar is missing from the chart and why. */
-    chartNote: string;
     participantsSummary: string;
     caveat: string;
   };

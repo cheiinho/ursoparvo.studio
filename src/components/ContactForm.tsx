@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, InlineNotification, Link, TextArea, TextInput } from "@carbon/react";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import type { ContactDict } from "@/content/dict/types";
 
@@ -90,82 +90,120 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
   }
 
   const emailLink = (
-    <Link href={`mailto:${email}`}>{email}</Link>
-  );
-
-  const copyButton = (
-    <Button kind="ghost" size="sm" onClick={copyMessage}>
-      {copied ? dict.copied : dict.copy}
-    </Button>
+    <a href={`mailto:${email}`} className="text-link">
+      {email}
+    </a>
   );
 
   return (
     <form className="contact-form" onSubmit={onSubmit}>
-      <TextArea
-        id="orc-about"
-        name="about"
-        labelText={dict.fields.about}
-        required
-        maxCount={2000}
-        enableCounter
-        rows={5}
-      />
-      <TextArea
-        id="orc-change"
-        name="change"
-        labelText={dict.fields.change}
-        maxCount={2000}
-        enableCounter
-        rows={4}
-      />
-      <TextInput id="orc-timing" name="timing" labelText={dict.fields.timing} maxLength={200} />
-      <TextInput id="orc-nome" name="nome" labelText={dict.fields.name} required autoComplete="name" />
-      <TextInput
-        id="orc-email"
-        name="email"
-        type="email"
-        labelText={dict.fields.email}
-        required
-        autoComplete="email"
-        inputMode="email"
-      />
+      <div className="field">
+        <label htmlFor="orc-about">{dict.fields.about}</label>
+        <textarea
+          id="orc-about"
+          name="about"
+          required
+          maxLength={2000}
+          rows={5}
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="orc-change">{dict.fields.change}</label>
+        <textarea id="orc-change" name="change" maxLength={2000} rows={4} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="orc-timing">{dict.fields.timing}</label>
+        <input id="orc-timing" name="timing" type="text" maxLength={200} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="orc-nome">{dict.fields.name}</label>
+        <input
+          id="orc-nome"
+          name="nome"
+          type="text"
+          required
+          autoComplete="name"
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="orc-email">{dict.fields.email}</label>
+        <input
+          id="orc-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+        />
+      </div>
 
       <div className="hp-field" aria-hidden="true">
         <label htmlFor="orc-website">Website</label>
-        <input id="orc-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input
+          id="orc-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
-      <Button type="submit" disabled={status === "sending"} className="contact-form__submit">
+      <motion.button
+        type="submit"
+        className="form-submit"
+        disabled={status === "sending"}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      >
         {status === "sending" ? dict.sending : dict.submit}
-      </Button>
+      </motion.button>
 
       <div className="form-result" aria-live="polite">
         {status === "sent" ? (
-          <InlineNotification
-            kind="success"
-            lowContrast
-            hideCloseButton
-            title={dict.sentConfirmation}
-          />
+          <p className="form-note type-nota type-italic text-secondary">
+            {dict.sentConfirmation}
+          </p>
         ) : null}
 
         {status === "mailto" ? (
-          <InlineNotification kind="info" lowContrast hideCloseButton title={dict.sentNote}>
-            <span className="form-result__actions">
-              {emailLink}
-              {copyButton}
-            </span>
-          </InlineNotification>
+          <p className="form-note type-nota text-secondary">
+            {dict.sentNote} {emailLink}
+            {" · "}
+            <button
+              type="button"
+              className="form-inline-action"
+              onClick={copyMessage}
+            >
+              {copied ? dict.copied : dict.copy}
+            </button>
+          </p>
         ) : null}
 
         {status === "error" && message ? (
-          <InlineNotification kind="error" lowContrast hideCloseButton title={dict.sendError}>
-            <span className="form-result__actions">
-              <Link href={mailtoHref(email, message.subject, message.body)}>{dict.openEmail}</Link>
-              {copyButton}
-              {emailLink}
-            </span>
-          </InlineNotification>
+          <p className="form-note type-nota text-secondary">
+            {dict.sendError}{" "}
+            <a
+              href={mailtoHref(email, message.subject, message.body)}
+              className="text-link"
+            >
+              {dict.openEmail}
+            </a>
+            {" · "}
+            <button
+              type="button"
+              className="form-inline-action"
+              onClick={copyMessage}
+            >
+              {copied ? dict.copied : dict.copy}
+            </button>
+            {" · "}
+            {emailLink}
+          </p>
         ) : null}
       </div>
     </form>

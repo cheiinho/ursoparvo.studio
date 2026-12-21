@@ -1,5 +1,5 @@
-import { Column, Grid } from "@/components/carbon";
-import { ButtonLink } from "@/components/carbon-links";
+import RevealTitle from "@/components/RevealTitle";
+import { MotionLink, press } from "@/components/ui-motion";
 import type { Dict } from "@/content/dict/types";
 import { PROJECT_PATH, type Lang } from "@/lib/i18n";
 
@@ -10,18 +10,23 @@ type StudioSectionsProps = {
 
 export default function StudioSections({ dict, lang }: StudioSectionsProps) {
   return (
-    <Grid as="section" aria-labelledby="estudio-h">
-      <Column sm={4} md={{ span: 6, offset: 1 }} lg={{ span: 8, offset: 4 }} className="prose-page">
-      <h1 id="estudio-h" className="type-display">
-        {dict.studio.title}
-      </h1>
+    <section
+      className="site-container site-container--wide studio-open rise"
+      style={{ "--stagger": 0 } as React.CSSProperties}
+      aria-labelledby="estudio-h"
+    >
+      <RevealTitle
+        id="estudio-h"
+        text={dict.studio.title}
+        className="type-display"
+      />
       <div className="studio-essay">
         {dict.studio.essay.map((paragraph) => (
-          <p key={paragraph} className="type-corpo">
+          <p key={paragraph} className="type-corpo measure">
             {paragraph}
           </p>
         ))}
-        <ul className="studio-questions">
+        <ul className="studio-questions measure">
           {dict.studio.questions.map((question) => (
             <li key={question} className="type-corpo">
               {question}
@@ -29,16 +34,21 @@ export default function StudioSections({ dict, lang }: StudioSectionsProps) {
           ))}
         </ul>
         {dict.studio.closing.map((paragraph) => (
-          <p key={paragraph} className="type-corpo">
+          <p key={paragraph} className="type-corpo measure">
             {paragraph}
           </p>
         ))}
-        <p className="studio-note type-nota type-italic text-secondary">
+        <p className="studio-note type-nota type-italic text-secondary measure">
           {dict.studio.note}
         </p>
       </div>
-      <ButtonLink href={PROJECT_PATH[lang]}>{dict.studio.invite.cta}</ButtonLink>
-      </Column>
-    </Grid>
+      <MotionLink
+        href={PROJECT_PATH[lang]}
+        className="form-submit"
+        {...press}
+      >
+        {dict.studio.invite.cta}
+      </MotionLink>
+    </section>
   );
 }

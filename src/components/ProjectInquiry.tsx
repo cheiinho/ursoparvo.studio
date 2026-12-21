@@ -1,4 +1,4 @@
-import { Column, Grid } from "@/components/carbon";
+import RevealTitle from "@/components/RevealTitle";
 import ContactForm from "@/components/ContactForm";
 import type { Dict } from "@/content/dict/types";
 
@@ -9,16 +9,16 @@ type ProjectInquiryProps = {
 
 export default function ProjectInquiry({ dict, email }: ProjectInquiryProps) {
   return (
-    <Grid as="section" aria-labelledby="projecto-h">
-      <Column sm={4} md={{ span: 6, offset: 1 }} lg={{ span: 8, offset: 4 }} className="prose-page">
-      <h1 id="projecto-h" className="type-display">
-        {dict.contact.title}
-      </h1>
-      <p className="type-lede">
+    <section className="site-container project-inquiry" aria-labelledby="projecto-h">
+      <RevealTitle
+        id="projecto-h"
+        text={dict.contact.title}
+        className="type-display"
+      />
+      <p className="type-corpo measure project-inquiry__intro">
         {dict.contact.intro}
       </p>
       <ContactForm dict={dict.contact} email={email} />
-      </Column>
-    </Grid>
+    </section>
   );
 }

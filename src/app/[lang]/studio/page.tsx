@@ -44,7 +44,7 @@ export default async function StudioPage({ params }: PageParams) {
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={STUDIO_PATH.pt}
-      current="studio"
+      studioOpen
     >
       <StudioSections dict={dict} lang="en" />
     </PublicShell>

@@ -25,24 +25,3 @@ export function readStoredTheme(): ThemeMode {
 export function storeTheme(mode: ThemeMode): void {
   localStorage.setItem(THEME_STORAGE_KEY, mode);
 }
-
-/** Current theme as rendered: true when <html> has the `dark` class. */
-export function isDarkNow(): boolean {
-  return document.documentElement.classList.contains("dark");
-}
-
-/** Subscribe to theme changes, for useSyncExternalStore. Follows the system setting when no choice is stored. */
-export function subscribeTheme(onChange: () => void): () => void {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onMedia = () => {
-    if (readStoredTheme() === "system") applyTheme("system");
-    onChange();
-  };
-  media.addEventListener("change", onMedia);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", onMedia);
-  };
-}

@@ -4,48 +4,46 @@
    never retints an interface that is presented as a reconstruction. */
 
 .intraday {
-  /* Carbon theme layers, with the product's violet as the interactive colour */
-  --ix-plum: var(--cds-layer-01);
-  --ix-plum-deep: var(--cds-background);
-  --ix-stage-end: var(--cds-background);
-  --ix-lilac: var(--cds-layer-accent-01);
-  --ix-cream: var(--cds-text-primary);
-  --ix-on-plum: var(--cds-text-primary);
-  --ix-on-plum-soft: var(--cds-text-secondary);
+  /* Light, with a vivid violet accent. Dark mode keeps the same violet on deep plum. */
+  --ix-plum: #f6f2ff;
+  --ix-plum-deep: #fbf9ff;
+  --ix-stage-end: #f0e9ff;
+  --ix-lilac: #ebe2ff;
+  --ix-cream: #1a1033;
+  --ix-on-plum: #1a1033;
+  --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
   --ix-accent: #5b1fe0;
-  --ix-problem-ink: var(--cds-text-primary);
+  --ix-problem-ink: #1a1033;
 
-  --cds-interactive: var(--ix-accent);
-  --cds-link-primary: var(--ix-accent);
-  --cds-link-primary-hover: #4614b8;
-  --cds-border-interactive: var(--ix-accent);
-  --cds-button-primary: var(--ix-accent);
-  --cds-button-primary-hover: #4614b8;
-  --cds-button-primary-active: #34108a;
+  --ix-space-1: 4px;
+  --ix-space-2: 8px;
+  --ix-space-3: 12px;
+  --ix-space-4: 16px;
+  --ix-space-6: 24px;
+  --ix-space-8: 32px;
+  --ix-space-12: 48px;
+  --ix-space-16: 64px;
+  --ix-space-24: 96px;
 
-  --ix-space-1: var(--space-1);
-  --ix-space-2: var(--space-2);
-  --ix-space-3: var(--space-3);
-  --ix-space-4: var(--space-4);
-  --ix-space-6: var(--space-6);
-  --ix-space-8: var(--space-8);
-  --ix-space-12: var(--space-12);
-  --ix-space-16: var(--space-16);
-  --ix-space-24: var(--space-24);
-
+  /* Same gutter as the site header and footer, so the edges line up */
   --ix-gutter: var(--container-gutter);
-  --ix-max: var(--container-max);
+  --ix-max: 100rem;
+
+  /* Walkthrough console height and border, plus everything pinned above the product */
 
   display: block;
-  color: var(--cds-text-primary);
+  color: var(--text);
 }
 
 .dark .intraday {
-  --ix-accent: #a78bfa;
-  --cds-link-primary-hover: #c4b5fd;
-  --cds-button-primary: #6d3cf0;
-  --cds-button-primary-hover: #5b1fe0;
-  --cds-button-primary-active: #4614b8;
+  --ix-plum: #1e1238;
+  --ix-plum-deep: #190f30;
+  --ix-stage-end: #120a24;
+  --ix-lilac: #2a1b4d;
+  --ix-cream: #f4eeff;
+  --ix-on-plum: #f4eeff;
+  --ix-accent: #b49cff;
+  --ix-problem-ink: #f1ebff;
 }
 
 /* ---------------------------------------------------------------- product */
@@ -78,7 +76,7 @@
   --p-r-lg: 14px;
   --p-tap: 40px;
 
-  font-family: var(--font-ui);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0;
@@ -97,7 +95,30 @@
 /* ------------------------------------------------------------------- hero */
 
 .ix-hero {
-  text-align: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ix-hero__mark {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: min(70%, 60rem);
+  height: clamp(5.5rem, 15vh, 9.5rem);
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+
+.ix-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -60% 30%;
+  height: 120%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ix-accent) 26%, transparent), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 .ix-hero__inner {
@@ -106,7 +127,6 @@
   margin-inline: auto;
   padding-inline: var(--ix-gutter);
   display: grid;
-  justify-items: center;
   gap: clamp(1.25rem, 3vh, 2rem);
 }
 
@@ -123,10 +143,10 @@
   margin: 0;
   max-width: 14em;
   font-family: var(--font-brand), system-ui, sans-serif;
-  font-size: var(--fs-display);
+  font-size: clamp(3rem, 9vw, 7.5rem);
   font-weight: 700;
-  line-height: var(--lh-display);
-  letter-spacing: var(--track-display);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
@@ -145,7 +165,6 @@
   margin: clamp(0.5rem, 2vh, 1.5rem) 0 0;
   padding-top: var(--ix-space-6);
   border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
-  width: 100%;
   max-width: 68rem;
 }
 
@@ -172,9 +191,6 @@
 /* The whole navigation of the page: five links, named after the solutions. */
 
 .ix-toc {
-  width: 100%;
-  max-width: 44rem;
-  text-align: left;
   margin-top: clamp(0.5rem, 2vh, 1.5rem);
   padding-top: var(--ix-space-6);
   border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
@@ -195,6 +211,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  max-width: 44rem;
 }
 
 .ix-toc__list a {
@@ -226,7 +243,7 @@
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
-  color: var(--ix-accent);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 /* --------------------------------------------------------------- problem */
@@ -385,7 +402,7 @@
   font-size: 2.25rem;
   line-height: 1;
   font-weight: 500;
-  color: var(--ix-accent);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -429,7 +446,7 @@
 }
 
 .ix-scene__look span {
-  color: var(--ix-accent);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 .ix-recon {
@@ -1224,7 +1241,7 @@
 .pchart__tick {
   fill: #5d6670;
   font-size: 13px;
-  font-family: var(--font-ui);
+  font-family: ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1935,9 +1952,64 @@
 }
 
 .ix-more {
-  max-width: 46em;
+  border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
 }
 
+.ix-more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.ix-more > summary:hover {
+  color: var(--text);
+}
+
+/* A visible disclosure cue: a closed section must not read as an empty heading */
+.ix-more > summary {
+  list-style: none;
+  gap: 0.75rem;
+}
+
+.ix-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ix-more > summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.ix-more[open] > summary::before {
+  content: "\2212";
+}
+
+.ix-more > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.ix-more__body {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 46em;
+  padding-bottom: 1.5rem;
+}
 
 .ix-more__body p {
   margin: 0;
@@ -2210,6 +2282,19 @@
   .pchart__enter {
     animation: none;
   }
+}
+
+/* Decorative forecast line behind the cover */
+.ix-hero__band {
+  fill: color-mix(in srgb, var(--ix-accent) 9%, transparent);
+}
+
+.ix-hero__previous {
+  stroke: color-mix(in srgb, var(--ix-on-plum) 28%, transparent);
+}
+
+.ix-hero__next {
+  stroke: color-mix(in srgb, var(--ix-accent) 75%, transparent);
 }
 
 /* Section labels carry the accent, so the page reads violet, not grey */

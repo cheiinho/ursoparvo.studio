@@ -5,8 +5,8 @@
  */
 
 .cp {
-  --cp-rule: var(--cds-border-subtle);
-  --cp-rule-strong: var(--cds-border-strong);
+  --cp-rule: color-mix(in srgb, var(--text) 16%, transparent);
+  --cp-rule-strong: color-mix(in srgb, var(--text) 70%, transparent);
   --cp-ok: #2a6447;
   --cp-ok-bg: #e3efe7;
   --cp-warn: #7d4f0e;
@@ -19,7 +19,7 @@
   --cp-accent: #1c69d4;
   --cp-accent-ink: #1c69d4;
   --cp-accent-soft: #eaf2fd;
-  --cp-ui-bg: var(--cds-layer-01);
+  --cp-ui-bg: #ffffff;
 
   display: flex;
   flex-direction: column;
@@ -38,6 +38,7 @@
   --cp-accent: #1c69d4;
   --cp-accent-ink: #7db3ff;
   --cp-accent-soft: #122338;
+  --cp-ui-bg: #1d1b18;
 }
 
 .cp p,
@@ -180,8 +181,6 @@
 .cp-cover {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: var(--space-6);
   padding-top: var(--space-8);
   padding-bottom: var(--space-16);
@@ -193,10 +192,8 @@
   gap: var(--space-3);
   font-size: clamp(3.5rem, 2rem + 7vw, 7.5rem);
   font-weight: var(--fw-bold);
-  align-items: center;
-  font-family: var(--font-brand), var(--font-ui);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 .cp-cover__subtitle {
@@ -214,8 +211,6 @@
 
 .cp-facts {
   display: grid;
-  width: 100%;
-  text-align: left;
   gap: var(--space-4) var(--space-8);
   padding-block: var(--space-6);
   border-block: 1px solid var(--cp-rule);
@@ -244,7 +239,6 @@
   background: var(--cp-accent-soft);
   border-left: 4px solid var(--cp-accent);
   max-width: 46rem;
-  text-align: left;
 }
 
 .cp-result__label {
@@ -261,7 +255,6 @@
 .cp-contents {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: baseline;
   gap: var(--space-2) var(--space-6);
 }
@@ -273,7 +266,6 @@
 .cp-contents ol {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-1) var(--space-4);
 }
 
@@ -402,8 +394,8 @@
 .cp-people {
   display: grid;
   gap: var(--space-4);
-  min-width: 0;
   margin-top: var(--space-8);
+  max-width: 46rem;
 }
 
 .cp-people figcaption {
@@ -419,23 +411,67 @@
   color: var(--text-secondary);
 }
 
-.cp-chart {
-  min-height: 320px;
-  padding: var(--space-4);
-  background: var(--cds-layer-01);
+.cp-people table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-.cp-chart--loading {
-  background: var(--cds-skeleton-background);
+.cp-people th,
+.cp-people td {
+  padding: var(--space-3) var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--cp-rule);
 }
 
-.cp-people__table {
-  overflow-x: auto;
+.cp-people thead th {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  border-bottom-color: var(--cp-rule-strong);
 }
 
-.cp-people__table tbody th {
+.cp-people tbody th {
   font-weight: var(--fw-medium);
   white-space: nowrap;
+}
+
+.cp-people__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cp-people__num {
+  min-width: 1.5ch;
+  font-weight: var(--fw-bold);
+}
+
+.cp-marks {
+  display: none;
+  gap: 3px;
+}
+
+.cp-marks span {
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.cp-marks--booking span {
+  background: var(--cp-accent);
+}
+
+/* Cancellations are hollow, so the difference is shape, not only colour */
+.cp-marks--cancel span {
+  border: 2px solid var(--cp-bad);
+}
+
+@media (min-width: 560px) {
+  .cp-marks {
+    display: inline-flex;
+  }
 }
 
 .cp-people__summary {
@@ -1510,4 +1546,27 @@
 .cp-reflection > h3 {
   margin-top: var(--space-4);
   color: var(--text-secondary);
+}
+
+/* ——— Narrow screens: the participant table must reflow at 320px ——— */
+
+.cp-people {
+  min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .cp-people th,
+  .cp-people td {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .cp-people thead th {
+    font-size: 0.75rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .cp-people tbody th {
+    white-space: normal;
+  }
 }

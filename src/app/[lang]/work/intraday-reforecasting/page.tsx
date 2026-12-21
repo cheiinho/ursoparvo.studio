@@ -48,7 +48,7 @@ export default async function IntradayWorkPage({ params }: PageParams) {
       theme={dict.theme}
       langHref={HOME_PATH.pt}
       untranslated
-      current="work"
+      studioOpen
     >
       <Announcer>
         <IntradayCaseStudy content={content} />
