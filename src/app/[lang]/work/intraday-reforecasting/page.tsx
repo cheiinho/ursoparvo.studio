@@ -43,10 +43,11 @@ export default async function IntradayWorkPage({ params }: PageParams) {
   return (
     <PublicShell
       lang="en"
-      header={{ ...dict.header, langAria: "PT, página inicial em português" }}
+      header={dict.header}
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={HOME_PATH.pt}
+      untranslated
       studioOpen
     >
       <Announcer>

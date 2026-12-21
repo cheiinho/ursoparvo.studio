@@ -34,6 +34,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     destination,
     filterOn,
     setFilter,
+    periodId,
   } = useExperience();
   const announce = useAnnounce();
   const bellRef = useRef<HTMLButtonElement>(null);
@@ -60,13 +61,12 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
 
   useEffect(() => {
     if (!destination) return;
-    const id = destination === "forecast" ? "issue-forecast-period" : "issue-schedule-period";
-    const node = document.getElementById(id);
+    const node = document.getElementById(periodId(destination));
     if (!node) return;
     node.focus();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     node.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-  }, [destination]);
+  }, [destination, periodId]);
 
   function go(next: PlaceId) {
     if (next === place) return;
@@ -239,7 +239,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                 <div className="pfocus">
                   <div>
                     <p className="peyebrow">{dataset.queue}</p>
-                    <h4 id="issue-schedule-period" tabIndex={-1} className="pfocus__title">
+                    <h4 id={periodId("schedule")} tabIndex={-1} className="pfocus__title">
                       {affectedPeriodLabel(
                         three.periodPrefix,
                         dataset.affected.start,

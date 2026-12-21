@@ -15,6 +15,8 @@ type PublicShellProps = {
   theme: ThemeDict;
   /** Path to the same page in the other language, for the footer toggle. */
   langHref: string;
+  /** When true, the page has no translation and the toggle goes to the other home. */
+  untranslated?: boolean;
   /** When true, the + control becomes a close cross back to home. */
   studioOpen?: boolean;
   children: React.ReactNode;
@@ -26,6 +28,7 @@ export default function PublicShell({
   skipLink,
   theme,
   langHref,
+  untranslated = false,
   studioOpen = false,
   children,
 }: PublicShellProps) {
@@ -74,7 +77,7 @@ export default function PublicShell({
       <PublicFooter
         langHref={langHref}
         langLabel={header.langLabel}
-        langAria={header.langAria}
+        langAria={untranslated ? header.langAriaHome : header.langAria}
         langHrefLang={header.langHrefLang}
       />
     </div>

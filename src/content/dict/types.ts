@@ -4,6 +4,8 @@ export type HeaderDict = {
   studioLabel: string;
   langLabel: string;
   langAria: string;
+  /** Used when the page has no translation and the toggle goes to the other home. */
+  langAriaHome: string;
   langHrefLang: string;
 };
 

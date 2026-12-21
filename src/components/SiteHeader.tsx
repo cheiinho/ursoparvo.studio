@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type HeaderState = "top" | "shown" | "hidden";
 
@@ -14,15 +14,14 @@ type HeaderState = "top" | "shown" | "hidden";
  */
 export default function SiteHeader({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<HeaderState>("top");
-  const lastY = useRef(0);
-
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      const delta = y - lastY.current;
-      lastY.current = y;
+      const delta = y - lastY;
+      lastY = y;
       if (y < 8) {
         setState("top");
       } else if (delta > 4) {
@@ -34,7 +33,6 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    lastY.current = window.scrollY;
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

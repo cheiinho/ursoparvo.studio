@@ -20,12 +20,12 @@ function textValue(value: number | null, empty: string): string {
 }
 
 export default function ForecastSurface({ content }: { content: IntradayContent }) {
-  const { phase, showPrevious, setShowPrevious, destination, setPlace, signal, filterOn } =
+  const { phase, showPrevious, setShowPrevious, destination, setPlace, filterOn, periodId } =
     useExperience();
   const announce = useAnnounce();
   const chart = content.chart;
   const updated = phase >= 5;
-  const showActuals = phase >= 2 && signal === "volume";
+  const showActuals = phase >= 2;
   const showBand = phase >= 3;
   const axis = dataset.quarters.map((quarter) => quarter.time);
   const affected = dataset.quarters.filter(
@@ -127,7 +127,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
         <div className="pfocus">
           <div>
             <p className="peyebrow">{dataset.queue}</p>
-            <h4 id="issue-forecast-period" tabIndex={-1} className="pfocus__title">
+            <h4 id={periodId("forecast")} tabIndex={-1} className="pfocus__title">
               {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end)}
             </h4>
           </div>

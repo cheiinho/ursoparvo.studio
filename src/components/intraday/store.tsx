@@ -5,17 +5,16 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useId,
   useReducer,
   type ReactNode,
 } from "react";
-import type { PlaceId, SceneView, ScenarioId, ShellState, StepId } from "@/content/intraday/types";
+import type { PlaceId, SceneView, ShellState, StepId } from "@/content/intraday/types";
 
 type Destination = "forecast" | "schedule";
 
 type State = {
-  phase: StepId;
   place: PlaceId;
-  signal: ScenarioId;
   showPrevious: boolean;
   /** Set when the visitor opens the affected period from an issue, so the destination can take focus. */
   destination: Destination | null;
@@ -27,19 +26,15 @@ type State = {
 
 type Action =
   | { type: "place"; place: PlaceId }
-  | { type: "signal"; signal: ScenarioId }
   | { type: "previous"; on: boolean }
   | { type: "destination"; destination: Destination }
-  | { type: "clearDestination" }
   | { type: "reforecast"; on: boolean }
   | { type: "panel"; open: boolean }
   | { type: "filter"; on: boolean };
 
 function initialOf(view: SceneView): State {
   return {
-    phase: view.phase,
     place: view.place,
-    signal: "volume",
     showPrevious: view.showPrevious ?? false,
     destination: null,
     reforecastOn: view.reforecastOn ?? false,
@@ -53,8 +48,6 @@ function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "place":
       return { ...state, place: action.place, destination: null, panelOpen: false };
-    case "signal":
-      return { ...state, signal: action.signal };
     case "previous":
       return { ...state, showPrevious: action.on };
     case "destination":
@@ -64,8 +57,6 @@ function reducer(state: State, action: Action): State {
         place: action.destination === "forecast" ? "forecast" : "teamSchedule",
         panelOpen: false,
       };
-    case "clearDestination":
-      return { ...state, destination: null };
     case "reforecast":
       return { ...state, reforecastOn: action.on };
     case "panel":
@@ -78,14 +69,15 @@ function reducer(state: State, action: Action): State {
 }
 
 type Value = State & {
+  phase: StepId;
+  /** Id of the heading that takes focus at a destination, unique per scene. */
+  periodId: (destination: Destination) => string;
   shell: ShellState;
   unread: boolean;
   nav: boolean;
   setPlace: (place: PlaceId) => void;
-  setSignal: (signal: ScenarioId) => void;
   setShowPrevious: (on: boolean) => void;
   openPeriod: (destination: Destination) => void;
-  clearDestination: () => void;
   setReforecast: (on: boolean) => void;
   setPanel: (open: boolean) => void;
   setFilter: (on: boolean) => void;
@@ -102,24 +94,29 @@ function shellOf(phase: StepId): ShellState {
 export function ExperienceProvider({ view, children }: { view: SceneView; children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, view, initialOf);
 
+  const uid = useId();
+  const periodId = useCallback(
+    (destination: Destination) => `${uid}-${destination}-period`,
+    [uid],
+  );
   const setPlace = useCallback((place: PlaceId) => dispatch({ type: "place", place }), []);
 
   const value = useMemo<Value>(
     () => ({
       ...state,
-      shell: shellOf(state.phase),
-      unread: state.phase >= 4 && !state.panelSeen,
+      phase: view.phase,
+      periodId,
+      shell: shellOf(view.phase),
+      unread: view.phase >= 4 && !state.panelSeen,
       nav: view.nav ?? false,
       setPlace,
-      setSignal: (signal) => dispatch({ type: "signal", signal }),
       setShowPrevious: (on) => dispatch({ type: "previous", on }),
       openPeriod: (destination) => dispatch({ type: "destination", destination }),
-      clearDestination: () => dispatch({ type: "clearDestination" }),
       setReforecast: (on) => dispatch({ type: "reforecast", on }),
       setPanel: (open) => dispatch({ type: "panel", open }),
       setFilter: (on) => dispatch({ type: "filter", on }),
     }),
-    [state, view.nav, setPlace],
+    [state, view.phase, view.nav, periodId, setPlace],
   );
 
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;

@@ -114,7 +114,17 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
   }
 
   return (
-    <figure className="pchart">
+    <figure
+      className="pchart"
+      // The legend keys read the same inks, so chart and legend cannot drift.
+      style={
+        {
+          "--pchart-current": INK.current,
+          "--pchart-previous": INK.previous,
+          "--pchart-actual": INK.actual,
+        } as React.CSSProperties
+      }
+    >
       <div
         className="pchart__plot"
         tabIndex={0}

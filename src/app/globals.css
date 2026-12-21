@@ -292,12 +292,6 @@ button {
   transform: translateY(-100%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-header {
-    transition: none;
-  }
-}
-
 .site-header a,
 .site-header button {
   pointer-events: auto;
@@ -970,16 +964,8 @@ a.form-submit {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-  /* Hairline on the content box, so it lines up with the text, not the gutter */
-  background: linear-gradient(
-      color-mix(in srgb, var(--text) 18%, transparent),
-      color-mix(in srgb, var(--text) 18%, transparent)
-    )
-    content-box top / 100% 1px no-repeat;
-}
-
-.case-next > :first-child {
   padding-top: var(--space-12);
+  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
 }
 
 .case-next__link {

@@ -136,14 +136,14 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
       </Section>
 
       {/* 03 Turning point */}
-      <section id="turning" className="cp-section cp-turning" aria-labelledby="turning-title">
-        <div className="cp-section__head">
-          <p className="cp-kicker type-meta">{c.turning.kicker}</p>
-          <Tag kind="research" labels={L} />
-        </div>
-        <h2 id="turning-title" className="cp-display">
-          {c.turning.statement}
-        </h2>
+      <Section
+        id="turning"
+        className="cp-turning"
+        titleClass="cp-display"
+        kicker={c.turning.kicker}
+        title={c.turning.statement}
+        tag={<Tag kind="research" labels={L} />}
+      >
         <figure className="cp-quote">
           <blockquote lang={c.turning.quoteLang}>
             <p>“{c.turning.quote}”</p>
@@ -151,7 +151,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
           <figcaption className="type-nota">{c.turning.quoteSource}</figcaption>
         </figure>
         <p className="cp-body type-lede">{c.turning.body}</p>
-      </section>
+      </Section>
 
       {/* 04 Findings */}
       <Section
@@ -211,7 +211,11 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
                   </div>
 
                   <FindingFigure
-                    finding={finding}
+                    finding={{
+                      scene: finding.scene,
+                      captionFound: finding.captionFound,
+                      captionExplored: finding.captionExplored,
+                    }}
                     ui={c.ui}
                     labels={L}
                     view={{

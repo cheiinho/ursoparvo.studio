@@ -1,5 +1,3 @@
-"use client";
-
 import type { IntradayContent, Solution } from "@/content/intraday/types";
 import WfmApp from "./WfmApp";
 import { ExperienceProvider } from "./store";

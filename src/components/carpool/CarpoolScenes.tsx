@@ -10,7 +10,7 @@ import type {
 type Mode = "found" | "explored";
 
 type FigureProps = {
-  finding: Finding;
+  finding: Pick<Finding, "scene" | "captionFound" | "captionExplored">;
   ui: SceneCopy;
   labels: Record<EvidenceKind, string>;
   view: { label: string; found: string; explored: string };
@@ -81,12 +81,17 @@ function Scene({
 /** September of a fictional year that starts on a Sunday (Monday-first grid). */
 const SEP_OFFSET = 6;
 const SEP_DAYS = 30;
+const CELLS: readonly (number | null)[] = [
+  ...Array.from({ length: SEP_OFFSET }, () => null),
+  ...Array.from({ length: SEP_DAYS }, (_, i) => i + 1),
+];
 /** The only weekday with a free car. Everything else is trial and error. */
 const FREE_DAY = 19;
 
 function AvailabilityFound({ ui }: { ui: SceneCopy }) {
   const t = ui.availability.found;
   const v = ui.vehicles;
+  const monthId = useId();
   const [selected, setSelected] = useState<number | null>(null);
   const [tried, setTried] = useState<number[]>([]);
   const found = tried.includes(FREE_DAY) ? 1 : 0;
@@ -96,27 +101,22 @@ function AvailabilityFound({ ui }: { ui: SceneCopy }) {
     setTried((list) => (list.includes(day) ? list : [...list, day]));
   };
 
-  const cells: (number | null)[] = [
-    ...Array.from({ length: SEP_OFFSET }, () => null),
-    ...Array.from({ length: SEP_DAYS }, (_, i) => i + 1),
-  ];
-
   const free = selected === FREE_DAY;
 
   return (
     <div className="cp-ui">
       <p className="cp-ui__title">{t.title}</p>
       <div className="cp-cal">
-        <p className="cp-cal__month" id="cp-cal-month">
+        <p className="cp-cal__month" id={monthId}>
           {t.month}
         </p>
-        <div className="cp-cal__grid" role="group" aria-labelledby="cp-cal-month">
+        <div className="cp-cal__grid" role="group" aria-labelledby={monthId}>
           {t.weekdays.map((day) => (
             <span key={day} className="cp-cal__wd" aria-hidden="true">
               {day}
             </span>
           ))}
-          {cells.map((day, index) => {
+          {CELLS.map((day, index) => {
             if (day === null) return <span key={`blank-${index}`} aria-hidden="true" />;
             const weekend = index % 7 >= 5;
             const wasTried = tried.includes(day);
@@ -370,11 +370,14 @@ function ReadinessExplored({ ui }: { ui: SceneCopy }) {
 
 /* ------------------------------------------------------------ cancellation */
 
+/** The timeline step at which the booking is cancelled. */
+const BREAK_STEP = 2;
+
 function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
   const t = ui.cancellation;
   const last = t.timeline.length - 1;
   const [step, setStep] = useState(0);
-  const cancelled = step >= 2;
+  const cancelled = step >= BREAK_STEP;
 
   return (
     <div className="cp-ui">
@@ -384,7 +387,7 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
             key={item.when}
             className={[
               index <= step ? "is-reached" : "",
-              index === 2 ? "is-break" : "",
+              index === BREAK_STEP ? "is-break" : "",
             ].join(" ")}
             aria-current={index === step ? "step" : undefined}
           >

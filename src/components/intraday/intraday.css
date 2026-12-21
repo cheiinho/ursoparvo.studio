@@ -1346,22 +1346,22 @@
 
 .pchart__key--current,
 .pchart__key--next {
-  background: #1f6fa3;
+  background: var(--pchart-current);
 }
 
 .pchart__key--previous {
-  background: #8f99a3;
+  background: var(--pchart-previous);
 }
 
 .pchart__key.is-dashed {
-  background: repeating-linear-gradient(90deg, #8f99a3 0 5px, transparent 5px 9px);
+  background: repeating-linear-gradient(90deg, var(--pchart-previous) 0 5px, transparent 5px 9px);
 }
 
 .pchart__key--actual {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #0f7a4a;
+  background: var(--pchart-actual);
 }
 
 .pchart__key--band {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, it } from "vitest";
 import { carpoolEn } from "@/content/carpool/en";
@@ -39,10 +39,10 @@ const SCANNED_DIRS = ["src", "docs"];
 const SCANNED_EXT = /\.(ts|tsx|css|md|mdx|json)$/;
 
 function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return walk(path);
-    return SCANNED_EXT.test(name) && !name.endsWith(".test.ts") ? [path] : [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return walk(path);
+    return SCANNED_EXT.test(entry.name) && !entry.name.endsWith(".test.ts") ? [path] : [];
   });
 }
 
@@ -53,8 +53,10 @@ function stringsOf(value: unknown): string[] {
   return [];
 }
 
+const ALL_FORBIDDEN = [...FORBIDDEN, ...FORBIDDEN_CASED];
+
 function hits(text: string): string[] {
-  return [...FORBIDDEN, ...FORBIDDEN_CASED]
+  return ALL_FORBIDDEN
     .filter((pattern) => pattern.test(text))
     .map((pattern) => pattern.source);
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { projectsByKind, type Project } from "@/data/projects";
+import { projectLink, projectsByKind, type Project } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 type SectionCopy = {
@@ -30,14 +30,14 @@ function ProjectRow({
   index: number;
   reduceMotion: boolean | null;
 }) {
-  const href = project.href?.[lang];
+  const link = projectLink(project, lang);
   const body = (
     <>
       <div className="work-row__text">
         <p className="work-row__title type-heading">{project.title[lang]}</p>
         <p className="work-row__meta type-nota text-secondary">{project.meta[lang]}</p>
       </div>
-      {href ? (
+      {link ? (
         <span className="work-row__action type-meta">{openLabel}</span>
       ) : null}
     </>
@@ -54,13 +54,13 @@ function ProjectRow({
     },
   };
 
-  if (href) {
+  if (link) {
     return (
       <motion.li className="work-row" {...motionProps}>
         <Link
-          href={href}
+          href={link.href}
           className="work-row__link"
-          hrefLang={href.startsWith(`/${lang}/`) ? undefined : "en"}
+          hrefLang={link.hrefLang}
         >
           {body}
         </Link>

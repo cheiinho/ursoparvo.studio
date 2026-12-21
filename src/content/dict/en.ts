@@ -13,6 +13,7 @@ export const en: Dict = {
     studioLabel: "Studio",
     langLabel: "PT",
     langAria: "PT, ver esta página em português",
+    langAriaHome: "PT, página inicial em português",
     langHrefLang: "pt-PT",
   },
 

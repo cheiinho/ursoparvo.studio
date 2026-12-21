@@ -9,6 +9,8 @@ export type Project = {
   meta: { pt: string; en: string };
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
+  /** Set when the case study is written in one language only. */
+  writtenIn?: Lang;
 };
 
 /**
@@ -34,8 +36,8 @@ const PROJECTS: readonly Project[] = [
       pt: "Product design · Uma previsão que muda sozinha, visível e verificável (em inglês)",
       en: "Product design · A forecast that changes by itself, made visible and inspectable",
     },
-    // The case study is written in English only.
     href: { pt: INTRADAY_PATH.en, en: INTRADAY_PATH.en },
+    writtenIn: "en",
   },
 ];
 
@@ -49,4 +51,15 @@ export function nextProduct(slug: string): Project | undefined {
   if (published.length < 2) return undefined;
   const index = published.findIndex((project) => project.slug === slug);
   return published[(index + 1) % published.length];
+}
+
+/** Where a project links to for a reader in `lang`, and the link's language when it differs. */
+export function projectLink(
+  project: Project,
+  lang: Lang,
+): { href: string; hrefLang?: Lang } | undefined {
+  const href = project.href?.[lang];
+  if (!href) return undefined;
+  const written = project.writtenIn;
+  return { href, hrefLang: written && written !== lang ? written : undefined };
 }
