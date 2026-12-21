@@ -5,6 +5,7 @@ import SkipLink from "@/components/SkipLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { MotionLink, press } from "@/components/ui-motion";
 import { BEAR_LOGO } from "@/constants/bear";
+import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
 import { HOME_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
@@ -52,8 +53,8 @@ export default function PublicShell({
               priority
             />
             <span className="site-wordmark" aria-hidden="true">
-              <span className="site-wordmark__name">Urso-Parvo</span>
-              <span className="site-wordmark__studio">Studio</span>
+              <span className="site-wordmark__name">{SITE.wordmark[0]}</span>
+              <span>{SITE.wordmark[1]}</span>
             </span>
           </MotionLink>
           <nav className="site-header__nav">
