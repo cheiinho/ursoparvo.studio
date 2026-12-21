@@ -74,6 +74,11 @@ const constraintsPt = [
 
 export const intradayPt: IntradayContent = {
   ...en,
+  photos: {
+    credit: "Fotografia: Unsplash",
+    sea: "Superfície do mar em movimento, sem horizonte à vista.",
+    waves: "Ondas no mar aberto ao pôr do sol.",
+  },
   meta: {
     title: "Intraday Reforecasting",
     description:

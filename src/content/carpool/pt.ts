@@ -1,6 +1,12 @@
 import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
+  photos: {
+    credit: "Fotografia: Unsplash",
+    parking: "Parque de estacionamento visto de cima, com poucos carros e muitos lugares vazios.",
+    road: "Estrada recta e vazia a atravessar uma planície até às montanhas.",
+    trails: "Rastos de luz dos carros numa auto-estrada ao anoitecer.",
+  },
   meta: {
     title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
     description:

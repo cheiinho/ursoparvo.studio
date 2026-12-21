@@ -97,6 +97,7 @@
 }
 
 .ix-hero__inner {
+  min-width: 0;
   width: 100%;
   max-width: var(--ix-max);
   margin-inline: auto;
@@ -118,7 +119,8 @@
   margin: 0;
   max-width: 14em;
   font-family: var(--font-sans);
-  font-size: clamp(2.75rem, 1.8rem + 4.8vw, 6rem);
+  font-size: clamp(2.25rem, 1.4rem + 4.8vw, 6rem);
+  overflow-wrap: break-word;
   font-weight: var(--fw-semibold);
   line-height: 0.95;
   letter-spacing: -0.025em;
@@ -2076,4 +2078,8 @@
 .ix-hero__meta dt,
 .ix-toc__label {
   color: var(--ix-accent);
+}
+
+.ix-hero__inner > * {
+  min-width: 0;
 }

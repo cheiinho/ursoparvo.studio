@@ -118,7 +118,6 @@
   flex-direction: column;
   gap: var(--space-6);
   padding-block: var(--space-16);
-  border-top: 1px solid var(--cp-rule);
   scroll-margin-top: var(--space-8);
 }
 

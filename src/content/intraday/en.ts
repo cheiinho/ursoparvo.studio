@@ -1,6 +1,11 @@
 import type { IntradayContent } from "./types";
 
 export const intradayEn: IntradayContent = {
+  photos: {
+    credit: "Photo: Unsplash",
+    sea: "The surface of the sea in motion, with no horizon in sight.",
+    waves: "Waves on the open sea at sunset.",
+  },
   meta: {
     title: "Intraday Reforecasting",
     description:

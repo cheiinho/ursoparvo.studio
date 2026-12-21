@@ -63,6 +63,8 @@ export type Constraint = {
 };
 
 export type IntradayContent = {
+  /** Editorial photographs between sections: alt text and credit line. */
+  photos: { credit: string; sea: string; waves: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];

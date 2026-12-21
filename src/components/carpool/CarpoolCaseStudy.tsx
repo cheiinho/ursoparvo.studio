@@ -1,3 +1,4 @@
+import CasePhoto from "@/components/case/CasePhoto";
 import "../case/evidence-tag.css";
 import "./carpool.css";
 
@@ -111,6 +112,8 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </figure>
         <p className="cp-body cp-emphasis">{c.brief.turn}</p>
       </Section>
+
+      <CasePhoto src="/images/photos/parking.webp" alt={c.photos.parking} credit={c.photos.credit} />
 
       {/* 02 Research */}
       <Section
@@ -257,6 +260,8 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </div>
       </Section>
 
+      <CasePhoto src="/images/photos/road.webp" alt={c.photos.road} credit={c.photos.credit} />
+
       {/* 06 Service model */}
       <Section
         id="service"
@@ -371,6 +376,8 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
           </div>
         </div>
       </section>
+
+      <CasePhoto src="/images/photos/trails.webp" alt={c.photos.trails} credit={c.photos.credit} />
 
       {/* Reflection */}
       <section id="reflection" className="cp-section cp-reflection" aria-labelledby="reflection-title">

@@ -1,3 +1,4 @@
+import CasePhoto from "@/components/case/CasePhoto";
 import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
@@ -90,6 +91,13 @@ export default function IntradayCaseStudy({ content }: Props) {
         </div>
       </section>
 
+      <CasePhoto
+        src="/images/photos/sea.webp"
+        alt={content.photos.sea}
+        credit={content.photos.credit}
+        className="ix-photo"
+      />
+
       <section id="product" className="ix-stage" aria-labelledby="solutions-heading">
         <div className="ix-stage__inner">
           <div className="ix-stage__head">
@@ -108,6 +116,13 @@ export default function IntradayCaseStudy({ content }: Props) {
           ))}
         </div>
       </section>
+
+      <CasePhoto
+        src="/images/photos/waves.webp"
+        alt={content.photos.waves}
+        credit={content.photos.credit}
+        className="ix-photo"
+      />
 
       <section id="decisions" className="ix-notes" aria-labelledby="decisions-heading">
         <div className="ix-notes__inner">
