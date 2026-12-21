@@ -4,13 +4,16 @@
    never retints an interface that is presented as a reconstruction. */
 
 .intraday {
-  --ix-plum: #18222b;
-  --ix-plum-deep: #111920;
-  --ix-plum-mid: #2a3844;
-  --ix-lilac: #e1e8ed;
-  --ix-cream: #f7f2e8;
-  --ix-on-plum: #f4eee3;
-  --ix-on-plum-soft: rgba(244, 238, 227, 0.72);
+  /* Light, with a vivid violet accent. Dark mode keeps the same violet on deep plum. */
+  --ix-plum: #f6f2ff;
+  --ix-plum-deep: #fbf9ff;
+  --ix-stage-end: #f0e9ff;
+  --ix-lilac: #ebe2ff;
+  --ix-cream: #1a1033;
+  --ix-on-plum: #1a1033;
+  --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
+  --ix-accent: #5b1fe0;
+  --ix-problem-ink: #1a1033;
 
   --ix-space-1: 4px;
   --ix-space-2: 8px;
@@ -32,6 +35,17 @@
   color: var(--text);
 }
 
+.dark .intraday {
+  --ix-plum: #1e1238;
+  --ix-plum-deep: #190f30;
+  --ix-stage-end: #120a24;
+  --ix-lilac: #2a1b4d;
+  --ix-cream: #f4eeff;
+  --ix-on-plum: #f4eeff;
+  --ix-accent: #b49cff;
+  --ix-problem-ink: #f1ebff;
+}
+
 /* ---------------------------------------------------------------- product */
 
 .intraday-ui {
@@ -47,9 +61,9 @@
   --p-ink: #141a1f;
   --p-ink-2: #343d46;
   --p-muted: #57616b;
-  --p-accent: #1b5b7a;
-  --p-accent-ink: #154a64;
-  --p-accent-soft: #e8f1f6;
+  --p-accent: #5b1fe0;
+  --p-accent-ink: #4614b8;
+  --p-accent-soft: #f1ebff;
   --p-warn: #8a5a00;
   --p-warn-bg: #fdf5e6;
   --p-warn-line: #ecd9ae;
@@ -102,7 +116,7 @@
   position: absolute;
   inset: auto -10% -60% 30%;
   height: 120%;
-  background: radial-gradient(closest-side, rgba(90, 150, 185, 0.28), transparent 70%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ix-accent) 26%, transparent), transparent 70%);
   z-index: -1;
   pointer-events: none;
 }
@@ -150,7 +164,7 @@
   gap: var(--ix-space-6);
   margin: clamp(0.5rem, 2vh, 1.5rem) 0 0;
   padding-top: var(--ix-space-6);
-  border-top: 1px solid rgba(244, 238, 227, 0.2);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
   max-width: 68rem;
 }
 
@@ -179,7 +193,7 @@
 .ix-toc {
   margin-top: clamp(0.5rem, 2vh, 1.5rem);
   padding-top: var(--ix-space-6);
-  border-top: 1px solid rgba(244, 238, 227, 0.2);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
 }
 
 .ix-toc__label {
@@ -205,7 +219,7 @@
   align-items: baseline;
   gap: 0.9rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(244, 238, 227, 0.14);
+  border-bottom: 1px solid color-mix(in srgb, var(--ix-on-plum) 14%, transparent);
   color: var(--ix-cream);
   font-size: clamp(0.98rem, 1.6vw, 1.1rem);
   line-height: 1.4;
@@ -214,12 +228,12 @@
 }
 
 .ix-toc__list a:hover {
-  color: var(--ix-lilac);
-  border-bottom-color: rgba(169, 196, 212, 0.5);
+  color: var(--ix-accent);
+  border-bottom-color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 .ix-toc__list a:focus-visible {
-  outline: 2px solid var(--ix-lilac);
+  outline: 2px solid var(--ix-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -229,7 +243,7 @@
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
-  color: rgba(169, 196, 212, 0.72);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 /* --------------------------------------------------------------- problem */
@@ -237,12 +251,7 @@
 .ix-problem {
   padding-block: clamp(3rem, 8vh, 5.5rem);
   background: var(--ix-lilac);
-  color: #151b21;
-}
-
-.dark .ix-problem {
-  background: #262d34;
-  color: #eaf0f4;
+  color: var(--ix-problem-ink);
 }
 
 .ix-problem__inner {
@@ -334,7 +343,7 @@
 /* ------------------------------------------------------------- solutions */
 
 .ix-stage {
-  background: linear-gradient(180deg, var(--ix-plum-deep) 0%, #0f151b 100%);
+  background: linear-gradient(180deg, var(--ix-plum-deep) 0%, var(--ix-stage-end) 100%);
   padding-block: clamp(3.5rem, 9vh, 6rem);
   color: var(--ix-on-plum);
 }
@@ -365,14 +374,14 @@
   max-width: 38rem;
   font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.6;
-  color: rgba(244, 238, 227, 0.82);
+  color: color-mix(in srgb, var(--ix-on-plum) 82%, transparent);
 }
 
 /* --------------------------------------------------------------- a scene */
 
 .ix-scene {
   padding-block: clamp(2.75rem, 7vh, 4.5rem);
-  border-top: 1px solid rgba(244, 238, 227, 0.16);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 16%, transparent);
 }
 
 .ix-scene__inner {
@@ -393,7 +402,7 @@
   font-size: 2.25rem;
   line-height: 1;
   font-weight: 500;
-  color: rgba(169, 196, 212, 0.55);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -422,7 +431,7 @@
   max-width: 40rem;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: rgba(244, 238, 227, 0.74);
+  color: color-mix(in srgb, var(--ix-on-plum) 74%, transparent);
 }
 
 /* The one thing to look at, so the screen is not a puzzle. */
@@ -433,11 +442,11 @@
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: rgba(169, 196, 212, 0.92);
+  color: color-mix(in srgb, var(--ix-accent) 92%, transparent);
 }
 
 .ix-scene__look span {
-  color: rgba(169, 196, 212, 0.78);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 .ix-recon {
@@ -448,18 +457,18 @@
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: rgba(244, 238, 227, 0.62);
+  color: color-mix(in srgb, var(--ix-on-plum) 62%, transparent);
 }
 
 .ix-recon__tag {
   padding: 0.2rem 0.5rem;
-  border: 1px solid rgba(244, 238, 227, 0.28);
+  border: 1px solid color-mix(in srgb, var(--ix-on-plum) 28%, transparent);
   border-radius: var(--p-r-sm);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(244, 238, 227, 0.7);
+  color: color-mix(in srgb, var(--ix-on-plum) 70%, transparent);
 }
 
 /* -------------------------------------------------------- product window */
@@ -467,11 +476,11 @@
 .pwin {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid color-mix(in srgb, var(--ix-on-plum) 14%, transparent);
   border-radius: var(--p-r-lg);
   background: var(--p-bg);
   box-shadow:
-    0 40px 80px -40px rgba(8, 12, 16, 0.75),
+    0 40px 80px -40px color-mix(in srgb, var(--ix-accent) 45%, transparent),
     0 2px 0 rgba(255, 255, 255, 0.05) inset;
   overflow: hidden;
 }
@@ -504,8 +513,8 @@
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 5px;
-  background: linear-gradient(140deg, #2f7fa6, var(--p-accent-ink));
-  box-shadow: 0 1px 2px rgba(21, 74, 100, 0.35);
+  background: linear-gradient(140deg, #8b5cff, var(--p-accent-ink));
+  box-shadow: 0 1px 2px rgba(70, 20, 184, 0.35);
 }
 
 .pwin__ws {
@@ -2273,4 +2282,24 @@
   .pchart__enter {
     animation: none;
   }
+}
+
+/* Decorative forecast line behind the cover */
+.ix-hero__band {
+  fill: color-mix(in srgb, var(--ix-accent) 9%, transparent);
+}
+
+.ix-hero__previous {
+  stroke: color-mix(in srgb, var(--ix-on-plum) 28%, transparent);
+}
+
+.ix-hero__next {
+  stroke: color-mix(in srgb, var(--ix-accent) 75%, transparent);
+}
+
+/* Section labels carry the accent, so the page reads violet, not grey */
+.ix-hero__kicker,
+.ix-hero__meta dt,
+.ix-toc__label {
+  color: var(--ix-accent);
 }

@@ -13,8 +13,12 @@
   --cp-warn-bg: #f6ead3;
   --cp-bad: #8b3a32;
   --cp-bad-bg: #f5e2df;
-  --cp-info: #1f4f7a;
-  --cp-info-bg: #e1ebf5;
+  --cp-info: #0b4f9c;
+  --cp-info-bg: #e3edfb;
+  /* Brand blue: fills carry white text; the ink variant is for text */
+  --cp-accent: #1c69d4;
+  --cp-accent-ink: #1c69d4;
+  --cp-accent-soft: #eaf2fd;
   --cp-ui-bg: #ffffff;
 
   display: flex;
@@ -31,6 +35,9 @@
   --cp-bad-bg: #3a201d;
   --cp-info: #a9cbef;
   --cp-info-bg: #1b2a3a;
+  --cp-accent: #1c69d4;
+  --cp-accent-ink: #7db3ff;
+  --cp-accent-soft: #122338;
   --cp-ui-bg: #1d1b18;
 }
 
@@ -57,7 +64,7 @@
 /* ——— Type ——— */
 
 .cp-kicker {
-  color: var(--text-secondary);
+  color: var(--cp-accent-ink);
 }
 
 .cp-display {
@@ -228,8 +235,9 @@
 .cp-result {
   display: grid;
   gap: var(--space-2);
-  padding-left: var(--space-6);
-  border-left: 4px solid var(--text);
+  padding: var(--space-6);
+  background: var(--cp-accent-soft);
+  border-left: 4px solid var(--cp-accent);
   max-width: 46rem;
 }
 
@@ -267,7 +275,8 @@
   min-height: 44px;
   color: var(--text);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--cp-accent-ink);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
 }
 
@@ -304,7 +313,7 @@
   content: "↓";
   position: absolute;
   left: 0;
-  color: var(--text-secondary);
+  color: var(--cp-accent-ink);
 }
 
 .cp-chain li:first-child::before {
@@ -320,7 +329,7 @@
   .cp-chain li {
     padding: var(--space-4) 0 0;
     border-bottom: 0;
-    border-top: 2px solid var(--text);
+    border-top: 2px solid var(--cp-accent);
   }
 
   .cp-chain li::before {
@@ -451,7 +460,7 @@
 }
 
 .cp-marks--booking span {
-  background: var(--text);
+  background: var(--cp-accent);
 }
 
 /* Cancellations are hollow, so the difference is shape, not only colour */
@@ -523,9 +532,10 @@
 }
 
 .cp-finding__num {
-  font-size: var(--fs-nota);
+  font-size: var(--fs-corpo);
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
+  color: var(--cp-accent-ink);
   margin-bottom: var(--space-2) !important;
 }
 
@@ -649,8 +659,8 @@
 }
 
 .cp-switch button[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--surface);
+  background: var(--cp-accent);
+  color: #ffffff;
 }
 
 .cp-switch button:focus-visible,
@@ -857,8 +867,8 @@
   padding: 0 var(--space-6);
   border: 0;
   border-radius: 6px;
-  background: var(--text);
-  color: var(--surface);
+  background: var(--cp-accent);
+  color: #ffffff;
   font: inherit;
   font-weight: var(--fw-medium);
   cursor: pointer;
@@ -902,8 +912,8 @@
 
 .cp-ui__needs p {
   padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--text);
-  background: var(--field);
+  border-left: 3px solid var(--cp-accent);
+  background: var(--cp-accent-soft);
   font-weight: var(--fw-medium);
 }
 
@@ -1004,8 +1014,8 @@
 }
 
 .cp-cal__day.is-selected {
-  background: var(--text);
-  color: var(--surface);
+  background: var(--cp-accent);
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -1063,9 +1073,9 @@
 }
 
 .cp-radio input:checked + span {
-  background: var(--text);
-  color: var(--surface);
-  border-color: var(--text);
+  background: var(--cp-accent);
+  color: #ffffff;
+  border-color: var(--cp-accent);
 }
 
 .cp-radio input:focus-visible + span {
@@ -1322,7 +1332,7 @@
   align-content: start;
   gap: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 2px solid var(--text);
+  border-top: 2px solid var(--cp-accent);
 }
 
 .cp-themes__title {
@@ -1360,8 +1370,8 @@
 
 .cp-service li.is-screen {
   color: var(--text);
-  border-top: 4px solid var(--text);
-  background: var(--field);
+  border-top: 4px solid var(--cp-accent);
+  background: var(--cp-accent-soft);
 }
 
 .cp-service__index {
@@ -1406,7 +1416,7 @@
 
 .cp-scope__col h3 {
   padding-bottom: var(--space-3);
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--cp-accent);
 }
 
 .cp-scope__col li {
@@ -1517,7 +1527,7 @@
 
 .cp-outcome__cols h3 {
   padding-bottom: var(--space-2);
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--cp-accent);
 }
 
 @media (min-width: 768px) {

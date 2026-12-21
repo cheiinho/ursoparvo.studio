@@ -52,9 +52,9 @@ export default function IntradayCaseStudy({ content }: Props) {
           aria-hidden="true"
           focusable="false"
         >
-          <rect x={mark.bandX} y="0" width={mark.bandW} height={MARK_H} fill="rgba(201,178,255,0.09)" />
-          <polyline points={mark.previous} fill="none" stroke="rgba(244,238,227,0.28)" strokeWidth="2" />
-          <polyline points={mark.next} fill="none" stroke="rgba(201,178,255,0.75)" strokeWidth="3" />
+          <rect x={mark.bandX} y="0" width={mark.bandW} height={MARK_H} className="ix-hero__band" />
+          <polyline points={mark.previous} fill="none" className="ix-hero__previous" strokeWidth="2" />
+          <polyline points={mark.next} fill="none" className="ix-hero__next" strokeWidth="3" />
         </svg>
         <div className="ix-hero__inner">
           <p className="ix-hero__kicker">{content.cover.kicker}</p>
