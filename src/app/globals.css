@@ -807,7 +807,7 @@ button.site-footer__item:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-16) var(--space-8);
 }
 
 @media (min-width: 900px) {
@@ -816,14 +816,13 @@ button.site-footer__item:hover {
   }
 }
 
+/* Studio-site convention: the image is the card. No box, no border;
+   title first, then discipline and year in one quiet line. */
+
 .product-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--surface);
 }
 
 /* Cover: an organic texture tied to the project (contours for Carpool's
@@ -832,7 +831,8 @@ button.site-footer__item:hover {
 .product-card__cover {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
   /* The mock takes the lower right; the texture keeps a third of the tile */
   padding: 16% 0 0 18%;
   background: var(--card-accent);
@@ -893,9 +893,16 @@ button.site-footer__item:hover {
 .product-card__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-6);
-  flex: 1;
+  gap: var(--space-2);
+  padding-top: 1.25rem;
+}
+
+.product-card__title {
+  order: -1;
+}
+
+.product-card__meta svg {
+  display: none;
 }
 
 .product-card__meta {
@@ -952,7 +959,8 @@ button.site-footer__item:hover {
 
 .product-card:focus-within {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
 .product-card__link:focus-visible {

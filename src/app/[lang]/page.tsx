@@ -52,7 +52,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="type-lede measure">{dict.home.lede}</p>
         </div>
       </header>
-      <section className="site-container site-container--wide work-bleed" aria-label={dict.header.workNav}>
+      <section className="site-container site-container--full work-bleed" aria-label={dict.header.workNav}>
         <ProductCards lang={lang} headingLevel="h2" />
       </section>
     </PublicShell>
