@@ -38,7 +38,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "UX research, design de serviço", en: "UX research, service design" },
+      role: { pt: "UX research, Design de serviço", en: "UX research, Service design" },
       context: {
         pt: "Serviço interno de reserva de carros da empresa, para lazer e trabalho.",
         en: "An internal company-car booking service, for leisure and for work.",

@@ -1,5 +1,8 @@
+import Tags from "@/components/case/Tags";
+
 type CaseSpecProps = {
-  rows: readonly { term: string; detail: string }[];
+  /** A row with `tags` shows its detail as a list of tags (split on ", "). */
+  rows: readonly { term: string; detail: string; tags?: boolean }[];
   className?: string;
 };
 
@@ -10,7 +13,9 @@ export default function CaseSpec({ rows, className = "" }: CaseSpecProps) {
       {rows.map((row) => (
         <div key={row.term} className="case-spec__row">
           <dt className="case-spec__term">{row.term}</dt>
-          <dd className="case-spec__detail">{row.detail}</dd>
+          <dd className="case-spec__detail">
+            {row.tags ? <Tags items={row.detail.split(", ")} /> : row.detail}
+          </dd>
         </div>
       ))}
     </dl>

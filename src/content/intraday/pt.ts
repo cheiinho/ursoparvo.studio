@@ -137,7 +137,7 @@ export const intradayPt: IntradayContent = {
     spec: [
       { term: "Setor", detail: "Software de contact centre · SaaS B2B" },
       { term: "Ano", detail: "2023, 2.º trimestre" },
-      { term: "Papel", detail: "Product design" },
+      { term: "Papel", detail: "Product design", tags: true },
       { term: "Métodos", detail: "Fluxo, estados do sistema, protótipo de alta fidelidade" },
       { term: "Entrega", detail: "Caminho especificado e prototipado: verificação, aviso e problemas de previsão" },
       { term: "Utilizadores", detail: "Planeadores de recursos" },
