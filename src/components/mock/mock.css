@@ -20,7 +20,7 @@
 
   color-scheme: light;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0;
@@ -36,8 +36,14 @@
   --primary-soft: #f1ebff;
 }
 
-/* Every element inside a mockup is Geist, whatever page styles it carries. */
+/* Every element inside a mockup is FK Grotesk Neue, whatever page styles it
+   carries; figures are tabular so columns of numbers line up. */
+.mock {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "kern" 1;
+}
+
 .mock.mock *:not(svg, svg *) {
   font-family: inherit;
-  font-variation-settings: normal;
+  font-style: normal;
 }

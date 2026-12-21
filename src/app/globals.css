@@ -1,41 +1,83 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 :root {
-  --font-title: var(--font-brand), system-ui, sans-serif;
   /*
-   * Typographic system: Recursive only. Linear for text, Casual for titles,
-   * Mono for labels and numbers. The mockups use Geist.
+   * Typographic system — two Florian Karsten families. docs/tipografia.md
+   *   Sans  FK Grotesk Neue    interface, body, UI, labels, data, mockups
+   *   Serif FK Roman Standard  hero headlines, editorial statements, pull quotes
    */
+  --font-sans: "FK Grotesk Neue", "FK Grotesk Neue Fallback", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: "FK Roman Standard", "FK Roman Standard Fallback", Georgia, "Times New Roman", serif;
+  --font-title: var(--font-sans);
+
+  /* Weights: three for the sans, two for the serif. Nothing else. */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 700;
-  --fw-display: 800;
+  --fw-serif: 400;
+  --fw-serif-strong: 500;
 
-  --fs-display: clamp(2.75rem, 1.35rem + 5.75vw, 5.5rem);
-  --fs-heading: clamp(1.5rem, 1.2rem + 1.35vw, 2.125rem);
-  --fs-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --fs-corpo: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
-  --fs-project: clamp(1.35rem, 1.05rem + 1.4vw, 1.85rem);
-  --fs-nota: 0.875rem;
-  --fs-label: 0.8125rem;
-  --fs-meta: 0.8125rem;
+  /* Scale — minor third on mobile, opening up to ~1.333 on desktop (360→1440px) */
+  --t-display: clamp(2.5rem, 1.75rem + 3.35vw, 4.75rem);
+  --t-h1: clamp(2.125rem, 1.6rem + 2.35vw, 3.5rem);
+  --t-h2: clamp(1.625rem, 1.38rem + 1.1vw, 2.25rem);
+  --t-h3: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --t-h4: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --t-h5: 1rem;
+  --t-h6: 0.875rem;
+  --t-body-lg: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --t-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+  --t-body-sm: 0.875rem;
+  --t-caption: 0.8125rem;
+  --t-overline: 0.75rem;
+  --t-label: 0.8125rem;
+  --t-data: 0.875rem;
+  --t-data-lg: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
 
-  --lh-display: 1;
-  --lh-heading: 1.08;
-  --lh-lede: 1.45;
-  --lh-corpo: 1.55;
-  --lh-project: 1.05;
-  --lh-nota: 1.45;
-  --lh-label: 1.4;
+  --lh-display: 1.02;
+  --lh-h1: 1.06;
+  --lh-h2: 1.12;
+  --lh-h3: 1.2;
+  --lh-h4: 1.3;
+  --lh-h5: 1.4;
+  --lh-body-lg: 1.5;
+  --lh-body: 1.6;
+  --lh-body-sm: 1.5;
+  --lh-caption: 1.4;
+  --lh-ui: 1.25;
 
-  --track-display: -0.02em;
-  --track-heading: -0.015em;
-  --track-lede: -0.008em;
-  --track-corpo: -0.004em;
-  --track-project: -0.015em;
+  /* Tracking tightens as size grows; small caps-like text opens up */
+  --track-display: -0.022em;
+  --track-h1: -0.02em;
+  --track-h2: -0.015em;
+  --track-h3: -0.01em;
+  --track-body: 0;
+  --track-caption: 0.005em;
+  --track-label: 0.01em;
+  --track-overline: 0.08em;
+
+  /* Legacy aliases used by component CSS — map onto the scale above */
+  --fs-display: var(--t-display);
+  --fs-heading: var(--t-h2);
+  --fs-lede: var(--t-body-lg);
+  --fs-corpo: var(--t-body);
+  --fs-project: var(--t-h3);
+  --fs-nota: var(--t-body-sm);
+  --fs-label: var(--t-label);
+  --fs-meta: var(--t-caption);
+  --lh-heading: var(--lh-h2);
+  --lh-lede: var(--lh-body-lg);
+  --lh-corpo: var(--lh-body);
+  --lh-project: var(--lh-h3);
+  --lh-nota: var(--lh-body-sm);
+  --lh-label: var(--lh-caption);
+  --track-heading: var(--track-h2);
+  --track-lede: 0;
+  --track-corpo: var(--track-body);
+  --track-project: var(--track-h3);
   --track-nota: 0;
-  --track-label: 0.05em;
-  --track-nav: 0.01em;
+  --track-nav: 0.005em;
 
   --measure-lede: 36rem;
   --measure-body: 66ch;
@@ -103,7 +145,8 @@
   --color-text: var(--text);
   --color-text-secondary: var(--text-secondary);
   --color-accent: var(--accent);
-  --font-sans: var(--font-brand), system-ui, sans-serif;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 
   /* shadcn tokens, used only inside product mockups (.mock) */
   --color-background: var(--background);
@@ -120,7 +163,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-mock: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -144,9 +186,11 @@ body {
   margin: 0;
   background-color: var(--surface);
   color: var(--text);
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: var(--fw-regular);
-  font-variation-settings: "CASL" 0, "MONO" 0;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-numeric: proportional-nums;
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -168,23 +212,85 @@ button {
   outline-offset: 2px;
 }
 
-/* Titles: the same family, heavier */
+/* Display — the serif's moment: hero headlines and editorial statements */
 .type-display {
-  font-family: var(--font-title);
-  font-variation-settings: "CASL" 1;
-  font-size: var(--fs-display);
-  font-weight: var(--fw-display);
+  font-family: var(--font-serif);
+  font-size: var(--t-display);
+  font-weight: var(--fw-serif);
   line-height: var(--lh-display);
   letter-spacing: var(--track-display);
+  font-feature-settings: "kern" 1, "liga" 1, "dlig" 0;
   text-wrap: balance;
+}
+
+/* Headings H1–H6: FK Grotesk Neue. Add .type-serif to an H1 or H2 only when
+   it opens an editorial moment (case intro, section transition). */
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4,
+.type-h5,
+.type-h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  text-wrap: balance;
+}
+.type-h1 { font-size: var(--t-h1); line-height: var(--lh-h1); letter-spacing: var(--track-h1); }
+.type-h2 { font-size: var(--t-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+.type-h3 { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--track-h3); }
+.type-h4 { font-size: var(--t-h4); line-height: var(--lh-h4); letter-spacing: 0; }
+.type-h5 { font-size: var(--t-h5); line-height: var(--lh-h5); letter-spacing: 0; }
+.type-h6 {
+  font-size: var(--t-h6);
+  line-height: var(--lh-h5);
+  letter-spacing: var(--track-label);
+  font-weight: var(--fw-bold);
+}
+
+.type-serif {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-serif);
+}
+
+.type-body-lg { font-size: var(--t-body-lg); line-height: var(--lh-body-lg); }
+.type-body { font-size: var(--t-body); line-height: var(--lh-body); }
+.type-body-sm { font-size: var(--t-body-sm); line-height: var(--lh-body-sm); }
+
+.type-caption {
+  font-size: var(--t-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--track-caption);
+}
+
+.type-overline {
+  font-size: var(--t-overline);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--track-overline);
+  text-transform: uppercase;
+  font-feature-settings: "kern" 1, "case" 1;
+}
+
+/* Data: tabular lining figures so columns and counters do not jitter */
+.type-data,
+.type-data-lg,
+table,
+time {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.type-data { font-size: var(--t-data); line-height: var(--lh-ui); }
+.type-data-lg {
+  font-size: var(--t-data-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: var(--track-h2);
 }
 
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
-  font-family: var(--font-title);
-  font-variation-settings: "CASL" 1;
+  font-family: var(--font-sans);
   font-size: var(--fs-heading);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-heading);
   letter-spacing: var(--track-heading);
   text-wrap: balance;
@@ -229,9 +335,11 @@ button {
   letter-spacing: var(--track-nota);
 }
 
-/* Second voice within the same family: Recursive's cursive italic */
+/* Editorial aside: the serif's italic, for a sentence at most */
 .type-italic {
-  font-variation-settings: "CASL" 1, "slnt" -15, "CRSV" 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--fw-serif);
 }
 
 .text-secondary {
@@ -389,9 +497,9 @@ button {
 }
 
 .site-wordmark__name {
-  font-family: var(--font-title);
-  font-variation-settings: "CASL" 1;
+  font-family: var(--font-sans);
   font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
 }
 
 @media (min-width: 768px) {
@@ -714,11 +822,8 @@ button.site-footer__item:hover {
 }
 
 .home-band .home-lead .type-display {
-  font-size: clamp(2.25rem, 1.25rem + 4.5vw, 5rem);
-  font-weight: var(--fw-display);
-  line-height: 1.02;
-  letter-spacing: -0.018em;
-  max-width: 16ch;
+  font-size: var(--t-display);
+  max-width: 18ch;
 }
 
 .home-band .home-lead .type-lede {
@@ -1311,10 +1416,9 @@ a.form-submit {
 }
 
 .mobile-menu__label {
-  font-family: var(--font-title);
-  font-variation-settings: "CASL" 1;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 15vw, 5rem);
-  font-weight: var(--fw-display);
+  font-weight: var(--fw-serif);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -1433,12 +1537,11 @@ a.form-submit {
   }
 }
 
-/* Mono voice: labels, years and numbering */
+/* Metadata voice: years, numbering and labels set as data */
 .type-meta,
-.type-label,
 .product-card__year,
 .mobile-menu__num,
 .cp-kicker,
 .ix-hero__kicker {
-  font-variation-settings: "MONO" 1, "CASL" 0;
+  font-variant-numeric: tabular-nums lining-nums;
 }

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import { fontVariables, recursive } from "@/lib/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -17,8 +16,8 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="pt-PT" className={fontVariables}>
-      <body className={recursive.className}>
+    <html lang="pt-PT">
+      <body>
         <div
           className="flex min-h-dvh flex-col items-center justify-center gap-6"
           style={{ padding: "var(--space-6)" }}

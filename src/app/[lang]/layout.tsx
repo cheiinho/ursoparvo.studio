@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { ThemeScript } from "@/components/ThemeScript";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
-import { fontVariables, recursive } from "@/lib/fonts";
 import { hasLang, HTML_LANG, type Lang } from "@/lib/i18n";
 import "../globals.css";
 
@@ -54,10 +53,10 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[resolveLang(lang)]}
-      className={`h-full scroll-smooth ${fontVariables}`}
+      className="h-full scroll-smooth"
       suppressHydrationWarning
     >
-      <body className={`${recursive.className} relative min-h-full antialiased`}>
+      <body className="relative min-h-full antialiased">
         <ThemeScript />
         {children}
       </body>
