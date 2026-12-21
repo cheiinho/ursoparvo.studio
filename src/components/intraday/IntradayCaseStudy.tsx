@@ -50,12 +50,9 @@ export default function IntradayCaseStudy({ content }: Props) {
           <nav className="ix-toc" aria-label={content.experience.label}>
             <p className="ix-toc__label">{content.experience.label}</p>
             <ol className="ix-toc__list">
-              {content.experience.solutions.map((solution, index) => (
+              {content.experience.solutions.map((solution) => (
                 <li key={solution.id}>
                   <a href={`#${solution.id}`}>
-                    <span className="ix-toc__num" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     {solution.label}
                   </a>
                 </li>
@@ -112,7 +109,7 @@ export default function IntradayCaseStudy({ content }: Props) {
           </div>
 
           {content.experience.solutions.map((solution, index) => (
-            <Scene key={solution.id} content={content} solution={solution} position={index + 1} />
+            <Scene key={solution.id} content={content} solution={solution} />
           ))}
         </div>
       </section>

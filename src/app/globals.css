@@ -256,7 +256,6 @@ button {
   font-weight: var(--fw-medium);
   line-height: var(--lh-ui);
   letter-spacing: var(--track-overline);
-  text-transform: uppercase;
   font-feature-settings: "kern" 1, "case" 1;
 }
 
@@ -1214,7 +1213,6 @@ a.form-submit {
   padding-top: 0.9em;
   font-size: 0.875rem;
   font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
 }
 
 .mobile-menu__label {
