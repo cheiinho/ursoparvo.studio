@@ -42,7 +42,6 @@ export type Dict = {
     lede: string;
     ctaLabel: string;
     studioLabel: string;
-    gridLabel: string;
     productLabel: string;
     graphicLabel: string;
     productEmpty: string;
@@ -66,7 +65,5 @@ export type Dict = {
   };
   contact: ContactDict;
   theme: ThemeDict;
-  states: { loading: string };
-  errors: { heading: string; body: string; tryAgain: string };
   notFound: { heading: string; action: string };
 };

@@ -14,4 +14,3 @@ export function getCarpoolContent(lang: Lang): CarpoolContent {
   return CONTENT[lang];
 }
 
-export type { CarpoolContent, EvidenceKind } from "./types";

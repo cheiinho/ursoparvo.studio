@@ -5,7 +5,7 @@ import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
 type Props = { content: CarpoolContent };
 
-export function Tag({
+function Tag({
   kind,
   labels,
 }: {

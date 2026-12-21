@@ -23,7 +23,6 @@ export const pt: Dict = {
     lede: "Identidade visual, grafismo, direcção de arte. Produto e UX research quando o problema o exige.",
     ctaLabel: "Falar sobre um projecto",
     studioLabel: "Conhecer o estúdio",
-    gridLabel: "Trabalho seleccionado",
     productLabel: "Produto",
     graphicLabel: "Grafismo",
     productEmpty: "Ainda não há casos de produto publicados.",
@@ -90,14 +89,6 @@ export const pt: Dict = {
   theme: {
     toLight: "Mudar para o tema claro",
     toDark: "Mudar para o tema escuro",
-  },
-
-  states: { loading: "A carregar…" },
-
-  errors: {
-    heading: "Isto falhou.",
-    body: "Tente de novo.",
-    tryAgain: "Tentar de novo",
   },
 
   notFound: {

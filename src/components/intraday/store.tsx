@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { PlaceId, SceneView, ScenarioId, ShellState, StepId } from "@/content/intraday/types";
 
-export type Destination = "forecast" | "schedule";
+type Destination = "forecast" | "schedule";
 
 type State = {
   phase: StepId;
@@ -93,7 +93,7 @@ type Value = State & {
 
 const ExperienceContext = createContext<Value | null>(null);
 
-export function shellOf(phase: StepId): ShellState {
+function shellOf(phase: StepId): ShellState {
   if (phase >= 5) return "updated";
   if (phase === 4) return "inProgress";
   return "watching";

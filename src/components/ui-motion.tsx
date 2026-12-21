@@ -12,4 +12,3 @@ export const press = {
 
 export const MotionLink = motion.create(Link);
 export const MotionA = motion.a;
-export const MotionButton = motion.button;

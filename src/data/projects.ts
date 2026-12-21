@@ -15,7 +15,7 @@ export type Project = {
  * Published portfolio work only.
  * Placeholders and invented briefs do not belong here.
  */
-export const PROJECTS: readonly Project[] = [
+const PROJECTS: readonly Project[] = [
   {
     slug: "carpool",
     kind: "product",

@@ -64,10 +64,8 @@ export type IntradayContent = {
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];
-  sections: Array<{ id: string; label: string }>;
   experience: {
     label: string;
-    hint: string;
     heading: string;
     lede: string;
     solutions: Solution[];
@@ -91,15 +89,7 @@ export type IntradayContent = {
     heading: string;
     message: string;
     body: [string, string];
-    chartTitle: string;
     caption: string;
-    transition: string;
-  };
-  diverges: {
-    heading: string;
-    message: string;
-    groupLabel: string;
-    options: Array<{ id: ScenarioId; label: string; note: string }>;
     transition: string;
   };
   brief: {
@@ -108,14 +98,12 @@ export type IntradayContent = {
     story: string;
     note: string;
     constraints: Constraint[];
-    splits: Constraint[];
     transition: string;
   };
   target: { label: string; body: string };
   system: {
     heading: string;
     message: string;
-    groupLabel: string;
     back: string;
     next: string;
     algorithm: string;
@@ -129,19 +117,12 @@ export type IntradayContent = {
     }>;
     columns: { time: string; forecast: string; actual: string };
   };
-  tensions: {
-    heading: string;
-    message: string;
-    questions: [string, string, string];
-    transition: string;
-  };
   decisionOne: {
     heading: string;
     message: string;
     conflict: string;
     control: string;
     helper: string;
-    onLine: string;
     existingNote: string;
     existingValue: string;
     fields: [string, string, string];
@@ -151,11 +132,7 @@ export type IntradayContent = {
   };
   decisionTwo: {
     heading: string;
-    causal: string;
     message: string;
-    assumption: string;
-    stateGroup: string;
-    surfaceGroup: string;
     states: Array<{ id: ShellState; label: string; status: string }>;
     surfaces: Array<{ id: SurfaceId; label: string }>;
     start: string;
@@ -179,7 +156,6 @@ export type IntradayContent = {
   };
   decisionThree: {
     heading: string;
-    causal: string;
     message: string;
     baseline: string;
     showPrevious: string;
@@ -221,7 +197,6 @@ export type IntradayContent = {
     contacts: string;
     empty: string;
     planSummary: string;
-    stepSummary: string;
     compareSummary: string;
     scenarioSummary: string;
   };
@@ -230,6 +205,5 @@ export type IntradayContent = {
     product: string;
     reconstruction: string;
     sentence: string;
-    accountLabel: string;
   };
 };

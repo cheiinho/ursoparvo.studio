@@ -23,7 +23,6 @@ export const en: Dict = {
     lede: "Visual identity, graphic design, art direction. Product and UX research when the problem requires it.",
     ctaLabel: "Talk about a project",
     studioLabel: "The studio",
-    gridLabel: "Selected work",
     productLabel: "Product",
     graphicLabel: "Graphic",
     productEmpty: "No product case studies published yet.",
@@ -89,14 +88,6 @@ export const en: Dict = {
   theme: {
     toLight: "Switch to the light theme",
     toDark: "Switch to the dark theme",
-  },
-
-  states: { loading: "Loading…" },
-
-  errors: {
-    heading: "Something broke.",
-    body: "Please try again.",
-    tryAgain: "Try again",
   },
 
   notFound: {

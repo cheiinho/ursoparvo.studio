@@ -10,4 +10,3 @@ export function getIntradayContent(lang: "en"): IntradayContent {
   return intradayEn;
 }
 
-export type { IntradayContent } from "./types";

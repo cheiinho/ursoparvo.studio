@@ -38,10 +38,3 @@ export const nudica = localFont({
   variable: "--font-brand",
   display: "swap",
 });
-
-/** Semantic weights matching loaded files. */
-export const typeWeight = {
-  regular: 400,
-  medium: 500,
-  bold: 700,
-} as const;

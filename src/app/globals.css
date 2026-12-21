@@ -183,15 +183,6 @@ button {
   text-wrap: pretty;
 }
 
-/* Project names — small editorial wordmarks */
-.type-project {
-  font-size: var(--fs-project);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-project);
-  letter-spacing: var(--track-project);
-  text-wrap: balance;
-}
-
 .type-nota {
   font-size: var(--fs-nota);
   font-weight: var(--fw-regular);
@@ -351,22 +342,6 @@ button {
   /* Let the 44px hit area overhang the gutter so the 18px glyph, not its
      padding, lines up with the right edge, as the logo does on the left. */
   margin-inline-end: calc((18px - 44px) / 2);
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-nota);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--track-nav);
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color var(--dur-micro) var(--ease-standard);
-}
-
-.nav-link:hover {
-  color: var(--text);
 }
 
 .shell-main {
@@ -534,34 +509,6 @@ button.site-footer__item:hover {
   margin-top: var(--space-2);
 }
 
-.studio-section {
-  display: grid;
-  gap: var(--space-4);
-  border-top: 1px solid var(--text);
-  padding-top: var(--space-6);
-}
-
-.home-statement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  margin-inline: auto;
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-12);
-  text-align: center;
-}
-
-.home-statement h1 {
-  margin: 0;
-}
-
-.home-statement__lede {
-  margin: 0 auto;
-  text-wrap: pretty;
-  max-width: var(--measure-lede);
-}
-
 .home-close {
   display: flex;
   flex-direction: column;
@@ -652,38 +599,6 @@ button.site-footer__item:hover {
   }
 }
 
-.studio-section__title {
-  margin: 0;
-  font-size: var(--fs-nota);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-nota);
-  color: var(--text-secondary);
-}
-
-.studio-section__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  min-width: 0;
-}
-
-.studio-section .form-submit {
-  padding-inline: var(--space-4);
-}
-
-@media (min-width: 900px) {
-  .studio-section {
-    grid-template-columns: 220px minmax(0, 1fr);
-    column-gap: var(--space-12);
-  }
-
-  .studio-section__title {
-    position: sticky;
-    top: calc(var(--header-offset) + var(--space-4));
-    align-self: start;
-  }
-}
-
 .hero-block {
   display: flex;
   flex-direction: column;
@@ -693,72 +608,6 @@ button.site-footer__item:hover {
 .hero-block h1,
 .hero-block p {
   margin: 0;
-}
-
-.process-list {
-  list-style: none;
-  counter-reset: step;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-.process-list > li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: var(--space-12) 1fr;
-  column-gap: var(--space-4);
-}
-
-.process-list > li::before {
-  content: counter(step, decimal-leading-zero);
-  color: var(--text-secondary);
-  font-weight: var(--fw-medium);
-  font-feature-settings: "tnum";
-  letter-spacing: var(--track-nota);
-}
-
-.process-list h3,
-.process-list p {
-  margin: 0;
-}
-
-.process-list h3,
-.check-list h3 {
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--track-heading);
-}
-
-.process-list p {
-  color: var(--text-secondary);
-}
-
-.process-list--quiet {
-  gap: var(--space-6);
-}
-
-.check-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.check-list li {
-  max-width: 66ch;
-}
-
-.check-list h3,
-.check-list p {
-  margin: 0;
-}
-
-.check-list p {
-  color: var(--text-secondary);
 }
 
 .work-bleed {
@@ -980,29 +829,6 @@ a.work-row__link:focus-visible {
   line-height: var(--lh-label);
   letter-spacing: var(--track-nota);
   color: var(--text-secondary);
-}
-
-.choice-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.choice-list label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 44px;
-  font-size: var(--fs-corpo);
-  color: var(--text);
-}
-
-.field .choice-list input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  min-height: 0;
-  padding: 0;
-  accent-color: var(--accent);
 }
 
 .form-result {
