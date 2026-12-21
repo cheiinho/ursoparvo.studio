@@ -2,14 +2,14 @@ import type { Dict } from "./types";
 
 export const pt: Dict = {
   site: {
-    title: "UrsoParvo Studio",
+    title: "Urso-Parvo Studio",
     description:
       "Estúdio de desenho visual. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
   },
 
   header: {
-    logoAlt: "UrsoParvo Studio",
-    homeAria: "UrsoParvo Studio, voltar ao início",
+    logoAlt: "Urso-Parvo Studio",
+    homeAria: "Urso-Parvo Studio, voltar ao início",
     studioLabel: "Estúdio",
     langLabel: "EN",
     langAria: "EN, view this page in English",
@@ -31,7 +31,7 @@ export const pt: Dict = {
     openCaseStudy: "Abrir caso de estudo",
     nextCase: "Próximo caso de estudo",
     allWork: "Todo o trabalho",
-    metaTitle: "UrsoParvo Studio",
+    metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Estúdio de desenho visual em Coimbra. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
   },
@@ -61,7 +61,7 @@ export const pt: Dict = {
       title: "Projecto",
       cta: "Enviar projecto",
     },
-    metaTitle: "Estúdio · UrsoParvo Studio",
+    metaTitle: "Estúdio · Urso-Parvo Studio",
     metaDescription:
       "Uma identidade não é uma tendência. Estúdio de desenho visual em Coimbra.",
   },

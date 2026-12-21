@@ -166,9 +166,9 @@ button {
   outline-offset: 2px;
 }
 
-/* Display / hero — Nudica Bold as graphic form */
+/* Titles — Sfizia; Nudica stays the text face */
 .type-display {
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: var(--fs-display);
   font-weight: var(--fw-bold);
   line-height: var(--lh-display);
@@ -178,7 +178,7 @@ button {
 
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: var(--fs-heading);
   font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
@@ -335,6 +335,32 @@ button {
   display: block;
   width: auto;
   height: 44px;
+}
+
+.site-header__home {
+  gap: var(--space-3);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Wordmark: "Urso-Parvo" in Sfizia, "Studio" in the text face */
+.site-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-size: 1.25rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-wordmark__name {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+}
+
+.site-wordmark__studio {
+  font-family: var(--font-brand), system-ui, sans-serif;
+  font-weight: var(--fw-regular);
 }
 
 @media (min-width: 768px) {

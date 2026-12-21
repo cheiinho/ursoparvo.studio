@@ -68,6 +68,7 @@
 }
 
 .cp-display {
+  font-family: var(--font-display), Georgia, serif;
   font-size: var(--fs-display);
   font-weight: var(--fw-bold);
   line-height: var(--lh-display);
@@ -77,6 +78,7 @@
 }
 
 .cp-statement {
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
   font-weight: var(--fw-bold);
   line-height: 1;
@@ -86,6 +88,7 @@
 }
 
 .cp-heading {
+  font-family: var(--font-display), Georgia, serif;
   font-size: var(--fs-heading);
   font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
@@ -150,6 +153,7 @@
 }
 
 .cp-cover__title {
+  font-family: var(--font-display), Georgia, serif;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -200,7 +204,6 @@
   gap: var(--space-2);
   padding: var(--space-6);
   background: var(--cp-accent-soft);
-  border-left: 4px solid var(--cp-accent);
   max-width: 46rem;
 }
 
@@ -813,7 +816,6 @@
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--cp-ok);
   background: var(--cp-ok-bg);
   border-radius: 0 4px 4px 0;
 }
@@ -833,8 +835,6 @@
 }
 
 .cp-ui__flag {
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--cp-bad);
   color: var(--cp-bad);
   font-weight: var(--fw-medium);
 }
@@ -899,7 +899,6 @@
 
 .cp-ui__needs p {
   padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--cp-accent);
   background: var(--cp-accent-soft);
   font-weight: var(--fw-medium);
 }
@@ -1126,7 +1125,6 @@
   gap: 2px;
   padding: var(--space-4);
   border-radius: 6px;
-  border-left: 4px solid currentColor;
 }
 
 .cp-ready--warn {
@@ -1262,7 +1260,6 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-radius: 6px;
-  border-left: 4px solid var(--cp-ok);
   background: var(--cp-ok-bg);
 }
 

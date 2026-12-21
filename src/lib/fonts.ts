@@ -38,3 +38,17 @@ export const nudica = localFont({
   variable: "--font-brand",
   display: "swap",
 });
+
+/**
+ * Sfizia: display face for titles and the "Urso-Parvo" wordmark.
+ * Nudica stays the text face, so titles and text read as two voices.
+ */
+export const sfizia = localFont({
+  src: [
+    { path: "../../public/fonts/sfizia/Sfizia-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/sfizia/Sfizia-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../../public/fonts/sfizia/Sfizia-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});

@@ -51,6 +51,10 @@ export default function PublicShell({
               className="site-header__logo"
               priority
             />
+            <span className="site-wordmark" aria-hidden="true">
+              <span className="site-wordmark__name">Urso-Parvo</span>
+              <span className="site-wordmark__studio">Studio</span>
+            </span>
           </MotionLink>
           <nav className="site-header__nav">
             <ThemeToggle labels={theme} />

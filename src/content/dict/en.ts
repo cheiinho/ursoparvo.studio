@@ -2,14 +2,14 @@ import type { Dict } from "./types";
 
 export const en: Dict = {
   site: {
-    title: "UrsoParvo Studio",
+    title: "Urso-Parvo Studio",
     description:
       "A visual design studio. Identity, graphic design, art direction, and product research when needed.",
   },
 
   header: {
-    logoAlt: "UrsoParvo Studio",
-    homeAria: "UrsoParvo Studio, back to the start",
+    logoAlt: "Urso-Parvo Studio",
+    homeAria: "Urso-Parvo Studio, back to the start",
     studioLabel: "Studio",
     langLabel: "PT",
     langAria: "PT, ver esta página em português",
@@ -31,7 +31,7 @@ export const en: Dict = {
     openCaseStudy: "Open case study",
     nextCase: "Next case study",
     allWork: "All work",
-    metaTitle: "UrsoParvo Studio",
+    metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Visual design studio in Coimbra. Identity, graphic design, art direction, and product research when needed.",
   },
@@ -61,7 +61,7 @@ export const en: Dict = {
       title: "Project",
       cta: "Send a project",
     },
-    metaTitle: "Studio · UrsoParvo Studio",
+    metaTitle: "Studio · Urso-Parvo Studio",
     metaDescription: "An identity is not a trend. Visual design studio in Coimbra.",
   },
 

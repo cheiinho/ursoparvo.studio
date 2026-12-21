@@ -2,7 +2,7 @@ import type { CarpoolContent } from "./types";
 
 export const carpoolEn: CarpoolContent = {
   meta: {
-    title: "Carpool · UX research case study · UrsoParvo Studio",
+    title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
       "Carpool UX research case study exploring vehicle availability, booking behaviour, operational constraints and how research challenged the assumption that a new platform would solve the real problem.",
   },
