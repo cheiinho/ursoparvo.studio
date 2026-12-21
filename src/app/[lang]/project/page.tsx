@@ -45,6 +45,7 @@ export default async function ProjectPage({ params }: PageParams) {
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={PROJECT_PATH.pt}
+      current="contact"
     >
       <ProjectInquiry dict={dict} email={SITE.email} />
     </PublicShell>

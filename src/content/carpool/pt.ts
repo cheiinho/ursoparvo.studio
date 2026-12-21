@@ -1,6 +1,12 @@
 import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
+  photos: {
+    credit: "Fotografia: Unsplash",
+    parking: "Parque de estacionamento visto de cima, com poucos carros e muitos lugares vazios.",
+    road: "Estrada recta e vazia a atravessar uma planície até às montanhas.",
+    trails: "Rastos de luz dos carros numa auto-estrada ao anoitecer.",
+  },
   meta: {
     title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
     description:
@@ -47,7 +53,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   brief: {
-    kicker: "01 · O brief",
+    kicker: "O brief",
     statement: "O plano era investir numa nova plataforma.",
     body: "A entrega prevista era de seis a doze meses. Antes de a desenhar, a pesquisa olhou para o serviço com que as pessoas realmente tinham dificuldades.",
     chainLabel: "A hipótese",
@@ -59,7 +65,7 @@ export const carpoolPt: CarpoolContent = {
     turn: "A pesquisa testou esta cadeia em vez de desenhar à volta dela.",
   },
   research: {
-    kicker: "02 · Pesquisa",
+    kicker: "Pesquisa",
     headline: "Quatro entradas no mesmo serviço",
     intro: "Cada método olhou para um lado diferente do serviço: quem prepara os carros, quem os reserva e o produto entre os dois.",
     activities: [
@@ -102,7 +108,7 @@ export const carpoolPt: CarpoolContent = {
       "Uma amostra pequena, qualitativa e só de lazer. Entrevistas a quem reserva para trabalho e à equipa da frota ficaram como próximos passos.",
   },
   turning: {
-    kicker: "03 · Ponto de viragem",
+    kicker: "Ponto de viragem",
     statement: "A interface não era o gargalo.",
     quote: "The interface is not a problem as long as vehicles are available.",
     quoteLang: "en",
@@ -110,7 +116,7 @@ export const carpoolPt: CarpoolContent = {
     body: "A interface tinha problemas reais, e a avaliação heurística regista-os. Mas quando não havia carro livre, um ecrã melhor não criava um. A indisponibilidade das viaturas era o principal problema. A usabilidade vinha a seguir.",
   },
   findings: {
-    kicker: "04 · Cinco conclusões",
+    kicker: "Cinco conclusões",
     headline: "O que a pesquisa encontrou, e o que recomendou",
     intro: "Cada conclusão mostra o problema como estava, reconstruído a partir da pesquisa, e uma exploração da recomendação. Alterne entre os dois.",
     evidenceLabel: "Evidência",
@@ -190,7 +196,7 @@ export const carpoolPt: CarpoolContent = {
           "Houve reservas canceladas sem explicação, resposta ou alternativa, para vários utilizadores.",
           "Algumas reservas eram canceladas porque o carro tinha de ir para reparação.",
         ],
-        implication: "É fiabilidade do serviço, não só UX de cancelamento. Meses de planeamento podiam falhar semanas antes da viagem.",
+        implication: "É um problema de fiabilidade do serviço, mais do que de cancelamento. Meses de planeamento podiam falhar semanas antes da viagem.",
         recommendation: "Explicar o motivo, oferecer alternativas e colocar a pessoa numa lista de espera.",
         scene: "cancellation",
         explore: [
@@ -227,7 +233,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "05 · Avaliação heurística",
+    kicker: "Avaliação heurística",
     headline: "Os problemas de interface eram reais",
     intro: "A avaliação encontrou muitos problemas individuais. Agrupados, cabem em quatro temas.",
     themes: [
@@ -266,7 +272,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   service: {
-    kicker: "06 · O serviço por trás do ecrã",
+    kicker: "O serviço por trás do ecrã",
     statement: "Reservar era um passo de um serviço mais longo.",
     body: "Cada passo depois da reserva depende de um carro físico, de uma equipa e de tempo. O ecrã só mostrava um deles.",
     steps: [
@@ -287,7 +293,7 @@ export const carpoolPt: CarpoolContent = {
     note: "Modelo conceptual derivado da pesquisa. Não é um procedimento oficial.",
   },
   scope: {
-    kicker: "07 · Limites",
+    kicker: "Limites",
     headline: "O que o software podia ajudar, e o que não resolvia sozinho",
     could: {
       title: "O software podia ajudar",
@@ -315,7 +321,7 @@ export const carpoolPt: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "08 · A pergunta de investimento",
+    kicker: "A pergunta de investimento",
     statement: "Se a restrição está fora da interface, reconstruir a interface pode não a resolver.",
     chain: [
       "6 a 12 meses",
@@ -326,97 +332,8 @@ export const carpoolPt: CarpoolContent = {
     ],
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Não se calcula aqui nenhum custo ou poupança.",
   },
-  proposal: {
-    label: "Proposta",
-    heading: "O que mostraria que as recomendações funcionam",
-    lede: "Não faz parte da investigação. É uma proposta de como medir e testar as recomendações, se forem construídas. Não existem resultados, por isso nenhum é mostrado.",
-    metricsTitle: "Métricas",
-    columns: {
-      metric: "Métrica",
-      question: "Pergunta a que responde",
-      formula: "Como se calcula",
-      source: "Dados necessários",
-      caveat: "Cuidados de leitura",
-    },
-    metrics: [
-      {
-        name: "Tempo até uma reserva utilizável",
-        question: "Quanto tempo demora a conseguir um carro que se possa mesmo usar?",
-        formula: "Mediana de (reserva confirmada − primeira pesquisa), em minutos, separando trabalho e lazer.",
-        source: "Registos de pesquisa e de reserva.",
-        caveat: "As pesquisas de lazer são flexíveis por natureza. Compare cada motivo consigo próprio.",
-      },
-      {
-        name: "Pesquisas que acabam em reserva",
-        question: "As pessoas encontram carro?",
-        formula: "Sessões com reserva ÷ sessões com pesquisa, por motivo, em %.",
-        source: "Registos de pesquisa e de reserva.",
-        caveat: "Uma taxa baixa pode ser capacidade da frota e não a interface. Foi essa a principal conclusão da investigação.",
-      },
-      {
-        name: "Anulações pelo serviço",
-        question: "Com que frequência o serviço falha uma reserva, e com quanta antecedência?",
-        formula: "Reservas anuladas pelo serviço ÷ todas as reservas. Antecedência mediana, em dias.",
-        source: "Registos de reserva com motivo de anulação.",
-        caveat: "Exige um motivo registado, que a investigação encontrou em falta.",
-      },
-      {
-        name: "Recusas por regra depois de Reservar",
-        question: "As pessoas conhecem as regras antes de se comprometerem?",
-        formula: "Reservas recusadas por uma regra ÷ tentativas de reserva, em %.",
-        source: "Registo de erros.",
-        caveat: "Deve aproximar-se de zero se as regras aparecerem primeiro.",
-      },
-      {
-        name: "Devolução real face à planeada",
-        question: "Conhece-se o tempo necessário para preparar os carros?",
-        formula: "Mediana de (devolução real − devolução planeada), e a parte devolvida com atraso.",
-        source: "Horas reais de levantamento e devolução.",
-        caveat: "Hoje não são registadas. Registá-las é, por si, uma recomendação.",
-      },
-    ],
-    planTitle: "Plano de teste",
-    plan: [
-      {
-        label: "Pergunta",
-        value: "Os ecrãs explorados permitem encontrar um carro utilizável e perceber porquê quando não há nenhum?",
-      },
-      {
-        label: "Método",
-        value: "Sessões moderadas com tarefas sobre as explorações e, depois, um diário de duas semanas de reservas reais, para ver a capacidade e não só os ecrãs.",
-      },
-      {
-        label: "Participantes",
-        value: "5 pessoas que reservam para lazer e 5 que reservam para trabalho. A investigação encontrou duas tarefas diferentes, por isso cada uma é um grupo. A equipa da frota é entrevistada, como já estava previsto.",
-      },
-      {
-        label: "Tarefas",
-        value: [
-          "Encontre o próximo fim-de-semana livre nos próximos três meses.",
-          "Reserve um carro para uma viagem de trabalho numa dada manhã.",
-          "A sua reserva foi anulada. O que pode fazer agora?",
-          "Pode reservar um segundo carro? Quando?",
-        ],
-      },
-      {
-        label: "Sucesso",
-        value: "Concluída sem ajuda. O participante sabe dizer quando o carro estará pronto e porque é que uma reserva é recusada.",
-      },
-      {
-        label: "O que decide",
-        value: "Onde as tarefas passam e as reservas continuam a falhar, o problema é capacidade. Segue para a equipa da frota, não para a lista de melhorias da interface.",
-      },
-    ],
-    sourcesTitle: "Fontes:",
-    sources: [
-      {
-        label: "Nielsen Norman Group, Why you only need to test with 5 users",
-        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
-      },
-    ],
-  },
   outcome: {
-    kicker: "09 · Resultado",
+    kicker: "Resultado",
     statement: "A decisão de design mais valiosa foi decidir o que precisava de ser resolvido primeiro.",
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",

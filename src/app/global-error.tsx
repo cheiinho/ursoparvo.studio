@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import { fontVariables, nudica } from "@/lib/fonts";
+import { inter } from "@/lib/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -17,8 +17,8 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="pt-PT" className={fontVariables}>
-      <body className={nudica.className}>
+    <html lang="pt-PT" className={inter.variable}>
+      <body>
         <div
           className="flex min-h-dvh flex-col items-center justify-center gap-6"
           style={{ padding: "var(--space-6)" }}
@@ -31,8 +31,6 @@ export default function GlobalError({
             type="button"
             className="form-submit"
             onClick={() => reset()}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
           >
             Tentar de novo

@@ -4,16 +4,16 @@
    never retints an interface that is presented as a reconstruction. */
 
 .intraday {
-  /* Light, with a vivid violet accent. Dark mode keeps the same violet on deep plum. */
-  --ix-plum: #f6f2ff;
-  --ix-plum-deep: #fbf9ff;
-  --ix-stage-end: #f0e9ff;
-  --ix-lilac: #ebe2ff;
-  --ix-cream: #1a1033;
-  --ix-on-plum: #1a1033;
+  /* Surfaces follow the site theme: white or black, with one field grey. */
+  --ix-plum: var(--surface);
+  --ix-plum-deep: var(--surface);
+  --ix-stage-end: var(--surface);
+  --ix-lilac: var(--field);
+  --ix-cream: var(--text);
+  --ix-on-plum: var(--text);
   --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
   --ix-accent: #5b1fe0;
-  --ix-problem-ink: #1a1033;
+  --ix-problem-ink: var(--text);
 
   --ix-space-1: 4px;
   --ix-space-2: 8px;
@@ -36,14 +36,7 @@
 }
 
 .dark .intraday {
-  --ix-plum: #1e1238;
-  --ix-plum-deep: #190f30;
-  --ix-stage-end: #120a24;
-  --ix-lilac: #2a1b4d;
-  --ix-cream: #f4eeff;
-  --ix-on-plum: #f4eeff;
   --ix-accent: #b49cff;
-  --ix-problem-ink: #f1ebff;
 }
 
 /* ---------------------------------------------------------------- product */
@@ -79,6 +72,35 @@
   overflow-wrap: anywhere;
 }
 
+.dark .intraday-ui {
+  --p-raised: #1a1a1a;
+  --p-ink-2: #d4d4d8;
+  --p-accent-ink: #c9b8ff;
+  --p-warn: #fcd34d;
+  --p-warn-bg: #2a2310;
+  --p-warn-line: #5c4a12;
+  --p-ok: #86efac;
+  --p-ok-bg: #12261a;
+  --p-ok-line: #1f4d2e;
+}
+
+.dark .intraday-schedgrid .is-shift {
+  background: #1f2a30;
+  box-shadow: inset 0 0 0 1px var(--p-surface);
+}
+
+.dark .intraday-schedgrid .is-shift.is-affected {
+  background-color: #3a2f12;
+}
+
+.dark .pchart__band {
+  background: var(--p-warn-bg);
+}
+
+.dark .pbanner__icon {
+  color: #0a0a0a;
+}
+
 .intraday-field {
   padding-block: clamp(4.5rem, 11vh, 8rem);
 }
@@ -97,6 +119,7 @@
 }
 
 .ix-hero__inner {
+  min-width: 0;
   width: 100%;
   max-width: var(--ix-max);
   margin-inline: auto;
@@ -108,20 +131,19 @@
 .ix-hero__kicker {
   margin: 0;
   font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--ix-on-plum-soft);
 }
 
 .ix-hero__title {
   margin: 0;
   max-width: 14em;
-  font-family: var(--font-title);
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 1.4rem + 4.8vw, 6rem);
+  overflow-wrap: break-word;
+  font-weight: var(--fw-semibold);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -129,6 +151,34 @@
   margin: 0;
   max-width: 34em;
   font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--ix-on-plum);
+}
+
+/* At-a-glance summary: problem, what was done, result */
+.ix-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--ix-space-6);
+  margin: 0;
+  max-width: 68rem;
+}
+
+.ix-summary div {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.ix-summary dt {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ix-on-plum-soft);
+}
+
+.ix-summary dd {
+  margin: 0;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--ix-on-plum);
 }
@@ -151,9 +201,7 @@
 
 .ix-hero__meta dt {
   font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--ix-on-plum-soft);
 }
 
@@ -174,9 +222,7 @@
 .ix-toc__label {
   margin: 0 0 0.9rem;
   font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--ix-on-plum-soft);
 }
 
@@ -211,14 +257,6 @@
   outline: 2px solid var(--ix-accent);
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-.ix-toc__num {
-  flex: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 /* --------------------------------------------------------------- problem */
@@ -262,7 +300,7 @@
   margin: 0 0 0.7rem;
   font-size: clamp(1rem, 1.7vw, 1.2rem);
   line-height: 1.55;
-  font-style: italic;
+  font-weight: 500;
 }
 
 .ix-story cite {
@@ -286,7 +324,7 @@
 
 .ix-facts dt {
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -338,11 +376,12 @@
 }
 
 .ix-stage__heading {
-  font-family: var(--font-title);
+  font-family: var(--font-sans);
   margin: 0;
-  font-size: clamp(2rem, 4.4vw, 3rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-size: var(--t-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--track-h1);
 }
 
 .ix-stage__lede {
@@ -372,16 +411,6 @@
   align-items: start;
 }
 
-.ix-scene__num {
-  margin: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 2.25rem;
-  line-height: 1;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
-  font-variant-numeric: tabular-nums;
-}
-
 .ix-scene__copy {
   display: grid;
   gap: 0.7rem;
@@ -389,11 +418,12 @@
 }
 
 .ix-scene__label {
-  font-family: var(--font-title);
+  font-family: var(--font-sans);
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.15rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: var(--t-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--track-h2);
 }
 
 .ix-scene__statement {
@@ -468,7 +498,7 @@
   gap: 0.6rem;
   margin: 0;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--p-ink);
 }
@@ -508,7 +538,7 @@
   border-left: 1px solid var(--p-line);
   color: var(--p-ink);
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .pwin__tools {
@@ -527,8 +557,7 @@
   background: var(--p-accent-soft);
   color: var(--p-accent-ink);
   font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
 .pglyph {
@@ -555,7 +584,7 @@
   color: var(--p-ink-2);
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 550;
+  font-weight: 500;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -597,9 +626,7 @@
 .ppanel__title {
   margin: 0;
   font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--p-muted);
 }
 
@@ -632,7 +659,7 @@
 
 .ppanel__text {
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--p-ink);
 }
 
@@ -698,7 +725,7 @@
 .pnav button.is-current {
   background: var(--p-accent-soft);
   color: var(--p-accent-ink);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .pnav button.is-current .pglyph {
@@ -731,7 +758,7 @@
 
 .psystem strong {
   color: var(--p-ink);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .psystem__dot {
@@ -824,7 +851,7 @@
 
 .pbanner__text {
   margin: 0;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .pbanner__actions {
@@ -866,7 +893,7 @@
 .psurface__title h4 {
   margin: 0;
   font-size: 1.35rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--p-ink);
@@ -878,6 +905,27 @@
   gap: 0.5rem;
 }
 
+/* Scope switches (decorative): a small segmented control */
+.psurface__scope .pseg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+}
+
+.psurface__scope .pseg span {
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+}
+
+.psurface__scope .pseg .is-on {
+  background: var(--p-surface);
+  color: var(--p-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
 .psurface__aside {
   flex-basis: 100%;
 }
@@ -885,9 +933,7 @@
 .peyebrow {
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--p-muted);
 }
 
@@ -911,7 +957,7 @@
   margin: 0;
   color: var(--p-muted);
   font-size: 0.82rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .pbar {
@@ -939,7 +985,7 @@
 .pfocus__title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--p-accent-ink);
 }
 
@@ -964,8 +1010,8 @@
 
 .pmetric__value strong {
   font-size: 2rem;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--p-accent-ink);
   line-height: 1.1;
@@ -986,55 +1032,6 @@
 
 /* ---------------------------------------------------------------- buttons */
 
-.pbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 42px;
-  padding: 0 0.95rem;
-  border: 1px solid var(--p-line-strong);
-  border-radius: var(--p-r-md);
-  background: var(--p-surface);
-  color: var(--p-accent-ink);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 650;
-  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-}
-
-.pbtn:hover:not(:disabled) {
-  background: var(--p-accent-soft);
-  border-color: #a9c4d4;
-}
-
-.pbtn:disabled {
-  color: var(--p-muted);
-  background: var(--p-raised);
-  cursor: default;
-}
-
-.pbtn--primary {
-  background: var(--p-accent-ink);
-  border-color: var(--p-accent-ink);
-  color: #ffffff;
-}
-
-.pbtn--primary:hover:not(:disabled) {
-  background: #123f56;
-  border-color: #123f56;
-}
-
-.pbtn--quiet {
-  border-color: transparent;
-  background: transparent;
-  font-weight: 600;
-}
-
-.pbtn--quiet:hover:not(:disabled) {
-  background: var(--p-accent-soft);
-}
-
 .pcheck {
   display: inline-flex;
   align-items: center;
@@ -1042,7 +1039,7 @@
   min-height: 42px;
   color: var(--p-ink);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .pcheck input {
@@ -1069,7 +1066,7 @@
   background: var(--p-surface);
   color: var(--p-ink);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -1092,8 +1089,7 @@
   outline-offset: 2px;
 }
 
-.ptoggle__track,
-.pswitch__track {
+.ptoggle__track {
   position: relative;
   width: 36px;
   height: 20px;
@@ -1103,8 +1099,7 @@
   transition: background-color 160ms ease;
 }
 
-.ptoggle__thumb,
-.pswitch__thumb {
+.ptoggle__thumb {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -1116,37 +1111,12 @@
   transition: transform 160ms ease;
 }
 
-.ptoggle.is-on .ptoggle__track,
-.pswitch.is-on .pswitch__track {
+.ptoggle.is-on .ptoggle__track {
   background: var(--p-accent-ink);
 }
 
-.ptoggle.is-on .ptoggle__thumb,
-.pswitch.is-on .pswitch__thumb {
+.ptoggle.is-on .ptoggle__thumb {
   transform: translateX(16px);
-}
-
-.pswitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  justify-self: start;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--p-ink);
-  font: inherit;
-  font-weight: 600;
-}
-
-.pswitch:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.pswitch__text {
-  font-size: 0.85rem;
 }
 
 /* ------------------------------------------------------------------ chart */
@@ -1179,7 +1149,7 @@
 }
 
 .pchart__tick {
-  fill: #5d6670;
+  fill: var(--p-muted);
   font-size: 13px;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
@@ -1205,7 +1175,7 @@
   background: #fffaf0;
   color: var(--p-warn);
   font-size: 0.72rem;
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1228,8 +1198,7 @@
 .pchart__tip-time {
   margin: 0;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
   color: var(--p-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1262,9 +1231,7 @@
 
 .pchart__ylabel {
   font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--p-muted);
 }
 
@@ -1295,22 +1262,22 @@
 
 .pchart__key--current,
 .pchart__key--next {
-  background: var(--pchart-current);
+  background: #5b1fe0;
 }
 
 .pchart__key--previous {
-  background: var(--pchart-previous);
+  background: #8f99a3;
 }
 
 .pchart__key.is-dashed {
-  background: repeating-linear-gradient(90deg, var(--pchart-previous) 0 5px, transparent 5px 9px);
+  background: repeating-linear-gradient(90deg, #8f99a3 0 5px, transparent 5px 9px);
 }
 
 .pchart__key--actual {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--pchart-actual);
+  background: #0f7a4a;
 }
 
 .pchart__key--band {
@@ -1337,7 +1304,7 @@
   padding: 0 1rem;
   color: var(--p-ink);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   list-style: none;
 }
@@ -1403,13 +1370,11 @@
   background: var(--p-raised);
   color: var(--p-muted);
   font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .intraday-table tbody th {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--p-ink);
 }
 
@@ -1438,27 +1403,8 @@
 .pissue__queue {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 650;
-  color: var(--p-ink);
-}
-
-.pchip {
-  margin: 0;
-  padding: 0.22rem 0.55rem;
-  border: 1px solid var(--p-line-strong);
-  border-radius: 999px;
-  background: var(--p-raised);
-  color: var(--p-muted);
-  font-size: 0.75rem;
   font-weight: 600;
-  white-space: nowrap;
-}
-
-.pchip--period {
-  border-color: var(--p-warn-line);
-  background: var(--p-warn-bg);
-  color: var(--p-warn);
-  font-variant-numeric: tabular-nums;
+  color: var(--p-ink);
 }
 
 .pissue__body {
@@ -1486,15 +1432,13 @@
 
 .pfacts dt {
   font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--p-muted);
 }
 
 .pfacts dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--p-ink);
 }
 
@@ -1535,7 +1479,7 @@
 .phero__label {
   margin: 0;
   font-size: 1.1rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1564,7 +1508,7 @@
 }
 
 .psetting__label {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1593,7 +1537,7 @@
 .intraday-schedule__title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1635,7 +1579,7 @@
   background: var(--p-raised);
   color: var(--p-muted);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1644,7 +1588,7 @@
   padding: 0.6rem 0.85rem;
   text-align: left;
   background: var(--p-surface);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .intraday-schedgrid td {
@@ -1701,7 +1645,7 @@
 }
 
 .intraday-schedcards li span:first-child {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--p-ink);
 }
 
@@ -1738,9 +1682,7 @@
 .intraday-kicker {
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--p-muted);
 }
 
@@ -1776,19 +1718,17 @@
   margin: 0;
   font-family: inherit;
   font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
   opacity: 0.7;
 }
 
 .ix-notes__lede {
   margin: 0;
-  font-family: var(--font-title);
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
@@ -1822,7 +1762,7 @@
 .ix-ledger__label h3 {
   margin: 0;
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -1885,9 +1825,7 @@
   align-items: center;
   min-height: 52px;
   font-size: 0.8rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
   cursor: pointer;
   color: var(--text-secondary);
 }
@@ -1944,7 +1882,7 @@
 }
 
 .ix-more__story {
-  font-style: italic;
+  font-weight: 500;
   color: var(--text) !important;
 }
 
@@ -1964,10 +1902,6 @@
   .ix-scene__head {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
-  }
-
-  .ix-scene__num {
-    font-size: 1.5rem;
   }
 }
 
@@ -2018,31 +1952,6 @@
 }
 
 @media (max-width: 48rem) {
-  .pchart {
-    position: relative;
-  }
-
-  /* The day does not fit. Fade the edge so the scroll is visible. */
-  .pchart::after {
-    content: "";
-    position: absolute;
-    top: 0.85rem;
-    right: 0.9rem;
-    bottom: 3.25rem;
-    width: 2.25rem;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--p-surface) 75%);
-    pointer-events: none;
-  }
-
-  .pchart__plot {
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-  }
-
-  .pchart__svg {
-    min-width: 34rem;
-  }
-
   .pchart__band,
   .pchart__tip {
     display: none;
@@ -2118,7 +2027,7 @@
   .psystem,
   .pbanner,
   .psurface {
-    padding-inline: 0.9rem;
+    padding-inline: 1rem;
   }
 
   .pbanner {
@@ -2133,15 +2042,6 @@
     grid-column: 1;
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .pbanner__actions .pbtn,
-  .pactions .pbtn {
-    width: 100%;
-  }
-
-  .pactions .pbtn .pglyph {
-    display: none;
   }
 
   .psurface__head {
@@ -2197,10 +2097,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .psystem__bar {
-    animation: none;
-    display: none;
-  }
 
   .pbanner,
   .pfocus,
@@ -2209,7 +2105,6 @@
   }
 }
 
-
 /* Section labels carry the accent, so the page reads violet, not grey */
 .ix-hero__kicker,
 .ix-hero__meta dt,
@@ -2217,17 +2112,36 @@
   color: var(--ix-accent);
 }
 
-/* ------------------------------------------------------------- proposal */
-
-.ix-proposal {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-  padding-block: clamp(3rem, 8vh, 5.5rem);
-  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+.ix-hero__inner > * {
+  min-width: 0;
 }
 
-.ix-proposal .ix-stage__heading {
-  margin: 0;
+/* The chart scales down with its container; ticks grow in SVG units so they stay legible. */
+@media (max-width: 640px) {
+  .pchart__tick {
+    font-size: 25px;
+  }
+
+  .pchart__tick--minor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psystem__bar {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Labels read as plain text: sentence case, normal tracking. */
+.ix-hero__kicker,
+.ix-summary dt,
+.ix-hero__meta dt,
+.ix-toc__label,
+.intraday-kicker,
+.ix-notes__kicker,
+.ix-more > summary {
+  text-transform: none;
+  letter-spacing: 0;
 }

@@ -1,6 +1,12 @@
 import type { CarpoolContent } from "./types";
 
 export const carpoolEn: CarpoolContent = {
+  photos: {
+    credit: "Photo: Unsplash",
+    parking: "A car park seen from above, with a few cars and many empty bays.",
+    road: "A straight, empty road crossing a plain towards the mountains.",
+    trails: "Light trails from cars on a motorway at dusk.",
+  },
   meta: {
     title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
@@ -47,7 +53,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   brief: {
-    kicker: "01 · The brief",
+    kicker: "The brief",
     statement: "The plan was to invest in a new platform.",
     body: "The expected delivery was roughly six to twelve months. Before designing it, the research looked at the service people were actually struggling with.",
     chainLabel: "The assumption",
@@ -59,7 +65,7 @@ export const carpoolEn: CarpoolContent = {
     turn: "The research tested that chain instead of designing around it.",
   },
   research: {
-    kicker: "02 · Research",
+    kicker: "Research",
     headline: "Four ways into the same service",
     intro: "Each method looked at a different side of the service: the people preparing the cars, the people booking them, and the product in between.",
     activities: [
@@ -102,14 +108,14 @@ export const carpoolEn: CarpoolContent = {
       "A small, qualitative and leisure-only sample. Interviews with work users and the fleet team were planned as next steps.",
   },
   turning: {
-    kicker: "03 · Turning point",
+    kicker: "Turning point",
     statement: "The interface wasn’t the bottleneck.",
     quote: "The interface is not a problem as long as vehicles are available.",
     quoteSource: "Interview notes, User III",
     body: "The interface had real problems, and the expert review lists them. But when no car was free, a better screen could not create one. Vehicle unavailability was the primary challenge. Usability was secondary.",
   },
   findings: {
-    kicker: "04 · Five findings",
+    kicker: "Five findings",
     headline: "What the research found, and what it recommended",
     intro: "Each finding shows the problem as it was, rebuilt from the research, and an exploration of the recommendation. Switch between them.",
     evidenceLabel: "Evidence",
@@ -188,7 +194,7 @@ export const carpoolEn: CarpoolContent = {
           "Reservations were cancelled without explanation, response or alternative, for several users.",
           "Bookings were sometimes cancelled because a car had to go for repair.",
         ],
-        implication: "This is service reliability, not only cancellation UX. Months of planning could fail weeks before the trip.",
+        implication: "This is a service reliability problem more than a cancellation one. Months of planning could fail weeks before the trip.",
         recommendation: "Explain the reason, offer alternatives, and put the person on a waiting list.",
         scene: "cancellation",
         explore: [
@@ -225,7 +231,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "05 · Expert review",
+    kicker: "Expert review",
     headline: "The interface problems were real",
     intro: "The review found many individual issues. Grouped, they fall into four themes.",
     themes: [
@@ -264,7 +270,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   service: {
-    kicker: "06 · The service behind the screen",
+    kicker: "The service behind the screen",
     statement: "Booking was one step in a longer service.",
     body: "Every step after the booking depends on a physical car, a team and time. The screen only ever showed one of them.",
     steps: [
@@ -285,7 +291,7 @@ export const carpoolEn: CarpoolContent = {
     note: "Conceptual model derived from the research. Not an official procedure.",
   },
   scope: {
-    kicker: "07 · Boundaries",
+    kicker: "Boundaries",
     headline: "What software could help with, and what it could not solve alone",
     could: {
       title: "Software could help",
@@ -313,7 +319,7 @@ export const carpoolEn: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "08 · The investment question",
+    kicker: "The investment question",
     statement: "If the constraint sits outside the interface, rebuilding the interface may not solve it.",
     chain: [
       "6 to 12 months",
@@ -324,97 +330,8 @@ export const carpoolEn: CarpoolContent = {
     ],
     note: "The 6 to 12 month estimate is project context, not a research figure. No cost or saving is calculated here.",
   },
-  proposal: {
-    label: "Proposal",
-    heading: "What would show the recommendations work",
-    lede: "Not part of the research. A proposal for how the recommendations should be measured and tested if they are built. No results exist, so none are shown.",
-    metricsTitle: "Metrics",
-    columns: {
-      metric: "Metric",
-      question: "Question it answers",
-      formula: "How it is calculated",
-      source: "Data needed",
-      caveat: "Read with care",
-    },
-    metrics: [
-      {
-        name: "Time to a usable booking",
-        question: "How long does it take to get a car that can actually be used?",
-        formula: "Median of (booking confirmed − first search), in minutes, split by work and leisure.",
-        source: "Search and booking logs.",
-        caveat: "Leisure searches are flexible by nature. Compare each purpose with itself.",
-      },
-      {
-        name: "Searches that end in a booking",
-        question: "Do people find a car?",
-        formula: "Sessions with a booking ÷ sessions with a search, by purpose, in %.",
-        source: "Search and booking logs.",
-        caveat: "A low rate can be fleet capacity, not the interface. That was the research's main finding.",
-      },
-      {
-        name: "Cancellations by the service",
-        question: "How often does the service fail a booking, and with how much notice?",
-        formula: "Bookings cancelled by the service ÷ all bookings. Median notice, in days.",
-        source: "Booking records with a cancellation reason.",
-        caveat: "Needs a recorded reason, which the research found missing.",
-      },
-      {
-        name: "Rule refusals after Reserve",
-        question: "Do people learn the rules before they commit?",
-        formula: "Reservations refused by a rule ÷ reservation attempts, in %.",
-        source: "Error log.",
-        caveat: "Should fall close to zero if the rules are shown first.",
-      },
-      {
-        name: "Actual against planned return",
-        question: "Is the time needed to prepare cars known?",
-        formula: "Median of (actual return − planned return), and the share returned late.",
-        source: "Actual pick-up and return times.",
-        caveat: "These are not recorded today. Recording them is a recommendation of its own.",
-      },
-    ],
-    planTitle: "Test plan",
-    plan: [
-      {
-        label: "Question",
-        value: "Do the explored screens let employees find a usable car, and understand why when there is none?",
-      },
-      {
-        label: "Method",
-        value: "Moderated task-based sessions on the explorations, then a two-week diary of real bookings, so capacity is seen as well as the screens.",
-      },
-      {
-        label: "Participants",
-        value: "5 people who book for leisure and 5 who book for work. The research found two different jobs, so each is its own group. The fleet team is interviewed, as already planned.",
-      },
-      {
-        label: "Tasks",
-        value: [
-          "Find the next free weekend in the next three months.",
-          "Book a car for a work trip on a given morning.",
-          "Your booking has been cancelled. What can you do now?",
-          "Can you book a second car? When?",
-        ],
-      },
-      {
-        label: "Success",
-        value: "Done without help. The participant can say when the car will be ready, and why a booking is refused.",
-      },
-      {
-        label: "What it decides",
-        value: "Where the tasks pass and bookings still fail, the problem is capacity. It goes to the fleet team, not to the interface backlog.",
-      },
-    ],
-    sourcesTitle: "Sources:",
-    sources: [
-      {
-        label: "Nielsen Norman Group, Why you only need to test with 5 users",
-        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
-      },
-    ],
-  },
   outcome: {
-    kicker: "09 · Outcome",
+    kicker: "Outcome",
     statement: "The most valuable design decision was deciding what needed to be solved first.",
     beforeLabel: "The question before",
     before: "How do we build a better booking platform?",

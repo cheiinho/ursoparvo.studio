@@ -1,52 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --font-title: var(--font-display), Georgia, serif;
   /*
-   * Typographic system — Nudica only.
-   * Contrast comes from weight, scale, italic, tracking, measure, and rhythm.
-   * Loaded cuts: 400 / 400 italic / 500 / 700 via next/font → --font-brand.
+   * Typographic system: Inter only. docs/tipografia.md
+   * Hierarchy comes from size, weight and spacing, not from a second family.
    */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-title: var(--font-sans);
+
+  /* Weights: 400 text, 500 UI and headings, 600 display and emphasis. */
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-bold: 700;
+  --fw-semibold: 600;
+  --fw-bold: 600;
 
-  --fs-display: clamp(2.75rem, 1.35rem + 5.75vw, 5.5rem);
-  --fs-heading: clamp(1.5rem, 1.2rem + 1.35vw, 2.125rem);
-  --fs-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --fs-corpo: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
-  --fs-project: clamp(1.35rem, 1.05rem + 1.4vw, 1.85rem);
-  --fs-nota: 0.875rem;
-  --fs-label: 0.8125rem;
-  --fs-meta: 0.8125rem;
+  /* Scale — minor third on mobile, opening up to ~1.333 on desktop (360→1440px) */
+  --t-display: clamp(2.5rem, 1.75rem + 3.35vw, 4.75rem);
+  --t-h1: clamp(2.125rem, 1.6rem + 2.35vw, 3.5rem);
+  --t-h2: clamp(1.625rem, 1.38rem + 1.1vw, 2.25rem);
+  --t-h3: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --t-h4: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --t-h5: 1rem;
+  --t-h6: 0.875rem;
+  --t-body-lg: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --t-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+  --t-body-sm: 0.875rem;
+  --t-caption: 0.8125rem;
+  --t-overline: 0.75rem;
+  --t-label: 0.8125rem;
+  --t-data: 0.875rem;
+  --t-data-lg: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
 
-  --lh-display: 0.94;
-  --lh-heading: 1.02;
-  --lh-lede: 1.45;
-  --lh-corpo: 1.55;
-  --lh-project: 1.05;
-  --lh-nota: 1.45;
-  --lh-label: 1.4;
+  --lh-display: 1.02;
+  --lh-h1: 1.06;
+  --lh-h2: 1.12;
+  --lh-h3: 1.2;
+  --lh-h4: 1.3;
+  --lh-h5: 1.4;
+  --lh-body-lg: 1.5;
+  --lh-body: 1.6;
+  --lh-body-sm: 1.5;
+  --lh-caption: 1.4;
+  --lh-ui: 1.25;
 
-  --track-display: -0.042em;
-  --track-heading: -0.028em;
-  --track-lede: -0.008em;
-  --track-corpo: -0.004em;
-  --track-project: -0.03em;
+  /* Tracking tightens as size grows; small caps-like text opens up */
+  --track-display: -0.035em;
+  --track-h1: -0.028em;
+  --track-h2: -0.02em;
+  --track-h3: -0.012em;
+  --track-body: 0;
+  --track-caption: 0.005em;
+  --track-label: 0.01em;
+  --track-overline: 0.08em;
+
+  /* Legacy aliases used by component CSS — map onto the scale above */
+  --fs-display: var(--t-display);
+  --fs-heading: var(--t-h2);
+  --fs-lede: var(--t-body-lg);
+  --fs-corpo: var(--t-body);
+  --fs-project: var(--t-h3);
+  --fs-nota: var(--t-body-sm);
+  --fs-label: var(--t-label);
+  --fs-meta: var(--t-caption);
+  --lh-heading: var(--lh-h2);
+  --lh-lede: var(--lh-body-lg);
+  --lh-corpo: var(--lh-body);
+  --lh-project: var(--lh-h3);
+  --lh-nota: var(--lh-body-sm);
+  --lh-label: var(--lh-caption);
+  --track-heading: var(--track-h2);
+  --track-lede: 0;
+  --track-corpo: var(--track-body);
+  --track-project: var(--track-h3);
   --track-nota: 0;
-  --track-label: 0.05em;
-  --track-nav: 0.01em;
+  --track-nav: 0.005em;
 
   --measure-lede: 36rem;
   --measure-body: 66ch;
 
-  --surface: #faf9f6;
-  --field: #f1efe9;
-  --text: #1a1a1a;
-  --text-secondary: #63605a;
-  --accent: #ffff50;
-  /* Accent yellow is 1.01:1 against the light surface, so never use it as the focus ring here */
-  --focus-ring: #1a1a1a;
+  /* Light: white page, near-black ink. Dark (.dark): black page, near-white ink. */
+  --surface: #ffffff;
+  --field: #f5f5f5;
+  --line: #e5e5e5;
+  --text: #0a0a0a;
+  --text-secondary: #5c5c5c; /* 6.7:1 on white */
+  --accent: var(--text);
+  --focus-ring: #0a0a0a;
 
   /* Project tile tones; every pair keeps AA against the opposing text color */
   --tone-clay: #d9b8a5;
@@ -74,20 +113,19 @@
   --container-gutter: clamp(1.5rem, 5vw, 4rem);
   --radius-ui: 4px;
 
-  /* Fixed header: safe area + top pad + logo + bottom pad */
-  --header-offset: calc(
-    env(safe-area-inset-top, 0px) + var(--space-8) + 44px + var(--space-6)
-  );
+  /* Header sits in the page flow; this is the gap between it and the content */
+  --header-offset: var(--space-12);
 
   color-scheme: light;
 }
 
 .dark {
-  --surface: #151311;
-  --field: #24211d;
-  --text: #f2f0ec;
-  --text-secondary: #a6a099;
-  --focus-ring: #ffff50;
+  --surface: #000000;
+  --field: #141414;
+  --line: #262626;
+  --text: #f5f5f5;
+  --text-secondary: #a3a3a3; /* 8.3:1 on black */
+  --focus-ring: #f5f5f5;
 
   --tone-clay: #6b5546;
   --tone-moss: #565f4b;
@@ -103,7 +141,7 @@
   --color-text: var(--text);
   --color-text-secondary: var(--text-secondary);
   --color-accent: var(--accent);
-  --font-sans: var(--font-brand), system-ui, sans-serif;
+  --font-sans: var(--font-sans);
 
   /* shadcn tokens, used only inside product mockups (.mock) */
   --color-background: var(--background);
@@ -120,7 +158,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-mock: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -144,8 +181,11 @@ body {
   margin: 0;
   background-color: var(--surface);
   color: var(--text);
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: var(--fw-regular);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "cv11" 1;
+  font-optical-sizing: auto;
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -167,21 +207,78 @@ button {
   outline-offset: 2px;
 }
 
-/* Titles — Sfizia; Nudica stays the text face */
+/* Display — hero headlines and editorial statements. Inter at display
+   optical size, semibold and tight. */
 .type-display {
-  font-family: var(--font-title);
-  font-size: var(--fs-display);
-  font-weight: var(--fw-bold);
+  font-family: var(--font-sans);
+  font-size: var(--t-display);
+  font-weight: var(--fw-semibold);
   line-height: var(--lh-display);
   letter-spacing: var(--track-display);
   text-wrap: balance;
 }
 
+/* Headings H1–H6 */
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4,
+.type-h5,
+.type-h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  text-wrap: balance;
+}
+.type-h1 { font-size: var(--t-h1); line-height: var(--lh-h1); letter-spacing: var(--track-h1); }
+.type-h2 { font-size: var(--t-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+.type-h3 { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--track-h3); }
+.type-h4 { font-size: var(--t-h4); line-height: var(--lh-h4); letter-spacing: 0; }
+.type-h5 { font-size: var(--t-h5); line-height: var(--lh-h5); letter-spacing: 0; }
+.type-h6 {
+  font-size: var(--t-h6);
+  line-height: var(--lh-h5);
+  letter-spacing: var(--track-label);
+  font-weight: var(--fw-bold);
+}
+
+.type-body-lg { font-size: var(--t-body-lg); line-height: var(--lh-body-lg); }
+.type-body { font-size: var(--t-body); line-height: var(--lh-body); }
+.type-body-sm { font-size: var(--t-body-sm); line-height: var(--lh-body-sm); }
+
+.type-caption {
+  font-size: var(--t-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--track-caption);
+}
+
+.type-overline {
+  font-size: var(--t-overline);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--track-overline);
+  font-feature-settings: "kern" 1, "case" 1;
+}
+
+/* Data: tabular lining figures so columns and counters do not jitter */
+.type-data,
+.type-data-lg,
+table,
+time {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.type-data { font-size: var(--t-data); line-height: var(--lh-ui); }
+.type-data-lg {
+  font-size: var(--t-data-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: var(--track-h2);
+}
+
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
-  font-family: var(--font-title);
+  font-family: var(--font-sans);
   font-size: var(--fs-heading);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-heading);
   letter-spacing: var(--track-heading);
   text-wrap: balance;
@@ -210,7 +307,6 @@ button {
   font-weight: var(--fw-regular);
   line-height: var(--lh-nota);
   letter-spacing: var(--track-nota);
-  font-feature-settings: "tnum";
 }
 
 .type-label {
@@ -225,13 +321,11 @@ button {
   font-weight: var(--fw-regular);
   line-height: var(--lh-nota);
   letter-spacing: var(--track-nota);
-  font-feature-settings: "tnum";
 }
 
-/* Second voice within the same family */
+/* Editorial aside: italic, for a sentence at most */
 .type-italic {
   font-style: italic;
-  font-weight: var(--fw-regular);
 }
 
 .text-secondary {
@@ -284,34 +378,11 @@ button {
 }
 
 .site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 40;
-  background: transparent;
-  padding-top: calc(var(--space-8) + env(safe-area-inset-top, 0px));
+  padding-top: calc(var(--space-6) + env(safe-area-inset-top, 0px));
   padding-bottom: var(--space-6);
-  pointer-events: none;
-  transition:
-    transform var(--dur-reveal) var(--ease-out),
-    padding var(--dur-reveal) var(--ease-out),
-    background-color var(--dur-theme) var(--ease-standard),
-    box-shadow var(--dur-theme) var(--ease-standard);
-}
-
-/* Once the page has scrolled, the header either leaves or sits on an opaque
-   surface: it never floats over text or over a focused control. */
-.site-header[data-state="shown"] {
-  padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
-  padding-bottom: var(--space-3);
   background: var(--surface);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
-  pointer-events: auto;
-}
-
-.site-header[data-state="hidden"] {
-  transform: translateY(-100%);
 }
 
 .site-header a,
@@ -363,6 +434,26 @@ button {
   }
 }
 
+.site-header__logo {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.site-header__lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-header__lang:hover {
+  color: var(--text);
+}
+
 .site-header__home {
   display: inline-flex;
   align-items: center;
@@ -372,47 +463,31 @@ button {
   text-decoration: none;
 }
 
-.site-header__logo {
-  display: block;
-  width: auto;
-  height: 44px;
-}
-
-/* Wordmark: "Urso-Parvo" in Sfizia, "Studio" in the text face */
+/* Wordmark: "Urso-Parvo" heavy, "Studio" regular */
 .site-wordmark {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3em;
-  font-size: 1.25rem;
+  font-size: var(--t-body);
   line-height: 1;
   white-space: nowrap;
 }
 
 .site-wordmark__name {
-  font-family: var(--font-title);
+  font-family: var(--font-sans);
   font-weight: var(--fw-bold);
-}
-
-@media (min-width: 768px) {
-  :root {
-    --header-offset: calc(
-      env(safe-area-inset-top, 0px) + var(--space-8) + 56px + var(--space-6)
-    );
-  }
-
-  .site-header__logo {
-    height: 56px;
-  }
+  letter-spacing: -0.01em;
 }
 
 .site-header__nav {
   display: flex;
   align-items: center;
-  /* Hit areas are 44px; zero gap keeps the glyphs close without looking sparse */
-  gap: 0;
-  /* Let the 44px hit area overhang the gutter so the 18px glyph, not its
-     padding, lines up with the right edge, as the logo does on the left. */
-  margin-inline-end: calc((18px - 44px) / 2);
+  gap: var(--space-6);
+}
+
+/* A case whose hero carries its own colour starts right under the header */
+.shell-main:has(.ix-hero) {
+  padding-top: 0;
 }
 
 .shell-main {
@@ -503,41 +578,6 @@ button.site-footer__item:hover {
 }
 
 /* Plus control — same hit area and weight as the theme icon */
-.nav-plus {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 18px;
-  transition: transform var(--dur-theme) var(--ease-standard);
-}
-
-.nav-plus--close {
-  transform: rotate(45deg);
-}
-
-.nav-plus::before,
-.nav-plus::after {
-  content: "";
-  position: absolute;
-  background: var(--text);
-  border-radius: 1px;
-}
-
-.nav-plus::before {
-  top: 50%;
-  left: 2px;
-  right: 2px;
-  height: 2px;
-  transform: translateY(-50%);
-}
-
-.nav-plus::after {
-  left: 50%;
-  top: 2px;
-  bottom: 2px;
-  width: 2px;
-  transform: translateX(-50%);
-}
 
 .studio-open {
   padding-top: var(--space-8);
@@ -579,15 +619,6 @@ button.site-footer__item:hover {
 
 .studio-note {
   margin-top: var(--space-2);
-}
-
-.home-close {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-6);
-  padding-top: 0;
-  padding-bottom: var(--space-16);
 }
 
 .home-close__studio {
@@ -689,214 +720,142 @@ button.site-footer__item:hover {
 }
 
 /* The work list follows the statement closely, not at the shell's section gap */
-.home-lead + .work-bleed {
-  margin-top: calc(var(--space-12) - var(--space-24));
-}
 
-.home-lead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-4);
-  max-width: 40rem;
-}
+/* Statement: large Casual title, short line under it */
 
 /* Compact statement: the product work is the first thing on screen */
-.home-lead .type-display {
-  margin: 0;
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  text-wrap: balance;
-}
 
-.home-lead .type-lede {
-  margin: 0;
-}
-
-.work-index {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-}
-
-.work-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.work-section__title {
-  margin: 0;
+/* Product cards: a cover in the product's colour, then the documented facts */
+.work-head {
+  margin: 0 0 var(--space-4);
   color: var(--text-secondary);
 }
 
-.work-section__empty {
-  margin: 0;
-  max-width: 36rem;
-}
-
-.work-section__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.work-section__head p {
-  margin: 0;
-}
-
-.work-section__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.work-section__link::after {
-  content: " →";
-  white-space: pre;
-}
-
-/* Product cards: a cover in the product's colour, then the documented facts */
-.product-cards {
+/* The cases: one card, rows separated by a single hairline, read like a menu */
+.work-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--space-6);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.work-item {
+  position: relative;
   display: grid;
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-6);
+}
+
+.work-item + .work-item {
+  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 900px) {
-  .product-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .work-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 4rem;
+    align-items: baseline;
+    padding-block: var(--space-8);
   }
 }
 
-.product-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.product-card__cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-  min-height: 8rem;
-  padding: var(--space-6);
-  background: var(--card-accent);
-  color: #fff;
-}
-
-.product-card__year {
-  font-size: var(--fs-nota);
-  letter-spacing: 0.04em;
-}
-
-.product-card__kind {
-  font-family: var(--font-title);
-  font-weight: var(--fw-bold);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  line-height: 1.1;
-}
-
-.product-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  flex: 1;
-}
-
-.product-card__title {
+.work-item__title {
   margin: 0;
+  font-size: var(--t-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--track-h2);
 }
 
-.product-card__link {
+.work-item__line {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.work-item__meta {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .work-item__line {
+    grid-column: 2;
+  }
+
+  .work-item__meta {
+    grid-column: 3;
+  }
+}
+
+.work-item__link {
   color: inherit;
   text-decoration: none;
 }
 
-/* The title is the link; its hit area covers the card */
-.product-card__link::after {
+/* The title is the link; its hit area covers the row */
+.work-item__link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.product-card:hover .product-card__link,
-.product-card__link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.12em;
+@media (hover: hover) {
+  .work-item:hover .work-item__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
 }
 
-.product-card:focus-within {
+.work-item:focus-within {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
+  outline-offset: -2px;
+  border-radius: 8px;
 }
 
-.product-card__link:focus-visible {
+.work-item__link:focus-visible {
   outline: none;
 }
 
-.product-card__facts {
+/* Editorial photographs inside the cases */
+.case-photo {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
 }
 
-.product-card__facts dt {
+.case-photo__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--field);
+}
+
+@media (min-width: 768px) {
+  .case-photo__frame {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.case-photo__img {
+  object-fit: cover;
+}
+
+.case-photo__credit {
+  margin-top: var(--space-2);
   color: var(--text-secondary);
 }
 
-.product-card__facts dd {
-  margin: 0;
-  font-size: var(--fs-nota);
-  line-height: 1.5;
-}
-
-.product-card__action {
-  margin: auto 0 0;
-  color: var(--text-secondary);
-}
-
-.product-card:hover .product-card__action {
-  color: var(--text);
-}
-
-.graphic-index {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-8);
-}
-
-.graphic-disciplines {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
-}
-
-.graphic-disciplines li {
-  margin: 0;
-  padding-block: var(--space-4);
-  border-bottom: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
-}
-
-.graphic-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Intraday's sections carry their own gutters; the photo gets the same */
+.ix-photo {
+  padding: var(--space-16) var(--container-gutter) 0;
 }
 
 .text-link {
@@ -1155,16 +1114,6 @@ a.form-submit {
   text-decoration-color: currentColor;
 }
 
-.case-next__arrow {
-  transition: transform var(--dur-micro) var(--ease-standard);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .case-next__link:hover .case-next__arrow {
-    transform: translateX(4px);
-  }
-}
-
 .case-next__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1176,13 +1125,13 @@ a.form-submit {
    screen in inverted colours: black and yellow in light mode, yellow and black
    in dark. From 768px the wordmark, sections and studio cross return. */
 :root {
-  --menu-bg: #111110;
-  --menu-fg: #ffff50;
+  --menu-bg: var(--text);
+  --menu-fg: var(--surface);
 }
 
 .dark {
-  --menu-bg: #ffff50;
-  --menu-fg: #111110;
+  --menu-bg: var(--text);
+  --menu-fg: var(--surface);
 }
 
 .mobile-menu__button {
@@ -1262,25 +1211,23 @@ a.form-submit {
 
 .mobile-menu__num {
   padding-top: 0.9em;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  font-weight: var(--fw-bold);
 }
 
 .mobile-menu__label {
-  font-family: var(--font-title);
-  font-size: clamp(3.25rem, 17vw, 6rem);
-  line-height: 1.05;
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 15vw, 5rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.mobile-menu__link[aria-current] .mobile-menu__label {
-  font-style: italic;
 }
 
 @media (hover: hover) {
   .mobile-menu__link:hover .mobile-menu__label {
-    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
   }
 }
 
@@ -1378,8 +1325,7 @@ a.form-submit {
     white-space: nowrap;
   }
 
-  .site-header__sections,
-  .site-header__studio {
+  .site-header__sections {
     display: none;
   }
 }
@@ -1388,4 +1334,18 @@ a.form-submit {
   .mobile-menu {
     display: none;
   }
+}
+
+/* Metadata voice: years, numbering and labels set as data */
+.type-meta,
+.mobile-menu__num,
+.cp-kicker,
+.ix-hero__kicker {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Labels read as plain text: sentence case, normal tracking. */
+.type-overline {
+  text-transform: none;
+  letter-spacing: 0;
 }

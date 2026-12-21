@@ -1,4 +1,4 @@
-import Proposal from "@/components/case/Proposal";
+import CasePhoto from "@/components/case/CasePhoto";
 import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
@@ -25,6 +25,14 @@ export default function IntradayCaseStudy({ content }: Props) {
           <p className="ix-hero__kicker">{content.cover.kicker}</p>
           <h1 className="ix-hero__title">{content.cover.title}</h1>
           <p className="ix-hero__thesis">{content.cover.thesis}</p>
+          <dl className="ix-summary">
+            {content.cover.summary.map((item) => (
+              <div key={item.term}>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
           <dl className="ix-hero__meta">
             <div>
               <dt>{content.caseUi.domain}</dt>
@@ -42,12 +50,9 @@ export default function IntradayCaseStudy({ content }: Props) {
           <nav className="ix-toc" aria-label={content.experience.label}>
             <p className="ix-toc__label">{content.experience.label}</p>
             <ol className="ix-toc__list">
-              {content.experience.solutions.map((solution, index) => (
+              {content.experience.solutions.map((solution) => (
                 <li key={solution.id}>
                   <a href={`#${solution.id}`}>
-                    <span className="ix-toc__num" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     {solution.label}
                   </a>
                 </li>
@@ -83,6 +88,13 @@ export default function IntradayCaseStudy({ content }: Props) {
         </div>
       </section>
 
+      <CasePhoto
+        src="/images/photos/sea.webp"
+        alt={content.photos.sea}
+        credit={content.photos.credit}
+        className="ix-photo"
+      />
+
       <section id="product" className="ix-stage" aria-labelledby="solutions-heading">
         <div className="ix-stage__inner">
           <div className="ix-stage__head">
@@ -97,10 +109,17 @@ export default function IntradayCaseStudy({ content }: Props) {
           </div>
 
           {content.experience.solutions.map((solution, index) => (
-            <Scene key={solution.id} content={content} solution={solution} position={index + 1} />
+            <Scene key={solution.id} content={content} solution={solution} />
           ))}
         </div>
       </section>
+
+      <CasePhoto
+        src="/images/photos/waves.webp"
+        alt={content.photos.waves}
+        credit={content.photos.credit}
+        className="ix-photo"
+      />
 
       <section id="decisions" className="ix-notes" aria-labelledby="decisions-heading">
         <div className="ix-notes__inner">
@@ -176,14 +195,6 @@ export default function IntradayCaseStudy({ content }: Props) {
           </More>
         </div>
       </section>
-
-      <div className="ix-proposal">
-        <Proposal
-          id="proposal"
-          content={content.proposal}
-          headingClass="ix-stage__heading"
-        />
-      </div>
     </article>
   );
 }

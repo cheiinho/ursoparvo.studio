@@ -160,7 +160,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
       <div className="pmetric">
         <p className="peyebrow">{updated ? chart.newForecast : chart.forecast}</p>
         <p className="pmetric__value">
-          <strong>{total.toLocaleString("en-GB")}</strong>
+          <strong>{total.toLocaleString(ui.locale)}</strong>
           <span>{chart.contacts}</span>
         </p>
         {updated && showPrevious ? <p className="pmetric__delta">{content.decisionThree.delta}</p> : null}

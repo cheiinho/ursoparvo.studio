@@ -1,7 +1,7 @@
+import CasePhoto from "@/components/case/CasePhoto";
 import "../case/evidence-tag.css";
 import "./carpool.css";
 
-import Proposal from "@/components/case/Proposal";
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
 import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
@@ -112,6 +112,8 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </figure>
         <p className="cp-body cp-emphasis">{c.brief.turn}</p>
       </Section>
+
+      <CasePhoto src="/images/photos/parking.webp" alt={c.photos.parking} credit={c.photos.credit} />
 
       {/* 02 Research */}
       <Section
@@ -258,6 +260,8 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </div>
       </Section>
 
+      <CasePhoto src="/images/photos/road.webp" alt={c.photos.road} credit={c.photos.credit} />
+
       {/* 06 Service model */}
       <Section
         id="service"
@@ -373,14 +377,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
         </div>
       </section>
 
-      {/* Proposal: what would show the recommendations work */}
-      <div className="cp-section">
-        <Proposal
-          id="proposal"
-          content={c.proposal}
-          headingClass="type-heading cp-heading cp-heading--large"
-        />
-      </div>
+      <CasePhoto src="/images/photos/trails.webp" alt={c.photos.trails} credit={c.photos.credit} />
 
       {/* Reflection */}
       <section id="reflection" className="cp-section cp-reflection" aria-labelledby="reflection-title">

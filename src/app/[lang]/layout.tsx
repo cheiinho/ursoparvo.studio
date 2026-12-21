@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { ThemeScript } from "@/components/ThemeScript";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
-import { fontVariables, nudica } from "@/lib/fonts";
 import { hasLang, HTML_LANG, type Lang } from "@/lib/i18n";
+import { inter } from "@/lib/fonts";
 import "../globals.css";
 
 type LayoutParams = { params: Promise<{ lang: string }> };
@@ -38,8 +38,8 @@ export async function generateMetadata({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#151311" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -54,10 +54,10 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[resolveLang(lang)]}
-      className={`h-full scroll-smooth ${fontVariables}`}
+      className={`h-full scroll-smooth ${inter.variable}`}
       suppressHydrationWarning
     >
-      <body className={`${nudica.className} relative min-h-full antialiased`}>
+      <body className="relative min-h-full antialiased">
         <ThemeScript />
         {children}
       </body>

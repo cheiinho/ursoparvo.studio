@@ -1,14 +1,12 @@
 export type HeaderDict = {
-  logoAlt: string;
-  homeAria: string;
   studioLabel: string;
-  /** Section navigation: product case studies and graphic work. */
+  /** Main navigation. */
   sectionsLabel: string;
   menuOpen: string;
   menuClose: string;
   menuTagline: string;
-  productNav: string;
-  graphicNav: string;
+  workNav: string;
+  contactNav: string;
   langLabel: string;
   langAria: string;
   /** Used when the page has no translation and the toggle goes to the other home. */
@@ -47,20 +45,7 @@ export type Dict = {
   header: HeaderDict;
   skipLink: string;
   home: {
-    statement: string;
-    lede: string;
     ctaLabel: string;
-    studioLabel: string;
-    productLabel: string;
-    graphicLabel: string;
-    productEmpty: string;
-    /** One line under each section heading on the home page. */
-    productIntro: string;
-    graphicIntro: string;
-    sectionLink: string;
-    projectFacts: { context: string; problem: string; nature: string };
-    graphicEmpty: string;
-    openCaseStudy: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;
@@ -80,19 +65,6 @@ export type Dict = {
     metaTitle: string;
     metaDescription: string;
   };
-  /** Section index pages. */
-  product: { title: string; lede: string; metaTitle: string; metaDescription: string };
-  graphic: {
-    title: string;
-    lede: string;
-    status: string;
-    disciplines: readonly string[];
-    contact: string;
-    metaTitle: string;
-    metaDescription: string;
-  };
-  /** Shared labels for the case-study guides and proposal sections. */
-  caseKit: { exploreTitle: string; proposal: string };
   contact: ContactDict;
   theme: ThemeDict;
   notFound: { heading: string; action: string };

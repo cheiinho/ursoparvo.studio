@@ -1,4 +1,3 @@
-import type { ProposalContent } from "@/components/case/Proposal";
 export type EvidenceKind =
   | "requirement"
   | "designDecision"
@@ -64,6 +63,8 @@ export type Constraint = {
 };
 
 export type IntradayContent = {
+  /** Editorial photographs between sections: alt text and credit line. */
+  photos: { credit: string; sea: string; waves: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];
@@ -87,6 +88,8 @@ export type IntradayContent = {
     domain: string;
     anonymity: string;
     transition: string;
+    /** At-a-glance summary for a quick read. Only what the case documents. */
+    summary: Array<{ term: string; detail: string }>;
   };
   plan: {
     heading: string;
@@ -213,7 +216,6 @@ export type IntradayContent = {
     notDocumented: string;
     briefMore: string;
   };
-  proposal: ProposalContent;
   /** Fixed labels of the reconstructed product, in the page language. */
   ui: {
     places: Record<PlaceId, string>;
@@ -221,6 +223,8 @@ export type IntradayContent = {
     contrastQueue: string;
     dateLabel: string;
     to: string;
+    /** Locale for numbers in the mockup. */
+    locale: string;
     today: string;
     week: string;
     open: string;

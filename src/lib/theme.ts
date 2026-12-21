@@ -13,15 +13,25 @@ export function applyTheme(mode: ThemeMode): void {
   document.documentElement.classList.toggle("dark", resolveDark(mode));
 }
 
+/* Storage can throw (Safari with cookies blocked, private modes). The theme
+   must still change, so every read and write is guarded. */
 export function readStoredTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
-  const stored = localStorage.getItem(THEME_STORAGE_KEY);
-  if (stored === "light" || stored === "dark" || stored === "system") {
-    return stored;
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      return stored;
+    }
+  } catch {
+    // Storage unavailable: fall back to the system setting.
   }
   return "system";
 }
 
 export function storeTheme(mode: ThemeMode): void {
-  localStorage.setItem(THEME_STORAGE_KEY, mode);
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+  } catch {
+    // Storage unavailable: the choice lasts for this page only.
+  }
 }

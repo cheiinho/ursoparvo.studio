@@ -25,12 +25,12 @@ type Props = {
   region: string;
 };
 
-const WIDTH = 1000;
-const HEIGHT = 440;
-const PAD_L = 54;
-const PAD_R = 22;
-const PAD_T = 26;
-const PAD_B = 42;
+const WIDTH = 640;
+const HEIGHT = 340;
+const PAD_L = 64;
+const PAD_R = 40;
+const PAD_T = 20;
+const PAD_B = 48;
 
 const INK = {
   current: "#5B1FE0",
@@ -152,8 +152,8 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
         >
           <defs>
             <linearGradient id={`${uid}-area`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={INK.current} stopOpacity="0.16" />
-              <stop offset="100%" stopColor={INK.current} stopOpacity="0" />
+              <stop offset="0%" stopColor={INK.current} stopOpacity="0.08" />
+              <stop offset="100%" stopColor={INK.current} stopOpacity="0.08" />
             </linearGradient>
           </defs>
 
@@ -294,8 +294,14 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
               })
             : null}
 
-          {hours.map((time) => (
-            <text key={`t${time}`} x={xOf(time)} y={HEIGHT - 14} textAnchor="middle" className="pchart__tick">
+          {hours.map((time, index) => (
+            <text
+              key={`t${time}`}
+              x={xOf(time)}
+              y={HEIGHT - 14}
+              textAnchor="middle"
+              className={`pchart__tick${index % 2 ? " pchart__tick--minor" : ""}`}
+            >
               {time}
             </text>
           ))}

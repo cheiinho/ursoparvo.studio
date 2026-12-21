@@ -1,4 +1,3 @@
-import type { ProposalContent } from "@/components/case/Proposal";
 /**
  * Carpool case study content.
  *
@@ -46,6 +45,8 @@ export type Participant = {
 };
 
 export type CarpoolContent = {
+  /** Editorial photographs between sections: alt text and credit line. */
+  photos: { credit: string; parking: string; road: string; trails: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   cover: {
@@ -134,7 +135,6 @@ export type CarpoolContent = {
     chain: readonly string[];
     note: string;
   };
-  proposal: ProposalContent;
   outcome: {
     kicker: string;
     statement: string;

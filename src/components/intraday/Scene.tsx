@@ -6,7 +6,6 @@ import { ExperienceProvider } from "./store";
 type Props = {
   content: IntradayContent;
   solution: Solution;
-  position: number;
 };
 
 /**
@@ -14,17 +13,13 @@ type Props = {
  * its own product state, so the page reads by scrolling and nothing has to be
  * operated to get to the end.
  */
-export default function Scene({ content, solution, position }: Props) {
+export default function Scene({ content, solution }: Props) {
   const headingId = `solution-${solution.id}`;
-  const number = String(position).padStart(2, "0");
 
   return (
     <section id={solution.id} className="ix-scene" aria-labelledby={headingId}>
       <div className="ix-scene__inner">
         <div className="ix-scene__head">
-          <p className="ix-scene__num" aria-hidden="true">
-            {number}
-          </p>
           <div className="ix-scene__copy">
             <h3 id={headingId} className="ix-scene__label">
               {solution.label}

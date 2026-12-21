@@ -3,7 +3,8 @@ import { THEME_STORAGE_KEY } from "@/lib/theme";
 export function ThemeScript() {
   const script = `
 (function () {
-  var stored = localStorage.getItem("${THEME_STORAGE_KEY}");
+  var stored = null;
+  try { stored = window.localStorage.getItem("${THEME_STORAGE_KEY}"); } catch (e) {}
   var dark = false;
   if (stored === "dark") dark = true;
   else if (stored === "light") dark = false;

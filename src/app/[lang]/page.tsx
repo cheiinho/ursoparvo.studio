@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
-import { MotionLink } from "@/components/ui-motion";
-import { GraphicList, ProductCards } from "@/components/WorkIndex";
+import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
-import {
-  GRAPHIC_PATH,
-  hasLang,
-  HOME_PATH,
-  LANGS,
-  OTHER_LANG,
-  PRODUCT_PATH,
-  PROJECT_PATH,
-  STUDIO_PATH,
-} from "@/lib/i18n";
+import { hasLang, HOME_PATH, LANGS, OTHER_LANG } from "@/lib/i18n";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -55,54 +44,13 @@ export default async function HomePage({ params }: PageParams) {
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={HOME_PATH[OTHER_LANG[lang]]}
+      current="work"
     >
-      <header className="site-container home-lead">
-        <h1 className="type-display">{dict.home.statement}</h1>
-        <p className="type-lede measure text-secondary">{dict.home.lede}</p>
-      </header>
-      <div className="site-container site-container--wide work-bleed">
-        <div className="work-index">
-          <section className="work-section" aria-labelledby="home-product">
-            <div className="work-section__head">
-              <h2 id="home-product" className="work-section__title type-meta">
-                <Link href={PRODUCT_PATH[lang]} className="work-section__link">
-                  {dict.home.productLabel}
-                </Link>
-              </h2>
-              <p className="type-nota text-secondary">{dict.home.productIntro}</p>
-            </div>
-            <ProductCards
-              lang={lang}
-              facts={dict.home.projectFacts}
-              openLabel={dict.home.openCaseStudy}
-            />
-          </section>
-          <section className="work-section" aria-labelledby="home-graphic">
-            <div className="work-section__head">
-              <h2 id="home-graphic" className="work-section__title type-meta">
-                <Link href={GRAPHIC_PATH[lang]} className="work-section__link">
-                  {dict.home.graphicLabel}
-                </Link>
-              </h2>
-              <p className="type-nota text-secondary">{dict.home.graphicIntro}</p>
-            </div>
-            <GraphicList lang={lang} empty={dict.home.graphicEmpty} />
-          </section>
-        </div>
-      </div>
-      <section className="site-container home-close" aria-label={dict.home.ctaLabel}>
-        <MotionLink
-          href={PROJECT_PATH[lang]}
-          className="home-cta"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        >
-          {dict.home.ctaLabel}
-        </MotionLink>
-        <MotionLink href={STUDIO_PATH[lang]} className="home-close__studio type-corpo type-italic">
-          {dict.home.studioLabel}
-        </MotionLink>
+      <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
+        <h1 id="cases" className="work-head type-overline">
+          {dict.header.workNav}
+        </h1>
+        <ProductCards lang={lang} headingLevel="h2" />
       </section>
     </PublicShell>
   );
