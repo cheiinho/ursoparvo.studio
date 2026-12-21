@@ -27,22 +27,22 @@
 - The product is referred to as **CarPool / Carpool**, presented as an **Internal Tools** UX review.
 - The live interface shown in expert review is titled **“TEST & POOL CAR MANAGEMENT”**.
 - Navigation tabs documented: **Pool**, **Test**, **My Reservations**.
-- Carpool is described by participants as a **benefit offered by CTW**.
+- Carpool is described by participants as a **benefit offered by the company**.
 - Booking categories documented: **Leisure** and **Work**.
 - Locations documented in the interface: **Lisbon**, **Oporto**, **Braga**.
-- Vehicles shown include BMW and MINI models (electric leisure cars; hybrid work cars).
+- Vehicles shown include the client brand's models (electric leisure cars; hybrid work cars).
 - Leisure hours remaining are displayed in the UI (e.g. “Leisure Hours Available”).
 - Reservation statuses observed in UI screenshots include: **Open**, **Canceled / Canceled**, **Completed**, **RESERVED**, **UNAVAILABLE**.
 - Automated email confirmations are sent from **Internal Tools** when a reservation is made.
-- Operational pick-up / drop-off concerns are associated with a team called **Stronghold**.
+- Operational pick-up / drop-off concerns are associated with a team called **fleet team**.
 
 ### The service
 
 **DOCUMENTED EVIDENCE**
 
 - Employees can reserve company pool vehicles for **leisure** or **work**.
-- **Work cars:** hybrid vehicles (Stronghold context inquiry).
-- **Leisure cars:** fully electric vehicles (Stronghold context inquiry).
+- **Work cars:** hybrid vehicles (fleet team context inquiry).
+- **Leisure cars:** fully electric vehicles (fleet team context inquiry).
 - Only **one active reservation per user / per type** is referenced as a restriction (wording varies: “one active reservation”, “one leisure reservation at a time”, “one active reservation per type”).
 - Policy references appear in UI copy (“Check the Pool Vehicles Policy”).
 - Users must register a driving licence to reserve Pool vehicles.
@@ -51,7 +51,7 @@
 - Pickup and drop-off are scheduled by date and time in the booking UI.
 - App check-out is described as **unnecessary**, but users were unsure of this.
 - Third-party drivers appear restricted, but this information is not visible in the interface (user research).
-- Fines for infractions are routed to CTW; Finance identifies the responsible user and charges them.
+- Fines for infractions are routed to the company; Finance identifies the responsible user and charges them.
 - SCUTS toll handling is described as unclear.
 - Maintenance / repair can cause reservation cancellations.
 - Charging and inspection between reservations affect readiness for the next booking.
@@ -89,7 +89,7 @@
 
 **DOCUMENTED EVIDENCE**
 
-- **Stronghold** is involved in pick-up/drop-off process, concerns, and scenarios (section title and finding content).
+- **fleet team** is involved in pick-up/drop-off process, concerns, and scenarios (section title and finding content).
 - Operational concerns documented: charging time, inspection before next availability, late returns/penalties, accidents/liability, condition documentation, fines, SCUTS.
 - Short reservations are more likely to fail due to insufficient charging time and insufficient inspection time.
 - Maintenance can force cancellations after bookings are made.
@@ -108,11 +108,11 @@
 
 | Topic | Status |
 |---|---|
-| Carpool is an internal CTW vehicle pool / benefit | **DOCUMENTED EVIDENCE** (benefit framing + Internal Tools) |
+| Carpool is an internal the company vehicle pool / benefit | **DOCUMENTED EVIDENCE** (benefit framing + Internal Tools) |
 | Exact fleet size, utilisation rates, cities beyond UI filters | **UNKNOWN** |
 | Formal project brief / stakeholder ask that started the work | **UNKNOWN** / may be **PROJECT CONTEXT** later |
 | Whether recommendations were implemented | **UNKNOWN** — PDF recommendations ≠ implementation evidence |
-| Whether Stronghold interviews happened after this deck | **UNKNOWN** |
+| Whether fleet team interviews happened after this deck | **UNKNOWN** |
 | Business KPIs, ROI, cost, adoption metrics | **UNKNOWN** — not in PDF |
 
 ---
@@ -121,25 +121,25 @@
 
 Only methods documented in the PDF are listed. No methodologies were added.
 
-### 1) Initial contextual inquiry (methodology explanation + Stronghold context)
+### 1) Initial contextual inquiry (methodology explanation + fleet team context)
 
 **Pages:** 3–5
 
 **What was done (DOCUMENTED EVIDENCE):**
 - The deck defines contextual inquiry as observing users in context, asking questions, and including stakeholders/management roles.
-- A **Stronghold Context Inquiry** page documents pick-up and drop-off process concerns and scenarios: charging time, reservation policies/limitations, car types/usage, and user scenarios (late returns, accidents, condition documentation, fines, SCUTS).
+- A **fleet team Context Inquiry** page documents pick-up and drop-off process concerns and scenarios: charging time, reservation policies/limitations, car types/usage, and user scenarios (late returns, accidents, condition documentation, fines, SCUTS).
 
 **Why it was done (DOCUMENTED EVIDENCE / light INFERENCE):**
 - Explicitly: to understand how people work in natural context and how the service is used across roles.
-- **INFERENCE:** Stronghold was treated as an operational stakeholder whose constraints affect booking success.
+- **INFERENCE:** fleet team was treated as an operational stakeholder whose constraints affect booking success.
 
 **Evidence produced:**
 - Operational constraints and policy ambiguities (charging, inspection, one-reservation rule, penalties, liability, fines, tolls).
 - Distinction between work (hybrid) and leisure (electric) cars.
 
 **Limitations:**
-- The PDF does not document interview count, observation protocol, session length, or verbatim Stronghold transcripts.
-- It is unclear whether Stronghold inquiry was observation, interview, workshop notes, or secondary summary.
+- The PDF does not document interview count, observation protocol, session length, or verbatim fleet team transcripts.
+- It is unclear whether fleet team inquiry was observation, interview, workshop notes, or secondary summary.
 - Scenario list may mix observed issues and known process concerns — **UNKNOWN** which scenarios were directly observed vs reported.
 
 ### 2) User research (Users I–V)
@@ -225,7 +225,7 @@ Only methods documented in the PDF are listed. No methodologies were added.
 **Pages:** 40–41
 
 **What was done (DOCUMENTED EVIDENCE):**
-- Roadmap of further work: interview Stronghold; interview work reservation users; analyse extra reservation data; design mockups and usability tests (define flows, plan tests with success rate / task time / feedback, iterate with 3–5 users).
+- Roadmap of further work: interview fleet team; interview work reservation users; analyse extra reservation data; design mockups and usability tests (define flows, plan tests with success rate / task time / feedback, iterate with 3–5 users).
 
 **Why it was done:**
 - Explicitly framed as “WHAT’s NEXT” — acknowledging unfinished research.
@@ -268,7 +268,7 @@ Do not claim the PDF includes: diary studies, surveys with response rates, A/B t
 #### USER III — Leisure
 
 - **Role:** Employee booking for leisure.
-- **Goal:** Use Carpool as a CTW benefit.
+- **Goal:** Use Carpool as a the company benefit.
 - **Booking context:** 1 booking, 1 cancellation.
 - **Constraints:** Long waits / limited availability demotivate use; advance planning required; late cancellation of long-horizon booking; unclear availability on main page; wants next available slot for leisure vs specific dates for work.
 - **Key documented statement:** Vehicle unavailability is the primary challenge; usability concerns are secondary.
@@ -281,7 +281,7 @@ Do not claim the PDF includes: diary studies, surveys with response rates, A/B t
 - **Role:** Employee booking for leisure.
 - **Goal:** Enjoy using cars / availability of cars.
 - **Booking context:** 3 bookings.
-- **Constraints:** My Reservations year-end default filter; weekend calendar confusion; booking errors (e.g. Mini); maintenance cancellations; unclear accident procedure / liability.
+- **Constraints:** My Reservations year-end default filter; weekend calendar confusion; booking errors (e.g. the client brand); maintenance cancellations; unclear accident procedure / liability.
 - **Quotes (DOCUMENTED, Portuguese):**
   - “Eu adoro carros, e adoro o facto de haver disponibilidade para usar os carros.”
   - “Eu tive de abrir um ticket, estupidamente.”
@@ -304,7 +304,7 @@ Do not claim the PDF includes: diary studies, surveys with response rates, A/B t
 - **Ricardo (Persona 2):** Needs a car on a fixed date and specific timeframe because of a work commitment.
 
 **DOCUMENTED EVIDENCE (interface):**
-- Work category exists; work booking modal asks for reason and cost center; work cars shown as hybrid in Stronghold notes.
+- Work category exists; work booking modal asks for reason and cost center; work cars shown as hybrid in fleet team notes.
 
 **UNKNOWN / research gap:**
 - No interviewed work users are documented in Users I–V.
@@ -315,16 +315,16 @@ Do not claim the PDF includes: diary studies, surveys with response rates, A/B t
 
 **DOCUMENTED EVIDENCE:**
 - **Rita (Persona 3):** Manages cars and requests; analyses surveys and needs.
-- **Stronghold:** Operational context for charging, inspection, validations, pick-up/drop-off scenarios.
+- **fleet team:** Operational context for charging, inspection, validations, pick-up/drop-off scenarios.
 - Finance team handles fine attribution (scenario description).
 
 **UNKNOWN:**
-- Whether Rita maps to a real role title, Stronghold member, or composite.
-- Exact Stronghold workflow steps, SLAs, staffing, tools.
+- Whether Rita maps to a real role title, fleet team member, or composite.
+- Exact fleet team workflow steps, SLAs, staffing, tools.
 
 ### Leisure vs work vs ops — contrast
 
-| Dimension | Leisure | Work | Ops / Stronghold |
+| Dimension | Leisure | Work | Ops / fleet team |
 |---|---|---|---|
 | Timing need | Flexibility; next available slot | Fixed date/time | Turnaround readiness between bookings |
 | Primary friction in deck | Availability / long lead times | Under-researched; needs precision | Charging, inspection, validation |
@@ -421,7 +421,7 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
     **Impact:** Dead-end after intent.  
     **Type:** Interface (rule timing).
 
-14. **Finding:** Booking errors for specific cars (e.g. Mini) with persistent errors.  
+14. **Finding:** Booking errors for specific cars (e.g. the client brand) with persistent errors.  
     **Evidence:** User IV.  
     **Source:** p.9  
     **Impact:** Cannot complete booking for desired vehicle.  
@@ -448,7 +448,7 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
     **Type:** Interface.
 
 18. **Finding:** Work cars hybrid; leisure cars fully electric.  
-    **Evidence:** Stronghold context.  
+    **Evidence:** fleet team context.  
     **Source:** p.5  
     **Impact:** Different operational constraints (especially charging for leisure).  
     **Type:** Service / fleet design.
@@ -456,12 +456,12 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
 ### Charging
 
 19. **Finding:** Users unclear about charging time per car; short reservations more likely to fail due to charging + inspection time.  
-    **Evidence:** Stronghold context.  
+    **Evidence:** fleet team context.  
     **Source:** p.5  
     **Impact:** Scheduling failures; readiness gaps.  
     **Type:** Operations + service design; visibility is interface opportunity.
 
-20. **Finding:** Electric leisure cars need recharge time; close reservations create conflicts; Stronghold may lack time to validate condition (Finding 4).  
+20. **Finding:** Electric leisure cars need recharge time; close reservations create conflicts; fleet team may lack time to validate condition (Finding 4).  
     **Evidence:** Main findings.  
     **Source:** p.38  
     **Impact:** Car “available” but not usable/ready.  
@@ -470,7 +470,7 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
 ### Vehicle readiness
 
 21. **Finding:** Inspection time needed before car is available again.  
-    **Evidence:** Stronghold context; Finding 4 impact.  
+    **Evidence:** fleet team context; Finding 4 impact.  
     **Source:** p.5, p.38  
     **Impact:** Hidden buffer between bookings.  
     **Type:** Operations.
@@ -576,7 +576,7 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
 ### Rules and restrictions
 
 37. **Finding:** One active reservation limit not clearly communicated.  
-    **Evidence:** Users I/II; Stronghold; expert banners.  
+    **Evidence:** Users I/II; fleet team; expert banners.  
     **Source:** p.5, p.7, p.18, p.22  
     **Impact:** Surprise blocks.  
     **Type:** Mixed (policy + interface timing).
@@ -594,13 +594,13 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
     **Type:** Interface representation of rules.
 
 40. **Finding:** Late return penalties mentioned but details unclear.  
-    **Evidence:** Stronghold.  
+    **Evidence:** fleet team.  
     **Source:** p.5  
     **Impact:** Uncertainty about consequences.  
     **Type:** Policy communication / operations.
 
 41. **Finding:** Accident / damage procedure and liability unclear.  
-    **Evidence:** Stronghold scenario; User IV quote.  
+    **Evidence:** fleet team scenario; User IV quote.  
     **Source:** p.5, p.9  
     **Impact:** Anxiety; unclear financial responsibility.  
     **Type:** Policy communication / service design.
@@ -647,20 +647,20 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
 
 ### Operational workflow
 
-48. **Finding:** Stronghold manages charging, inspection, validations; constraints should inform design (next steps).  
-    **Evidence:** Stronghold inquiry; next steps.  
+48. **Finding:** fleet team manages charging, inspection, validations; constraints should inform design (next steps).  
+    **Evidence:** fleet team inquiry; next steps.  
     **Source:** p.5, p.41  
     **Impact:** Booking success depends on ops readiness, not only calendar slots.  
     **Type:** Operations.
 
-49. **Finding:** Fines → CTW → Finance charges responsible user.  
-    **Evidence:** Stronghold scenario 4.  
+49. **Finding:** Fines → the company → Finance charges responsible user.  
+    **Evidence:** fleet team scenario 4.  
     **Source:** p.5  
     **Impact:** Accountability path exists for fines; process opacity to end users **UNKNOWN**.  
     **Type:** Operations / policy.
 
 50. **Finding:** SCUTS process unclear.  
-    **Evidence:** Stronghold scenario 5.  
+    **Evidence:** fleet team scenario 5.  
     **Source:** p.5  
     **Impact:** User uncertainty about tolls.  
     **Type:** Operations / policy communication.
@@ -668,7 +668,7 @@ For each: **Finding / Evidence / Source / User impact / Problem type**
 ### Vehicle condition
 
 51. **Finding:** Users document condition with photos/videos when damage contested.  
-    **Evidence:** Stronghold scenario 3.  
+    **Evidence:** fleet team scenario 3.  
     **Source:** p.5  
     **Impact:** Self-protection behaviour; suggests trust gaps.  
     **Type:** Operations / accountability.
@@ -739,7 +739,7 @@ Repeated across users and/or elevated to Main Findings / explicit priority state
 4. **My Reservations default filter hides future-year / out-of-window bookings** (Users IV & V + Finding 1 + support ticket).
 5. **Leisure vs work needs differ, but flows are insufficiently differentiated** (User III + Finding 3 + work modal specifics).
 6. **Cancellations (esp. late / unexplained / maintenance) damage trust** (User III anecdote; User IV maintenance; missing cancel reasons in UI).
-7. **Charging + inspection create readiness constraints for electric leisure cars** (Stronghold + Finding 4).
+7. **Charging + inspection create readiness constraints for electric leisure cars** (fleet team + Finding 4).
 8. **Rules exist but are poorly timed or poorly explained** (one reservation; weekend start; third-party; penalties; accidents).
 9. **Confirmation / status / UX writing repeatedly fail to explain system state** (expert review cluster + user confirmation uncertainty).
 
@@ -762,9 +762,9 @@ Individual observations that reinforce broader patterns:
 
 Interesting but insufficient alone to claim a broad pattern:
 
-- Specific Mini persistent booking errors (User IV).
+- Specific the client brand persistent booking errors (User IV).
 - Worn-tires incident + hours restoration ticket (User V) — serious, but single documented case.
-- SCUTS toll ambiguity (Stronghold scenario) — stated as unclear, not user-validated in interviews.
+- SCUTS toll ambiguity (fleet team scenario) — stated as unclear, not user-validated in interviews.
 - Exact Jan→Sep booking cancelled 20 days prior (powerful story, one documented anecdote, though text says multiple users affected by unexplained cancellations).
 - Expired licence edge case (expert question, unanswered).
 - Inconsistent vehicle images in history table.
@@ -796,7 +796,7 @@ Also: “The interface is not a problem as long as vehicles are available.”
 
 ### Pattern cluster: “Available” ≠ “Ready”
 
-Stronghold + Finding 4 connect charging and inspection to failed or conflicted short reservations. Calendar availability can overstate readiness.
+fleet team + Finding 4 connect charging and inspection to failed or conflicted short reservations. Calendar availability can overstate readiness.
 
 ### Pattern cluster: Hidden rules and silent system behaviour
 
@@ -808,7 +808,7 @@ Unexplained cancellations, missing cancel reasons, incomplete confirmation, and 
 
 ### Pattern cluster: Leisure researched; work and ops incomplete
 
-The deck knows leisure pain in detail, but next steps admit Stronghold and work users still need deeper research. Finding 3/4 already point beyond leisure UI tweaks into service differentiation and ops constraints.
+The deck knows leisure pain in detail, but next steps admit fleet team and work users still need deeper research. Finding 3/4 already point beyond leisure UI tweaks into service differentiation and ops constraints.
 
 ---
 
@@ -845,7 +845,7 @@ Do not assume the team began knowing scarcity would dominate.
 ### Reconstructed chronology from the deck structure
 
 1. **Initial investigation**  
-   Contextual inquiry framed as understanding work-in-context, including stakeholders (p.3–4). Stronghold inquiry surfaces operational constraints early: charging, inspection, policies, car types (p.5).
+   Contextual inquiry framed as understanding work-in-context, including stakeholders (p.3–4). fleet team inquiry surfaces operational constraints early: charging, inspection, policies, car types (p.5).
 
 2. **Evidence collected from leisure users**  
    Users I–V document many interface complaints *and* availability/cancellation stories (p.7–10).
@@ -857,7 +857,7 @@ Do not assume the team began knowing scarcity would dominate.
    Expert review invests heavily in UI annotation (p.14–33), which could suggest “fix the booking interface.” But User III states explicitly that **unavailability is primary and usability secondary**, and that the interface is not the problem when cars are available (p.8). Finding 2 then elevates scarcity / waiting-list / advance planning to a main finding (p.36). Finding 4 pulls charging/ops readiness into the core story (p.38).
 
 5. **Reframing**  
-   Next steps shift toward Stronghold workflow/constraints, work-reservation users, and reservation data analysis — not only UI polish — before mockups and usability tests (p.41). The research opens the problem from “improve booking UI” toward “booking success depends on availability, readiness, and ops.”
+   Next steps shift toward fleet team workflow/constraints, work-reservation users, and reservation data analysis — not only UI polish — before mockups and usability tests (p.41). The research opens the problem from “improve booking UI” toward “booking success depends on availability, readiness, and ops.”
 
 **Turning point (derived, not dramatised):**  
 The point where leisure-user testimony and synthesised Finding 2/4 challenge any UI-only diagnosis — especially User III’s primary/secondary statement — forcing the problem frame to include service scarcity and operational readiness.
@@ -880,7 +880,7 @@ High demand / limited availability → users book far ahead → waiting not wort
 **INFERENCE:** repeated events reduce trust and willingness to plan far ahead (reasonable, not quantified).
 
 **Chain C — Return → charging/inspection → not ready → booking conflict / failed short reservations**  
-**DOCUMENTED EVIDENCE:** Stronghold: short reservations fail due to insufficient charge/inspect time; Finding 4: close reservations conflict because electric cars need recharge; Stronghold may lack validation time.  
+**DOCUMENTED EVIDENCE:** fleet team: short reservations fail due to insufficient charge/inspect time; Finding 4: close reservations conflict because electric cars need recharge; fleet team may lack validation time.  
 This chain is among the strongest ops-to-booking links in the PDF.
 
 **Chain D — Poor availability representation → trial-and-error → time cost / give-up**  
@@ -922,7 +922,7 @@ We can confidently say:
 - Electric leisure cars introduce charging/readiness constraints that interact with booking density.
 - Policy/rules are incompletely communicated (one reservation, weekends, third parties, accidents, penalties).
 - Confirmation, status language, and error messages frequently fail to explain system state.
-- Work users and Stronghold workflows are acknowledged as insufficiently understood and listed as next research.
+- Work users and fleet team workflows are acknowledged as insufficiently understood and listed as next research.
 - Recommendations in the deck are proposals, not proven outcomes.
 
 ### The research does not establish
@@ -932,7 +932,7 @@ We can confidently say:
 - Measured usability metrics (success rate, time-on-task) — only planned for later.
 - Relative quantitative weight of causes of “unavailable” (demand vs charging vs maintenance vs priority holds).
 - Work-user pain points from first-hand interviews.
-- Full Stronghold SOP, tooling, and constraint tolerances.
+- Full fleet team SOP, tooling, and constraint tolerances.
 - Whether waiting list / readiness display / split flows would work operationally.
 - Implementation status of any recommendation.
 - Business metrics, ROI, development cost, stakeholder decisions.
@@ -958,7 +958,7 @@ These are **potential opportunities** derived from research recommendations and 
 - **Evidence:** Finding 2; no guarantee when car released; Teams workarounds.
 - **Problem:** Cancellations do not systematically help the next user.
 - **Conceptual opportunity:** Notify interested users when slots free; reduce informal transfers.
-- **Unknown:** Fairness rules vs work priority; Stronghold capacity; gaming/hoarding.
+- **Unknown:** Fairness rules vs work priority; fleet team capacity; gaming/hoarding.
 
 ### 3. Work vs leisure differentiated flows
 
@@ -969,7 +969,7 @@ These are **potential opportunities** derived from research recommendations and 
 
 ### 4. Charging / readiness visibility
 
-- **Evidence:** Stronghold charging; Finding 4.
+- **Evidence:** fleet team charging; Finding 4.
 - **Problem:** Calendar availability ignores readiness.
 - **Conceptual opportunity:** Show charge/ready state and/or enforce buffers automatically.
 - **Unknown:** Telemetry availability; charge time variability; who owns readiness decisions.
@@ -986,7 +986,7 @@ These are **potential opportunities** derived from research recommendations and 
 - **Evidence:** Finding 5.
 - **Problem:** Scheduled ≠ actual; accountability gaps.
 - **Conceptual opportunity:** Log and display actual times.
-- **Unknown:** How pickup/return is physically effected today (keys, app, Stronghold).
+- **Unknown:** How pickup/return is physically effected today (keys, app, fleet team).
 
 ### 7. Rules and feedback made visible at decision time
 
@@ -1015,7 +1015,7 @@ These are **potential opportunities** derived from research recommendations and 
 
 From “WHAT’s NEXT” (p.41) and in-deck annotations:
 
-### Interview Stronghold
+### Interview fleet team
 
 - **Why it matters:** Charging, validation, and reservation management constraints may make some UI solutions impossible or unsafe. Proposed leisure limits must be checked against ops needs.
 - **DOCUMENTED focus points:** manage reservations/validations/recharging; pain points; tools/changes; alignment of proposed solutions; design constraints.
@@ -1078,10 +1078,10 @@ Leisure-user evidence stating unavailability is primary (and interface secondary
 
 - User III primary/secondary statement + “stopped using this benefit…” quote.
 - Lead-time and demand findings (p.7, Finding 2).
-- Stronghold charging/inspection constraints + Finding 4.
+- fleet team charging/inspection constraints + Finding 4.
 - Late unexplained cancellation anecdote (p.8).
 - Finding 1 ticket caused by history default (clear interface win, but not the whole story).
-- Next steps prioritising Stronghold + work users + data before usability metrics.
+- Next steps prioritising fleet team + work users + data before usability metrics.
 
 ### Possible visual moments (later)
 
@@ -1143,8 +1143,8 @@ Do not design yet. Candidates only.
 
 - Rebuild UI moments with fictional names, plates, and neutral product naming (“internal car pool”).
 - Paraphrase quotes; avoid unique Portuguese quotes if they could identify participants — or get permission.
-- Use diagrams for ops/readiness instead of real Stronghold artefacts.
-- Replace company-specific tool names if required by NDA (**PROJECT CONTEXT** to confirm: CTW, Stronghold, Pulsar, CarPool naming rights).
+- Use diagrams for ops/readiness instead of real fleet team artefacts.
+- Replace company-specific tool names if required by NDA (**PROJECT CONTEXT** to confirm: the company, fleet team, Pulsar, CarPool naming rights).
 
 ### Note on classification badge
 
@@ -1162,11 +1162,11 @@ Actual PDF page numbers (1–42).
 | 2 | Index | Method sections listed | Structure | Process overview |
 | 3 | Section: Context Inquiry | Divider | Structure | — |
 | 4 | What is contextual inquiry | Method definition + stakeholder inclusion | Method | Explain research approach (paraphrased) |
-| 5 | Stronghold context inquiry | Charging; one reservation; work hybrid / leisure electric; late returns; accidents; condition photos; fines; SCUTS | High | Ops/readiness diagrams; do not show raw slide |
+| 5 | fleet team context inquiry | Charging; one reservation; work hybrid / leisure electric; late returns; accidents; condition photos; fines; SCUTS | High | Ops/readiness diagrams; do not show raw slide |
 | 6 | Section: User Research | Divider | Structure | — |
 | 7 | Users I & II findings | Availability, rules, drop-off, demand, Teams, confirmation gaps | High | Thematic evidence clusters |
 | 8 | User III findings | Benefit demotivation quote; late cancel anecdote; primary=unavailability | **Critical** | Turning-point evidence (paraphrase/anonymise) |
-| 9 | User IV findings | History filter ticket; weekend rule; Mini errors; maintenance cancels; accident quote | High | Rules + trust |
+| 9 | User IV findings | History filter ticket; weekend rule; the client brand errors; maintenance cancels; accident quote | High | Rules + trust |
 | 10 | User V findings | Condition/hours; Test tab; history; confirmation; empty state | High | Feedback/empty states |
 | 11 | Section: Personas | Divider | Structure | — |
 | 12 | Personas Aires / Ricardo / Rita | Leisure, work, ops roles | Medium | Role contrast (reconstruct; avoid stock-face identity issues) |
@@ -1195,10 +1195,10 @@ Actual PDF page numbers (1–42).
 | 35 | Finding 1 | Default year filter; ticket impact; recommendations | High | Clear interface win |
 | 36 | Finding 2 | Slot scarcity; waiting list; advance planning | **Critical** | Core service insight |
 | 37 | Finding 3 | Leisure vs work interface sameness | High | Flow differentiation |
-| 38 | Finding 4 | Charging/time constraints; Stronghold validation | **Critical** | Readiness ≠ availability |
+| 38 | Finding 4 | Charging/time constraints; fleet team validation | **Critical** | Readiness ≠ availability |
 | 39 | Finding 5 | Actual vs scheduled pickup/return | High | Accountability logging |
 | 40 | What’s next | Divider | Structure | — |
-| 41 | Next steps | Stronghold interviews; work users; data analysis; mockups + usability tests (3–5 users, metrics planned) | High | Honest scope boundary |
+| 41 | Next steps | fleet team interviews; work users; data analysis; mockups + usability tests (3–5 users, metrics planned) | High | Honest scope boundary |
 | 42 | Thank you | Closing | Low | — |
 
 ---
@@ -1227,10 +1227,10 @@ No other participant counts are documented.
 
 ## Appendix C — Open questions for later PROJECT CONTEXT
 
-- Employer naming permissions (CTW, CarPool, Stronghold, Pulsar).
+- Employer naming permissions (the company, CarPool, fleet team, Pulsar).
 - What was delivered after this review.
 - Any post-research outcomes, metrics, or decisions.
-- Whether work-user and Stronghold interviews occurred.
+- Whether work-user and fleet team interviews occurred.
 - Preferred anonymisation rules for quotes and UI reconstruction.
 
 ---

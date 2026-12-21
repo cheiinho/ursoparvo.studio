@@ -4,13 +4,16 @@
    never retints an interface that is presented as a reconstruction. */
 
 .intraday {
-  --ix-plum: #2c1a49;
-  --ix-plum-deep: #21123a;
-  --ix-plum-mid: #3c2a63;
-  --ix-lilac: #e7dff7;
-  --ix-cream: #f7f2e8;
-  --ix-on-plum: #f4eee3;
-  --ix-on-plum-soft: rgba(244, 238, 227, 0.72);
+  /* Light, with a vivid violet accent. Dark mode keeps the same violet on deep plum. */
+  --ix-plum: #f6f2ff;
+  --ix-plum-deep: #fbf9ff;
+  --ix-stage-end: #f0e9ff;
+  --ix-lilac: #ebe2ff;
+  --ix-cream: #1a1033;
+  --ix-on-plum: #1a1033;
+  --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
+  --ix-accent: #5b1fe0;
+  --ix-problem-ink: #1a1033;
 
   --ix-space-1: 4px;
   --ix-space-2: 8px;
@@ -22,51 +25,57 @@
   --ix-space-16: 64px;
   --ix-space-24: 96px;
 
-  --ix-gutter: clamp(1.25rem, 3.2vw, 3rem);
+  /* Same gutter as the site header and footer, so the edges line up */
+  --ix-gutter: var(--container-gutter);
   --ix-max: 100rem;
 
   /* Walkthrough console height and border, plus everything pinned above the product */
-  --ix-console-h: 3.75rem;
-  --ix-chrome: calc(var(--header-offset) + var(--ix-console-h) + 1px);
 
   display: block;
   color: var(--text);
 }
 
+.dark .intraday {
+  --ix-plum: #1e1238;
+  --ix-plum-deep: #190f30;
+  --ix-stage-end: #120a24;
+  --ix-lilac: #2a1b4d;
+  --ix-cream: #f4eeff;
+  --ix-on-plum: #f4eeff;
+  --ix-accent: #b49cff;
+  --ix-problem-ink: #f1ebff;
+}
+
 /* ---------------------------------------------------------------- product */
 
+/* Product tokens point at the shared mockup layer (src/components/mock/mock.css) */
 .intraday-ui {
-  background: #ffffff;
-  color: #17131f;
-  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
 
-  --p-bg: #f6f5f9;
-  --p-surface: #ffffff;
-  --p-raised: #fbfafd;
-  --p-line: #e7e4ef;
-  --p-line-strong: #d6d1e2;
-  --p-ink: #17131f;
-  --p-ink-2: #3a3448;
-  --p-muted: #625b73;
-  --p-accent: #4b1aa8;
-  --p-accent-ink: #3a0088;
-  --p-accent-soft: #f2edfc;
-  --p-warn: #8a5a00;
-  --p-warn-bg: #fdf5e6;
-  --p-warn-line: #ecd9ae;
-  --p-ok: #0e6b42;
-  --p-ok-bg: #eaf7f0;
-  --p-ok-line: #bfe3ce;
-  --p-focus: #17131f;
-  --p-r-sm: 4px;
-  --p-r-md: 8px;
-  --p-r-lg: 14px;
-  --p-tap: 40px;
+  --p-bg: var(--muted);
+  --p-surface: var(--card);
+  --p-raised: #fafafa;
+  --p-line: var(--border);
+  --p-line-strong: var(--input);
+  --p-ink: var(--foreground);
+  --p-ink-2: #27272a;
+  --p-muted: var(--muted-foreground);
+  --p-accent: var(--primary);
+  --p-accent-ink: #4614b8;
+  --p-accent-soft: var(--primary-soft);
+  --p-warn: #a16207;
+  --p-warn-bg: #fefce8;
+  --p-warn-line: #fde68a;
+  --p-ok: #15803d;
+  --p-ok-bg: #f0fdf4;
+  --p-ok-line: #bbf7d0;
+  --p-focus: var(--ring);
+  --p-r-sm: calc(var(--radius) - 2px);
+  --p-r-md: var(--radius);
+  --p-r-lg: 0.75rem;
+  --p-tap: 36px;
 
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 
@@ -79,43 +88,12 @@
   color: var(--ix-on-plum);
 }
 
-.intraday-field--questions {
-  background: var(--ix-lilac);
-  color: #191325;
-}
-
-.dark .intraday-field--questions {
-  background: #2a2438;
-  color: #efeaf8;
-}
-
 /* ------------------------------------------------------------------- hero */
 
 .ix-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-}
-
-.ix-hero__mark {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  width: min(70%, 60rem);
-  height: clamp(5.5rem, 15vh, 9.5rem);
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-}
-
-.ix-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto -10% -60% 30%;
-  height: 120%;
-  background: radial-gradient(closest-side, rgba(146, 106, 255, 0.28), transparent 70%);
-  z-index: -1;
-  pointer-events: none;
 }
 
 .ix-hero__inner {
@@ -139,7 +117,7 @@
 .ix-hero__title {
   margin: 0;
   max-width: 14em;
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(3rem, 9vw, 7.5rem);
   font-weight: 700;
   line-height: 0.92;
@@ -161,7 +139,7 @@
   gap: var(--ix-space-6);
   margin: clamp(0.5rem, 2vh, 1.5rem) 0 0;
   padding-top: var(--ix-space-6);
-  border-top: 1px solid rgba(244, 238, 227, 0.2);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
   max-width: 68rem;
 }
 
@@ -185,154 +163,164 @@
   line-height: 1.45;
 }
 
-.ix-hero__cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  justify-self: start;
-  min-height: 48px;
-  padding: 0 1.25rem;
-  border: 1px solid rgba(244, 238, 227, 0.45);
-  border-radius: 999px;
-  color: inherit;
-  font-size: 0.85rem;
+/* The whole navigation of the page: five links, named after the solutions. */
+
+.ix-toc {
+  margin-top: clamp(0.5rem, 2vh, 1.5rem);
+  padding-top: var(--ix-space-6);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
+}
+
+.ix-toc__label {
+  margin: 0 0 0.9rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  color: var(--ix-on-plum-soft);
 }
 
-.ix-hero__cue:hover {
-  background: rgba(244, 238, 227, 0.12);
-  border-color: rgba(244, 238, 227, 0.8);
-}
-
-.ix-hero__cue:focus-visible {
-  outline: 2px solid var(--ix-on-plum);
-  outline-offset: 3px;
-}
-
-/* ------------------------------------------------------------------ stage */
-
-.ix-stage {
-  background: linear-gradient(180deg, var(--ix-plum-deep) 0%, #17102a 100%);
-  padding-bottom: clamp(3.5rem, 9vh, 6rem);
-  color: var(--ix-on-plum);
-}
-
-/*
- * The studio header is fixed and transparent, so the product window would
- * otherwise scroll under the bear. This band carries the console colour up
- * behind it and the whole strip reads as one toolbar. It belongs to the stage,
- * not to the console, so it can never reach up into the hero: it takes no
- * layout space, and it sits under the console while the console is unstuck.
- */
-.ix-stage::before {
-  content: "";
-  display: block;
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  height: var(--header-offset);
-  margin-bottom: calc(var(--header-offset) * -1);
-  background: #211230;
-  pointer-events: none;
-}
-
-.ix-console {
-  position: sticky;
-  top: var(--header-offset);
-  z-index: 4;
-  min-height: var(--ix-console-h);
-  background: #211230;
-  border-bottom: 1px solid rgba(244, 238, 227, 0.14);
-}
-
-.ix-console__inner {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding: 0.5rem var(--ix-gutter);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  min-height: var(--ix-console-h);
-}
-
-.ix-console__label {
-  margin: 0;
-  flex: none;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(244, 238, 227, 0.62);
-}
-
-.ix-acts {
-  display: flex;
-  flex: 1 1 auto;
-  gap: 0.15rem;
+.ix-toc__list {
+  display: grid;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  max-width: 44rem;
 }
 
-.ix-acts li {
-  flex: 0 0 auto;
-}
-
-.ix-acts button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 0.8rem;
-  border: 0;
-  border-radius: var(--p-r-md);
-  background: transparent;
-  color: rgba(244, 238, 227, 0.62);
-  font: inherit;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.ix-acts button:hover {
-  background: rgba(244, 238, 227, 0.1);
-  color: var(--ix-on-plum);
-}
-
-.ix-acts button.is-done {
-  color: rgba(244, 238, 227, 0.85);
-}
-
-.ix-acts button.is-current {
-  background: rgba(244, 238, 227, 0.14);
-  color: #ffffff;
-  font-weight: 650;
-  box-shadow: inset 0 -2px 0 #c9b2ff;
-}
-
-.ix-rail__num {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
-}
-
-.ix-acts button.is-current .ix-rail__num {
-  color: #c9b2ff;
-  opacity: 1;
-}
-
-.ix-transport {
+.ix-toc__list a {
   display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ix-on-plum) 14%, transparent);
+  color: var(--ix-cream);
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.ix-toc__list a:hover {
+  color: var(--ix-accent);
+  border-bottom-color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
+}
+
+.ix-toc__list a:focus-visible {
+  outline: 2px solid var(--ix-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ix-toc__num {
   flex: none;
-  gap: 0.4rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
+}
+
+/* --------------------------------------------------------------- problem */
+
+.ix-problem {
+  padding-block: clamp(3rem, 8vh, 5.5rem);
+  background: var(--ix-lilac);
+  color: var(--ix-problem-ink);
+}
+
+.ix-problem__inner {
+  width: 100%;
+  max-width: var(--ix-max);
+  margin-inline: auto;
+  padding-inline: var(--ix-gutter);
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.ix-problem__head {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 44rem;
+}
+
+.ix-problem__lede {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+}
+
+.ix-story {
+  margin: 0;
+  max-width: 44rem;
+  padding-left: clamp(1rem, 2.5vw, 1.6rem);
+  border-left: 2px solid currentcolor;
+}
+
+.ix-story p:not(.evidence-tag) {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.ix-story cite {
+  font-style: normal;
+}
+
+.ix-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+}
+
+.ix-facts div {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 26%, transparent);
+}
+
+.ix-facts dt {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.ix-facts dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  opacity: 0.82;
+}
+
+.ix-problem__note {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.82;
+}
+
+/* The studio header is fixed, so anything the contents list jumps to has to
+   clear it. */
+.intraday :target,
+.ix-problem,
+.ix-stage,
+.ix-scene,
+.ix-notes {
+  scroll-margin-top: calc(var(--header-offset) + 1.5rem);
+}
+
+/* ------------------------------------------------------------- solutions */
+
+.ix-stage {
+  background: var(--ix-plum-deep);
+  padding-block: clamp(3.5rem, 9vh, 6rem);
+  color: var(--ix-on-plum);
 }
 
 .ix-stage__inner {
@@ -340,171 +328,101 @@
   max-width: var(--ix-max);
   margin-inline: auto;
   padding-inline: var(--ix-gutter);
-  padding-top: clamp(1.75rem, 4vh, 3rem);
 }
 
-.ixbtn {
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid rgba(244, 238, 227, 0.38);
-  border-radius: var(--p-r-md);
-  background: transparent;
-  color: var(--ix-on-plum);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+.ix-stage__head {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  padding-bottom: clamp(2rem, 5vh, 3.25rem);
 }
 
-.ixbtn:hover:not(:disabled) {
-  background: rgba(244, 238, 227, 0.12);
+.ix-stage__heading {
+  font-family: var(--font-display), Georgia, serif;
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
 
-.ixbtn:disabled {
-  opacity: 0.35;
-  cursor: default;
+.ix-stage__lede {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ix-on-plum) 82%, transparent);
 }
 
-.ixbtn--primary {
-  background: #f4eee3;
-  border-color: #f4eee3;
-  color: #21123a;
+/* --------------------------------------------------------------- a scene */
+
+.ix-scene {
+  padding-block: clamp(2.75rem, 7vh, 4.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 16%, transparent);
 }
 
-.ixbtn--primary:hover:not(:disabled) {
-  background: #ffffff;
-  border-color: #ffffff;
+.ix-scene__inner {
+  display: grid;
+  gap: clamp(1.25rem, 3vh, 1.75rem);
 }
 
-.ixbtn--quiet {
-  border-color: transparent;
+.ix-scene__head {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0 clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.ix-scene__num {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 2.25rem;
+  line-height: 1;
   font-weight: 500;
-  color: var(--ix-on-plum-soft);
-}
-
-.ixbtn:focus-visible,
-.ix-acts button:focus-visible {
-  outline: 2px solid #c9b2ff;
-  outline-offset: 2px;
-}
-
-.ix-hint {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: rgba(244, 238, 227, 0.62);
-}
-
-.ix-main {
-  display: grid;
-  gap: clamp(1rem, 2.5vh, 1.75rem);
-  min-width: 0;
-}
-
-.ix-act {
-  display: grid;
-  gap: 0.6rem;
-  max-width: 52rem;
-}
-
-.ix-act__index {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: rgba(244, 238, 227, 0.62);
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
-.ix-act__index span {
+.ix-scene__copy {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 46rem;
+}
+
+.ix-scene__label {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.ix-scene__statement {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
   color: var(--ix-on-plum);
 }
 
-.ix-act__statement {
+.ix-scene__line {
   margin: 0;
-  font-family: var(--font-brand), system-ui, sans-serif;
-  font-size: clamp(1.7rem, 3.4vw, 2.85rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  color: #ffffff;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--ix-on-plum) 74%, transparent);
 }
 
-.ix-act__line {
-  margin: 0;
-  max-width: 44em;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: rgba(244, 238, 227, 0.78);
-}
-
-.ix-signal {
-  display: grid;
-  gap: 0.65rem;
-  margin-top: 0.35rem;
-}
-
-.ix-signal__seg {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid rgba(244, 238, 227, 0.22);
-  border-radius: 999px;
-  background: rgba(244, 238, 227, 0.06);
-  justify-self: start;
-}
-
-.ix-signal__seg button {
-  min-height: 36px;
-  padding: 0 0.95rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: rgba(244, 238, 227, 0.74);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.ix-signal__seg button:hover {
-  color: #ffffff;
-}
-
-.ix-signal__seg button.is-on {
-  background: #f4eee3;
-  color: #21123a;
-  font-weight: 600;
-}
-
-.ix-signal__seg button:focus-visible {
-  outline: 2px solid #c9b2ff;
-  outline-offset: 2px;
-}
-
-.ix-signal__note,
-.ix-caveat {
-  margin: 0;
-  max-width: 52em;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: rgba(244, 238, 227, 0.68);
-}
-
-.ix-caveat {
-  padding-left: 0.85rem;
-  border-left: 2px solid #c9b2ff;
-  color: rgba(244, 238, 227, 0.86);
-}
-
-.ix-foot {
+/* The one thing to look at, so the screen is not a puzzle. */
+.ix-scene__look {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ix-accent) 92%, transparent);
+}
+
+.ix-scene__look span {
+  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
 }
 
 .ix-recon {
@@ -515,18 +433,7 @@
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: rgba(244, 238, 227, 0.62);
-}
-
-.ix-recon__tag {
-  padding: 0.2rem 0.5rem;
-  border: 1px solid rgba(244, 238, 227, 0.28);
-  border-radius: var(--p-r-sm);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(244, 238, 227, 0.7);
+  color: color-mix(in srgb, var(--ix-on-plum) 62%, transparent);
 }
 
 /* -------------------------------------------------------- product window */
@@ -534,19 +441,15 @@
 .pwin {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border);
   border-radius: var(--p-r-lg);
   background: var(--p-bg);
-  box-shadow:
-    0 40px 80px -40px rgba(10, 4, 26, 0.75),
-    0 2px 0 rgba(255, 255, 255, 0.05) inset;
-  /* clip, not hidden: the app bar and the rail stay sticky against the page */
-  overflow: clip;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  overflow: hidden;
 }
 
 .pwin__bar {
-  position: sticky;
-  top: var(--ix-chrome);
+  position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -573,8 +476,8 @@
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 5px;
-  background: linear-gradient(140deg, #6d3ce0, var(--p-accent-ink));
-  box-shadow: 0 1px 2px rgba(58, 0, 136, 0.35);
+  background: var(--p-accent);
+  box-shadow: 0 1px 2px rgba(70, 20, 184, 0.35);
 }
 
 .pwin__ws {
@@ -593,6 +496,18 @@
   height: 6px;
   border-radius: 50%;
   background: var(--p-accent);
+}
+
+/* Where you are, said in the bar, so the window makes sense without a rail. */
+.pwin__place {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--p-line);
+  color: var(--p-ink);
+  font-size: 0.82rem;
+  font-weight: 650;
 }
 
 .pwin__tools {
@@ -675,7 +590,7 @@
   background: var(--p-surface);
   border: 1px solid var(--p-line-strong);
   border-radius: var(--p-r-md);
-  box-shadow: 0 18px 40px -18px rgba(23, 19, 31, 0.4);
+  box-shadow: 0 18px 40px -18px rgba(20, 26, 31, 0.4);
 }
 
 .ppanel__title {
@@ -705,7 +620,6 @@
   gap: 0.2rem;
   padding: 0.65rem 0.7rem;
   border: 1px solid var(--p-line);
-  border-left: 3px solid var(--p-accent);
   border-radius: var(--p-r-sm);
   background: var(--p-raised);
 }
@@ -738,6 +652,12 @@
   min-height: 34rem;
 }
 
+/* Most solutions are about one screen, so the window drops the rail. */
+.pwin__body--plain {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
 .pnav {
   padding: 0.75rem 0.5rem;
   background: var(--p-surface);
@@ -745,8 +665,6 @@
 }
 
 .pnav ul {
-  position: sticky;
-  top: calc(var(--ix-chrome) + 4rem);
   display: grid;
   gap: 2px;
   margin: 0;
@@ -800,9 +718,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  position: sticky;
-  top: calc(var(--ix-chrome) + 3.25rem);
-  z-index: 2;
+  position: relative;
   /* keeps the running indicator inside the strip as it sweeps */
   overflow: hidden;
   padding: 0.6rem 1.25rem;
@@ -946,7 +862,7 @@
   gap: 0.3rem;
 }
 
-.psurface__title h3 {
+.psurface__title h4 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 650;
@@ -1017,7 +933,6 @@
   background: var(--p-accent-soft);
   color: var(--p-accent-ink);
   font-weight: 650;
-  box-shadow: inset 0 -2px 0 var(--p-accent);
 }
 
 .pbar {
@@ -1111,7 +1026,7 @@
 
 .pbtn:hover:not(:disabled) {
   background: var(--p-accent-soft);
-  border-color: #c3adea;
+  border-color: #a9c4d4;
 }
 
 .pbtn:disabled {
@@ -1127,8 +1042,8 @@
 }
 
 .pbtn--primary:hover:not(:disabled) {
-  background: #2c0068;
-  border-color: #2c0068;
+  background: #123f56;
+  border-color: #123f56;
 }
 
 .pbtn--quiet {
@@ -1182,7 +1097,7 @@
 
 .ptoggle.is-on {
   background: var(--p-accent-soft);
-  border-color: #c3adea;
+  border-color: #a9c4d4;
   color: var(--p-accent-ink);
 }
 
@@ -1205,7 +1120,7 @@
   height: 20px;
   flex: none;
   border-radius: 999px;
-  background: #c6c0d4;
+  background: #c3cad0;
   transition: background-color 160ms ease;
 }
 
@@ -1218,7 +1133,7 @@
   height: 16px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(23, 19, 31, 0.35);
+  box-shadow: 0 1px 2px rgba(20, 26, 31, 0.35);
   transition: transform 160ms ease;
 }
 
@@ -1285,9 +1200,9 @@
 }
 
 .pchart__tick {
-  fill: #6b6479;
+  fill: #5d6670;
   font-size: 13px;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: inherit;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1326,7 +1241,7 @@
   background: var(--p-surface);
   border: 1px solid var(--p-line-strong);
   border-radius: var(--p-r-md);
-  box-shadow: 0 12px 28px -14px rgba(23, 19, 31, 0.5);
+  box-shadow: 0 12px 28px -14px rgba(20, 26, 31, 0.5);
   pointer-events: none;
   z-index: 2;
 }
@@ -1401,22 +1316,22 @@
 
 .pchart__key--current,
 .pchart__key--next {
-  background: #4b1aa8;
+  background: var(--pchart-current);
 }
 
 .pchart__key--previous {
-  background: #9a93ac;
+  background: var(--pchart-previous);
 }
 
 .pchart__key.is-dashed {
-  background: repeating-linear-gradient(90deg, #9a93ac 0 5px, transparent 5px 9px);
+  background: repeating-linear-gradient(90deg, var(--pchart-previous) 0 5px, transparent 5px 9px);
 }
 
 .pchart__key--actual {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #0f7a4a;
+  background: var(--pchart-actual);
 }
 
 .pchart__key--band {
@@ -1531,7 +1446,6 @@
   padding: 1.15rem 1.25rem 1.25rem;
   background: var(--p-surface);
   border: 1px solid var(--p-line);
-  border-left: 3px solid var(--p-warn);
   border-radius: var(--p-r-md);
 }
 
@@ -1626,7 +1540,6 @@
   padding: 1.15rem 1.25rem;
   background: var(--p-surface);
   border: 1px solid var(--p-line);
-  border-left: 3px solid var(--p-accent);
   border-radius: var(--p-r-md);
   transition: background-color 160ms ease;
 }
@@ -1774,7 +1687,7 @@
 }
 
 .intraday-schedgrid .is-shift {
-  background: #ebe6f6;
+  background: #e5edf2;
   box-shadow: inset 0 0 0 1px #ffffff;
 }
 
@@ -1809,7 +1722,6 @@
 }
 
 .intraday-schedcards li.is-in {
-  border-left: 3px solid var(--p-accent);
 }
 
 .intraday-schedcards li span:first-child {
@@ -1856,12 +1768,6 @@
   color: var(--p-muted);
 }
 
-.intraday-contextline {
-  margin: 0;
-  color: var(--p-muted);
-  font-size: 0.85rem;
-}
-
 .intraday-insights__text {
   margin: 0.4rem 0 0;
   max-width: 46em;
@@ -1902,84 +1808,12 @@
 
 .ix-notes__lede {
   margin: 0;
-  font-family: var(--font-brand), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.25rem, 2.2vw, 1.85rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
   text-wrap: balance;
-}
-
-.ix-questions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ix-questions li {
-  display: grid;
-  gap: 0.75rem;
-  align-content: start;
-  padding-top: 1rem;
-  border-top: 2px solid currentColor;
-}
-
-.ix-questions__num {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  opacity: 0.6;
-}
-
-.ix-questions h3 {
-  margin: 0;
-  font-family: var(--font-brand), system-ui, sans-serif;
-  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-}
-
-.ix-decisions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ix-decisions li {
-  display: grid;
-  gap: 0.5rem;
-  align-content: start;
-  padding-top: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
-}
-
-.ix-decisions__num {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--ix-plum-mid);
-}
-
-.ix-decisions h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-.ix-decisions__body {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
 }
 
 /*
@@ -2066,15 +1900,6 @@
   }
 }
 
-.intraday-evidence {
-  margin: 0;
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-
 .ix-more {
   border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
 }
@@ -2093,6 +1918,39 @@
 
 .ix-more > summary:hover {
   color: var(--text);
+}
+
+/* A visible disclosure cue: a closed section must not read as an empty heading */
+.ix-more > summary {
+  list-style: none;
+  gap: 0.75rem;
+}
+
+.ix-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ix-more > summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.ix-more[open] > summary::before {
+  content: "\2212";
+}
+
+.ix-more > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .ix-more__body {
@@ -2126,65 +1984,14 @@
 
 /* ----------------------------------------------------------- responsive */
 
-@media (max-width: 68rem) {
-  .ix-console__label {
-    display: none;
-  }
-}
-
 @media (max-width: 52rem) {
-  /* One row, so the pinned console stays worth its height on a phone */
-  .ix-console {
-    --ix-console-h: 3.25rem;
+  .ix-scene__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
   }
 
-  .ix-console__inner {
-    gap: 0.4rem;
-    padding-block: 0.3rem;
-  }
-
-  .ix-acts {
-    min-width: 0;
-  }
-
-  /* The list scrolls. Fade its end and rule it off from the transport, so a
-     half-shown act reads as more to come rather than as a cut edge. */
-  .ix-acts::after {
-    content: "";
-    position: sticky;
-    right: 0;
-    flex: 0 0 1.75rem;
-    align-self: stretch;
-    margin-left: -1.75rem;
-    background: linear-gradient(90deg, rgba(33, 18, 48, 0), #211230 80%);
-    pointer-events: none;
-  }
-
-  .ix-transport {
-    flex: none;
-    gap: 0.25rem;
-    padding-left: 0.5rem;
-    border-left: 1px solid rgba(244, 238, 227, 0.16);
-  }
-
-  .ix-transport .ixbtn {
-    min-height: 40px;
-    padding-inline: 0.55rem;
-  }
-
-  .ix-acts button .ix-rail__name {
-    display: none;
-  }
-
-  .ix-acts button {
-    min-width: 44px;
-    min-height: 40px;
-    justify-content: center;
-    padding-inline: 0.5rem;
-  }
-
-  .ix-acts button.is-current .ix-rail__name {
-    display: inline;
+  .ix-scene__num {
+    font-size: 1.5rem;
   }
 }
 
@@ -2194,50 +2001,43 @@
     min-height: 0;
   }
 
-  /* Three pinned rows would swallow a small screen. Let the product scroll. */
-  .pwin__bar,
-  .psystem {
-    position: relative;
-    top: auto;
-  }
-
-  .pnav ul {
-    position: static;
-    top: auto;
-  }
-
+  /*
+   * A phone gets no rail. A scrolling strip of five places is a control to
+   * operate before you can read, and the bar already says where you are.
+   * The two solutions that move between places do it with buttons in the
+   * surface, which still work.
+   */
   .pnav {
-    position: relative;
-    border-right: 0;
-    border-bottom: 1px solid var(--p-line);
-    padding: 0.4rem 0.5rem;
+    display: none;
+  }
+}
+
+@media (max-width: 44.99rem) {
+  /*
+   * The scope and metric segments are decorative chrome: they make the screen
+   * read as a real application where there is room for them. On a phone they
+   * are three rows of noise in front of the thing each solution is about.
+   */
+  .psurface__scope,
+  .pbar .pseg {
+    display: none;
   }
 
-  /* The rail turns into a scrolling row. Fade the edge so that is visible. */
-  .pnav::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 1px;
-    width: 2rem;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--p-surface) 70%);
-    pointer-events: none;
+  /* One row in the bar: the mark, the page, and the tools. The account and
+     the product name are already in the surface heading below. */
+  .pwin__brand {
+    font-size: 0;
+    gap: 0;
   }
 
-  .pnav ul {
-    display: flex;
-    overflow-x: auto;
-    gap: 0.25rem;
-    scrollbar-width: thin;
+  .pwin__ws {
+    display: none;
   }
 
-  .pnav li {
-    flex: 0 0 auto;
-  }
-
-  .pnav button {
-    white-space: nowrap;
+  .pwin__place {
+    padding-left: 0;
+    border-left: 0;
+    font-size: 0.9rem;
   }
 }
 
@@ -2299,11 +2099,7 @@
     gap: 1rem;
   }
 
-  .ix-stage {
-    padding-inline: 0;
-  }
-
-  .ix-stage__grid {
+  .ix-stage__inner {
     padding-inline: 1rem;
   }
 
@@ -2410,8 +2206,6 @@
     font-size: 1.7rem;
   }
 
-  .ix-questions li,
-  .ix-decisions li,
   .ix-ledger__row {
     min-width: 0;
   }
@@ -2437,4 +2231,12 @@
   .pchart__enter {
     animation: none;
   }
+}
+
+
+/* Section labels carry the accent, so the page reads violet, not grey */
+.ix-hero__kicker,
+.ix-hero__meta dt,
+.ix-toc__label {
+  color: var(--ix-accent);
 }

@@ -39,9 +39,16 @@ export const nudica = localFont({
   display: "swap",
 });
 
-/** Semantic weights matching loaded files. */
-export const typeWeight = {
-  regular: 400,
-  medium: 500,
-  bold: 700,
-} as const;
+/**
+ * Sfizia: display face for titles and the "Urso-Parvo" wordmark.
+ * Nudica stays the text face, so titles and text read as two voices.
+ */
+export const sfizia = localFont({
+  src: [
+    { path: "../../public/fonts/sfizia/Sfizia-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/sfizia/Sfizia-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../../public/fonts/sfizia/Sfizia-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});

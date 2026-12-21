@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UrsoParvo Studio
 
-## Getting Started
+Portfolio site for UrsoParvo Studio: identity and graphic work, plus product and UX case studies.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router), React 19, Tailwind CSS 4, framer-motion, Vitest. Deployed on Vercel.
+
+Read `AGENTS.md` before changing framework code: this Next.js version differs from older docs.
+
+## Structure
+
+- `src/app/[lang]/…` routes, in Portuguese (`/pt`, default) and English (`/en`).
+- `src/content/dict` interface copy; `src/content/carpool` and `src/content/intraday` case-study copy and data.
+- `src/components/carpool` and `src/components/intraday` the two case studies, each with its own stylesheet.
+- `docs/` evidence audits and research notes behind the case studies.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # local server on http://localhost:3000
+npm run lint
+npm test        # copy audit, confidentiality guard, case-study data
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rules for content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Client names, internal team names and codenames never appear in the repository. `src/content/confidentiality.test.ts` enforces this.
+- Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
+- Case-study claims are labelled by evidence type. No metric is published unless the source documents it.
+- The `/api/contacto` route sends mail through Resend. It needs `RESEND_API_KEY`; `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` are optional.

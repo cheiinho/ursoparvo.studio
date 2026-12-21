@@ -2,17 +2,18 @@ import type { Dict } from "./types";
 
 export const en: Dict = {
   site: {
-    title: "UrsoParvo Studio",
+    title: "Urso-Parvo Studio",
     description:
       "A visual design studio. Identity, graphic design, art direction, and product research when needed.",
   },
 
   header: {
-    logoAlt: "UrsoParvo Studio",
-    homeAria: "UrsoParvo Studio, back to the start",
+    logoAlt: "Urso-Parvo Studio",
+    homeAria: "Urso-Parvo Studio, back to the start",
     studioLabel: "Studio",
     langLabel: "PT",
-    langAria: "Ver esta página em português",
+    langAria: "PT, ver esta página em português",
+    langAriaHome: "PT, página inicial em português",
     langHrefLang: "pt-PT",
   },
 
@@ -23,13 +24,14 @@ export const en: Dict = {
     lede: "Visual identity, graphic design, art direction. Product and UX research when the problem requires it.",
     ctaLabel: "Talk about a project",
     studioLabel: "The studio",
-    gridLabel: "Selected work",
     productLabel: "Product",
     graphicLabel: "Graphic",
     productEmpty: "No product case studies published yet.",
     graphicEmpty: "Selected identity and graphic work will be published here.",
     openCaseStudy: "Open case study",
-    metaTitle: "UrsoParvo Studio",
+    nextCase: "Next case study",
+    allWork: "All work",
+    metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Visual design studio in Coimbra. Identity, graphic design, art direction, and product research when needed.",
   },
@@ -59,7 +61,7 @@ export const en: Dict = {
       title: "Project",
       cta: "Send a project",
     },
-    metaTitle: "Studio · UrsoParvo Studio",
+    metaTitle: "Studio · Urso-Parvo Studio",
     metaDescription: "An identity is not a trend. Visual design studio in Coimbra.",
   },
 
@@ -89,14 +91,6 @@ export const en: Dict = {
   theme: {
     toLight: "Switch to the light theme",
     toDark: "Switch to the dark theme",
-  },
-
-  states: { loading: "Loading…" },
-
-  errors: {
-    heading: "Something broke.",
-    body: "Please try again.",
-    tryAgain: "Try again",
   },
 
   notFound: {

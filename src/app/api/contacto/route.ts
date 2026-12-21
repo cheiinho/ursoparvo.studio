@@ -63,7 +63,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from:
             process.env.CONTACT_FROM_EMAIL ??
-            "UrsoParvo Studio <orcamentos@ursoparvo.studio>",
+            "Urso-Parvo Studio <orcamentos@ursoparvo.studio>",
           to: [process.env.CONTACT_TO_EMAIL ?? SITE.email],
           reply_to: email,
           subject,

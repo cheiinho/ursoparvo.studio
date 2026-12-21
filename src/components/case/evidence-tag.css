@@ -1,0 +1,54 @@
+/* One evidence label for every case study: the same pill, the same scale.
+   The line style carries the kind too, so colour is never the only cue. */
+
+.evidence-tag {
+  --tag-research: #0b4f9c;
+  --tag-reconstruction: #8b3a32;
+  --tag-exploration: #2a6447;
+
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.dark .evidence-tag {
+  --tag-research: #a9cbef;
+  --tag-reconstruction: #f2aaa1;
+  --tag-exploration: #9fd8b8;
+}
+
+.evidence-tag--research,
+.evidence-tag--requirement {
+  color: var(--tag-research);
+}
+
+.evidence-tag--reconstruction {
+  color: var(--tag-reconstruction);
+}
+
+.evidence-tag--exploration,
+.evidence-tag--designDecision {
+  color: var(--tag-exploration);
+}
+
+.evidence-tag--context {
+  color: var(--text-secondary);
+  border-style: dashed;
+}
+
+.evidence-tag--inference {
+  border-style: dotted;
+}

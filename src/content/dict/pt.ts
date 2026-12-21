@@ -2,17 +2,18 @@ import type { Dict } from "./types";
 
 export const pt: Dict = {
   site: {
-    title: "UrsoParvo Studio",
+    title: "Urso-Parvo Studio",
     description:
       "Estúdio de desenho visual. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
   },
 
   header: {
-    logoAlt: "UrsoParvo Studio",
-    homeAria: "UrsoParvo Studio, voltar ao início",
+    logoAlt: "Urso-Parvo Studio",
+    homeAria: "Urso-Parvo Studio, voltar ao início",
     studioLabel: "Estúdio",
     langLabel: "EN",
-    langAria: "View this page in English",
+    langAria: "EN, view this page in English",
+    langAriaHome: "EN, home page in English",
     langHrefLang: "en",
   },
 
@@ -23,13 +24,14 @@ export const pt: Dict = {
     lede: "Identidade visual, grafismo, direcção de arte. Produto e UX research quando o problema o exige.",
     ctaLabel: "Falar sobre um projecto",
     studioLabel: "Conhecer o estúdio",
-    gridLabel: "Trabalho seleccionado",
     productLabel: "Produto",
     graphicLabel: "Grafismo",
     productEmpty: "Ainda não há casos de produto publicados.",
     graphicEmpty: "O trabalho seleccionado de identidade e grafismo será publicado aqui.",
     openCaseStudy: "Abrir caso de estudo",
-    metaTitle: "UrsoParvo Studio",
+    nextCase: "Próximo caso de estudo",
+    allWork: "Todo o trabalho",
+    metaTitle: "Urso-Parvo Studio",
     metaDescription:
       "Estúdio de desenho visual em Coimbra. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
   },
@@ -59,7 +61,7 @@ export const pt: Dict = {
       title: "Projecto",
       cta: "Enviar projecto",
     },
-    metaTitle: "Estúdio · UrsoParvo Studio",
+    metaTitle: "Estúdio · Urso-Parvo Studio",
     metaDescription:
       "Uma identidade não é uma tendência. Estúdio de desenho visual em Coimbra.",
   },
@@ -90,14 +92,6 @@ export const pt: Dict = {
   theme: {
     toLight: "Mudar para o tema claro",
     toDark: "Mudar para o tema escuro",
-  },
-
-  states: { loading: "A carregar…" },
-
-  errors: {
-    heading: "Isto falhou.",
-    body: "Tente de novo.",
-    tryAgain: "Tentar de novo",
   },
 
   notFound: {

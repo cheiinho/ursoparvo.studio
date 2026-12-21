@@ -1,5 +1,7 @@
 "use client";
 
+import { mockClass } from "@/components/mock/frame";
+import { Button } from "@/components/mock/ui/button";
 import { useEffect, useRef } from "react";
 import { dataset } from "@/content/intraday/dataset";
 import { affectedPeriodLabel, isPresent, periodSpan } from "@/content/intraday/derive";
@@ -27,12 +29,14 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     place,
     shell,
     unread,
+    nav,
     panelOpen,
     setPanel,
     setPlace,
     destination,
     filterOn,
     setFilter,
+    periodId,
   } = useExperience();
   const announce = useAnnounce();
   const bellRef = useRef<HTMLButtonElement>(null);
@@ -59,13 +63,12 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
 
   useEffect(() => {
     if (!destination) return;
-    const id = destination === "forecast" ? "issue-forecast-period" : "issue-schedule-period";
-    const node = document.getElementById(id);
+    const node = document.getElementById(periodId(destination));
     if (!node) return;
     node.focus();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     node.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-  }, [destination]);
+  }, [destination, periodId]);
 
   function go(next: PlaceId) {
     if (next === place) return;
@@ -82,7 +85,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     phase < 4 ? [two.nothingToReport] : phase === 4 ? [two.start] : [two.completed, two.start];
 
   return (
-    <div className="intraday-ui pwin" aria-label={content.frame.region}>
+    <div className={`intraday-ui pwin ${mockClass("intraday")}`} aria-label={content.frame.region}>
       <header className="pwin__bar">
         <p className="pwin__brand">
           <span className="pwin__mark" aria-hidden="true" />
@@ -92,6 +95,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
           <span className="pwin__ws-dot" aria-hidden="true" />
           {dataset.account}
         </p>
+        <p className="pwin__place">{PLACES.find((item) => item.id === place)?.label}</p>
         <div className="pwin__tools">
           <button
             ref={bellRef}
@@ -124,45 +128,47 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                     </p>
                   ) : null}
                   {phase >= 5 && index === 0 ? (
-                    <button
+                    <Button
                       type="button"
-                      className="pbtn pbtn--quiet ppanel__cta"
+                      variant="ghost" className="ppanel__cta"
                       onClick={() => {
                         setPanel(false);
                         go("forecast");
                       }}
                     >
                       View forecast
-                    </button>
+                    </Button>
                   ) : null}
                 </li>
               ))}
             </ul>
-            <button type="button" className="pbtn pbtn--quiet" onClick={() => setPanel(false)}>
+            <Button type="button" variant="ghost" onClick={() => setPanel(false)}>
               {two.close}
-            </button>
+            </Button>
           </div>
         ) : null}
       </header>
 
-      <div className="pwin__body">
-        <nav className="pnav" aria-label={content.frame.product}>
-          <ul>
-            {PLACES.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={place === item.id ? "is-current" : undefined}
-                  aria-current={place === item.id ? "page" : undefined}
-                  onClick={() => go(item.id)}
-                >
-                  <Glyph name={item.id} />
-                  <span>{item.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <div className={`pwin__body${nav ? "" : " pwin__body--plain"}`}>
+        {nav ? (
+          <nav className="pnav" aria-label={content.frame.product}>
+            <ul>
+              {PLACES.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className={place === item.id ? "is-current" : undefined}
+                    aria-current={place === item.id ? "page" : undefined}
+                    onClick={() => go(item.id)}
+                  >
+                    <Glyph name={item.id} />
+                    <span>{item.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
 
         <div className="pmain">
           <div className={`psystem psystem--${shell}${running ? " is-running" : ""}`}>
@@ -196,22 +202,22 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       />
                       {two.applyFilter}
                     </label>
-                    <button type="button" className="pbtn" disabled aria-describedby="preview-reason">
+                    <Button type="button" variant="outline" disabled aria-describedby="preview-reason">
                       {two.preview}
-                    </button>
+                    </Button>
                     <p id="preview-reason" className="phelp">
                       {two.previewReason}
                     </p>
                     {place === "insights" ? (
-                      <button type="button" className="pbtn" onClick={() => go("insights")}>
+                      <Button type="button" variant="outline" onClick={() => go("insights")}>
                         {two.checkInsights}
-                      </button>
+                      </Button>
                     ) : null}
                   </>
                 ) : place === "issues" ? null : (
-                  <button type="button" className="pbtn pbtn--primary" onClick={() => go("issues")}>
+                  <Button type="button" onClick={() => go("issues")}>
                     Forecasting issues
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -228,25 +234,25 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   <p className="peyebrow">
                     {dataset.queue}. {dataset.dateLabel}. {dataset.timeZone}
                   </p>
-                  <h3>{two.surfaces[1].label}</h3>
+                  <h4>{two.surfaces[1].label}</h4>
                 </div>
               </header>
               {destination === "schedule" ? (
                 <div className="pfocus">
                   <div>
                     <p className="peyebrow">{dataset.queue}</p>
-                    <h3 id="issue-schedule-period" tabIndex={-1} className="pfocus__title">
+                    <h4 id={periodId("schedule")} tabIndex={-1} className="pfocus__title">
                       {affectedPeriodLabel(
                         three.periodPrefix,
                         dataset.affected.start,
                         dataset.affected.end,
                       )}
-                    </h3>
+                    </h4>
                   </div>
-                  <button type="button" className="pbtn pbtn--quiet" onClick={() => go("issues")}>
+                  <Button type="button" variant="ghost" onClick={() => go("issues")}>
                     <Glyph name="back" />
                     Forecasting issues
-                  </button>
+                  </Button>
                 </div>
               ) : null}
               <ScheduleList
@@ -279,7 +285,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   <p className="peyebrow">
                     {dataset.account}. {dataset.dateLabel}
                   </p>
-                  <h3>{two.surfaces[2].label}</h3>
+                  <h4>{two.surfaces[2].label}</h4>
                 </div>
               </header>
               <InsightsBody

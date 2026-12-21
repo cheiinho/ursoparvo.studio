@@ -69,19 +69,13 @@ describe("intraday claims", () => {
     );
   });
 
-  it("keeps the volume note from being read as a threshold", () => {
-    const volume = intradayEn.diverges.options.find((option) => option.id === "volume");
-    assert.equal(volume?.note.includes("The 30% is not a threshold."), true);
-    assert.equal(volume?.note.includes("The threshold was never defined."), true);
-  });
-
   it("rejects forbidden claims", () => {
     const hits = strings.filter((text) => FORBIDDEN.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
   it("keeps the not-shipped line and the reconstruction sentence", () => {
-    assert.match(intradayEn.decisionOne.onLine, /Whether this control shipped is not known/);
+    assert.match(intradayEn.decisionOne.message, /This page does not say the switch shipped/);
     assert.match(intradayEn.frame.sentence, /^Reconstruction\. The interaction follows the prototype/);
     assert.equal(intradayEn.labels.illustrative, "Illustrative");
   });

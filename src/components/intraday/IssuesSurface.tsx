@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/mock/ui/button";
+import { Badge } from "@/components/mock/ui/badge";
 import { dataset } from "@/content/intraday/dataset";
 import { periodSpan } from "@/content/intraday/derive";
 import type { IntradayContent } from "@/content/intraday/types";
@@ -25,7 +27,7 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
           <p className="peyebrow">
             {dataset.dateLabel}. {dataset.timeZone}
           </p>
-          <h3>Forecasting issues</h3>
+          <h4>Forecasting issues</h4>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">
@@ -38,8 +40,8 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
       <article className="pissue">
         <div className="pissue__head">
           <p className="pissue__queue">{dataset.queue}</p>
-          <p className="pchip pchip--period">{span}</p>
-          <p className="pchip">Contact volume</p>
+          <Badge variant="outline">{span}</Badge>
+          <Badge variant="secondary">Contact volume</Badge>
         </div>
         <p className="pissue__body">{three.issue}</p>
         <dl className="pfacts">
@@ -57,14 +59,14 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
           </div>
         </dl>
         <div className="pactions">
-          <button type="button" className="pbtn pbtn--primary" onClick={() => open("forecast")}>
+          <Button type="button" onClick={() => open("forecast")}>
             {three.showForecast}
             <Glyph name="forecast" />
-          </button>
-          <button type="button" className="pbtn" onClick={() => open("schedule")}>
+          </Button>
+          <Button type="button" variant="outline" onClick={() => open("schedule")}>
             {three.showSchedule}
             <Glyph name="teamSchedule" />
-          </button>
+          </Button>
         </div>
       </article>
 

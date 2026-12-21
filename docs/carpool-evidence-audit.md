@@ -42,7 +42,7 @@
 | Code | Meaning |
 |---|---|
 | **A DOCUMENTED** | Explicit in the research deck |
-| **B FEEDBACK** | Attributed to a user / stakeholder / Stronghold scenario |
+| **B FEEDBACK** | Attributed to a user / stakeholder / fleet team scenario |
 | **C INTERPRETATION** | Synthesis across evidence; not a direct quote from the deck |
 | **D EXPLORATION** | Design proposal / conceptual UI |
 | **E PROJECT CONTEXT** | Owner-supplied framing not in the PDF |
@@ -58,7 +58,7 @@ For each claim: **CLAIM · SOURCE · PAGE · TYPE · CONFIDENCE · CURRENT LOCAT
 
 | CLAIM | SOURCE | PAGE | TYPE | CONF | CURRENT | UI | LIMITATION |
 |---|---|---|---|---|---|---|---|
-| Carpool is an internal employee vehicle-pool benefit | Analysis §01 | 1–5, UI | A | High | cover, brief, snapshot.service | Static context | Anonymise employer (CTW) |
+| Carpool is an internal employee vehicle-pool benefit | Analysis §01 | 1–5, UI | A | High | cover, brief, snapshot.service | Static context | Anonymise employer (the company) |
 | Brief looked like a booking-product problem | Narrative / owner | — | E / C | Med | cover.subtitle, assumption | Static | Do not sell as PDF diary |
 | Interface had real usability problems; dominant constraint = availability + readiness | User III + Finding 2/4 + expert review | 8, 36, 38, 13–33 | A + C | High | cover.thesis, turning-point | Hero insight | Keep both halves; never “UI was fine” |
 | Client/product anonymised; UI reconstructed | Portfolio policy | — | E | High | disclosure | Static note | Required |
@@ -76,7 +76,7 @@ For each claim: **CLAIM · SOURCE · PAGE · TYPE · CONFIDENCE · CURRENT LOCAT
 
 | CLAIM | SOURCE | PAGE | TYPE | CONF | CURRENT | UI | LIMITATION |
 |---|---|---|---|---|---|---|---|
-| Contextual inquiry + Stronghold context | Analysis §02.1 | 3–5 | A | High | investigation, snapshot.research | Methods | Protocol depth UNKNOWN |
+| Contextual inquiry + fleet team context | Analysis §02.1 | 3–5 | A | High | investigation, snapshot.research | Methods | Protocol depth UNKNOWN |
 | Leisure-user interviews Users I–V | Analysis §02.2 | 6–10 | A | High | investigation, snapshot | Methods | Not representative sample claim |
 | Personas Aires / Ricardo / Rita | Analysis §02.3 | 11–12 | A (persona) | Med | personas, snapshot.people | Roles | Work/ops not interview-equal |
 | Expert review of live product | Analysis §02.4 | 13–33 | A | High | investigation | Methods | Not usability-test metrics |
@@ -92,8 +92,8 @@ For each claim: **CLAIM · SOURCE · PAGE · TYPE · CONFIDENCE · CURRENT LOCAT
 | Planning months in advance | p.7 (4 mo) vs Finding 2 (9 mo) | 7, 36 | A (conflict) | High on “months” | availability.line | Soft wording | **Do not pick 4 or 9** |
 | No waiting list; informal Teams handoffs | Finding 2; Users | 7, 36 | A | High | availability.line | Caption | Feature gap, not UI polish only |
 | Jan→Sep booking cancelled ~20 days prior; no reason/alternative | User III | 8 | A / B | High as anecdote | wait + WaitTimeline | Interactive timeline | One documented case (+ note multiple unexplained cancels) |
-| Available ≠ ready (charge + inspection) | Stronghold; Finding 4 | 5, 38 | A | High | readiness, snapshot | Interactive states | No invented SLAs |
-| Short reservations fail without charge/inspect time | Stronghold; Finding 4 | 5, 38 | A | High | readiness.line | Supporting copy | |
+| Available ≠ ready (charge + inspection) | fleet team; Finding 4 | 5, 38 | A | High | readiness, snapshot | Interactive states | No invented SLAs |
+| Short reservations fail without charge/inspect time | fleet team; Finding 4 | 5, 38 | A | High | readiness.line | Supporting copy | |
 
 ### Work / leisure / rules / history / usage
 
@@ -112,7 +112,7 @@ For each claim: **CLAIM · SOURCE · PAGE · TYPE · CONFIDENCE · CURRENT LOCAT
 |---|---|---|---|---|---|---|---|
 | Vehicle unavailability primary; usability secondary | User III | 8 | A | High | turning-point, snapshot.constraint | Dominant visual | Keep usability as real but secondary |
 | Platform only one layer of the problem | Narrative synthesis | — | C | High | service.statement | Zoom interaction | Label conceptual model |
-| Service chain User→…→Next user | Synthesis of Stronghold + booking + Finding 4 | 5, 38 | C | Med | service + snapshot.lifecycle | Interactive flow | Not official SOP |
+| Service chain User→…→Next user | Synthesis of fleet team + booking + Finding 4 | 5, 38 | C | Med | service + snapshot.lifecycle | Interactive flow | Not official SOP |
 | Capacity problem manifests through booking UX | Snapshot capacity line | — | C | Med–High | snapshot.constraint.capacity | Dominant support | Fair synthesis; not a PDF sentence |
 | Outcome = sharper decision frame | Final approved language | — | C | High | outcome | Climax | No launch / savings |
 | “Most useful decision was deciding what to solve first” | Editorial climax | — | C | Med | outcome.climax | Large type | Acceptable if not sold as research quote |
@@ -130,18 +130,18 @@ For each claim: **CLAIM · SOURCE · PAGE · TYPE · CONFIDENCE · CURRENT LOCAT
 - **Recommended:** —
 - **Not known:** Formal stakeholder brief that started the work.
 
-### Pages 3–5 — Contextual inquiry / Stronghold
+### Pages 3–5 — Contextual inquiry / fleet team
 
 **What was observed / documented as concerns:**
 charging time; reservation policies/limitations; car types (work hybrid / leisure electric); late returns/penalties; accidents/liability; condition documentation; fines; SCUTS; inspection before next availability; validation concerns.
 
-**Users said:** Not verbatim Stronghold transcripts in analysis.
+**Users said:** Not verbatim fleet team transcripts in analysis.
 
 **Researcher interpreted:** Ops constraints affect booking success.
 
-**Recommended:** Later next steps deepen Stronghold interviews.
+**Recommended:** Later next steps deepen fleet team interviews.
 
-**Not known:** Whether Stronghold material was observation, interview, workshop, or secondary notes; SLAs; staffing; tools; which scenarios were directly observed vs known process risks.
+**Not known:** Whether fleet team material was observation, interview, workshop, or secondary notes; SLAs; staffing; tools; which scenarios were directly observed vs known process risks.
 
 ### Pages 6–10 — User research (Users I–V)
 
@@ -150,7 +150,7 @@ charging time; reservation policies/limitations; car types (work hybrid / leisur
 | I | 4 bookings, 1 cancel | cancel log gaps; availability; rules; drop-off; demand; no in-app contact | shared board w/ II |
 | II | 5 bookings, 8 cancels, 1 fine | same cluster | reasons for 8 cancels **UNKNOWN** |
 | III | 1 booking, 1 cancel | scarcity primary; late Jan→Sep cancel; next-available leisure vs fixed work | “stopped using… waiting time”; primary/secondary statement |
-| IV | 3 bookings | history default; weekend confusion; Mini errors; maintenance cancels; accident liability | PT quotes incl. ticket |
+| IV | 3 bookings | history default; weekend confusion; the client brand errors; maintenance cancels; accident liability | PT quotes incl. ticket |
 | V | “many times”, 1 cancel | tires/hours ticket; Test tab; history; confirmation via email; empty state | — |
 
 **Do not aggregate** I/II cancel counts into a service-wide cancellation rate.
@@ -189,13 +189,13 @@ charging time; reservation policies/limitations; car types (work hybrid / leisur
 | 1 | Default reservation filter | Users IV/V + support ticket | Hidden future bookings | (deck) | Better defaults / history | Proposal only |
 | 2 | Hard to find slots | Users + synthesis | Benefit underused; churn | (deck) | Availability-first; waitlist | Proposal only |
 | 3 | Work vs leisure | User III + UI | Mismatch | (deck) | Intent / tailored flows | Work side under-validated |
-| 4 | Charging / time | Stronghold | Conflicts; short bookings fail | (deck) | Readiness / buffers | Needs ops data |
+| 4 | Charging / time | fleet team | Conflicts; short bookings fail | (deck) | Readiness / buffers | Needs ops data |
 | 5 | Pickup/return accuracy | Deck finding | Accountability gap | (deck) | Log actual times | Feasibility UNKNOWN |
 
 ### Pages 40–42 — Next steps / closure
 
 **Documented as plans, not completions:**
-interview Stronghold; interview work users; analyse reservation data; design mockups; usability tests (success rate, task time, feedback); iterate 3–5 users; retest edge cases.
+interview fleet team; interview work users; analyse reservation data; design mockups; usability tests (success rate, task time, feedback); iterate 3–5 users; retest edge cases.
 
 **Critical:** PDF alone does **not** establish that these were completed.
 
@@ -358,7 +358,7 @@ All five findings: **research synthesis + recommendations**.
 
 | Next-step item | In PDF as | Safe claim? |
 |---|---|---|
-| Interview Stronghold (deeper) | Plan | No as completed |
+| Interview fleet team (deeper) | Plan | No as completed |
 | Interview work users | Plan | No as completed |
 | Mockups | Plan | No as shipped |
 | Usability tests + success rate / task time | Plan | No as results |
@@ -564,7 +564,7 @@ Full WCAG 2.2 AA pass still required after next visual phase.
 
 ## 31. Confidentiality audit
 
-**Do not publish:** raw PDF screenshots; employee names/IDs from UI; internal tool titles if sensitive; CTW branding; Stronghold as confidential org detail if owner requires anonymisation (currently named in research docs — **confirm public naming**).  
+**Do not publish:** raw PDF screenshots; employee names/IDs from UI; internal tool titles if sensitive; the company branding; fleet team as confidential org detail if owner requires anonymisation (currently named in research docs — **confirm public naming**).  
 Current reconstructions are fictional — keep that.
 
 ---
@@ -598,13 +598,13 @@ Checklist for the project owner:
 1. Interview methodology (guide, recruitment, dates)  
 2. Confirmed participant count beyond Users I–V labelling  
 3. Work-user interview artefacts (if any later)  
-4. Stronghold follow-up interview artefacts (if any later)  
+4. fleet team follow-up interview artefacts (if any later)  
 5. Usability test plans, tasks, session notes, findings  
 6. Success rate / task time results (only if real)  
 7. Prototype / iteration history (versions, dates)  
 8. Before/after design artefacts  
 9. Business decision documentation (platform investment choice)  
-10. Whether “Stronghold” and employer naming may appear publicly  
+10. Whether “fleet team” and employer naming may appear publicly  
 11. Resolution guidance on 4 vs 9 months (or confirm soft wording)  
 12. Confirmation that no confidential screenshots are in the site build  
 
@@ -669,7 +669,7 @@ Cover thesis; brief; assumption framing; turning-point statement; software bound
 
 ### G. NEEDS PROJECT OWNER CONFIRMATION
 1. 6–12 month platform framing may be public  
-2. Naming Stronghold / employer  
+2. Naming fleet team / employer  
 3. Whether later interviews/usability tests exist and can be cited  
 4. Whether business decision after research can be described beyond “changed the question”  
 5. Preferred public wording on lead times  
@@ -731,7 +731,7 @@ Only this document was created: `/docs/carpool-evidence-audit.md`.
 | Question | Answer |
 |---|---|
 | Missed important user feedback? | Inventory covers Users I–V themes from analysis; PDF binary not re-opened this session |
-| Missed operational constraint? | Stronghold list captured; SCUTS/fines kept low weight |
+| Missed operational constraint? | fleet team list captured; SCUTS/fines kept low weight |
 | Missed persona/role? | Aires/Ricardo/Rita + leisure/work/ops contrast |
 | Expert issues that change story? | Late rules, status, confirmation, history defaults — yes; typos — no |
 | Observation vs interpretation? | Separated throughout |
@@ -745,7 +745,7 @@ Only this document was created: `/docs/carpool-evidence-audit.md`.
 | Dashboard strongest evidence? | Primary constraint + signals |
 | Interactions that teach? | §21 |
 | Missing evidence listed? | §33 |
-| Uncertain items marked? | PDF absence; Stronghold method; later tests; public naming |
+| Uncertain items marked? | PDF absence; fleet team method; later tests; public naming |
 
 ---
 

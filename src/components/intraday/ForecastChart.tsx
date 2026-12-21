@@ -33,8 +33,8 @@ const PAD_T = 26;
 const PAD_B = 42;
 
 const INK = {
-  current: "#4B1AA8",
-  previous: "#9A93AC",
+  current: "#5B1FE0",
+  previous: "#8F99A3",
   actual: "#0F7A4A",
 } as const;
 
@@ -114,7 +114,17 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
   }
 
   return (
-    <figure className="pchart">
+    <figure
+      className="pchart"
+      // The legend keys read the same inks, so chart and legend cannot drift.
+      style={
+        {
+          "--pchart-current": INK.current,
+          "--pchart-previous": INK.previous,
+          "--pchart-actual": INK.actual,
+        } as React.CSSProperties
+      }
+    >
       <div
         className="pchart__plot"
         tabIndex={0}
@@ -154,7 +164,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
                 x2={WIDTH - PAD_R}
                 y1={yOf(tick)}
                 y2={yOf(tick)}
-                stroke={tick === 0 ? "#CFC9DC" : "#EDEAF3"}
+                stroke={tick === 0 ? "#CDD3D8" : "#E8ECEF"}
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />
@@ -171,7 +181,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
               x2={xOf(time)}
               y1={PAD_T}
               y2={baseline}
-              stroke="#F2F0F7"
+              stroke="#F0F2F4"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />

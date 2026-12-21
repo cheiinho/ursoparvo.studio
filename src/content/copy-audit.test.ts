@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
-import { en as flowEn } from "@/content/project-flow/en";
-import { pt as flowPt } from "@/content/project-flow/pt";
+import { carpoolEn } from "@/content/carpool/en";
+import { carpoolPt } from "@/content/carpool/pt";
+import { intradayEn } from "@/content/intraday/en";
 
 const EM_DASH = "\u2014";
 
@@ -64,11 +65,12 @@ function stringsOf(value: unknown, path = ""): Array<{ path: string; text: strin
 
 describe("user-facing copy", () => {
   const live = [...stringsOf(dictPt, "dict.pt"), ...stringsOf(dictEn, "dict.en")];
-  const corpus = [
-    ...live,
-    ...stringsOf(flowPt, "flow.pt"),
-    ...stringsOf(flowEn, "flow.en"),
+  const caseStudies = [
+    ...stringsOf(carpoolPt, "carpool.pt"),
+    ...stringsOf(carpoolEn, "carpool.en"),
+    ...stringsOf(intradayEn, "intraday.en"),
   ];
+  const corpus = [...live, ...caseStudies];
 
   it("does not use em dashes", () => {
     const hits = corpus.filter(({ text }) => text.includes(EM_DASH));
@@ -82,7 +84,9 @@ describe("user-facing copy", () => {
   });
 
   it("keeps live Portuguese on pre-1990 spelling", () => {
-    const portuguese = live.filter(({ path }) => path.startsWith("dict.pt"));
+    const portuguese = corpus.filter(
+      ({ path }) => path.startsWith("dict.pt") || path.startsWith("carpool.pt"),
+    );
     const hits = portuguese.filter(({ text }) => POST_AO.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });

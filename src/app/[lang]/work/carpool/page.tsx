@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CarpoolCaseStudy from "@/components/carpool/CarpoolCaseStudy";
+import CaseStudyNext from "@/components/CaseStudyNext";
 import PublicShell from "@/components/PublicShell";
 import { getCarpoolContent } from "@/content/carpool";
 import { getDict } from "@/content/dict";
@@ -55,6 +56,7 @@ export default async function CarpoolWorkPage({ params }: PageParams) {
       studioOpen
     >
       <CarpoolCaseStudy content={content} />
+      <CaseStudyNext lang="en" current="carpool" />
     </PublicShell>
   );
 }

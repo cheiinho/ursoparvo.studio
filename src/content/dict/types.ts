@@ -4,6 +4,8 @@ export type HeaderDict = {
   studioLabel: string;
   langLabel: string;
   langAria: string;
+  /** Used when the page has no translation and the toggle goes to the other home. */
+  langAriaHome: string;
   langHrefLang: string;
 };
 
@@ -42,12 +44,14 @@ export type Dict = {
     lede: string;
     ctaLabel: string;
     studioLabel: string;
-    gridLabel: string;
     productLabel: string;
     graphicLabel: string;
     productEmpty: string;
     graphicEmpty: string;
     openCaseStudy: string;
+    /** Closing links at the end of a case study. */
+    nextCase: string;
+    allWork: string;
     metaTitle: string;
     metaDescription: string;
   };
@@ -66,7 +70,5 @@ export type Dict = {
   };
   contact: ContactDict;
   theme: ThemeDict;
-  states: { loading: string };
-  errors: { heading: string; body: string; tryAgain: string };
   notFound: { heading: string; action: string };
 };

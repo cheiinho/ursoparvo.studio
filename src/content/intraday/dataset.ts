@@ -59,4 +59,3 @@ export const dataset = {
   ] as const satisfies readonly Person[],
 } as const;
 
-export type Dataset = typeof dataset;

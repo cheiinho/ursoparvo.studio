@@ -1,12 +1,12 @@
 import { dataset } from "./dataset";
-import type { Person, Quarter } from "./types";
+import type { Person } from "./types";
 
 function minutes(time: string): number {
   const [hour, minute] = time.split(":").map(Number);
   return hour * 60 + minute;
 }
 
-export function hourKey(time: string): string {
+function hourKey(time: string): string {
   return `${time.slice(0, 2)}:00`;
 }
 
@@ -34,10 +34,6 @@ export function sumField(
     const value = quarter?.[field];
     return sum + (typeof value === "number" ? value : 0);
   }, 0);
-}
-
-export function quarterByTime(time: string): Quarter | undefined {
-  return dataset.quarters.find((quarter) => quarter.time === time);
 }
 
 export function domain(values: readonly number[]): { min: number; max: number } {

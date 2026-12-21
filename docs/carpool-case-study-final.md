@@ -64,11 +64,11 @@ Comparison of the editorial brief against the research analysis and PDF.
 |---|---|---|
 | Vehicle unavailability was primary; usability secondary | **Supported** | Explicit User III synthesis; reinforced by Finding 2 |
 | Users booked far in advance / struggled to find slots | **Supported** | Multiple users + Finding 2 (lead times reported in deck) |
-| Charging/inspection affect readiness | **Supported** | Stronghold context + Finding 4 |
+| Charging/inspection affect readiness | **Supported** | fleet team context + Finding 4 |
 | Leisure and work needs differ | **Supported as concept** | Finding 3 + User III; work interviews still thin |
 | Cancellations damage trust | **Supported** | Late unexplained cancel anecdote; maintenance cancels; missing cancel reasons |
 | Many genuine UX problems exist | **Supported** | Expert review + user findings across history, errors, status, rules |
-| Research points beyond “fix the screens” | **Supported** | Next steps prioritise Stronghold, work users, reservation data |
+| Research points beyond “fix the screens” | **Supported** | Next steps prioritise fleet team, work users, reservation data |
 
 ## Partially supported
 
@@ -184,7 +184,7 @@ Constraints outside (or underneath) the screen.
 | Inspection / validation before next booking | Strong |
 | Maintenance-driven cancellations | Supporting–strong |
 | Unexplained / late cancellations | Strong as user impact; ops cause mix partly unknown |
-| Operational constraints (Stronghold workflow) | Medium — surfaced, not fully researched |
+| Operational constraints (fleet team workflow) | Medium — surfaced, not fully researched |
 | No waiting list / informal Teams reallocation | Strong as gap |
 
 ## LEVEL 3 — Business / investment
@@ -223,7 +223,7 @@ The recommended sequence is kept, with one intentional modification: **section 1
 | 03 | The initial assumption | Interface-first hypothesis — labelled project context |
 | 04 | The investigation | Methods without fake methodology theatre |
 | 05 | What users actually experienced | Leisure evidence, quotes paraphrased/anonymised |
-| 06 | The service behind the screen | Stronghold / charging / inspection / maintenance |
+| 06 | The service behind the screen | fleet team / charging / inspection / maintenance |
 | 07 | The turning point | Primary vs secondary constraint |
 | 08 | The five findings | Unequal weight; availability & readiness lead |
 | 09 | What software could / could not solve | Level 1 vs 2 honesty |
@@ -553,7 +553,7 @@ Split flow diagram / dual booking intents — V4.
 A free calendar cell is not the same thing as a car that can leave the lot.
 
 **Evidence**  
-Stronghold: short reservations fail when charge/inspection time is insufficient. Finding 4: electric leisure cars need recharge; close bookings conflict; validation time may be missing.  
+fleet team: short reservations fail when charge/inspection time is insufficient. Finding 4: electric leisure cars need recharge; close bookings conflict; validation time may be missing.  
 **RESEARCH EVIDENCE**
 
 **User impact**  
@@ -667,7 +667,7 @@ Never imply production screenshots.
 ## 3. Available vs ready
 
 - **Reconstructing:** Not a literal production screen — a service timeline tied to a booking slot.  
-- **Evidence:** Finding 4; Stronghold charging/inspection.  
+- **Evidence:** Finding 4; fleet team charging/inspection.  
 - **Fictionalise:** Exact charge durations unless sourced; keep qualitative.  
 - **3-second read:** “Bookable on the calendar can still mean not ready.”  
 - **Label:** DIAGRAM · RESEARCH EVIDENCE
@@ -763,7 +763,7 @@ Research shows what was learned. Reconstructions illustrate it. Explorations pro
 - [ ] No identifiable participant quotes without clearance (prefer paraphrase)  
 - [ ] No internal tool deep-links or process runbooks pasted verbatim  
 - [ ] No credentials, tokens, or environment details  
-- [ ] Company/team names (employer, Stronghold, Pulsar, etc.) cleared or anonymised  
+- [ ] Company/team names (employer, fleet team, Pulsar, etc.) cleared or anonymised  
 - [ ] All UI visuals marked RECONSTRUCTED UI or DESIGN EXPLORATION  
 - [ ] 6–12 month timeframe labelled PROJECT CONTEXT  
 - [ ] No fabricated metrics, ROI, or “we cancelled the build” claim  
@@ -784,7 +784,7 @@ Research shows what was learned. Reconstructions illustrate it. Explorations pro
 | 6 | Research leads to turning point? | **Pass** — primary/secondary unavailability statement is the hinge |
 | 7 | Explains why tech investment could be wrong first response? | **Pass** — Level 3 investment question |
 | 8 | Senior product-design thinking, not only UI execution? | **Pass** — service/ops/investment framing |
-| 9 | Honest about what research did/didn’t prove? | **Pass** — gaps called out (work users, Stronghold depth, no usability metrics) |
+| 9 | Honest about what research did/didn’t prove? | **Pass** — gaps called out (work users, fleet team depth, no usability metrics) |
 | 10 | Business value clear without confidential material? | **Pass** — value is better investment framing under scarcity/readiness constraints |
 
 ---

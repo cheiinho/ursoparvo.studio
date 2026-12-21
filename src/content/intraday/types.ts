@@ -15,15 +15,32 @@ export type ShellState = "watching" | "inProgress" | "updated";
 
 export type SurfaceId = "forecast" | "teamSchedule" | "insights";
 
-export type ActId =
-  | "plan"
-  | "divergence"
-  | "detection"
-  | "permission"
-  | "reforecast"
-  | "inspection";
+export type SolutionId = "allow" | "announce" | "replace" | "compare" | "locate";
 
 export type PlaceId = SurfaceId | "issues" | "configurations";
+
+/** The product state a solution is shown in. Each scene fixes its own. */
+export type SceneView = {
+  phase: StepId;
+  place: PlaceId;
+  showPrevious?: boolean;
+  panelOpen?: boolean;
+  reforecastOn?: boolean;
+  /** Renders the navigation rail, for the solutions that are about moving. */
+  nav?: boolean;
+};
+
+export type Solution = {
+  id: SolutionId;
+  label: string;
+  /** What the design does, in one line. */
+  statement: string;
+  /** Why it is that way, in one line. */
+  line: string;
+  /** The single thing to look at in the screen below. */
+  look: string;
+  view: SceneView;
+};
 
 export type Quarter = {
   time: string;
@@ -47,12 +64,18 @@ export type IntradayContent = {
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];
-  sections: Array<{ id: string; label: string }>;
   experience: {
     label: string;
-    hint: string;
-    restart: string;
-    acts: Array<{ id: ActId; label: string; statement: string; line: string }>;
+    heading: string;
+    lede: string;
+    solutions: Solution[];
+  };
+  problem: {
+    heading: string;
+    lede: string;
+    story: string;
+    facts: Array<{ term: string; detail: string }>;
+    undefinedNote: string;
   };
   cover: {
     kicker: string;
@@ -66,15 +89,7 @@ export type IntradayContent = {
     heading: string;
     message: string;
     body: [string, string];
-    chartTitle: string;
     caption: string;
-    transition: string;
-  };
-  diverges: {
-    heading: string;
-    message: string;
-    groupLabel: string;
-    options: Array<{ id: ScenarioId; label: string; note: string }>;
     transition: string;
   };
   brief: {
@@ -83,14 +98,12 @@ export type IntradayContent = {
     story: string;
     note: string;
     constraints: Constraint[];
-    splits: Constraint[];
     transition: string;
   };
   target: { label: string; body: string };
   system: {
     heading: string;
     message: string;
-    groupLabel: string;
     back: string;
     next: string;
     algorithm: string;
@@ -104,19 +117,12 @@ export type IntradayContent = {
     }>;
     columns: { time: string; forecast: string; actual: string };
   };
-  tensions: {
-    heading: string;
-    message: string;
-    questions: [string, string, string];
-    transition: string;
-  };
   decisionOne: {
     heading: string;
     message: string;
     conflict: string;
     control: string;
     helper: string;
-    onLine: string;
     existingNote: string;
     existingValue: string;
     fields: [string, string, string];
@@ -126,11 +132,7 @@ export type IntradayContent = {
   };
   decisionTwo: {
     heading: string;
-    causal: string;
     message: string;
-    assumption: string;
-    stateGroup: string;
-    surfaceGroup: string;
     states: Array<{ id: ShellState; label: string; status: string }>;
     surfaces: Array<{ id: SurfaceId; label: string }>;
     start: string;
@@ -154,7 +156,6 @@ export type IntradayContent = {
   };
   decisionThree: {
     heading: string;
-    causal: string;
     message: string;
     baseline: string;
     showPrevious: string;
@@ -196,7 +197,6 @@ export type IntradayContent = {
     contacts: string;
     empty: string;
     planSummary: string;
-    stepSummary: string;
     compareSummary: string;
     scenarioSummary: string;
   };
@@ -205,6 +205,5 @@ export type IntradayContent = {
     product: string;
     reconstruction: string;
     sentence: string;
-    accountLabel: string;
   };
 };

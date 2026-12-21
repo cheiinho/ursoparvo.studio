@@ -11,7 +11,7 @@ export const intradayEn: IntradayContent = {
     designDecision: "Design decision",
     context: "Context",
     inference: "Inference",
-    reconstruction: "Reconstruction",
+    reconstruction: "Reconstructed UI",
     exploration: "Exploration",
     illustrative: "Illustrative",
   },
@@ -24,62 +24,78 @@ export const intradayEn: IntradayContent = {
     "exploration",
     "illustrative",
   ],
-  sections: [
-    { id: "cover", label: "Cover" },
-    { id: "plan", label: "The plan" },
-    { id: "diverges", label: "The day diverges" },
-    { id: "brief", label: "The brief" },
-    { id: "system", label: "What the system had to understand" },
-    { id: "tensions", label: "Three design tensions" },
-    { id: "decision-one", label: "Allow the change without configuring the model" },
-    { id: "decision-two", label: "Make the change reach the planner" },
-    { id: "decision-three", label: "Make the change inspectable" },
-    { id: "validation", label: "Validation" },
-    { id: "outcome", label: "Outcome" },
-    { id: "reflection", label: "Reflection" },
-  ],
   experience: {
-    label: "Walkthrough",
-    hint: "You set the pace. Nothing runs on its own.",
-    restart: "Restart",
-    acts: [
+    label: "The solutions",
+    heading: "Five solutions",
+    lede: "The forecast can be replaced while the planner is looking somewhere else. Five pieces of design make that safe to live with.",
+    solutions: [
       {
-        id: "plan",
-        label: "The plan",
-        statement: "The day is staffed from this line.",
-        line: "One queue, in the account's day and time zone.",
+        id: "allow",
+        label: "Allow it, one switch per queue",
+        statement: "A single switch on the queue, and no detection settings anywhere.",
+        line: "Thresholds, period counts and volume cutoffs stay inside the system. The customer decides which queues may be reforecast, not how detection works.",
+        look: "The switch sits under the settings the queue already had.",
+        view: { phase: 3, place: "configurations", reforecastOn: true },
       },
       {
-        id: "divergence",
-        label: "Divergence",
-        statement: "The day diverges.",
-        line: "Actuals pull away from the plan after 10:00.",
+        id: "announce",
+        label: "Announce it where the planner is",
+        statement: "The run announces itself on the pages the forecast lives on, and in the notification centre.",
+        line: "A planner reading the schedule would otherwise watch numbers move with no explanation. Quiet checks say nothing; only a real run speaks.",
+        look: "The banner names the affected queue and the period. The bell carries the same notice, unread.",
+        view: { phase: 4, place: "forecast" },
       },
       {
-        id: "detection",
-        label: "Detection",
-        statement: "The gap qualifies.",
-        line: "Consecutive periods above forecast. The figures behind that call were never defined.",
+        id: "replace",
+        label: "Replace the line, and name the issue",
+        statement: "When the run finishes the new line is the forecast, and the notice points at what to check.",
+        line: "Completion is not the end of the task. The planner still has to decide whether the day is staffed for the new numbers.",
+        look: "The state reads Forecast updated, and the banner leads to the issue.",
+        view: { phase: 5, place: "forecast" },
       },
       {
-        id: "permission",
-        label: "Permission",
-        statement: "The customer allows the queue.",
-        line: "One switch. No detection settings on the form.",
+        id: "compare",
+        label: "Keep the previous line",
+        statement: "The original forecast is kept as a baseline, so the planner can put the two lines side by side.",
+        line: "A replaced number on its own is not an explanation. Seeing what it replaced is how the planner judges the size of the change.",
+        look: "The dashed line is the forecast this one replaced. Turn the comparison off to lose it.",
+        view: { phase: 5, place: "forecast", showPrevious: true },
       },
       {
-        id: "reforecast",
-        label: "Reforecast",
-        statement: "The forecast changes without being asked.",
-        line: "A run starts, and the previous line stays until it finishes.",
-      },
-      {
-        id: "inspection",
-        label: "Inspection",
-        statement: "Show me what changed, and where.",
-        line: "Previous against current, then the period on the forecast and on the schedule.",
+        id: "locate",
+        label: "Open the exact period",
+        statement: "From the issue, one action opens the affected period on the forecast, and another opens it on the schedule.",
+        line: "Knowing the forecast changed is not enough to act. The planner needs the hour, and the people already on shift in it.",
+        look: "Either button moves you, and keyboard focus, straight to 10:00 to 11:00.",
+        view: { phase: 5, place: "issues", nav: true },
       },
     ],
+  },
+  problem: {
+    heading: "The problem",
+    lede: "A forecast written this morning stops describing the day by lunchtime. Reforecasting fixes the numbers. It also means the plan can be rewritten while nobody is asking.",
+    story:
+      "As a resource planner, I want to update my forecast based on unexpected changes, so that I can make informed staffing decisions.",
+    facts: [
+      {
+        term: "Same day only",
+        detail: "The account's day, in the account's time zone.",
+      },
+      {
+        term: "A check every 30 minutes",
+        detail: "A check is not a new forecast. Most checks change nothing.",
+      },
+      {
+        term: "Run only on a gap that holds",
+        detail: "Real values must pull away from the forecast over several periods, on a queue with enough volume.",
+      },
+      {
+        term: "The new forecast is the forecast",
+        detail: "It goes to Forecast, Team schedule, Insights and reporting. The original is kept as a baseline.",
+      },
+    ],
+    undefinedNote:
+      "The threshold, the number of periods and the volume cutoff were all left to be defined later. The design had to work without knowing them.",
   },
   cover: {
     kicker: "Product design, Q2 2023",
@@ -99,34 +115,8 @@ export const intradayEn: IntradayContent = {
       "A resource planner staffs today from a forecast. The day is the account's day, in the account's time zone. The line is the plan for how much work is coming, and for how many people that work needs.",
       "Three places in the product carry that plan: Forecast, Team schedule, and Insights. Reporting receives it too. Those are the places a later change would show up.",
     ],
-    chartTitle: "Planned contacts, Support, 6 June 2023.",
     caption: "Illustrative. Hourly totals are the sum of the quarter-hours in the dataset.",
     transition: "The plan holds only while the day agrees with it.",
-  },
-  diverges: {
-    heading: "The day diverges",
-    message:
-      "Volume, handle time and capacity all unset a morning forecast. The issues log describes contact volume against the forecast. Handle time and absence are planner situations. They are not documented as triggers.",
-    groupLabel: "What changed in the day",
-    options: [
-      {
-        id: "volume",
-        label: "Volume",
-        note: "Between 10:00 and 11:00, illustrative actuals sit about 30% above the forecast. The issues log in the prototype described this kind of gap: contact volume higher than forecast for consecutive periods. The 30% is not a threshold. The threshold was never defined.",
-      },
-      {
-        id: "handle",
-        label: "Handle time",
-        note: "Planners asked what a rise in handle time would do to the rest of the day. That question is documented. A detector that watches handle time is not.",
-      },
-      {
-        id: "capacity",
-        label: "Capacity",
-        note: "One documented situation: about 100 hours lost to absence, the first shift calling in sick, at 9:00, and a need to see the rest of the day. The planner already knows. Nothing in the material shows the detector reading absenteeism.",
-      },
-    ],
-    transition:
-      "The brief did not ask the design to solve every one of these by detection. It asked for a conditional update to today's forecast.",
   },
   brief: {
     heading: "The brief",
@@ -164,20 +154,6 @@ export const intradayEn: IntradayContent = {
         body: "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
       },
     ],
-    splits: [
-      {
-        summary: "What the planner had to understand",
-        body: "That the numbers can change without a request, which queue, whether a run is still going, how large the change is, and which period.",
-      },
-      {
-        summary: "What design could shape",
-        body: "The queue control that was presented, the announcement, the comparison, the path to a period.",
-      },
-      {
-        summary: "What was outside design",
-        body: "The forecasting method, the threshold mathematics, the scheduling engine.",
-      },
-    ],
     transition: "Those rules only work if a check can happen and nothing on screen changes.",
   },
   target: {
@@ -188,7 +164,6 @@ export const intradayEn: IntradayContent = {
     heading: "What the system had to understand",
     message:
       "The system checks during the day, on the order of every 30 minutes, whether recent actuals have pulled away from the forecast. A reforecast is a separate event. It does not run because a check ran. It runs when the documented conditions are met. Several of those conditions have no published number.",
-    groupLabel: "Checks and the reforecast",
     back: "Back",
     next: "Next",
     algorithm:
@@ -232,17 +207,6 @@ export const intradayEn: IntradayContent = {
     ],
     columns: { time: "Time", forecast: "Forecast", actual: "Actual" },
   },
-  tensions: {
-    heading: "Three design tensions",
-    message: "Allow it without exposing the model. Stay quiet until the plan actually changes. When it changes, a new number is not an explanation.",
-    questions: [
-      "If the system can replace the forecast, what is the customer allowed to decide?",
-      "A check should not interrupt anyone. A reforecast rewrites the plan. How does that rewrite reach a planner who is not watching the forecast?",
-      "The new number is now the forecast. How does the planner see what it replaced, and where on the day to look?",
-    ],
-    transition:
-      "The presented answer to the first question is a single control, and it does not match the launch requirement.",
-  },
   decisionOne: {
     heading: "Allow the change without configuring the model",
     message:
@@ -251,7 +215,6 @@ export const intradayEn: IntradayContent = {
       "The requirements said the customer would have no configuration at launch. A flag would turn the feature on for selected customers. Self-serve would come later. The presented design shows one queue switch anyway.",
     control: "Turn on reforecast",
     helper: "If enabled, the system will reforecast this queue.",
-    onLine: "On, in this reconstruction. Whether this control shipped is not known.",
     existingNote: "These were already on the queue. They are not part of the decision.",
     existingValue: "Existing setting",
     fields: ["Service level", "Patience", "Shrinkage"],
@@ -261,12 +224,8 @@ export const intradayEn: IntradayContent = {
   },
   decisionTwo: {
     heading: "Make the change reach the planner",
-    causal: "The switch lets the system act for this queue. The planner may be on another page when it does.",
     message:
       "The state is one. The explanation sits on Forecast, Team schedule and Insights, and in the notification centre. A periodic check adds nothing to those places.",
-    assumption: "This demonstration assumes the queue is allowed to reforecast.",
-    stateGroup: "Forecast state",
-    surfaceGroup: "Surface",
     states: [
       { id: "watching", label: "Watching", status: "Watching. No announcement." },
       { id: "inProgress", label: "In progress", status: "Reforecast in progress." },
@@ -299,8 +258,6 @@ export const intradayEn: IntradayContent = {
   },
   decisionThree: {
     heading: "Make the change inspectable",
-    causal:
-      "The banner says the forecast changed. It does not say what the previous forecast was, or which period to open.",
     message:
       "Previous against current, then one issue, then the same 10:00 to 11:00 period on the forecast and on the schedule. Staffing stays with the planner. The scheduling simulation is not shown.",
     baseline: "The comparison exists because the baseline is kept.",
@@ -331,14 +288,14 @@ export const intradayEn: IntradayContent = {
   },
   outcome: {
     heading: "Outcome",
-    lede: "Three decisions hold the path together: allow the queue, announce the change, and make the change inspectable.",
+    lede: "What the work delivered is a specified and prototyped path: from a silent model check to the affected period on the schedule, with no detection settings exposed. It was put in front of customer companies before the build.",
     design:
       "The presented design specifies a path. A customer allows a queue, or does not. A check stays silent. A reforecast announces itself on the pages where the forecast sits, at the start and at the finish. The planner can put the new forecast against the previous one and open the affected period on the forecast and on the schedule. Detection settings are not on the form.",
     unknowns: [
-      "Shipping, unknown.",
-      "Measured accuracy, unknown.",
-      "What the simulation did to the roster, unknown.",
-      "What customer feedback changed, unknown.",
+      "Whether and when it went live.",
+      "Accuracy measured against the target set in the brief.",
+      "What the scheduling simulation changed in the roster.",
+      "Which customer feedback changed the design.",
     ],
     transition: "The boundary of the work is the period, not the roster, and not the model.",
   },
@@ -355,7 +312,6 @@ export const intradayEn: IntradayContent = {
     contacts: "Contacts",
     empty: "Not in this illustration",
     planSummary: "Hourly planned contacts for Support on 6 June 2023. No actuals are shown.",
-    stepSummary: "The quarters in this step. A quiet check does not replace the forecast.",
     compareSummary:
       "From 11:00 the current forecast is the working line. Actuals are shown only for 10:00 to 11:00.",
     scenarioSummary: "Planned contacts, with actuals only when volume is selected.",
@@ -363,9 +319,8 @@ export const intradayEn: IntradayContent = {
   frame: {
     region: "Reconstructed product",
     product: "Workforce management",
-    reconstruction: "Reconstruction",
+    reconstruction: "Reconstructed UI",
     sentence:
       "Reconstruction. The interaction follows the prototype. The interface is not a historical screenshot, and the data is illustrative.",
-    accountLabel: "Account",
   },
 };

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PublicFooter from "@/components/PublicFooter";
+import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { MotionLink, press } from "@/components/ui-motion";
@@ -14,6 +15,8 @@ type PublicShellProps = {
   theme: ThemeDict;
   /** Path to the same page in the other language, for the footer toggle. */
   langHref: string;
+  /** When true, the page has no translation and the toggle goes to the other home. */
+  untranslated?: boolean;
   /** When true, the + control becomes a close cross back to home. */
   studioOpen?: boolean;
   children: React.ReactNode;
@@ -25,14 +28,15 @@ export default function PublicShell({
   skipLink,
   theme,
   langHref,
+  untranslated = false,
   studioOpen = false,
   children,
 }: PublicShellProps) {
   return (
     <div className="shell">
       <SkipLink label={skipLink} />
-      <header className="site-header">
-        <div className="site-container site-container--wide site-header__inner">
+      <SiteHeader>
+        <div className="site-container site-container--full site-header__inner">
           <MotionLink
             href={HOME_PATH[lang]}
             className="site-header__home"
@@ -47,6 +51,10 @@ export default function PublicShell({
               className="site-header__logo"
               priority
             />
+            <span className="site-wordmark" aria-hidden="true">
+              <span className="site-wordmark__name">Urso-Parvo</span>
+              <span className="site-wordmark__studio">Studio</span>
+            </span>
           </MotionLink>
           <nav className="site-header__nav">
             <ThemeToggle labels={theme} />
@@ -66,14 +74,14 @@ export default function PublicShell({
             </MotionLink>
           </nav>
         </div>
-      </header>
+      </SiteHeader>
       <main id="conteudo-principal" className="shell-main">
         {children}
       </main>
       <PublicFooter
         langHref={langHref}
         langLabel={header.langLabel}
-        langAria={header.langAria}
+        langAria={untranslated ? header.langAriaHome : header.langAria}
         langHrefLang={header.langHrefLang}
       />
     </div>

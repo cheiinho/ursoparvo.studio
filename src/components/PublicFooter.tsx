@@ -18,7 +18,7 @@ export default function PublicFooter({
 
   return (
     <footer className="site-footer type-nota">
-      <div className="site-container site-footer__inner">
+      <div className="site-container site-container--full site-footer__inner">
         <p className="site-footer__item">
           <span className="site-footer__brand">© {year} {SITE.name}</span>
         </p>
