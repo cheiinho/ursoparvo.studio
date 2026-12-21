@@ -1,0 +1,21 @@
+// Carbon Design System: tokens, type, grid and component styles.
+// Light uses the g10 theme, dark uses g100; ThemeToggle switches `.dark` on <html>.
+@use '@carbon/react/scss/config' with (
+  $css--font-face: false,
+  $css--emit-type-custom-props: true
+);
+@use '@carbon/react/scss/themes';
+@use '@carbon/react/scss/theme' with (
+  $theme: themes.$g10
+);
+@use '@carbon/react';
+
+:root {
+  @include theme.theme();
+  color-scheme: light;
+}
+
+.dark {
+  @include theme.theme(themes.$g100);
+  color-scheme: dark;
+}

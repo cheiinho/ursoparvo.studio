@@ -1,8 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Button, Column, Grid } from "@carbon/react";
 import { useEffect } from "react";
 import { nudica } from "@/lib/fonts";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@/styles/carbon.scss";
 import "./globals.css";
 
 export default function GlobalError({
@@ -19,25 +22,15 @@ export default function GlobalError({
   return (
     <html lang="pt-PT" className={nudica.variable}>
       <body className={nudica.className}>
-        <div
-          className="flex min-h-dvh flex-col items-center justify-center gap-6"
-          style={{ padding: "var(--space-6)" }}
-        >
-          <p className="type-display">Isto falhou.</p>
-          <p className="type-corpo text-secondary">
+        <Grid as="main">
+          <Column sm={4} md={8} lg={{ span: 12, offset: 2 }} className="hero hero--fill">
+          <h1 className="type-display">Isto falhou.</h1>
+          <p className="type-lede">
             Tente de novo. <span lang="en">Something broke, please try again.</span>
           </p>
-          <motion.button
-            type="button"
-            className="form-submit"
-            onClick={() => reset()}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-          >
-            Tentar de novo
-          </motion.button>
-        </div>
+          <Button onClick={() => reset()}>Tentar de novo</Button>
+          </Column>
+        </Grid>
       </body>
     </html>
   );

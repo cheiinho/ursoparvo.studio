@@ -87,6 +87,7 @@ export const carpoolEn: CarpoolContent = {
       bookings: "Bookings",
       cancellations: "Cancellations",
       fines: "Fines",
+      count: "Count",
     },
     participantPrefix: "User",
     participants: [
@@ -96,6 +97,8 @@ export const carpoolEn: CarpoolContent = {
       { id: "IV", bookings: 3, cancellations: 0, fines: 0 },
       { id: "V", bookings: null, bookingsText: "“Many times”", cancellations: 1, fines: 0 },
     ],
+    chartNote:
+      "User V gave no booking count (\u201coften\u201d), so the chart shows only their cancellations.",
     participantsSummary:
       "Four of the five had at least one cancellation. One had more cancellations than bookings.",
     caveat:

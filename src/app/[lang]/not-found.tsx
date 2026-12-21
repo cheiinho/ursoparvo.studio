@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Column, Grid } from "@/components/carbon";
+import { ButtonLink, TextLink } from "@/components/carbon-links";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import { HOME_PATH } from "@/lib/i18n";
@@ -16,18 +17,18 @@ export default function NotFound() {
       theme={pt.theme}
       langHref={HOME_PATH.en}
     >
-      <div className="site-container hero-block">
+      <Grid>
+        <Column sm={4} md={8} lg={{ span: 12, offset: 2 }} className="hero hero--fill">
         <h1 className="type-display">{pt.notFound.heading}</h1>
-        <Link href={HOME_PATH.pt} className="text-link type-corpo">
-          {pt.notFound.action}
-        </Link>
-        <p className="type-nota text-secondary" lang="en">
+        <ButtonLink href={HOME_PATH.pt}>{pt.notFound.action}</ButtonLink>
+        <p className="type-lede" lang="en">
           {en.notFound.heading}{" "}
-          <Link href={HOME_PATH.en} className="text-link">
+          <TextLink href={HOME_PATH.en} inline>
             {en.notFound.action}
-          </Link>
+          </TextLink>
         </p>
-      </div>
+        </Column>
+      </Grid>
     </PublicShell>
   );
 }

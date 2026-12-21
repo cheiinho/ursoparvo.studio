@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { ArrowRight } from "@carbon/icons-react";
+import { Column, Grid } from "@/components/carbon";
+import { ButtonLink, TileLink } from "@/components/carbon-links";
 import { getDict } from "@/content/dict";
 import { nextProduct, projectLink } from "@/data/projects";
 import { HOME_PATH, PROJECT_PATH, type Lang } from "@/lib/i18n";
@@ -16,29 +18,25 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
   const link = next ? projectLink(next, lang) : undefined;
 
   return (
-    <nav className="site-container site-container--wide" aria-label={dict.nextCase}>
-      <div className="case-next">
-        {next && link ? (
-          <Link href={link.href} hrefLang={link.hrefLang} className="case-next__link">
-            <span className="type-meta text-secondary">{dict.nextCase}</span>
-            <span className="case-next__title type-heading">
-              {next.title[lang]}
-              <span className="case-next__arrow" aria-hidden="true">
-                →
-              </span>
+    <Grid as="nav" className="case-next" aria-label={dict.nextCase}>
+      {next && link ? (
+        <Column sm={4} md={{ span: 6, offset: 1 }} lg={{ span: 8, offset: 4 }}>
+          <TileLink href={link.href} hrefLang={link.hrefLang} className="work-tile case-next__tile">
+            <span className="work-tile__eyebrow">{dict.nextCase}</span>
+            <span className="work-tile__title">{next.title[lang]}</span>
+            <span className="work-tile__meta">{next.meta[lang]}</span>
+            <span className="work-tile__action">
+              <ArrowRight size={20} aria-hidden="true" />
             </span>
-            <span className="type-nota text-secondary">{next.meta[lang]}</span>
-          </Link>
-        ) : null}
-        <div className="case-next__actions">
-          <Link href={PROJECT_PATH[lang]} className="home-cta">
-            {dict.ctaLabel}
-          </Link>
-          <Link href={HOME_PATH[lang]} className="home-close__studio type-corpo">
-            {dict.allWork}
-          </Link>
-        </div>
-      </div>
-    </nav>
+          </TileLink>
+        </Column>
+      ) : null}
+      <Column sm={4} md={8} lg={16} className="cta-band">
+        <ButtonLink href={PROJECT_PATH[lang]}>{dict.ctaLabel}</ButtonLink>
+        <ButtonLink href={HOME_PATH[lang]} kind="ghost">
+          {dict.allWork}
+        </ButtonLink>
+      </Column>
+    </Grid>
   );
 }

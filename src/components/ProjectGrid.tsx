@@ -1,7 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "@carbon/icons-react";
+import { Column, Grid, Tile } from "@/components/carbon";
+import { TileLink } from "@/components/carbon-links";
 import { projectLink, projectsByKind, type Project } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
@@ -17,61 +16,28 @@ type ProjectGridProps = {
   openLabel: string;
 };
 
-function ProjectRow({
-  project,
-  lang,
-  openLabel,
-  index,
-  reduceMotion,
-}: {
-  project: Project;
-  lang: Lang;
-  openLabel: string;
-  index: number;
-  reduceMotion: boolean | null;
-}) {
+/** One project as a Carbon tile: clickable when it has a case study. */
+function ProjectTile({ project, lang, openLabel }: { project: Project; lang: Lang; openLabel: string }) {
   const link = projectLink(project, lang);
   const body = (
     <>
-      <div className="work-row__text">
-        <p className="work-row__title type-heading">{project.title[lang]}</p>
-        <p className="work-row__meta type-nota text-secondary">{project.meta[lang]}</p>
-      </div>
+      <h3 className="work-tile__title">{project.title[lang]}</h3>
+      <p className="work-tile__meta">{project.meta[lang]}</p>
       {link ? (
-        <span className="work-row__action type-meta">{openLabel}</span>
+        <span className="work-tile__action">
+          {openLabel}
+          <ArrowRight size={20} aria-hidden="true" />
+        </span>
       ) : null}
     </>
   );
 
-  const motionProps = {
-    initial: reduceMotion ? false : { opacity: 0, y: 10 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      type: "spring" as const,
-      stiffness: 280,
-      damping: 30,
-      delay: reduceMotion ? 0 : index * 0.05,
-    },
-  };
-
-  if (link) {
-    return (
-      <motion.li className="work-row" {...motionProps}>
-        <Link
-          href={link.href}
-          className="work-row__link"
-          hrefLang={link.hrefLang}
-        >
-          {body}
-        </Link>
-      </motion.li>
-    );
-  }
-
-  return (
-    <motion.li className="work-row work-row--static" {...motionProps}>
-      <div className="work-row__link">{body}</div>
-    </motion.li>
+  return link ? (
+    <TileLink href={link.href} hrefLang={link.hrefLang} className="work-tile">
+      {body}
+    </TileLink>
+  ) : (
+    <Tile className="work-tile">{body}</Tile>
   );
 }
 
@@ -80,65 +46,41 @@ function WorkSection({
   kind,
   copy,
   openLabel,
-  reduceMotion,
 }: {
   lang: Lang;
   kind: "product" | "graphic";
   copy: SectionCopy;
   openLabel: string;
-  reduceMotion: boolean | null;
 }) {
   const items = projectsByKind(kind);
 
   return (
-    <section className={`work-section work-section--${kind}`} aria-labelledby={`work-${kind}`}>
-      <h2 id={`work-${kind}`} className="work-section__title type-meta">
-        {copy.title}
-      </h2>
+    <Grid as="section" className="work-section" aria-labelledby={`work-${kind}`}>
+      <Column sm={4} md={8} lg={16}>
+        <h2 id={`work-${kind}`} className="work-section__title">
+          {copy.title}
+        </h2>
+      </Column>
       {items.length > 0 ? (
-        <ul className="work-list">
-          {items.map((project, index) => (
-            <ProjectRow
-              key={project.slug}
-              project={project}
-              lang={lang}
-              openLabel={openLabel}
-              index={index}
-              reduceMotion={reduceMotion}
-            />
-          ))}
-        </ul>
+        items.map((project) => (
+          <Column key={project.slug} as="article" sm={4} md={4} lg={8} className="work-section__item">
+            <ProjectTile project={project} lang={lang} openLabel={openLabel} />
+          </Column>
+        ))
       ) : (
-        <p className="work-section__empty type-nota text-secondary">{copy.empty}</p>
+        <Column sm={4} md={8} lg={16}>
+          <p className="work-section__empty">{copy.empty}</p>
+        </Column>
       )}
-    </section>
+    </Grid>
   );
 }
 
-export default function ProjectGrid({
-  lang,
-  product,
-  graphic,
-  openLabel,
-}: ProjectGridProps) {
-  const reduceMotion = useReducedMotion();
-
+export default function ProjectGrid({ lang, product, graphic, openLabel }: ProjectGridProps) {
   return (
-    <div className="work-index">
-      <WorkSection
-        lang={lang}
-        kind="product"
-        copy={product}
-        openLabel={openLabel}
-        reduceMotion={reduceMotion}
-      />
-      <WorkSection
-        lang={lang}
-        kind="graphic"
-        copy={graphic}
-        openLabel={openLabel}
-        reduceMotion={reduceMotion}
-      />
+    <div className="work-index" id="trabalho">
+      <WorkSection lang={lang} kind="product" copy={product} openLabel={openLabel} />
+      <WorkSection lang={lang} kind="graphic" copy={graphic} openLabel={openLabel} />
     </div>
   );
 }

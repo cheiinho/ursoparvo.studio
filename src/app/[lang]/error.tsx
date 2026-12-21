@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Button, Column, Grid } from "@carbon/react";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -32,22 +32,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <div
-      className="flex min-h-dvh flex-col items-center justify-center gap-6"
-      style={{ padding: "var(--space-6)" }}
-    >
-      <p className="type-display">{strings.heading}</p>
-      <p className="type-corpo text-secondary">{strings.body}</p>
-      <motion.button
-        type="button"
-        className="form-submit"
-        onClick={() => reset()}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-      >
-        {strings.tryAgain}
-      </motion.button>
-    </div>
+    <Grid>
+      <Column sm={4} md={8} lg={{ span: 12, offset: 2 }} className="hero hero--fill">
+        <h1 className="type-display">{strings.heading}</h1>
+        <p className="type-lede">{strings.body}</p>
+        <Button onClick={() => reset()}>{strings.tryAgain}</Button>
+      </Column>
+    </Grid>
   );
 }

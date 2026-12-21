@@ -1,6 +1,16 @@
 import "./carpool.css";
 
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/carbon";
+import ParticipantChartLazy from "@/components/carpool/ParticipantChartLazy";
 import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
 
 type Props = { content: CarpoolContent };
@@ -50,7 +60,7 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
   const L = c.labels;
 
   return (
-    <article className="cp site-container site-container--wide" aria-labelledby="cp-title">
+    <article className="cp site-container" aria-labelledby="cp-title">
       {/* Cover */}
       <header className="cp-cover">
         <p className="cp-kicker type-meta">{c.cover.kicker}</p>
@@ -393,9 +403,6 @@ export default function CarpoolCaseStudy({ content: c }: Props) {
 
 function ParticipantTable({ c }: { c: CarpoolContent }) {
   const r = c.research;
-  const max = Math.max(
-    ...r.participants.map((p) => Math.max(p.bookings ?? 0, p.cancellations)),
-  );
 
   return (
     <figure className="cp-people">
@@ -403,68 +410,41 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
         <span className="cp-people__title">{r.participantsTitle}</span>
         <span className="type-nota"> {r.participantsIntro}</span>
       </figcaption>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{r.headers.participant}</th>
-            <th scope="col">{r.headers.bookings}</th>
-            <th scope="col">{r.headers.cancellations}</th>
-            <th scope="col">{r.headers.fines}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {r.participants.map((p) => (
-            <tr key={p.id}>
-              <th scope="row">
-                {r.participantPrefix} {p.id}
-              </th>
-              <td>
-                <span className="cp-people__cell">
-                  <span className="cp-people__num">{p.bookings ?? p.bookingsText}</span>
-                  {p.bookings !== null ? (
-                    <Marks count={p.bookings} max={max} kind="booking" />
-                  ) : null}
-                </span>
-              </td>
-              <td>
-                <span className="cp-people__cell">
-                  <span className="cp-people__num">{p.cancellations}</span>
-                  <Marks count={p.cancellations} max={max} kind="cancel" />
-                </span>
-              </td>
-              <td>
-                <span className="cp-people__num">{p.fines}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ParticipantChartLazy
+        rows={r.participants.map(({ id, bookings, cancellations }) => ({ id, bookings, cancellations }))}
+        prefix={r.participantPrefix}
+        bookingsLabel={r.headers.bookings}
+        cancellationsLabel={r.headers.cancellations}
+        axisLabel={r.headers.count}
+        title={r.participantsTitle}
+      />
+      <p className="cp-note type-nota">{r.chartNote}</p>
+      <TableContainer className="cp-people__table">
+        <Table size="md" useZebraStyles={false} tabIndex={0} aria-label={r.participantsTitle}>
+          <TableHead>
+            <TableRow>
+              <TableHeader scope="col">{r.headers.participant}</TableHeader>
+              <TableHeader scope="col">{r.headers.bookings}</TableHeader>
+              <TableHeader scope="col">{r.headers.cancellations}</TableHeader>
+              <TableHeader scope="col">{r.headers.fines}</TableHeader>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {r.participants.map((p) => (
+              <TableRow key={p.id}>
+                <TableHeader scope="row">
+                  {r.participantPrefix} {p.id}
+                </TableHeader>
+                <TableCell>{p.bookings ?? p.bookingsText}</TableCell>
+                <TableCell>{p.cancellations}</TableCell>
+                <TableCell>{p.fines}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
       <p className="cp-people__summary">{r.participantsSummary}</p>
       <p className="cp-note type-nota">{r.caveat}</p>
     </figure>
-  );
-}
-
-/** Decorative tally: the number beside it carries the value. */
-function Marks({
-  count,
-  max,
-  kind,
-}: {
-  count: number;
-  max: number;
-  kind: "booking" | "cancel";
-}) {
-  if (count === 0) return null;
-  return (
-    <span
-      className={`cp-marks cp-marks--${kind}`}
-      aria-hidden="true"
-      style={{ "--cp-max": max } as React.CSSProperties}
-    >
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} />
-      ))}
-    </span>
   );
 }
