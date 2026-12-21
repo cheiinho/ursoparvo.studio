@@ -33,7 +33,7 @@ const PAD_T = 26;
 const PAD_B = 42;
 
 const INK = {
-  current: "#1B5B7A",
+  current: "#1F6FA3",
   previous: "#8F99A3",
   actual: "#0F7A4A",
 } as const;
