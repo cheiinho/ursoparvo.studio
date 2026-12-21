@@ -178,7 +178,7 @@ export default function IntradayCaseStudy({ content }: Props) {
             </div>
             <div className="ix-ledger__row">
               <div className="ix-ledger__label">
-                <h3>Still open</h3>
+                <h3>Not documented</h3>
               </div>
               <div className="ix-ledger__body">
                 <ul className="ix-ledger__list">

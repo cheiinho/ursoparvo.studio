@@ -362,14 +362,14 @@ export const intradayEn: IntradayContent = {
   },
   outcome: {
     heading: "Outcome",
-    lede: "The five solutions describe a path, not an algorithm. What the path does not settle is set out here.",
+    lede: "What the work delivered is a specified and prototyped path: from a silent model check to the affected period on the schedule, with no detection settings exposed. It was put in front of customer companies before the build.",
     design:
       "The presented design specifies a path. A customer allows a queue, or does not. A check stays silent. A reforecast announces itself on the pages where the forecast sits, at the start and at the finish. The planner can put the new forecast against the previous one and open the affected period on the forecast and on the schedule. Detection settings are not on the form.",
     unknowns: [
-      "Shipping, unknown.",
-      "Measured accuracy, unknown.",
-      "What the simulation did to the roster, unknown.",
-      "What customer feedback changed, unknown.",
+      "Whether and when it went live.",
+      "Accuracy measured against the target set in the brief.",
+      "What the scheduling simulation changed in the roster.",
+      "Which customer feedback changed the design.",
     ],
     transition: "The boundary of the work is the period, not the roster, and not the model.",
   },

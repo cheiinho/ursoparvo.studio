@@ -57,7 +57,11 @@ function ProjectRow({
   if (href) {
     return (
       <motion.li className="work-row" {...motionProps}>
-        <Link href={href} className="work-row__link">
+        <Link
+          href={href}
+          className="work-row__link"
+          hrefLang={href.startsWith(`/${lang}/`) ? undefined : "en"}
+        >
           {body}
         </Link>
       </motion.li>

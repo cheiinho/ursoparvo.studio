@@ -42,7 +42,7 @@ export default async function IntradayWorkPage({ params }: PageParams) {
   return (
     <PublicShell
       lang="en"
-      header={dict.header}
+      header={{ ...dict.header, langAria: "PT, página inicial em português" }}
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={HOME_PATH.pt}
