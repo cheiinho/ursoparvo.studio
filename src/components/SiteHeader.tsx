@@ -17,6 +17,8 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     let frame = 0;
     let lastY = window.scrollY;
+    // Loaded mid-page (reload, history, #anchor): start opaque, not transparent.
+    let first = true;
     const update = () => {
       frame = 0;
       const y = window.scrollY;
@@ -24,11 +26,12 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
       lastY = y;
       if (y < 8) {
         setState("top");
+      } else if (first || delta < -4) {
+        setState("shown");
       } else if (delta > 4) {
         setState("hidden");
-      } else if (delta < -4) {
-        setState("shown");
       }
+      first = false;
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);

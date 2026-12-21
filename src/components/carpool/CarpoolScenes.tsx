@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type {
   EvidenceKind,
   Finding,
@@ -442,6 +442,18 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
 function RulesFound({ ui }: { ui: SceneCopy }) {
   const t = ui.rules.found;
   const [pressed, setPressed] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const toggled = useRef(false);
+
+  // Reserve and Reset swap places; keep keyboard focus on whichever is shown.
+  useEffect(() => {
+    if (toggled.current) button.current?.focus();
+  }, [pressed]);
+
+  const toggle = (next: boolean) => {
+    toggled.current = true;
+    setPressed(next);
+  };
 
   return (
     <div className="cp-ui">
@@ -452,12 +464,17 @@ function RulesFound({ ui }: { ui: SceneCopy }) {
             <p className="cp-msg cp-msg--bad cp-msg__title" role="alert">
               {t.error}
             </p>
-            <button type="button" className="cp-ui__button cp-ui__button--quiet" onClick={() => setPressed(false)}>
+            <button
+              ref={button}
+              type="button"
+              className="cp-ui__button cp-ui__button--quiet"
+              onClick={() => toggle(false)}
+            >
               {t.reset}
             </button>
           </>
         ) : (
-          <button type="button" className="cp-ui__button" onClick={() => setPressed(true)}>
+          <button ref={button} type="button" className="cp-ui__button" onClick={() => toggle(true)}>
             {t.reserve}
           </button>
         )}
