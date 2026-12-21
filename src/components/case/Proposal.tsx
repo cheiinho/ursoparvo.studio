@@ -44,6 +44,7 @@ export default function Proposal({
   content: ProposalContent;
   headingClass: string;
 }) {
+  const loop = p.loop;
   return (
     <section id={id} className="proposal" aria-labelledby={`${id}-title`}>
       <div className="proposal__head">
@@ -70,10 +71,10 @@ export default function Proposal({
             {p.metrics.map((m) => (
               <tr key={m.name}>
                 <th scope="row">{m.name}</th>
-                <td>{m.question}</td>
-                <td>{m.formula}</td>
-                <td>{m.source}</td>
-                <td>{m.caveat}</td>
+                <td data-label={p.columns.question}>{m.question}</td>
+                <td data-label={p.columns.formula}>{m.formula}</td>
+                <td data-label={p.columns.source}>{m.source}</td>
+                <td data-label={p.columns.caveat}>{m.caveat}</td>
               </tr>
             ))}
           </tbody>
@@ -100,25 +101,25 @@ export default function Proposal({
         ))}
       </dl>
 
-      {p.loop ? (
+      {loop ? (
         <>
-          <h3 className="proposal__subhead">{p.loop.title}</h3>
-          <p className="proposal__intro">{p.loop.intro}</p>
-          <div className="proposal__scroll" role="region" aria-label={p.loop.title} tabIndex={0}>
+          <h3 className="proposal__subhead">{loop.title}</h3>
+          <p className="proposal__intro">{loop.intro}</p>
+          <div className="proposal__scroll" role="region" aria-label={loop.title} tabIndex={0}>
             <table className="proposal__table">
               <thead>
                 <tr>
-                  <th scope="col">{p.loop.columns.mechanism}</th>
-                  <th scope="col">{p.loop.columns.verdict}</th>
-                  <th scope="col">{p.loop.columns.why}</th>
+                  <th scope="col">{loop.columns.mechanism}</th>
+                  <th scope="col">{loop.columns.verdict}</th>
+                  <th scope="col">{loop.columns.why}</th>
                 </tr>
               </thead>
               <tbody>
-                {p.loop.rows.map((row) => (
+                {loop.rows.map((row) => (
                   <tr key={row.mechanism}>
                     <th scope="row">{row.mechanism}</th>
-                    <td>{row.verdict}</td>
-                    <td>{row.why}</td>
+                    <td data-label={loop.columns.verdict}>{row.verdict}</td>
+                    <td data-label={loop.columns.why}>{row.why}</td>
                   </tr>
                 ))}
               </tbody>

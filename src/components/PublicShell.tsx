@@ -8,6 +8,7 @@ import { BEAR_LOGO } from "@/constants/bear";
 import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
 import Link from "next/link";
+import MobileMenu from "@/components/MobileMenu";
 import { GRAPHIC_PATH, HOME_PATH, PRODUCT_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
@@ -84,7 +85,7 @@ export default function PublicShell({
             <ThemeToggle labels={theme} />
             <MotionLink
               href={studioOpen ? HOME_PATH[lang] : STUDIO_PATH[lang]}
-              className="theme-link"
+              className="theme-link site-header__studio"
               aria-label={studioOpen ? header.homeAria : header.studioLabel}
               aria-expanded={studioOpen}
               whileHover={{ scale: 1.1 }}
@@ -96,6 +97,29 @@ export default function PublicShell({
                 aria-hidden="true"
               />
             </MotionLink>
+            <MobileMenu
+              openLabel={header.menuOpen}
+              closeLabel={header.menuClose}
+              tagline={header.menuTagline}
+              label={header.sectionsLabel}
+              links={[
+                {
+                  href: PRODUCT_PATH[lang],
+                  label: header.productNav,
+                  current: section === "product" ? (sectionIndex ? "page" : "true") : undefined,
+                },
+                {
+                  href: GRAPHIC_PATH[lang],
+                  label: header.graphicNav,
+                  current: section === "graphic" ? (sectionIndex ? "page" : "true") : undefined,
+                },
+                {
+                  href: STUDIO_PATH[lang],
+                  label: header.studioLabel,
+                  current: studioOpen && !section ? "page" : undefined,
+                },
+              ]}
+            />
           </nav>
         </div>
       </SiteHeader>

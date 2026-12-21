@@ -12,7 +12,8 @@ import { useExperience } from "./store";
 export default function IssuesSurface({ content }: { content: IntradayContent }) {
   const { openPeriod } = useExperience();
   const announce = useAnnounce();
-  const span = periodSpan(dataset.affected.start, dataset.affected.end);
+  const ui = content.ui;
+  const span = periodSpan(dataset.affected.start, dataset.affected.end, ui.to);
   const three = content.decisionThree;
 
   function open(destination: "forecast" | "schedule") {
@@ -25,37 +26,37 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
       <header className="psurface__head">
         <div className="psurface__title">
           <p className="peyebrow">
-            {dataset.dateLabel}. {dataset.timeZone}
+            {ui.dateLabel}. {dataset.timeZone}
           </p>
-          <h4>Forecasting issues</h4>
+          <h4>{ui.places.issues}</h4>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">
-            <span className="is-on">Open</span>
-            <span>All</span>
+            <span className="is-on">{ui.open}</span>
+            <span>{ui.all}</span>
           </div>
         </div>
       </header>
 
       <article className="pissue">
         <div className="pissue__head">
-          <p className="pissue__queue">{dataset.queue}</p>
+          <p className="pissue__queue">{ui.queue}</p>
           <Badge variant="outline">{span}</Badge>
-          <Badge variant="secondary">Contact volume</Badge>
+          <Badge variant="secondary">{ui.contactVolume}</Badge>
         </div>
         <p className="pissue__body">{three.issue}</p>
         <dl className="pfacts">
           <div>
             <dt>{content.decisionOne.queueLabel}</dt>
-            <dd>{dataset.queue}</dd>
+            <dd>{ui.queue}</dd>
           </div>
           <div>
             <dt>{three.columns.time}</dt>
             <dd>{span}</dd>
           </div>
           <div>
-            <dt>Signal</dt>
-            <dd>Contact volume</dd>
+            <dt>{ui.signal}</dt>
+            <dd>{ui.contactVolume}</dd>
           </div>
         </dl>
         <div className="pactions">

@@ -27,15 +27,15 @@ export default function IntradayCaseStudy({ content }: Props) {
           <p className="ix-hero__thesis">{content.cover.thesis}</p>
           <dl className="ix-hero__meta">
             <div>
-              <dt>Domain</dt>
+              <dt>{content.caseUi.domain}</dt>
               <dd>{content.cover.domain}</dd>
             </div>
             <div>
-              <dt>Surfaces</dt>
-              <dd>Forecast, Team schedule, Insights, Configurations</dd>
+              <dt>{content.caseUi.surfaces}</dt>
+              <dd>{content.caseUi.surfacesValue}</dd>
             </div>
             <div>
-              <dt>Anonymity</dt>
+              <dt>{content.caseUi.anonymity}</dt>
               <dd>{content.cover.anonymity}</dd>
             </div>
           </dl>
@@ -126,7 +126,7 @@ export default function IntradayCaseStudy({ content }: Props) {
               </div>
               <div className="ix-ledger__body">
                 <p>{content.validation.paragraphs[0]}</p>
-                <More label="What the sessions did not settle">
+                <More label={content.caseUi.sessionsMore}>
                   <EvidenceLabel kind="context" text={content.labels.context} />
                   <p>{content.validation.paragraphs[1]}</p>
                   <p>{content.validation.paragraphs[2]}</p>
@@ -143,7 +143,7 @@ export default function IntradayCaseStudy({ content }: Props) {
             </div>
             <div className="ix-ledger__row">
               <div className="ix-ledger__label">
-                <h3>Not documented</h3>
+                <h3>{content.caseUi.notDocumented}</h3>
               </div>
               <div className="ix-ledger__body">
                 <ul className="ix-ledger__list">
@@ -154,7 +154,7 @@ export default function IntradayCaseStudy({ content }: Props) {
               </div>
             </div>
           </div>
-          <More label="The brief, the rules and what design did not decide">
+          <More label={content.caseUi.briefMore}>
             <EvidenceLabel kind="designDecision" text={content.labels.designDecision} />
             <p>{content.outcome.design}</p>
             <EvidenceLabel kind="requirement" text={content.labels.requirement} />

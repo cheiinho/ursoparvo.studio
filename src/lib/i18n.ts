@@ -46,6 +46,7 @@ export const CARPOOL_PATH: Record<Lang, string> = {
   en: "/en/work/carpool",
 };
 
-export const INTRADAY_PATH = {
+export const INTRADAY_PATH: Record<Lang, string> = {
+  pt: "/pt/trabalho/intraday-reforecasting",
   en: "/en/work/intraday-reforecasting",
-} as const;
+};

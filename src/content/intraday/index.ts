@@ -1,12 +1,9 @@
 import "server-only";
 
 import { intradayEn } from "./en";
+import { intradayPt } from "./pt";
 import type { IntradayContent } from "./types";
 
-export function getIntradayContent(lang: "en"): IntradayContent {
-  if (lang !== "en") {
-    throw new Error("Portuguese copy is not written.");
-  }
-  return intradayEn;
+export function getIntradayContent(lang: "en" | "pt"): IntradayContent {
+  return lang === "pt" ? intradayPt : intradayEn;
 }
-

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/mock/ui/button";
 import { dataset } from "@/content/intraday/dataset";
-import { affectedPeriodLabel } from "@/content/intraday/derive";
+import { affectedPeriodLabel, periodSpan } from "@/content/intraday/derive";
 import type { IntradayContent } from "@/content/intraday/types";
 import DataTable from "./DataTable";
 import ForecastChart, { type ChartSeries } from "./ForecastChart";
@@ -25,6 +25,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
     useExperience();
   const announce = useAnnounce();
   const chart = content.chart;
+  const ui = content.ui;
   const updated = phase >= 5;
   const showActuals = phase >= 2;
   const showBand = phase >= 3;
@@ -32,7 +33,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
   const affected = dataset.quarters.filter(
     (quarter) => quarter.time >= dataset.affected.start && quarter.time < dataset.affected.end,
   );
-  const periodLabel = `${dataset.affected.start} to ${dataset.affected.end}`;
+  const periodLabel = periodSpan(dataset.affected.start, dataset.affected.end, ui.to);
   const showOrders = !(filterOn && phase === 4);
   const summary = updated
     ? chart.compareSummary
@@ -103,23 +104,23 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
       <header className="psurface__head">
         <div className="psurface__title">
           <p className="peyebrow">
-            {dataset.queue}. {dataset.dateLabel}. {dataset.timeZone}
+            {ui.queue}. {ui.dateLabel}. {dataset.timeZone}
           </p>
           <h4>{content.decisionTwo.surfaces[0].label}</h4>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">
-            <span className="is-on">Today</span>
-            <span>Week</span>
+            <span className="is-on">{ui.today}</span>
+            <span>{ui.week}</span>
           </div>
           <div className="pseg" aria-hidden="true">
-            <span className="is-on">{dataset.queue}</span>
-            {showOrders ? <span>{dataset.contrastQueue}</span> : null}
+            <span className="is-on">{ui.queue}</span>
+            {showOrders ? <span>{ui.contrastQueue}</span> : null}
           </div>
         </div>
         {showOrders && phase === 4 ? (
           <p className="phelp psurface__aside">
-            {dataset.contrastQueue}. {content.decisionTwo.ordersNote}
+            {ui.contrastQueue}. {content.decisionTwo.ordersNote}
           </p>
         ) : null}
       </header>
@@ -127,20 +128,20 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
       {destination === "forecast" ? (
         <div className="pfocus">
           <div>
-            <p className="peyebrow">{dataset.queue}</p>
+            <p className="peyebrow">{ui.queue}</p>
             <h4 id={periodId("forecast")} tabIndex={-1} className="pfocus__title">
-              {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end)}
+              {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end, ui.to)}
             </h4>
           </div>
           <Button type="button" variant="ghost" onClick={() => setPlace("issues")}>
             <Glyph name="back" />
-            Forecasting issues
+            {ui.places.issues}
           </Button>
         </div>
       ) : null}
 
       <div className="pbar">
-        <p className="pseg">Contact volume offered</p>
+        <p className="pseg">{ui.volumeOffered}</p>
         {updated ? (
           <label className={`ptoggle${showPrevious ? " is-on" : ""}`}>
             <input

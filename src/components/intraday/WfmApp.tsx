@@ -15,15 +15,11 @@ import IssuesSurface from "./IssuesSurface";
 import ScheduleList from "./ScheduleList";
 import { useExperience } from "./store";
 
-const PLACES: ReadonlyArray<{ id: PlaceId; label: string }> = [
-  { id: "forecast", label: "Forecast" },
-  { id: "issues", label: "Forecasting issues" },
-  { id: "teamSchedule", label: "Team schedule" },
-  { id: "insights", label: "Insights" },
-  { id: "configurations", label: "Configurations" },
-];
+const PLACE_ORDER: readonly PlaceId[] = ["forecast", "issues", "teamSchedule", "insights", "configurations"];
 
 export default function WfmApp({ content }: { content: IntradayContent }) {
+  const ui = content.ui;
+  const PLACES = PLACE_ORDER.map((id) => ({ id, label: ui.places[id] }));
   const {
     phase,
     place,
@@ -43,7 +39,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
   const panelRef = useRef<HTMLParagraphElement>(null);
   const two = content.decisionTwo;
   const three = content.decisionThree;
-  const span = periodSpan(dataset.affected.start, dataset.affected.end);
+  const span = periodSpan(dataset.affected.start, dataset.affected.end, ui.to);
   const stateName = content.system.steps[phase - 1]?.stateName ?? "";
   const clock = content.system.steps[phase - 1]?.clock ?? "";
   const running = phase === 4;
@@ -124,7 +120,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   <p className="ppanel__text">{notice}</p>
                   {phase >= 4 ? (
                     <p className="phelp">
-                      {dataset.queue}. {span}
+                      {ui.queue}. {span}
                     </p>
                   ) : null}
                   {phase >= 5 && index === 0 ? (
@@ -136,7 +132,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                         go("forecast");
                       }}
                     >
-                      View forecast
+                      {ui.viewForecast}
                     </Button>
                   ) : null}
                 </li>
@@ -182,7 +178,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
             <span className="psystem__dot" aria-hidden="true" />
             <strong>{stateName}</strong>
             <span className="psystem__meta">
-              {phase >= 4 ? `${dataset.queue}. ${span}` : clock}
+              {phase >= 4 ? `${ui.queue}. ${span}` : clock}
             </span>
             {running ? <span className="psystem__bar" aria-hidden="true" /> : null}
           </div>
@@ -223,7 +219,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   </>
                 ) : place === "issues" ? null : (
                   <Button type="button" onClick={() => go("issues")}>
-                    Forecasting issues
+                    {ui.places.issues}
                   </Button>
                 )}
               </div>
@@ -239,7 +235,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
               <header className="psurface__head">
                 <div className="psurface__title">
                   <p className="peyebrow">
-                    {dataset.queue}. {dataset.dateLabel}. {dataset.timeZone}
+                    {ui.queue}. {ui.dateLabel}. {dataset.timeZone}
                   </p>
                   <h4>{two.surfaces[1].label}</h4>
                 </div>
@@ -247,18 +243,19 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
               {destination === "schedule" ? (
                 <div className="pfocus">
                   <div>
-                    <p className="peyebrow">{dataset.queue}</p>
+                    <p className="peyebrow">{ui.queue}</p>
                     <h4 id={periodId("schedule")} tabIndex={-1} className="pfocus__title">
                       {affectedPeriodLabel(
                         three.periodPrefix,
                         dataset.affected.start,
                         dataset.affected.end,
+                        ui.to,
                       )}
                     </h4>
                   </div>
                   <Button type="button" variant="ghost" onClick={() => go("issues")}>
                     <Glyph name="back" />
-                    Forecasting issues
+                    {ui.places.issues}
                   </Button>
                 </div>
               ) : null}
@@ -269,6 +266,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   three.periodPrefix,
                   dataset.affected.start,
                   dataset.affected.end,
+                  ui.to,
                 )}
                 note={three.scheduleNote}
                 affectedStart={dataset.affected.start}
@@ -290,7 +288,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
               <header className="psurface__head">
                 <div className="psurface__title">
                   <p className="peyebrow">
-                    {dataset.account}. {dataset.dateLabel}
+                    {dataset.account}. {ui.dateLabel}
                   </p>
                   <h4>{two.surfaces[2].label}</h4>
                 </div>
@@ -299,8 +297,9 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                 text={two.insightsBody}
                 illustrative={content.labels.illustrative}
                 account={dataset.account}
-                queue={dataset.queue}
-                dateLabel={dataset.dateLabel}
+                queue={ui.queue}
+                dateLabel={ui.dateLabel}
+                labels={{ account: ui.account, queue: content.decisionOne.queueLabel, day: ui.day }}
                 timeZone={dataset.timeZone}
               />
             </div>

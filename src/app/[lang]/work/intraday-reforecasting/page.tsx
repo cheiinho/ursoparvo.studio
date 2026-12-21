@@ -6,7 +6,7 @@ import CaseStudyNext from "@/components/CaseStudyNext";
 import PublicShell from "@/components/PublicShell";
 import { getIntradayContent } from "@/content/intraday";
 import { getDict } from "@/content/dict";
-import { HOME_PATH, INTRADAY_PATH } from "@/lib/i18n";
+import { INTRADAY_PATH } from "@/lib/i18n";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     description: content.meta.description,
     alternates: {
       canonical: INTRADAY_PATH.en,
+      languages: { "pt-PT": INTRADAY_PATH.pt, en: INTRADAY_PATH.en, "x-default": INTRADAY_PATH.pt },
     },
     openGraph: {
       title: content.meta.title,
@@ -47,8 +48,7 @@ export default async function IntradayWorkPage({ params }: PageParams) {
       header={dict.header}
       skipLink={dict.skipLink}
       theme={dict.theme}
-      langHref={HOME_PATH.pt}
-      untranslated
+      langHref={INTRADAY_PATH.pt}
       studioOpen
     >
       <Announcer>

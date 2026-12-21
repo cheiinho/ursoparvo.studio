@@ -203,7 +203,39 @@ export type IntradayContent = {
     compareSummary: string;
     scenarioSummary: string;
   };
+  /** Fixed labels of the case-study page (not of the reconstructed product). */
+  caseUi: {
+    domain: string;
+    surfaces: string;
+    surfacesValue: string;
+    anonymity: string;
+    sessionsMore: string;
+    notDocumented: string;
+    briefMore: string;
+  };
   proposal: ProposalContent;
+  /** Fixed labels of the reconstructed product, in the page language. */
+  ui: {
+    places: Record<PlaceId, string>;
+    queue: string;
+    contrastQueue: string;
+    dateLabel: string;
+    to: string;
+    today: string;
+    week: string;
+    open: string;
+    all: string;
+    signal: string;
+    contactVolume: string;
+    volumeOffered: string;
+    account: string;
+    day: string;
+    viewForecast: string;
+    reforecast: string;
+    reforecastOn: string;
+    reforecastOff: string;
+    queueOptions: Array<{ title: string; control: string; helper: string }>;
+  };
   frame: {
     explore: string;
     region: string;

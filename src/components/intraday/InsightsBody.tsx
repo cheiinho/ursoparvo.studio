@@ -5,27 +5,28 @@ type Props = {
   queue?: string;
   dateLabel?: string;
   timeZone?: string;
+  labels: { account: string; queue: string; day: string };
 };
 
-export default function InsightsBody({ text, illustrative, account, queue, dateLabel, timeZone }: Props) {
+export default function InsightsBody({ text, illustrative, account, queue, dateLabel, timeZone, labels }: Props) {
   return (
     <div className="intraday-insights">
       <dl className="pfacts">
         {account ? (
           <div>
-            <dt>Account</dt>
+            <dt>{labels.account}</dt>
             <dd>{account}</dd>
           </div>
         ) : null}
         {queue ? (
           <div>
-            <dt>Queue</dt>
+            <dt>{labels.queue}</dt>
             <dd>{queue}</dd>
           </div>
         ) : null}
         {dateLabel ? (
           <div>
-            <dt>Day</dt>
+            <dt>{labels.day}</dt>
             <dd>
               {dateLabel}
               {timeZone ? `. ${timeZone}` : ""}
