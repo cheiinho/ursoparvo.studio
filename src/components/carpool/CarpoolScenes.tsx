@@ -32,7 +32,7 @@ export function FindingFigure({ finding, ui, labels, view }: FigureProps) {
   return (
     <figure className={`cp-figure cp-figure--${mode}`} aria-describedby={captionId}>
       <div className="cp-figure__bar">
-        <span className={`cp-tag cp-tag--${kind}`}>{labels[kind]}</span>
+        <span className={`evidence-tag evidence-tag--${kind}`}>{labels[kind]}</span>
         <div className="cp-switch" role="group" aria-label={view.label}>
           {(["found", "explored"] as const).map((option) => (
             <button

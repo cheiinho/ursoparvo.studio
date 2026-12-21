@@ -1,3 +1,4 @@
+import "../case/evidence-tag.css";
 import "./carpool.css";
 
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
@@ -12,7 +13,7 @@ function Tag({
   kind: EvidenceKind;
   labels: Record<EvidenceKind, string>;
 }) {
-  return <span className={`cp-tag cp-tag--${kind}`}>{labels[kind]}</span>;
+  return <span className={`evidence-tag evidence-tag--${kind}`}>{labels[kind]}</span>;
 }
 
 function Section({

@@ -26,7 +26,7 @@ describe("intraday frame stylesheet", () => {
       "utf8",
     );
     assert.equal(source.startsWith('"use client"'), false);
-    assert.equal(source.includes("labels.illustrative"), true);
+    assert.equal(source.includes("labels.reconstruction"), true);
     assert.equal(source.includes("frame.sentence"), true);
     assert.equal(intradayEn.frame.sentence.length > 0, true);
     assert.equal(intradayEn.labels.illustrative.length > 0, true);

@@ -435,17 +435,6 @@
   color: color-mix(in srgb, var(--ix-on-plum) 62%, transparent);
 }
 
-.ix-recon__tag {
-  padding: 0.2rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--ix-on-plum) 28%, transparent);
-  border-radius: var(--p-r-sm);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ix-on-plum) 70%, transparent);
-}
-
 /* -------------------------------------------------------- product window */
 
 .pwin {
@@ -1913,15 +1902,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
   }
-}
-
-.intraday-evidence {
-  margin: 0;
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.82;
 }
 
 .ix-more {

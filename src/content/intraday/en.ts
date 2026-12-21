@@ -11,7 +11,7 @@ export const intradayEn: IntradayContent = {
     designDecision: "Design decision",
     context: "Context",
     inference: "Inference",
-    reconstruction: "Reconstruction",
+    reconstruction: "Reconstructed UI",
     exploration: "Exploration",
     illustrative: "Illustrative",
   },
@@ -319,7 +319,7 @@ export const intradayEn: IntradayContent = {
   frame: {
     region: "Reconstructed product",
     product: "Workforce management",
-    reconstruction: "Reconstruction",
+    reconstruction: "Reconstructed UI",
     sentence:
       "Reconstruction. The interaction follows the prototype. The interface is not a historical screenshot, and the data is illustrative.",
   },

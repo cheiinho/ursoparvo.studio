@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import EvidenceLabel from "@/components/intraday/EvidenceLabel";
 import Scene from "@/components/intraday/Scene";
 import type { IntradayContent } from "@/content/intraday/types";
+import "../case/evidence-tag.css";
 import "./intraday.css";
 
 type Props = { content: IntradayContent };
@@ -89,7 +90,7 @@ export default function IntradayCaseStudy({ content }: Props) {
             </h2>
             <p className="ix-stage__lede">{content.experience.lede}</p>
             <p className="ix-recon">
-              <span className="ix-recon__tag">{content.labels.illustrative}</span>
+              <span className="evidence-tag evidence-tag--reconstruction">{content.labels.reconstruction}</span>
               <span>{content.frame.sentence}</span>
             </p>
           </div>
