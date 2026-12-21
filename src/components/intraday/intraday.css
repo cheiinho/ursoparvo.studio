@@ -133,6 +133,39 @@
   color: var(--ix-on-plum);
 }
 
+/* At-a-glance summary: problem, what was done, result */
+.ix-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--ix-space-6);
+  margin: 0;
+  max-width: 68rem;
+}
+
+.ix-summary div {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: var(--ix-space-6);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ix-on-plum) 8%, transparent);
+}
+
+.ix-summary dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ix-on-plum-soft);
+}
+
+.ix-summary dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ix-on-plum);
+}
+
 .ix-hero__meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));

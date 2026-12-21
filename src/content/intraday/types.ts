@@ -87,6 +87,8 @@ export type IntradayContent = {
     domain: string;
     anonymity: string;
     transition: string;
+    /** At-a-glance summary for a quick read. Only what the case documents. */
+    summary: Array<{ term: string; detail: string }>;
   };
   plan: {
     heading: string;

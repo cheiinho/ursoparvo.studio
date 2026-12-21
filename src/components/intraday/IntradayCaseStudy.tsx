@@ -25,6 +25,14 @@ export default function IntradayCaseStudy({ content }: Props) {
           <p className="ix-hero__kicker">{content.cover.kicker}</p>
           <h1 className="ix-hero__title">{content.cover.title}</h1>
           <p className="ix-hero__thesis">{content.cover.thesis}</p>
+          <dl className="ix-summary">
+            {content.cover.summary.map((item) => (
+              <div key={item.term}>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
           <dl className="ix-hero__meta">
             <div>
               <dt>{content.caseUi.domain}</dt>

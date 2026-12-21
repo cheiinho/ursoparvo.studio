@@ -56,9 +56,11 @@ export default async function HomePage({ params }: PageParams) {
       theme={dict.theme}
       langHref={HOME_PATH[OTHER_LANG[lang]]}
     >
-      <header className="site-container home-lead">
-        <h1 className="type-display">{dict.home.statement}</h1>
-        <p className="type-lede measure text-secondary">{dict.home.lede}</p>
+      <header className="home-band">
+        <div className="site-container home-lead">
+          <h1 className="type-display">{dict.home.statement}</h1>
+          <p className="type-lede measure">{dict.home.lede}</p>
+        </div>
       </header>
       <div className="site-container site-container--wide work-bleed">
         <div className="work-index">

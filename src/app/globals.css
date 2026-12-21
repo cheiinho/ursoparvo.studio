@@ -689,7 +689,7 @@ button.site-footer__item:hover {
 }
 
 /* The work list follows the statement closely, not at the shell's section gap */
-.home-lead + .work-bleed {
+.home-band + .work-bleed {
   margin-top: calc(var(--space-12) - var(--space-24));
 }
 
@@ -700,6 +700,49 @@ button.site-footer__item:hover {
   padding-top: var(--space-8);
   padding-bottom: var(--space-4);
   max-width: 40rem;
+}
+
+/* Statement band: the menu's black and yellow (inverted in dark mode) opens the page */
+.home-band {
+  --text: var(--menu-fg);
+  --text-secondary: var(--menu-fg);
+  margin-top: calc(var(--space-6) * -1);
+  padding-block: var(--space-12) var(--space-16);
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+}
+
+.home-band .home-lead {
+  padding: 0 var(--container-gutter);
+  max-width: var(--container-max);
+}
+
+.home-band .home-lead .type-display {
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+.home-band .home-lead .type-lede {
+  max-width: 34rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-band .type-display {
+    animation: band-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .home-band .type-lede {
+    animation: band-rise 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes band-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 /* Compact statement: the product work is the first thing on screen */

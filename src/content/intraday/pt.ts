@@ -131,6 +131,20 @@ export const intradayPt: IntradayContent = {
     domain: "Gestão de força de trabalho para contact centres.",
     anonymity: "A empresa não é nomeada. Os ecrãs do produto nesta página são reconstruções. Os números são ilustrativos.",
     transition: "Essa mudança só importa se a previsão for aquilo a partir do qual o dia é dimensionado.",
+    summary: [
+      {
+        term: "Problema",
+        detail: "A previsão do dia podia ser substituída sem o planeador pedir. Tinha de ser permitida, visível e verificável.",
+      },
+      {
+        term: "O que foi feito",
+        detail: "Product design: o fluxo, os estados do sistema que o planeador vê, e um protótipo de alta fidelidade mostrado a empresas clientes antes da construção.",
+      },
+      {
+        term: "Resultado",
+        detail: "Um caminho especificado e prototipado, da verificação silenciosa do modelo até ao período afectado no horário. Lançamento e precisão não estão documentados.",
+      },
+    ],
   },
   plan: {
     heading: "O plano",

@@ -127,6 +127,20 @@ export const intradayEn: IntradayContent = {
     anonymity:
       "The company is not named. Product screens on this page are reconstructions. Numbers are illustrative.",
     transition: "That change only matters if the forecast is what the day is staffed from.",
+    summary: [
+      {
+        term: "Problem",
+        detail: "The day's forecast could be replaced without the planner asking. It had to be allowed, visible and inspectable.",
+      },
+      {
+        term: "What was done",
+        detail: "Product design: the flow, the system states a planner can see, and a high-fidelity prototype shown to customer companies before the build.",
+      },
+      {
+        term: "Result",
+        detail: "A specified and prototyped path, from a silent model check to the affected period on the schedule. Launch and accuracy are not documented.",
+      },
+    ],
   },
   plan: {
     heading: "The plan",
