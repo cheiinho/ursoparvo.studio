@@ -773,6 +773,55 @@
 
 /* ----------------------------------------------------------- system strip */
 
+.psystem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  position: relative;
+  /* keeps the running indicator inside the strip as it sweeps */
+  overflow: hidden;
+  padding: 0.6rem 1.25rem;
+  background: var(--p-surface);
+  border-bottom: 1px solid var(--p-line);
+  font-size: 0.82rem;
+  color: var(--p-muted);
+}
+
+.psystem strong {
+  color: var(--p-ink);
+  font-weight: 600;
+}
+
+.psystem__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-muted);
+}
+
+.psystem--inProgress .psystem__dot {
+  background: var(--p-warn);
+}
+
+.psystem--updated .psystem__dot {
+  background: var(--p-ok);
+}
+
+.psystem__meta {
+  color: var(--p-muted);
+}
+
+.psystem__bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, var(--p-warn), transparent);
+  animation: psystem-run 1.6s linear infinite;
+}
+
 @keyframes psystem-run {
   from {
     transform: translateX(-100%);
@@ -1134,7 +1183,7 @@
 }
 
 .pchart__tick {
-  fill: #5d6670;
+  fill: var(--p-muted);
   font-size: 13px;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
@@ -1238,6 +1287,42 @@
   gap: 0.45rem;
   font-size: 0.8rem;
   color: var(--p-ink-2);
+}
+
+.pchart__key {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--p-accent);
+  flex: none;
+}
+
+.pchart__key--current,
+.pchart__key--next {
+  background: #5b1fe0;
+}
+
+.pchart__key--previous {
+  background: #8f99a3;
+}
+
+.pchart__key.is-dashed {
+  background: repeating-linear-gradient(90deg, #8f99a3 0 5px, transparent 5px 9px);
+}
+
+.pchart__key--actual {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0f7a4a;
+}
+
+.pchart__key--band {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(138, 90, 0, 0.14);
+  border: 1px dashed rgba(138, 90, 0, 0.6);
 }
 
 /* ------------------------------------------------------------------ table */
@@ -1918,31 +2003,6 @@
 }
 
 @media (max-width: 48rem) {
-  .pchart {
-    position: relative;
-  }
-
-  /* The day does not fit. Fade the edge so the scroll is visible. */
-  .pchart::after {
-    content: "";
-    position: absolute;
-    top: 0.85rem;
-    right: 0.9rem;
-    bottom: 3.25rem;
-    width: 2.25rem;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--p-surface) 75%);
-    pointer-events: none;
-  }
-
-  .pchart__plot {
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-  }
-
-  .pchart__svg {
-    min-width: 34rem;
-  }
-
   .pchart__band,
   .pchart__tip {
     display: none;
@@ -2015,9 +2075,10 @@
     width: auto;
   }
 
+  .psystem,
   .pbanner,
-.psurface {
-    padding-inline: 0.9rem;
+  .psurface {
+    padding-inline: 1rem;
   }
 
   .pbanner {
@@ -2104,4 +2165,22 @@
 
 .ix-hero__inner > * {
   min-width: 0;
+}
+
+/* The chart scales down with its container; ticks grow in SVG units so they stay legible. */
+@media (max-width: 640px) {
+  .pchart__tick {
+    font-size: 25px;
+  }
+
+  .pchart__tick--minor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psystem__bar {
+    animation: none;
+    display: none;
+  }
 }

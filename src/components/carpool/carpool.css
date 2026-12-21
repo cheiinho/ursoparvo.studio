@@ -401,6 +401,32 @@
 
 /* Cancellations are hollow, so the difference is shape, not only colour */
 
+.cp-marks {
+  display: none;
+  gap: 3px;
+}
+
+.cp-marks span {
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.cp-marks--booking span {
+  background: var(--cp-accent);
+}
+
+/* Cancellations are hollow, so the difference is shape, not only colour */
+.cp-marks--cancel span {
+  border: 2px solid var(--cp-bad);
+}
+
+@media (min-width: 560px) {
+  .cp-marks {
+    display: inline-flex;
+  }
+}
+
 .cp-people__summary {
   font-size: var(--fs-lede);
   font-weight: var(--fw-medium);
