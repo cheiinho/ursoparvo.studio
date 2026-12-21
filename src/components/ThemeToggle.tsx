@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useSyncExternalStore } from "react";
 import type { ThemeDict } from "@/content/dict/types";
 import {
@@ -33,11 +32,14 @@ function subscribe(onChange: () => void): () => void {
     }
     onChange();
   };
-  media.addEventListener("change", onMediaChange);
+  // Older Safari only has addListener on MediaQueryList.
+  if (media.addEventListener) media.addEventListener("change", onMediaChange);
+  else media.addListener(onMediaChange);
 
   return () => {
     observer.disconnect();
-    media.removeEventListener("change", onMediaChange);
+    if (media.removeEventListener) media.removeEventListener("change", onMediaChange);
+    else media.removeListener(onMediaChange);
   };
 }
 
@@ -46,18 +48,18 @@ export default function ThemeToggle({ labels, className = "" }: ThemeToggleProps
 
   const toggle = () => {
     const next: ThemeMode = isDarkApplied() ? "light" : "dark";
-    storeTheme(next);
     applyTheme(next);
+    storeTheme(next);
   };
 
   return (
-    <motion.button
+    <button
       type="button"
       className={`theme-link ${className}`.trim()}
       onClick={toggle}
       aria-label={dark ? labels.toLight : labels.toDark}
     >
       <span className="theme-dot" aria-hidden="true" />
-    </motion.button>
+    </button>
   );
 }
