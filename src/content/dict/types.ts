@@ -45,8 +45,6 @@ export type Dict = {
   header: HeaderDict;
   skipLink: string;
   home: {
-    statement: string;
-    lede: string;
     ctaLabel: string;
     /** Closing links at the end of a case study. */
     nextCase: string;

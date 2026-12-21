@@ -112,10 +112,8 @@
   --container-gutter: clamp(1.5rem, 5vw, 4rem);
   --radius-ui: 4px;
 
-  /* Fixed header: safe area + top pad + logo + bottom pad */
-  --header-offset: calc(
-    env(safe-area-inset-top, 0px) + var(--space-8) + 44px + var(--space-6)
-  );
+  /* Header sits in the page flow; this is the gap between it and the content */
+  --header-offset: var(--space-12);
 
   color-scheme: light;
 }
@@ -379,34 +377,12 @@ time {
 }
 
 .site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 40;
-  background: transparent;
-  padding-top: calc(var(--space-8) + env(safe-area-inset-top, 0px));
+  padding-top: calc(var(--space-6) + env(safe-area-inset-top, 0px));
   padding-bottom: var(--space-6);
-  pointer-events: none;
-  transition:
-    transform var(--dur-reveal) var(--ease-out),
-    padding var(--dur-reveal) var(--ease-out),
-    background-color var(--dur-theme) var(--ease-standard),
-    box-shadow var(--dur-theme) var(--ease-standard);
-}
-
-/* Once the page has scrolled, the header either leaves or sits on an opaque
-   surface: it never floats over text or over a focused control. */
-.site-header[data-state="shown"] {
-  padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
-  padding-bottom: var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
   background: var(--surface);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
-  pointer-events: auto;
-}
-
-.site-header[data-state="hidden"] {
-  transform: translateY(-100%);
 }
 
 .site-header a,
@@ -467,18 +443,12 @@ time {
   text-decoration: none;
 }
 
-.site-header__logo {
-  display: block;
-  width: auto;
-  height: 44px;
-}
-
 /* Wordmark: "Urso-Parvo" heavy, "Studio" regular */
 .site-wordmark {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3em;
-  font-size: 1.25rem;
+  font-size: var(--t-body);
   line-height: 1;
   white-space: nowrap;
 }
@@ -489,26 +459,15 @@ time {
   letter-spacing: -0.01em;
 }
 
-@media (min-width: 768px) {
-  :root {
-    --header-offset: calc(
-      env(safe-area-inset-top, 0px) + var(--space-8) + 56px + var(--space-6)
-    );
-  }
-
-  .site-header__logo {
-    height: 56px;
-  }
-}
-
 .site-header__nav {
   display: flex;
   align-items: center;
-  /* Hit areas are 44px; zero gap keeps the glyphs close without looking sparse */
-  gap: 0;
-  /* Let the 44px hit area overhang the gutter so the 18px glyph, not its
-     padding, lines up with the right edge, as the logo does on the left. */
-  margin-inline-end: calc((18px - 44px) / 2);
+  gap: var(--space-6);
+}
+
+/* A case whose hero carries its own colour starts right under the header */
+.shell-main:has(.ix-hero) {
+  padding-top: 0;
 }
 
 .shell-main {
@@ -741,67 +700,17 @@ button.site-footer__item:hover {
 }
 
 /* The work list follows the statement closely, not at the shell's section gap */
-.home-band + .work-bleed {
-  margin-top: calc(var(--space-12) - var(--space-24));
-}
-
-.home-lead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-4);
-  max-width: 40rem;
-}
 
 /* Statement: large Casual title, short line under it */
-.home-band {
-  padding-block: var(--space-8) var(--space-12);
-}
-
-.home-band .home-lead {
-  padding: 0 var(--container-gutter);
-  max-width: var(--container-max);
-}
-
-.home-band .home-lead .type-display {
-  font-size: var(--t-display);
-  max-width: 18ch;
-}
-
-.home-band .home-lead .type-lede {
-  max-width: 34rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-band .type-display {
-    animation: band-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .home-band .type-lede {
-    animation: band-rise 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-}
-
-@keyframes band-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
 
 /* Compact statement: the product work is the first thing on screen */
-.home-lead .type-display {
-  margin: 0;
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  text-wrap: balance;
-}
-
-.home-lead .type-lede {
-  margin: 0;
-}
 
 /* Product cards: a cover in the product's colour, then the documented facts */
+.work-head {
+  margin: 0 0 var(--space-6);
+  color: var(--text-secondary);
+}
+
 /* Work index: big titles, one line each, hairline between items */
 .work-list {
   list-style: none;

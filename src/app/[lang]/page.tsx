@@ -46,13 +46,10 @@ export default async function HomePage({ params }: PageParams) {
       langHref={HOME_PATH[OTHER_LANG[lang]]}
       current="work"
     >
-      <header className="home-band">
-        <div className="site-container home-lead">
-          <h1 className="type-display">{dict.home.statement}</h1>
-          <p className="type-lede measure">{dict.home.lede}</p>
-        </div>
-      </header>
-      <section className="site-container site-container--full work-bleed" aria-label={dict.header.workNav}>
+      <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
+        <h1 id="cases" className="work-head type-overline">
+          {dict.header.workNav}
+        </h1>
         <ProductCards lang={lang} headingLevel="h2" />
       </section>
     </PublicShell>

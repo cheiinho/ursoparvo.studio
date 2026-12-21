@@ -1,10 +1,6 @@
-import Image from "next/image";
 import PublicFooter from "@/components/PublicFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
-import ThemeToggle from "@/components/ThemeToggle";
-import { MotionLink, press } from "@/components/ui-motion";
-import { BEAR_LOGO } from "@/constants/bear";
 import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
 import Link from "next/link";
@@ -48,25 +44,12 @@ export default function PublicShell({
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
-          <MotionLink
-            href={HOME_PATH[lang]}
-            className="site-header__home"
-            {...press}
-          >
-            <Image
-              src={BEAR_LOGO.src}
-              alt=""
-              width={BEAR_LOGO.width}
-              height={BEAR_LOGO.height}
-              className="site-header__logo"
-              priority
-            />
-            {/* The visible name is the link's name (WCAG 2.5.3); the bear is decorative. */}
+          <Link href={HOME_PATH[lang]} className="site-header__home">
             <span className="site-wordmark">
               <span className="site-wordmark__name">{SITE.wordmark[0]}</span>{" "}
               <span>{SITE.wordmark[1]}</span>
             </span>
-          </MotionLink>
+          </Link>
           <nav className="site-header__nav" aria-label={header.sectionsLabel}>
             <div className="site-header__sections">
               {links.map((link) => (
@@ -80,7 +63,6 @@ export default function PublicShell({
                 </Link>
               ))}
             </div>
-            <ThemeToggle labels={theme} />
             <MobileMenu
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
@@ -99,6 +81,7 @@ export default function PublicShell({
         langLabel={header.langLabel}
         langAria={untranslated ? header.langAriaHome : header.langAria}
         langHrefLang={header.langHrefLang}
+        theme={theme}
       />
     </div>
   );

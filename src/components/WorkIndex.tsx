@@ -17,7 +17,7 @@ export function ProductCards({
     <ul className="work-list">
       {items.map((project) => {
         const link = projectLink(project, lang);
-        const [kind, line] = project.meta[lang].split(" · ");
+        const line = project.meta[lang].split(" · ")[1];
         return (
           <li key={project.slug} className="work-item">
             <Heading className="work-item__title">
@@ -30,9 +30,7 @@ export function ProductCards({
               )}
             </Heading>
             <p className="work-item__line">{line}</p>
-            <p className="work-item__meta type-meta">
-              {kind} · {project.facts?.year}
-            </p>
+            <p className="work-item__meta type-meta">{project.facts?.year}</p>
           </li>
         );
       })}

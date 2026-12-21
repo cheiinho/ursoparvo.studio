@@ -13,7 +13,7 @@ export const pt: Dict = {
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     menuTagline: "Identidade visual · Grafismo · Direcção de arte · Produto · UX research",
-    workNav: "Trabalho",
+    workNav: "Cases",
     contactNav: "Contacto",
     langLabel: "EN",
     langAria: "EN, view this page in English",
@@ -24,8 +24,6 @@ export const pt: Dict = {
   skipLink: "Saltar para o conteúdo",
 
   home: {
-    statement: "À prova de tendências.",
-    lede: "Identidade visual, grafismo, direcção de arte. Produto e UX research quando o problema o exige.",
     ctaLabel: "Falar sobre um projecto",
     nextCase: "Próximo caso de estudo",
     allWork: "Todos os casos de produto",

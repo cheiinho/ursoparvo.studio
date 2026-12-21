@@ -1,11 +1,14 @@
 import { MotionA, MotionLink, press } from "@/components/ui-motion";
+import ThemeToggle from "@/components/ThemeToggle";
 import { SITE } from "@/content/site";
+import type { ThemeDict } from "@/content/dict/types";
 
 type PublicFooterProps = {
   langHref: string;
   langLabel: string;
   langAria: string;
   langHrefLang: string;
+  theme: ThemeDict;
 };
 
 export default function PublicFooter({
@@ -13,6 +16,7 @@ export default function PublicFooter({
   langLabel,
   langAria,
   langHrefLang,
+  theme,
 }: PublicFooterProps) {
   const year = new Date().getFullYear();
 
@@ -40,6 +44,7 @@ export default function PublicFooter({
           >
             {SITE.email}
           </MotionA>
+          <ThemeToggle labels={theme} />
         </div>
       </div>
     </footer>
