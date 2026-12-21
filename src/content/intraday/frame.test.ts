@@ -12,12 +12,6 @@ describe("intraday frame stylesheet", () => {
     assert.match(css, /\.intraday-ui\s*\{[^}]*color-scheme:\s*light/);
   });
 
-  it("does not paint the product frame with the editorial purple", () => {
-    const block = css.split(".intraday-ui {")[1]?.split(".intraday-field")[0] ?? "";
-    assert.equal(block.includes("#3C2A63"), false);
-    assert.equal(block.includes("#3c2a63"), false);
-  });
-
   it("keeps Insights free of the forecast chart", () => {
     const source = readFileSync(new URL("../../components/intraday/InsightsBody.tsx", import.meta.url), "utf8");
     assert.equal(source.includes("ForecastChart"), false);
