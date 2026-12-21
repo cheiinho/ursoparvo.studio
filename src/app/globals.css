@@ -1172,63 +1172,170 @@ a.form-submit {
   gap: var(--space-4) var(--space-8);
 }
 
-/* Mobile header: the bear, the theme toggle and one menu. From 768px the
-   wordmark, the sections and the studio cross return and the menu goes. */
+/* Mobile header: the bear, the theme toggle and one menu. The menu opens full
+   screen in inverted colours: black and yellow in light mode, yellow and black
+   in dark. From 768px the wordmark, sections and studio cross return. */
+:root {
+  --menu-bg: #111110;
+  --menu-fg: #ffff50;
+}
+
+.dark {
+  --menu-bg: #ffff50;
+  --menu-fg: #111110;
+}
+
+.mobile-menu__button {
+  position: relative;
+  z-index: 2;
+}
+
+.mobile-menu.is-open .mobile-menu__button {
+  --text: var(--menu-fg);
+  --focus-ring: var(--menu-fg);
+}
+
+.site-header:has(.mobile-menu.is-open) {
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
 .mobile-menu__panel {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  padding: var(--space-4) var(--container-gutter) var(--space-8);
-  background: var(--surface);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
-}
-
-.site-header:has(.mobile-menu__panel:not([hidden])) {
-  background: var(--surface);
-}
-
-.mobile-menu__panel[hidden] {
-  display: none;
-}
-
-.mobile-menu__panel ul {
+  --text: var(--menu-fg);
+  --focus-ring: var(--menu-fg);
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 120px) var(--container-gutter)
+    calc(env(safe-area-inset-bottom, 0px) + var(--space-8));
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  pointer-events: auto;
+  overflow-y: auto;
+  visibility: hidden;
+  clip-path: circle(0 at calc(100% - 40px) 56px);
+  transition:
+    clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s linear 0.6s;
+}
+
+.mobile-menu.is-open .mobile-menu__panel {
+  visibility: visible;
+  clip-path: circle(150% at calc(100% - 40px) 56px);
+  transition:
+    clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.mobile-menu__list li {
+  overflow: hidden;
+}
+
 .mobile-menu__link {
   display: flex;
-  align-items: center;
-  min-height: 56px;
-  font-family: var(--font-title);
-  font-size: 2rem;
-  line-height: 1.1;
-  color: var(--text);
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--menu-fg);
   text-decoration: none;
-  text-underline-offset: 6px;
+  transform: translateY(110%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.mobile-menu__link[aria-current] {
+.mobile-menu.is-open .mobile-menu__link {
+  transform: none;
+  transition-delay: calc(0.25s + var(--i) * 0.08s);
+}
+
+.mobile-menu__num {
+  padding-top: 0.9em;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.mobile-menu__label {
+  font-family: var(--font-title);
+  font-size: clamp(3.25rem, 17vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.mobile-menu__link[aria-current] .mobile-menu__label {
+  font-style: italic;
+}
+
+@media (hover: hover) {
+  .mobile-menu__link:hover .mobile-menu__label {
+    font-style: italic;
+  }
+}
+
+.mobile-menu__link[aria-current] .mobile-menu__label {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
 }
 
-.menu-glyph,
-.menu-glyph::before,
-.menu-glyph::after {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--text);
-  transition: transform var(--dur-theme) var(--ease-standard), opacity var(--dur-theme) var(--ease-standard);
+.mobile-menu__marquee {
+  overflow: hidden;
+  margin-inline: calc(var(--container-gutter) * -1);
+  border-top: 2px solid currentColor;
+  padding-top: var(--space-4);
 }
 
+.mobile-menu__marquee p {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.mobile-menu__marquee span {
+  padding-inline-end: 0.3em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu.is-open .mobile-menu__marquee p {
+    animation: menu-marquee 18s linear infinite;
+  }
+}
+
+@keyframes menu-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__panel,
+  .mobile-menu.is-open .mobile-menu__panel,
+  .mobile-menu__link,
+  .mobile-menu.is-open .mobile-menu__link {
+    transition: none;
+  }
+}
+
+/* Hamburger to cross */
 .menu-glyph {
   position: relative;
+  display: block;
+  width: 22px;
+  height: 14px;
 }
 
 .menu-glyph::before,
@@ -1236,26 +1343,29 @@ a.form-submit {
   content: "";
   position: absolute;
   left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text);
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), top 0.4s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 .menu-glyph::before {
-  top: -6px;
+  top: 2px;
 }
 
 .menu-glyph::after {
+  top: 10px;
+}
+
+.mobile-menu.is-open .menu-glyph::before {
   top: 6px;
+  transform: rotate(45deg);
 }
 
-.menu-glyph.is-open {
-  background: transparent;
-}
-
-.menu-glyph.is-open::before {
-  transform: translateY(6px) rotate(45deg);
-}
-
-.menu-glyph.is-open::after {
-  transform: translateY(-6px) rotate(-45deg);
+.mobile-menu.is-open .menu-glyph::after {
+  top: 6px;
+  transform: rotate(-45deg);
 }
 
 @media (max-width: 767.98px) {

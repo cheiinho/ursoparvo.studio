@@ -6,6 +6,7 @@ export type HeaderDict = {
   sectionsLabel: string;
   menuOpen: string;
   menuClose: string;
+  menuTagline: string;
   productNav: string;
   graphicNav: string;
   langLabel: string;

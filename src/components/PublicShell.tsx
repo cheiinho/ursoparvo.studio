@@ -100,6 +100,7 @@ export default function PublicShell({
             <MobileMenu
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
+              tagline={header.menuTagline}
               label={header.sectionsLabel}
               links={[
                 {
@@ -115,7 +116,7 @@ export default function PublicShell({
                 {
                   href: STUDIO_PATH[lang],
                   label: header.studioLabel,
-                  current: studioOpen ? "page" : undefined,
+                  current: studioOpen && !section ? "page" : undefined,
                 },
               ]}
             />
