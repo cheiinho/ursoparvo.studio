@@ -772,17 +772,26 @@ button.site-footer__item:hover {
 }
 
 .home-hero {
-  --frame-h: min(56.25vw, 100svh, (100svh - var(--header-h)) / 0.85);
+  --view-h: 100vh;
+  --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
 
   margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
   padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
   background: var(--hero-yellow);
 }
 
+/* Behind a query: an unknown unit inside a custom property has no fallback, and
+   the frame would lose its height, leaving only the table on older browsers. */
+@supports (height: 100svh) {
+  .home-hero {
+    --view-h: 100svh;
+  }
+}
+
 /* Same query as HeroScene.tsx */
 @media (max-aspect-ratio: 1/1) {
   .home-hero {
-    --frame-h: min(177.78vw, 100svh);
+    --frame-h: min(177.78vw, var(--view-h));
 
     padding-top: 0;
   }
