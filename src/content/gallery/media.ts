@@ -1,17 +1,17 @@
 import type { Count, Format } from "./layout";
 
 export const MEDIA_IDS = [
-  "headlight",
-  "coupe",
-  "canyon",
-  "street",
-  "beetle",
-  "parking",
-  "road",
-  "sunset",
-  "convertible",
-  "driver",
-  "city",
+  "front",
+  "shoulder",
+  "signature",
+  "headlamp",
+  "bonnet",
+  "door",
+  "profile",
+  "wheel",
+  "cockpit",
+  "screen",
+  "console",
 ] as const;
 
 export type MediaId = (typeof MEDIA_IDS)[number];
@@ -38,27 +38,31 @@ const video = (id: MediaId, format: Format): Media => ({
   video: `/images/gallery/${id}.mp4`,
 });
 
-/** Demo library: stock photographs with no visible brand, in all six source proportions. */
+/**
+ * Demo library: one dark car, part by part, exterior and interior. Stock
+ * photographs in one black and white treatment, with no visible brand and in
+ * all six source proportions.
+ */
 export const MEDIA: Record<MediaId, Media> = {
-  headlight: photo("headlight", "2:3"),
-  coupe: photo("coupe", "2:3"),
-  canyon: photo("canyon", "2:3"),
-  street: video("street", "9:16"),
-  beetle: photo("beetle", "1:1"),
-  parking: photo("parking", "1:1"),
-  road: photo("road", "1:1"),
-  sunset: photo("sunset", "3:2"),
-  convertible: photo("convertible", "4:3"),
-  driver: video("driver", "3:2"),
-  city: video("city", "16:9"),
+  front: photo("front", "2:3"),
+  shoulder: photo("shoulder", "2:3"),
+  signature: photo("signature", "1:1"),
+  headlamp: photo("headlamp", "4:3"),
+  bonnet: photo("bonnet", "3:2"),
+  door: photo("door", "1:1"),
+  profile: video("profile", "16:9"),
+  wheel: video("wheel", "9:16"),
+  cockpit: video("cockpit", "3:2"),
+  screen: photo("screen", "2:3"),
+  console: photo("console", "1:1"),
 };
 
 /** What each composition opens with, one file per slot. */
 export const STARTING_MEDIA: Record<Count, readonly MediaId[]> = {
-  3: ["city", "sunset", "driver"],
-  4: ["road", "city", "convertible", "driver"],
-  5: ["sunset", "beetle", "road", "city", "driver"],
-  6: ["city", "beetle", "driver", "parking", "road", "sunset"],
-  7: ["headlight", "sunset", "beetle", "driver", "street", "road", "city"],
-  8: ["headlight", "beetle", "street", "driver", "coupe", "canyon", "sunset", "city"],
+  3: ["profile", "headlamp", "cockpit"],
+  4: ["signature", "profile", "bonnet", "cockpit"],
+  5: ["profile", "signature", "console", "bonnet", "cockpit"],
+  6: ["profile", "signature", "cockpit", "door", "console", "bonnet"],
+  7: ["shoulder", "profile", "door", "bonnet", "wheel", "console", "headlamp"],
+  8: ["front", "console", "wheel", "bonnet", "screen", "shoulder", "headlamp", "profile"],
 };
