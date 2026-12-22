@@ -20,26 +20,41 @@ const readShape = (): Shape => (window.matchMedia(PORTRAIT).matches ? "mobile" :
 /**
  * The bear fishing, on the home page: always playing, with no controls. The
  * server sends the first frame as an image; the browser asks for one video,
- * by orientation, once that image has arrived.
+ * by orientation, once that image has arrived. Where the browser refuses to
+ * start a video by itself (an iPhone in low power mode), an animated image
+ * with the same drawings takes its place.
  */
 export default function HeroScene({ alt }: { alt: string }) {
   const shape = useSyncExternalStore<Shape | null>(subscribe, readShape, () => null);
   /** The first frame has arrived, so the video no longer competes with it. */
   const [imageReady, setImageReady] = useState(false);
   const [failed, setFailed] = useState<Shape | null>(null);
+  const [refused, setRefused] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const showVideo = shape !== null && imageReady && failed !== shape;
+  const showVideo = shape !== null && imageReady && !refused && failed !== shape;
+  const showAnimation = shape !== null && imageReady && !showVideo;
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !showVideo) return;
     // React sets the property only; iOS looks for the attribute.
+    video.muted = true;
     video.defaultMuted = true;
 
     let visible = false;
-    // A refusal (low power mode) or an interruption is retried on the events below.
+    let watchdog = 0;
+    const wanted = () => visible && !document.hidden;
     const play = () => {
-      if (visible && video.paused) video.play().catch(() => {});
+      if (!wanted()) return;
+      video.play().catch(() => {
+        // Still stopped while on screen: the browser refused.
+        if (wanted() && video.paused) setRefused(true);
+      });
+      // Accepted, with data to show, but never moving counts as refused too.
+      window.clearTimeout(watchdog);
+      watchdog = window.setTimeout(() => {
+        if (wanted() && video.currentTime === 0 && video.readyState >= 2) setRefused(true);
+      }, 4000);
     };
     const observer = new IntersectionObserver((entries) => {
       visible = entries[entries.length - 1].isIntersecting;
@@ -47,12 +62,12 @@ export default function HeroScene({ alt }: { alt: string }) {
       else video.pause();
     });
     observer.observe(video);
-
-    const retries = ["touchend", "click", "keydown", "visibilitychange"];
-    retries.forEach((name) => document.addEventListener(name, play, { passive: true }));
+    document.addEventListener("visibilitychange", play);
     return () => {
+      visible = false;
+      window.clearTimeout(watchdog);
       observer.disconnect();
-      retries.forEach((name) => document.removeEventListener(name, play));
+      document.removeEventListener("visibilitychange", play);
     };
   }, [showVideo, shape]);
 
@@ -92,6 +107,10 @@ export default function HeroScene({ alt }: { alt: string }) {
             tabIndex={-1}
             onError={() => setFailed(shape)}
           />
+        ) : null}
+        {showAnimation ? (
+          // eslint-disable-next-line @next/next/no-img-element -- animated, and served as drawn
+          <img src={`/hero/pescar-${shape}.webp`} alt="" className={`home-hero__animation--${shape}`} />
         ) : null}
       </div>
     </div>

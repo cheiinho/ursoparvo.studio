@@ -31,7 +31,7 @@ export const en: Dict = {
 
   home: {
     sceneAlt:
-      "A pen-drawn bear misses a fish, sits down, reels in the river with a stick and eats the fish.",
+      "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
     ctaLabel: "Discuss a project",
     nextCase: "Next case study",
     allWork: "See the work",
