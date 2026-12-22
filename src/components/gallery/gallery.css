@@ -1019,7 +1019,7 @@
   container-type: inline-size;
 }
 
-@container (min-width: 300px) {
+@container (min-width: 345px) {
   .gg-tile__description {
     display: -webkit-box;
     overflow: hidden;
@@ -1199,18 +1199,21 @@ body:has(.gg-dialog[open]) {
 
 /* ——— Lines of the brand ———
  * Each line is a theme of the site: colour, type and the look of photographs.
- * Text on the accent keeps 5:1 or more, and the accent is a solid label, so it
- * holds on any photograph.
+ * On a photograph the accent is only a short mark beside the overline: the text
+ * stays white on the gradient and the picture stays clear. Text on a button in
+ * the accent keeps 5:1 or more.
  */
 
 [data-line="core"] {
   --line-accent: #0b5cd6;
   --line-on-accent: #ffffff;
+  --line-mark: #4d94ff;
 }
 
 [data-line="sport"] {
   --line-accent: #c8102e;
   --line-on-accent: #ffffff;
+  --line-mark: #ff3b4e;
   --line-weight: 800;
   --line-title-weight: 800;
   --line-photo: contrast(1.18) saturate(1.2);
@@ -1219,6 +1222,7 @@ body:has(.gg-dialog[open]) {
 [data-line="luxury"] {
   --line-accent: #e6d3ad;
   --line-on-accent: #2a2112;
+  --line-mark: #e6d3ad;
   --line-weight: 300;
   --line-title-weight: 200;
   --line-title-size: var(--t-display);
@@ -1243,10 +1247,17 @@ body:has(.gg-dialog[open]) {
 .gg-gallery .gg-open__overline {
   justify-self: start;
   max-width: 100%;
-  padding: 2px var(--space-2);
-  border-radius: 2px;
-  background: var(--line-accent);
-  color: var(--line-on-accent);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--line-mark);
+}
+
+/* On the light page of the open gallery the mark is the full accent */
+[data-line="core"] .gg-open__overline {
+  border-color: var(--line-accent);
+}
+
+[data-line="luxury"] .gg-open__overline {
+  border-color: #a58a52;
 }
 
 .gg-gallery .gg-tile__headline,
@@ -1262,12 +1273,13 @@ body:has(.gg-dialog[open]) {
   font-style: var(--line-style, normal);
 }
 
-.gg-gallery .gg-button {
+/* The common theme keeps the neutral button, so the photographs come first */
+.gg-gallery:not([data-line="core"]) .gg-button {
   background: var(--line-accent);
   color: var(--line-on-accent);
 }
 
-.gg-gallery .gg-button:hover {
+.gg-gallery:not([data-line="core"]) .gg-button:hover {
   background: color-mix(in srgb, var(--line-accent) 88%, #000000);
 }
 
