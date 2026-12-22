@@ -41,7 +41,6 @@ export const kioskEn: KioskContent = {
   },
   contents: {
     label: "Parts of the case",
-    next: "Next",
     overview: "Overview",
     parts: [
       { id: "ecosystem", label: "Problem", icon: "alert" },

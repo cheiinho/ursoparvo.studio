@@ -101,7 +101,6 @@ export const intradayPt: IntradayContent = {
   },
   contents: {
     label: "Partes do caso",
-    next: "A seguir",
     overview: "Resumo",
     parts: [
       { id: "problem", label: "Problema", icon: "alert" },

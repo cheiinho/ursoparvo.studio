@@ -50,7 +50,6 @@ export const carpoolEn: CarpoolContent = {
   },
   contents: {
     label: "Parts of the case",
-    next: "Next",
     overview: "Overview",
     parts: [
       { id: "brief", label: "Problem", icon: "alert" },

@@ -4,7 +4,6 @@ import {
   Checklist,
   Limits,
   Part,
-  Pick,
   Quote,
   Section,
   Steps,
@@ -26,6 +25,12 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
       className="cp"
       cover={c.cover}
       contents={c.contents}
+      pieces={{
+        findings: [
+          ...c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title })),
+          ...c.contents.items.filter(({ id }) => id === "review"),
+        ],
+      }}
       hero={
         <CasePhoto
           src="/images/photos/parking.webp"
@@ -56,15 +61,9 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
       <Part>
         <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
           <p className="type-lede">{c.findings.intro}</p>
-          <Pick
-            label={c.findings.kicker}
-            next={c.contents.next}
-            items={c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title }))}
-          >
-            {c.findings.items.map((finding, index) => (
-              <FindingItem key={finding.id} c={c} finding={finding} index={index} />
-            ))}
-          </Pick>
+          {c.findings.items.map((finding, index) => (
+            <FindingItem key={finding.id} c={c} finding={finding} index={index} />
+          ))}
         </Section>
 
         <Section

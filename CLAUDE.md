@@ -11,7 +11,7 @@
 
 - Every copy change goes in both `pt.ts` and `en.ts`. Portuguese and English routes have different slugs: use the `*_PATH` maps in `src/lib/i18n.ts`, never hardcoded links.
 - `docs/tipografia.md` is the type system: Inter only, weights 400, 500 and 600, sizes through the `--t-*` tokens.
-- The case studies share one page skeleton (`src/components/case`). The ids in `contents.items` must match the order of the sections on the page. Each case is split into tabs: one `<Part>` per entry in `contents.parts`, whose id is that of its first section. Inside a part, `<Pick>` shows one piece at a time.
+- The case studies share one page skeleton (`src/components/case`). The ids in `contents.items` must match the order of the sections on the page. Each case is one continuous page with one index (`CaseIndex`): beside the text on wide screens, a fixed bar with the native picker on phones. One `<Part>` per entry in `contents.parts`, whose id is that of its first section. `pieces` lists the topics of the parts that have several.
 
 ## Which skill to use
 

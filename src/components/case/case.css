@@ -1,6 +1,6 @@
 /* ——— Shared by every case study ———
- * One skeleton: cover, then tabs. The first is the overview (picture, result,
- * figures, facts); the others hold the sections.
+ * One skeleton: cover, overview (picture, result, figures, facts), then the
+ * sections, all on one page, with an index that goes to each.
  * Each case adds only what is particular to it in its own stylesheet.
  */
 
@@ -82,201 +82,208 @@
   max-width: 46rem;
 }
 
-/* ——— Tabs ———
- * First row: the parts of the case. It stays at the top and runs the full width
- * of the page, past the reading column.
+/* ——— Index ———
+ * The case is one page. Wide: the list of topics stands beside it. Narrower:
+ * one bar at the top, over the phone's own picker. The site header comes back
+ * above it when the reader goes up.
  */
-.case-nav {
+.shell:has(.case-study) {
+  /* What shows of the header once it is stuck: its first 16px stay above */
+  --header-seen: calc(60px + env(safe-area-inset-top, 0px));
+  --bars-top: var(--header-seen);
+}
+
+:root[data-header="hidden"] .shell:has(.case-study) {
+  --bars-top: 0px;
+}
+
+.shell:has(.case-study) > .site-header {
   position: sticky;
-  top: 0;
+  top: -16px;
+  padding-bottom: var(--space-2);
+  transition: top 200ms ease-out;
+}
+
+.shell:has(.case-study) > .shell-main {
+  padding-top: calc(var(--header-offset) + 16px);
+}
+
+/* Out of the way going down, unless the keyboard or the menu is in it */
+:root[data-header="hidden"]
+  .shell:has(.case-study)
+  > .site-header:not(:has(:focus-visible, .mobile-menu.is-open)) {
+  top: calc(-80px - env(safe-area-inset-top, 0px));
+}
+
+.case-body {
+  --bar: 64px;
+}
+
+.case-index {
+  display: none;
+}
+
+.case-bar {
+  position: sticky;
+  top: var(--bars-top);
   z-index: 5;
-  width: 100vw;
-  margin-inline-start: calc(var(--container-gutter) * -1);
+  height: var(--bar);
+  margin-inline: calc(var(--container-gutter) * -1);
+  padding: 8px var(--container-gutter);
   background: var(--surface);
+  transition: top 200ms ease-out;
 }
 
-.case-nav > div {
+.case-bar > div {
   position: relative;
+  height: 100%;
+}
+
+.case-bar__face {
   display: flex;
-  gap: var(--space-6);
-  overflow-x: auto;
-  padding-inline: var(--container-gutter);
-  scrollbar-width: none;
-}
-
-/* The bar spans the window; its tabs line up with the centred page */
-@media (min-width: 1024px) {
-  .case-nav {
-    margin-inline-start: calc(50% - 50vw);
-  }
-
-  .case-nav > div {
-    gap: var(--space-8);
-    width: calc(var(--full) + 2 * var(--container-gutter));
-    margin-inline: auto;
-  }
-}
-
-.case-nav button {
-  display: inline-flex;
-  flex: none;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 60px;
-  color: var(--text-secondary);
-  font-size: var(--t-body-sm);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.case-nav button:hover {
-  color: var(--text);
-}
-
-.case-nav button[aria-selected="true"] {
-  color: var(--text);
-  font-weight: var(--fw-medium);
-  box-shadow: inset 0 -2px var(--text);
-}
-
-.case-nav button:focus-visible {
-  outline-offset: -2px;
-}
-
-/* On a phone the icon sits above the name, so the row grows no wider */
-@media (min-width: 768px) {
-  .case-nav button {
-    flex-direction: row;
-    gap: var(--space-2);
-    min-height: 48px;
-    font-size: var(--t-body);
-  }
-}
-
-/* Second row: pieces of one part, shown one at a time */
-.case-pick {
-  --pick-bar: 60px;
-}
-
-/* A piece opens with its row of tabs in view */
-.case-pick :is(.case-panel, .case-section, .cp-finding) {
-  scroll-margin-top: var(--pick-bar);
-}
-
-.case-pick__bar {
-  z-index: 4;
-  background: var(--surface);
-}
-
-.case-pick__bar > div {
-  position: relative;
-  display: flex;
-  gap: var(--space-1);
-  overflow-x: auto;
-  padding-block: var(--space-2);
-  scrollbar-width: none;
-}
-
-.case-pick__bar button {
-  flex: none;
-  min-height: 44px;
-  padding-inline: var(--space-3);
-  border-radius: 8px;
+  gap: var(--space-3);
+  height: 100%;
+  padding-inline: var(--space-4);
+  border-radius: 12px;
   background: var(--field);
-  font-size: var(--t-body-sm);
+  font-size: var(--t-body);
+  font-weight: var(--fw-medium);
+}
+
+.case-bar__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.case-bar__name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.case-bar__name > .text-secondary {
+  font-size: var(--t-label);
+  font-weight: var(--fw-regular);
+}
+
+.case-bar select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* Under 16px the phone zooms the page in */
+  font-size: 16px;
   cursor: pointer;
 }
 
-.case-pick__bar button[aria-selected="true"] {
-  background: var(--text);
-  color: var(--surface);
+.case-bar__face:has(+ select:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-.case-pick__bar button:focus-visible {
-  outline-offset: -2px;
-}
+@media (min-width: 1200px) {
+  .case-body {
+    --bar: 0px;
 
-/* Phones keep one row at the top; there, the link at the end goes on */
-@media (min-width: 768px) {
-  .case-pick__bar {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--space-12);
+  }
+
+  .case-main {
+    --full: calc(
+      min(100vw - 2 * var(--container-gutter) - 1rem, var(--stage)) - 14rem - var(--space-12)
+    );
+  }
+
+  .case-bar {
+    display: none;
+  }
+
+  .case-index {
+    display: block;
     position: sticky;
-    top: 48px;
+    top: var(--bars-top);
+    align-self: start;
+    max-height: calc(100dvh - var(--bars-top));
+    overflow-y: auto;
+    /* The names start on the margin of the page */
+    margin-inline-start: calc(var(--space-3) * -1);
+    padding-block: var(--space-6);
+    font-size: var(--t-body-sm);
+    scrollbar-width: thin;
+    transition: top 200ms ease-out;
+  }
+
+  .case-index ul {
+    display: grid;
+  }
+
+  .case-index a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .case-index ul ul a {
+    min-height: 36px;
+    /* Under the name of the part, past its icon */
+    padding-inline-start: calc(var(--space-3) * 2 + 1.25em);
+  }
+
+  .case-index a:hover {
+    background: var(--field);
+    color: var(--text);
+  }
+
+  .case-index [data-within] > a {
+    color: var(--text);
+    font-weight: var(--fw-medium);
+  }
+
+  .case-index a[aria-current] {
+    background: var(--text);
+    color: var(--surface);
+    font-weight: var(--fw-medium);
   }
 }
 
-/* The first row is 12px taller on a phone than the page's own scroll padding */
-@media (max-width: 767.98px) {
-  .case-pick {
-    --pick-bar: 72px;
-  }
-
-  .case-panel,
-  .case-section {
-    scroll-margin-top: 12px;
-  }
+/* A topic starts under the bar. The page itself already leaves 48px */
+.case-overview,
+.case-section,
+.cp-finding {
+  scroll-margin-top: calc(var(--bar) - var(--header-offset));
 }
 
-.case-panel:not([hidden]) {
-  display: block;
+:is(.case-overview, .case-section, .cp-finding):focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell:has(.case-study) > .site-header,
+  .case-bar,
+  .case-index {
+    transition: none;
+  }
 }
 
 .case-overview {
   padding-top: var(--space-6);
 }
 
-/* What comes after this tab */
-.case-onward {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  width: 100%;
-  min-height: 72px;
-  padding-inline: var(--space-4);
-  border-radius: 8px;
-  background: var(--field);
-  font-size: var(--t-h4);
-  font-weight: var(--fw-medium);
-  text-align: start;
-  cursor: pointer;
-}
-
-.case-onward:hover {
-  background: var(--text);
-  color: var(--surface);
-}
-
-.case-onward:hover .text-secondary {
-  color: inherit;
-}
-
-.case-onward .case-icon {
-  flex: none;
-}
-
-@media (min-width: 768px) {
-  .case-onward {
-    padding-inline: var(--space-6);
-  }
-}
-
-/* The inner tabs come first: the next part waits until the last of them */
-.case-panel:has(> .case-pick > .case-panel:not([hidden]) > .case-onward) > .case-onward {
-  display: none;
-}
-
 @media print {
-  .case-panel[hidden] {
-    display: block;
-    content-visibility: visible;
-  }
-
-  .case-nav,
-  .case-pick__bar,
-  .case-onward {
+  .case-index,
+  .case-bar {
     display: none;
   }
 }

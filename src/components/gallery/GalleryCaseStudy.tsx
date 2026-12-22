@@ -5,8 +5,7 @@ import {
   Limits,
   More,
   Part,
-  Pick,
-  pickSections,
+  piecesOf,
   Section,
 } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
@@ -127,6 +126,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       className="gg"
       cover={c.cover}
       contents={c.contents}
+      pieces={piecesOf(c.contents, "build", "languages")}
       hero={
         <div className="gg-preview">
           <Gallery
@@ -158,149 +158,145 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       </Part>
 
       <Part>
-        <Pick {...pickSections(c.contents, "build")}>
-          <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>
-            <p className="type-lede">{c.build.body}</p>
-            <BuildScene content={c.build} sample={c.ui.library[STARTING_MEDIA[7][2]]} />
-          </Section>
+        <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>
+          <p className="type-lede">{c.build.body}</p>
+          <BuildScene content={c.build} sample={c.ui.library[STARTING_MEDIA[7][2]]} />
+        </Section>
 
-          <Section
-            id="formats"
-            kicker={c.formats.kicker}
-            title={c.formats.title}
-            tag={tag("reconstruction")}
-          >
-            <p className="type-lede">{c.formats.body}</p>
-            <ul className="gg-sources" aria-label={c.formats.sourcesLabel}>
-              {FORMAT_LIST.map((format) => {
-                const tile = bestTile(format, TILE_FORMATS);
-                return (
-                  <li key={format}>
-                    <CropShape source={format} tile={tile} />
-                    <div>
-                      <p className="type-h4">{format}</p>
-                      <p className="type-nota">{fill(c.formats.into, { tile })}</p>
-                      <p className="type-nota text-secondary">
-                        {fill(c.formats.kept, { kept: Math.round(kept(format, tile) * 100) })}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
+        <Section
+          id="formats"
+          kicker={c.formats.kicker}
+          title={c.formats.title}
+          tag={tag("reconstruction")}
+        >
+          <p className="type-lede">{c.formats.body}</p>
+          <ul className="gg-sources" aria-label={c.formats.sourcesLabel}>
+            {FORMAT_LIST.map((format) => {
+              const tile = bestTile(format, TILE_FORMATS);
+              return (
+                <li key={format}>
+                  <CropShape source={format} tile={tile} />
+                  <div>
+                    <p className="type-h4">{format}</p>
+                    <p className="type-nota">{fill(c.formats.into, { tile })}</p>
+                    <p className="type-nota text-secondary">
+                      {fill(c.formats.kept, { kept: Math.round(kept(format, tile) * 100) })}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="case-group">
+            <h3 className="type-h3">{c.formats.compareTitle}</h3>
+            <ul className="gg-trios">
+              <Trio
+                name={c.formats.original}
+                trio={TALL_TRIO}
+                closings={CLOSINGS.tall}
+                content={c.formats}
+              />
+              <Trio
+                name={c.formats.chosen}
+                trio={TILE_FORMATS}
+                closings={CLOSINGS.chosen}
+                content={c.formats}
+                chosen
+              />
             </ul>
+            <More title={c.formats.methodTitle}>
+              {c.formats.method.map((line) => (
+                <p key={line}>{fill(line, { worst })}</p>
+              ))}
+            </More>
+          </div>
+        </Section>
 
-            <div className="case-group">
-              <h3 className="type-h3">{c.formats.compareTitle}</h3>
-              <ul className="gg-trios">
-                <Trio
-                  name={c.formats.original}
-                  trio={TALL_TRIO}
-                  closings={CLOSINGS.tall}
-                  content={c.formats}
-                />
-                <Trio
-                  name={c.formats.chosen}
-                  trio={TILE_FORMATS}
-                  closings={CLOSINGS.chosen}
-                  content={c.formats}
-                  chosen
-                />
-              </ul>
-              <More title={c.formats.methodTitle}>
-                {c.formats.method.map((line) => (
-                  <p key={line}>{fill(line, { worst })}</p>
-                ))}
-              </More>
-            </div>
-          </Section>
-
-          <Section
-            id="compositions"
-            kicker={c.compositions.kicker}
-            title={c.compositions.title}
-            tag={tag("reconstruction")}
-          >
-            <p className="type-lede">{c.compositions.body}</p>
-            <CompositionSets content={c.compositions} ui={c.ui} />
-            <p className="type-corpo case-measure">{c.compositions.rule}</p>
-          </Section>
-        </Pick>
+        <Section
+          id="compositions"
+          kicker={c.compositions.kicker}
+          title={c.compositions.title}
+          tag={tag("reconstruction")}
+        >
+          <p className="type-lede">{c.compositions.body}</p>
+          <CompositionSets content={c.compositions} ui={c.ui} />
+          <p className="type-corpo case-measure">{c.compositions.rule}</p>
+        </Section>
       </Part>
 
       <Part>
-        <Pick {...pickSections(c.contents, "languages")}>
-          <Section
-            id="languages"
-            kicker={c.languages.kicker}
-            title={c.languages.title}
-            tag={tag("exploration")}
-          >
-            <p className="type-lede">{c.languages.body}</p>
-            <LanguageShowcase
-              content={c.languages}
-              decimal={c.formats.decimal}
-              translations={TRANSLATIONS}
+        <Section
+          id="languages"
+          kicker={c.languages.kicker}
+          title={c.languages.title}
+          tag={tag("exploration")}
+        >
+          <p className="type-lede">{c.languages.body}</p>
+          <LanguageShowcase
+            content={c.languages}
+            decimal={c.formats.decimal}
+            translations={TRANSLATIONS}
+          />
+          <div className="case-group">
+            <h3 className="type-h3">{c.languages.changesTitle}</h3>
+            <Cards
+              items={c.languages.changes}
+              icons={["mirror", "swipe", "wrap", "type", "speech", "device"]}
             />
-            <div className="case-group">
-              <h3 className="type-h3">{c.languages.changesTitle}</h3>
-              <Cards
-                items={c.languages.changes}
-                icons={["mirror", "swipe", "wrap", "type", "speech", "device"]}
-              />
+          </div>
+          <div className="case-group">
+            <h3 className="type-h3">{c.languages.staysTitle}</h3>
+            <Cards items={c.languages.stays} icons={["image", "grid", "lines"]} strong />
+          </div>
+          <More title={c.languages.tableTitle}>
+            <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
+              <table className="gg-table gg-table--text">
+                <caption className="sr-only">{c.languages.tableTitle}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{c.languages.headers.language}</th>
+                    <th scope="col">{c.languages.headers.headline}</th>
+                    <th scope="col">{c.languages.headers.direction}</th>
+                    <th scope="col">{c.languages.headers.breaks}</th>
+                    <th scope="col">{c.languages.headers.type}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LANGUAGE_LIST.map((language) => {
+                    const { name, tag: code, dir, size, leading } = LANGUAGES[language];
+                    return (
+                      <tr key={language}>
+                        <th scope="row" lang={code}>
+                          {name}
+                        </th>
+                        <td>
+                          <span className="gg-script" {...inLanguage(language)}>
+                            {TRANSLATIONS[language].library.display.headline}
+                          </span>
+                        </td>
+                        <td>{c.languages.direction[dir]}</td>
+                        <td>{c.languages.breaks[language]}</td>
+                        <td>
+                          {fill(c.languages.type, {
+                            size: Math.round(size * 100),
+                            leading: String(leading).replace(".", c.formats.decimal),
+                          })}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-            <div className="case-group">
-              <h3 className="type-h3">{c.languages.staysTitle}</h3>
-              <Cards items={c.languages.stays} icons={["image", "grid", "lines"]} strong />
-            </div>
-            <More title={c.languages.tableTitle}>
-              <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
-                <table className="gg-table gg-table--text">
-                  <caption className="sr-only">{c.languages.tableTitle}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{c.languages.headers.language}</th>
-                      <th scope="col">{c.languages.headers.headline}</th>
-                      <th scope="col">{c.languages.headers.direction}</th>
-                      <th scope="col">{c.languages.headers.breaks}</th>
-                      <th scope="col">{c.languages.headers.type}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {LANGUAGE_LIST.map((language) => {
-                      const { name, tag: code, dir, size, leading } = LANGUAGES[language];
-                      return (
-                        <tr key={language}>
-                          <th scope="row" lang={code}>
-                            {name}
-                          </th>
-                          <td>
-                            <span className="gg-script" {...inLanguage(language)}>
-                              {TRANSLATIONS[language].library.display.headline}
-                            </span>
-                          </td>
-                          <td>{c.languages.direction[dir]}</td>
-                          <td>{c.languages.breaks[language]}</td>
-                          <td>
-                            {fill(c.languages.type, {
-                              size: Math.round(size * 100),
-                              leading: String(leading).replace(".", c.formats.decimal),
-                            })}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </More>
-          </Section>
+          </More>
+        </Section>
 
-          <Section id="lines" kicker={c.lines.kicker} title={c.lines.title} tag={tag("exploration")}>
-            <p className="type-lede">{c.lines.body}</p>
-            <LineShowcase content={c.lines} ui={c.ui} />
-            <Cards items={c.lines.rules} icons={["brand", "type", "image", "text"]} />
-          </Section>
-        </Pick>
+        <Section id="lines" kicker={c.lines.kicker} title={c.lines.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.lines.body}</p>
+          <LineShowcase content={c.lines} ui={c.ui} />
+          <Cards items={c.lines.rules} icons={["brand", "type", "image", "text"]} />
+        </Section>
       </Part>
 
       <Part>
