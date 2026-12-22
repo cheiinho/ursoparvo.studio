@@ -7,46 +7,10 @@ import { FORMATS, type Slot } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
 import type { DemoContent, MediaText } from "@/content/gallery/types";
 import { slotStyle } from "./layout-style";
+import LoopingVideo from "./LoopingVideo";
 import { useReducedMotion } from "./useReducedMotion";
 
 export type GalleryItem = { id: MediaId; text: MediaText };
-
-/** Muted loop that runs only while it is on screen and the gallery is playing. */
-function LoopingVideo({ src, playing }: { src: string; playing: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video || !playing) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // A refused autoplay leaves the still in place, which is a valid state.
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(video);
-    return () => {
-      observer.disconnect();
-      video.pause();
-    };
-  }, [playing]);
-
-  return (
-    <video
-      ref={ref}
-      className="gg-tile__media"
-      src={src}
-      muted
-      loop
-      playsInline
-      preload="none"
-      tabIndex={-1}
-      aria-hidden="true"
-    />
-  );
-}
 
 /** How long tiles take to reach a new place, in seconds. */
 export const TRAVEL_S = 0.7;

@@ -8,29 +8,37 @@ import { MEDIA, STARTING_MEDIA } from "@/content/gallery/media";
 import type { DemoContent, GalleryContent } from "@/content/gallery/types";
 import Choice from "./Choice";
 import { DEVICES, type Device, slotStyle } from "./layout-style";
+import LoopingVideo from "./LoopingVideo";
+import { useReducedMotion } from "./useReducedMotion";
 
 /** Every composition at once, on the device the reader picks. Uses the component's own grid. */
 export default function CompositionSets({
   content: c,
-  devices,
+  ui,
 }: {
   content: GalleryContent["compositions"];
-  devices: DemoContent["devices"];
+  ui: DemoContent;
 }) {
   const [device, setDevice] = useState<Device>("desktop");
+  const reduced = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduced;
   const layout = device === "phone" ? "list" : "grid";
 
   return (
     <div className="gg-sets">
       <Choice
         legend={c.device}
-        options={DEVICES.map((value) => ({ value, label: devices[value] }))}
+        options={DEVICES.map((value) => ({ value, label: ui.devices[value] }))}
         value={device}
         onChange={setDevice}
       />
       <p className="type-nota text-secondary" aria-live="polite">
         {c.deviceNotes[device]}
       </p>
+      <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
+        {playing ? ui.pause : ui.play}
+      </button>
       <MotionConfig reducedMotion="user" transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
         <ul className={`gg-sets__list gg-sets__list--${device}`}>
           {COUNTS.map((count) => {
@@ -47,6 +55,7 @@ export default function CompositionSets({
                   <div className="gg-grid" data-layout={layout}>
                     {slots.map((slot, index) => {
                       const id = STARTING_MEDIA[count][index];
+                      const { image, video } = MEDIA[id];
                       return (
                         <motion.div
                           key={id}
@@ -55,7 +64,8 @@ export default function CompositionSets({
                           layout
                           layoutDependency={device}
                         >
-                          <Image src={MEDIA[id].image} alt="" fill sizes="280px" />
+                          <Image src={image} alt="" fill sizes="280px" />
+                          {video ? <LoopingVideo src={video} playing={playing} /> : null}
                           <span>{index + 1}</span>
                         </motion.div>
                       );

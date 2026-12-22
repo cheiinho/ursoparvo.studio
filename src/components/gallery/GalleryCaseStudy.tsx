@@ -285,7 +285,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         tag={tag("reconstruction")}
       >
         <p className="type-lede">{c.compositions.body}</p>
-        <CompositionSets content={c.compositions} devices={c.ui.devices} />
+        <CompositionSets content={c.compositions} ui={c.ui} />
         <p className="type-corpo gg-measure">{c.compositions.rule}</p>
       </Section>
 

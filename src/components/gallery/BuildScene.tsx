@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COLUMNS, COMPOSITIONS, heightOf, SIXTHS } from "@/content/gallery/layout";
 import { MEDIA, STARTING_MEDIA } from "@/content/gallery/media";
 import type { GalleryContent, MediaText } from "@/content/gallery/types";
+import LoopingVideo from "./LoopingVideo";
 import { useReducedMotion } from "./useReducedMotion";
 
 type Box = { x: number; y: number; w: number; h: number; hidden?: boolean };
@@ -111,42 +112,41 @@ export default function BuildScene({
           ))}
         </div>
         <div className="gg-stage__phone" />
-        {STEPS[step].map((box, index) => (
-          <div
-            key={FILES[index]}
-            className="gg-stage__tile"
-            style={
-              {
-                left: percent(box.x),
-                top: percent(box.y),
-                width: percent(box.w),
-                height: percent(box.h),
-                opacity: box.hidden ? 0 : 1,
-                "--order": index,
-              } as CSSProperties
-            }
-          >
-            <div className="gg-stage__face">
-              <Image
-                src={MEDIA[FILES[index]].image}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 420px, 66vw"
-              />
-              {step === 0 ? (
-                <span className="gg-tile__text gg-stage__text">
-                  <span className="gg-tile__overline">{sample.overline}</span>
-                  <span className="gg-tile__headline">{sample.headline}</span>
-                  <span className="gg-stage__description">{sample.description}</span>
-                </span>
-              ) : (
-                <span className="gg-stage__label">
-                  {step === 1 ? SLOTS[index].format : index + 1}
-                </span>
-              )}
+        {STEPS[step].map((box, index) => {
+          const { image, video } = MEDIA[FILES[index]];
+          return (
+            <div
+              key={FILES[index]}
+              className="gg-stage__tile"
+              style={
+                {
+                  left: percent(box.x),
+                  top: percent(box.y),
+                  width: percent(box.w),
+                  height: percent(box.h),
+                  opacity: box.hidden ? 0 : 1,
+                  "--order": index,
+                } as CSSProperties
+              }
+            >
+              <div className="gg-stage__face">
+                <Image src={image} alt="" fill sizes="(min-width: 768px) 420px, 66vw" />
+                {video ? <LoopingVideo src={video} playing={playing && !box.hidden} /> : null}
+                {step === 0 ? (
+                  <span className="gg-tile__text gg-stage__text">
+                    <span className="gg-tile__overline">{sample.overline}</span>
+                    <span className="gg-tile__headline">{sample.headline}</span>
+                    <span className="gg-stage__description">{sample.description}</span>
+                  </span>
+                ) : (
+                  <span className="gg-stage__label">
+                    {step === 1 ? SLOTS[index].format : index + 1}
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="gg-build__steps">

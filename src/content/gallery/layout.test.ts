@@ -99,6 +99,12 @@ describe("gallery layout", () => {
     });
   }
 
+  it("plays the film in every wide or tall source format, and only there", () => {
+    for (const [id, { kind, format }] of Object.entries(MEDIA)) {
+      assert.equal(kind === "video", format === "16:9" || format === "9:16", id);
+    }
+  });
+
   it("counts the closings the case study quotes", () => {
     const { two, ...chosen } = countClosings(TILE_FORMATS);
     const { two: twoTall, ...tall } = countClosings(TALL_TRIO);

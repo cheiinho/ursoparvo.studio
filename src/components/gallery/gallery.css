@@ -269,6 +269,11 @@
   --gap: 5px;
 }
 
+.gg-sets > .gg-button {
+  justify-self: start;
+  align-self: start;
+}
+
 .gg-sets__tile {
   position: relative;
   overflow: hidden;

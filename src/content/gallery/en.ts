@@ -217,8 +217,20 @@ export const galleryEn: GalleryContent = {
     previous: "Previous",
     next: "Next",
     of: "of",
-    credit: "AI-generated images of a fictional car. The tile texts are examples written for this page. The videos are stills with camera movement.",
+    credit: "AI-generated images and videos of a fictional car. The tile texts are examples written for this page.",
     library: {
+      film: {
+        overline: "The film",
+        headline: "The city is the stage",
+        description: "Ten seconds, from the first light to the last corner.",
+        alt: "Film of a grey coupé: headlamp, wheel, interior, rear and the car driving through a city at night.",
+      },
+      filmTall: {
+        overline: "In motion",
+        headline: "After sundown",
+        description: "When the city slows down, the road begins.",
+        alt: "Vertical film of a grey coupé: headlamp, wheel, interior, rear and the car on a wet street at night.",
+      },
       front: {
         overline: "Exterior design",
         headline: "Instant presence",
@@ -255,19 +267,19 @@ export const galleryEn: GalleryContent = {
         description: "One stroke of light, from side to side. That is how to leave a scene.",
         alt: "Rear of a dark grey car with a band of red light.",
       },
-      cockpit: {
+      dashboard: {
         overline: "Cockpit",
         headline: "It all starts here",
         description: "Instruments, screen and controls, all turned towards the driver.",
         alt: "Dark car interior with steering wheel, screens and red ambient light.",
       },
-      steering: {
+      steeringWheel: {
         overline: "Steering wheel",
         headline: "The road in your hands",
         description: "A firm grip, a direct response. Every control within reach of a thumb.",
         alt: "Sports steering wheel with a red mark at the top.",
       },
-      screen: {
+      display: {
         overline: "Drive modes",
         headline: "One touch, another character",
         description: "From comfort to sport, the car follows the mood of the moment.",

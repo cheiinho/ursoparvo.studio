@@ -220,8 +220,20 @@ export const galleryPt: GalleryContent = {
     previous: "Anterior",
     next: "Seguinte",
     of: "de",
-    credit: "Imagens geradas por IA, de um carro fictício. Os textos dos tiles são exemplos escritos para esta página. Os vídeos são imagens com movimento de câmara.",
+    credit: "Imagens e vídeos gerados por IA, de um carro fictício. Os textos dos tiles são exemplos escritos para esta página.",
     library: {
+      film: {
+        overline: "O filme",
+        headline: "A cidade é o palco",
+        description: "Dez segundos, da primeira luz à última curva.",
+        alt: "Filme de um coupé cinzento: farol, jante, interior, traseira e o carro a andar numa cidade à noite.",
+      },
+      filmTall: {
+        overline: "Em movimento",
+        headline: "Depois do pôr-do-sol",
+        description: "Quando a cidade abranda, a estrada começa.",
+        alt: "Filme vertical de um coupé cinzento: farol, jante, interior, traseira e o carro numa rua molhada à noite.",
+      },
       front: {
         overline: "Design exterior",
         headline: "Presença imediata",
@@ -258,19 +270,19 @@ export const galleryPt: GalleryContent = {
         description: "Um traço de luz, de lado a lado. É assim que se sai de cena.",
         alt: "Traseira de um carro cinzento-escuro com uma faixa de luz vermelha.",
       },
-      cockpit: {
+      dashboard: {
         overline: "Posto de condução",
         headline: "Tudo parte daqui",
         description: "Instrumentos, ecrã e comandos voltados para quem conduz.",
         alt: "Interior escuro de um carro, com volante, ecrãs e luz ambiente vermelha.",
       },
-      steering: {
+      steeringWheel: {
         overline: "Volante",
         headline: "A estrada nas mãos",
         description: "Toque firme, resposta directa. Cada comando ao alcance do polegar.",
         alt: "Volante desportivo com uma marca vermelha no topo.",
       },
-      screen: {
+      display: {
         overline: "Modos de condução",
         headline: "Um toque, outro carácter",
         description: "Do conforto ao desporto, o carro acompanha a vontade do momento.",
