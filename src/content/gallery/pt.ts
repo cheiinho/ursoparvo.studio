@@ -121,7 +121,7 @@ export const galleryPt: GalleryContent = {
     },
     compareTitle: "2:3 ou 9:16 para a vertical?",
     compareBody:
-      "Os dois trios cortam o mesmo no pior caso. A diferença está na grelha. A conta percorre todas as formas de encher três colunas com 2 a 8 tiles, sem buracos e sem passar de um quadrado em altura.",
+      "O componente original usava 9:16 na vertical. Ao refazer as contas para esta página, o 2:3 mostrou-se melhor. Os dois trios cortam o mesmo no pior caso. A diferença está na grelha. A conta percorre todas as formas de encher três colunas com 2 a 8 tiles, sem buracos e sem passar de um quadrado em altura.",
     compareHeaders: {
       trio: "Trio",
       worst: "Imagem visível, pior caso",
@@ -190,7 +190,7 @@ export const galleryPt: GalleryContent = {
     limitsTitle: "O que este caso não afirma",
     limits: [
       "A participação no projecto terminou antes do lançamento. Não há dados sobre a adopção nem sobre os mercados que o usam.",
-      "As contas dos formatos e as seis composições foram refeitas para esta página. Podem diferir das do ficheiro original.",
+      "O componente original tinha 1:1, 3:2 e 9:16. O 2:3 é uma revisão posterior. As contas e as seis composições foram refeitas para esta página e podem diferir das do ficheiro original.",
       "As regras de comportamento descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     ],
   },

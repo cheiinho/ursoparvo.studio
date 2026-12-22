@@ -118,7 +118,7 @@ export const galleryEn: GalleryContent = {
     },
     compareTitle: "2:3 or 9:16 for the portrait?",
     compareBody:
-      "Both trios crop the same in the worst case. The difference is the grid. The count goes through every way to fill three columns with 2 to 8 tiles, with no gaps and no taller than a square.",
+      "The original component used 9:16 for the portrait. Redoing the calculation for this page, 2:3 proved the better fit. Both trios crop the same in the worst case. The difference is the grid. The count goes through every way to fill three columns with 2 to 8 tiles, with no gaps and no taller than a square.",
     compareHeaders: {
       trio: "Trio",
       worst: "Image visible, worst case",
@@ -187,7 +187,7 @@ export const galleryEn: GalleryContent = {
     limitsTitle: "What this case does not claim",
     limits: [
       "Involvement in the project ended before launch. There is no data on adoption or on which markets use it.",
-      "The format calculations and the six compositions were reworked for this page. They may differ from the original file.",
+      "The original component had 1:1, 3:2 and 9:16. 2:3 is a later revision. The calculations and the six compositions were reworked for this page and may differ from the original file.",
       "The behaviour rules describe the reconstruction, not the version the client developed.",
     ],
   },

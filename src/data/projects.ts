@@ -9,8 +9,7 @@ export type Project = {
   meta: { pt: string; en: string };
   /** Editorial facts for the product index. Only what the case study documents. */
   facts?: {
-    /** Left out when the year is not confirmed. */
-    year?: string;
+    year: string;
     sector: { pt: string; en: string };
     role: { pt: string; en: string };
     context: { pt: string; en: string };
@@ -28,6 +27,33 @@ export type Project = {
  * Placeholders and invented briefs do not belong here.
  */
 const PROJECTS: readonly Project[] = [
+  {
+    slug: "global-gallery",
+    kind: "product",
+    title: { pt: "Galeria global", en: "Global Gallery" },
+    meta: {
+      pt: "UI e design system · Um componente no lugar de uma galeria por mercado",
+      en: "UI and design system · One component in place of a gallery per market",
+    },
+    facts: {
+      year: "2025",
+      sector: { pt: "Indústria automóvel", en: "Automotive" },
+      role: { pt: "UI design, design system", en: "UI design, design system" },
+      context: {
+        pt: "Sites públicos de um fabricante automóvel, em mercados de todo o mundo.",
+        en: "A car manufacturer's public websites, in markets around the world.",
+      },
+      problem: {
+        pt: "Cada mercado usava uma galeria diferente para mostrar fotografia e vídeo.",
+        en: "Each market used a different gallery to show photography and video.",
+      },
+      nature: {
+        pt: "UI design e design system: tile, composições e comportamento de um componente em Figma.",
+        en: "UI design and design system: the tile, compositions and behaviour of a Figma component.",
+      },
+    },
+    href: GALLERY_PATH,
+  },
   {
     slug: "carpool",
     kind: "product",
@@ -81,32 +107,6 @@ const PROJECTS: readonly Project[] = [
       },
     },
     href: INTRADAY_PATH,
-  },
-  {
-    slug: "global-gallery",
-    kind: "product",
-    title: { pt: "Galeria global", en: "Global Gallery" },
-    meta: {
-      pt: "UI e design system · Um componente no lugar de uma galeria por mercado",
-      en: "UI and design system · One component in place of a gallery per market",
-    },
-    facts: {
-      sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "UI design, design system", en: "UI design, design system" },
-      context: {
-        pt: "Sites públicos de um fabricante automóvel, em mercados de todo o mundo.",
-        en: "A car manufacturer's public websites, in markets around the world.",
-      },
-      problem: {
-        pt: "Cada mercado usava uma galeria diferente para mostrar fotografia e vídeo.",
-        en: "Each market used a different gallery to show photography and video.",
-      },
-      nature: {
-        pt: "UI design e design system: tile, composições e comportamento de um componente em Figma.",
-        en: "UI design and design system: the tile, compositions and behaviour of a Figma component.",
-      },
-    },
-    href: GALLERY_PATH,
   },
 ];
 
