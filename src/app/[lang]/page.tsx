@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import HeroScene from "@/components/HeroScene";
 import PublicShell from "@/components/PublicShell";
 import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
@@ -11,6 +12,9 @@ type PageParams = { params: Promise<{ lang: string }> };
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
+
+/** The browser bar continues the yellow of the hero. */
+export const viewport: Viewport = { themeColor: "#ffff50" };
 
 export async function generateMetadata({
   params,
@@ -40,9 +44,10 @@ export default async function HomePage({ params }: PageParams) {
       theme={dict.theme}
       langHref={HOME_PATH[OTHER_LANG[lang]]}
       current="work"
+      overHero
     >
+      <HeroScene alt={dict.home.sceneAlt} />
       <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
-        <p className="home-intro type-corpo">{dict.home.intro}</p>
         <h1 id="cases" className="work-head type-overline">
           {dict.header.workNav}
         </h1>

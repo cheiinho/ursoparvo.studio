@@ -750,9 +750,52 @@ button.site-footer__item:hover {
   gap: var(--space-1);
 }
 
-.home-intro {
-  max-width: var(--measure-body);
-  margin: 0 0 var(--space-12);
+/*
+ * Home hero: the bear fishing, on the yellow of the video, in both themes. The
+ * header sits on the empty top of the frame: the drawing starts at 16% of the
+ * wide one and 43% of the tall one. Short screens get extra room above it.
+ */
+.shell--hero {
+  --hero-yellow: #ffff50;
+  --header-h: calc(92px + env(safe-area-inset-top, 0px));
+}
+
+.shell--hero .site-header {
+  --text: #0a0a0a; /* 18.9:1 on the yellow */
+  --text-secondary: #4a4a4a; /* 8.4:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
+  background: transparent;
+}
+
+.home-hero {
+  --frame-h: min(56.25vw, 100svh, (100svh - var(--header-h)) / 0.85);
+
+  margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
+  padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  background: var(--hero-yellow);
+}
+
+/* Same query as HeroScene.tsx */
+@media (max-aspect-ratio: 1/1) {
+  .home-hero {
+    --frame-h: min(177.78vw, 100svh);
+
+    padding-top: 0;
+  }
+}
+
+.home-hero__frame {
+  position: relative;
+  height: var(--frame-h);
+}
+
+.home-hero__frame :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .work-head {

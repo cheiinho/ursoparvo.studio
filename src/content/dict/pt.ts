@@ -30,8 +30,8 @@ export const pt: Dict = {
   skipLink: "Saltar para o conteúdo",
 
   home: {
-    intro:
-      "Urso-Parvo é o estúdio de João Pedro Leite, em Coimbra. Desenha marcas e produtos digitais da mesma maneira: primeiro a razão de existir, depois a forma.",
+    sceneAlt:
+      "Um urso desenhado a caneta falha um peixe, senta-se, puxa o rio com uma cana e come o peixe.",
     ctaLabel: "Falar sobre um projecto",
     nextCase: "Próximo caso de estudo",
     allWork: "Ver os casos",

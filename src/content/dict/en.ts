@@ -30,8 +30,8 @@ export const en: Dict = {
   skipLink: "Skip to content",
 
   home: {
-    intro:
-      "Urso-Parvo is João Pedro Leite’s studio, in Coimbra. It designs brands and digital products the same way: the reason to exist first, the form second.",
+    sceneAlt:
+      "A pen-drawn bear misses a fish, sits down, reels in the river with a stick and eats the fish.",
     ctaLabel: "Discuss a project",
     nextCase: "Next case study",
     allWork: "See the work",
