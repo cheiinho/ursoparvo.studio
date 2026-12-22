@@ -1,4 +1,5 @@
 import type { Count, Focus, Format } from "./layout";
+import type { Line } from "./types";
 
 export const MEDIA_IDS = [
   "film",
@@ -82,6 +83,13 @@ export const STARTING_MEDIA: Record<Count, readonly MediaId[]> = {
   6: ["film", "wheel", "dashboard", "mirror", "headlight", "rear"],
   7: ["front", "film", "wheel", "rear", "seat", "mirror", "display"],
   8: ["filmTall", "wheel", "seat", "rear", "front", "spoiler", "display", "cabin"],
+};
+
+/** Four subjects per theme, for the composition of four. Luxury stays still: no film. */
+export const THEME_MEDIA: Record<Line, readonly MediaId[]> = {
+  core: ["headlight", "film", "display", "dashboard"],
+  sport: ["wheel", "film", "rear", "dashboard"],
+  luxury: ["mirror", "cabin", "headlight", "display"],
 };
 
 /**

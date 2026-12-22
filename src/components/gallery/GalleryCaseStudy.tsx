@@ -305,7 +305,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       <Section id="lines" kicker={c.lines.kicker} title={c.lines.title} tag={tag("exploration")}>
         <p className="type-lede">{c.lines.body}</p>
         <LineShowcase content={c.lines} ui={c.ui} />
-        <Cards items={c.lines.rules} icons={["brand", "type", "grid"]} />
+        <Cards items={c.lines.rules} icons={["brand", "type", "image", "text"]} />
       </Section>
 
       <Section

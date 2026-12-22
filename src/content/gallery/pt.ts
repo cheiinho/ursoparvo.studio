@@ -29,7 +29,7 @@ export const galleryPt: GalleryContent = {
       { value: "79", label: "países com site próprio" },
       { value: "15", label: "componentes de galeria em três sites" },
       { value: "1", label: "componente para todos" },
-      { value: "3", label: "sub-marcas, a mesma estrutura" },
+      { value: "3", label: "temas de sub-marca, a mesma estrutura" },
     ],
     resultLabel: "Resultado",
     result:
@@ -223,17 +223,48 @@ export const galleryPt: GalleryContent = {
   },
   lines: {
     kicker: "Sub-marcas",
-    title: "Três caracteres, o mesmo componente.",
-    body: "O fabricante divide-se em três linhas. Cada uma veste a galeria com a sua cor, sem a redesenhar.",
-    notes: {
-      core: { title: "Comum: azul", detail: "A linha de todos os dias. Clara e neutra, segue o fundo da página." },
-      sport: { title: "Desportiva: vermelho", detail: "Headline mais forte e galeria aberta em preto." },
-      luxury: { title: "Luxo: dourado e bege", detail: "Headline mais leve e galeria aberta em bege." },
+    title: "O site muda de tema. A galeria acompanha.",
+    body: "O site do fabricante tem três temas, um por sub-marca. Cada um tem as suas cores, tipografia, fotografia e conteúdo. O componente é sempre o mesmo e herda o tema da página.",
+    themes: {
+      core: {
+        note: "Azul, letra neutra, luz de estúdio e pormenores técnicos.",
+        title: "Pensado para todos os dias",
+        body: "Tecnologia clara, à mão de quem conduz.",
+        texts: [
+          { overline: "Luz", headline: "Vê antes de si", description: "O farol ajusta-se à estrada, curva a curva." },
+          { overline: "O filme", headline: "Um dia inteiro ao volante", description: "Dez segundos, da primeira luz à última curva." },
+          { overline: "Ecrã", headline: "Tudo num só toque", description: "Navegação, música e condução no mesmo lugar." },
+          { overline: "Interior", headline: "Cada coisa no seu sítio", description: "Comandos onde a mão os procura." },
+        ],
+      },
+      sport: {
+        note: "Vermelho, letra forte em maiúsculas, contraste alto e movimento.",
+        title: "Nascido na pista",
+        body: "Menos palavras. Mais estrada.",
+        texts: [
+          { overline: "Travões", headline: "Trava mais tarde", description: "Pinças vermelhas, raios finos, zero hesitação." },
+          { overline: "O filme", headline: "A cidade fica para trás", description: "Dez segundos. Um só ritmo." },
+          { overline: "Traseira", headline: "É isto que os outros vêem", description: "Um traço de luz, de lado a lado." },
+          { overline: "Cockpit", headline: "Mãos no volante", description: "Tudo o resto pode esperar." },
+        ],
+      },
+      luxury: {
+        note: "Dourado e bege, letra leve e espaçada, luz quente e materiais.",
+        title: "A arte de chegar devagar",
+        body: "O tempo é o primeiro dos materiais.",
+        texts: [
+          { overline: "Ao fim do dia", headline: "A luz faz o resto", description: "Superfícies polidas até reflectirem o céu." },
+          { overline: "Habitáculo", headline: "Um lugar só seu", description: "Fecha-se a porta e o mundo baixa a voz." },
+          { overline: "Presença", headline: "Discreta, à distância", description: "Uma linha de luz basta para a reconhecer." },
+          { overline: "Serenidade", headline: "Um gesto, e tudo responde", description: "A tecnologia aparece só quando é precisa." },
+        ],
+      },
     },
     rules: [
-      { title: "Muda a cor", detail: "Overline, botões e fundo da galeria aberta." },
-      { title: "Muda o peso da letra", detail: "Forte no desporto, leve no luxo." },
-      { title: "Fica a estrutura", detail: "Formatos, colunas, ordem e gestos são os mesmos." },
+      { title: "Cor", detail: "Fundo, overline, botões e galeria aberta seguem o tema." },
+      { title: "Tipografia", detail: "Peso, caixa e espaço entre letras mudam. A escala fica." },
+      { title: "Fotografia", detail: "Cada tema tem os seus motivos, a sua luz e o seu contraste." },
+      { title: "Conteúdo", detail: "Cada sub-marca fala com a sua voz, nos mesmos três campos." },
     ],
   },
   demo: {
@@ -285,7 +316,7 @@ export const galleryPt: GalleryContent = {
         "O 2:3 no lugar do 9:16, com as contas refeitas",
         "As seis composições, que podem diferir das originais",
         "O ponto de foco, os avisos, o vídeo mais leve e o deslize",
-        "As três sub-marcas, com cores próximas e não as oficiais",
+        "A versão de cada tema, com cores, letra, imagens e textos que não são os oficiais",
         "A adaptação às línguas, com traduções por rever por nativos",
       ],
     },

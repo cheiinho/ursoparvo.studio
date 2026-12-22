@@ -29,7 +29,7 @@ export const galleryEn: GalleryContent = {
       { value: "79", label: "countries with their own site" },
       { value: "15", label: "gallery components on three sites" },
       { value: "1", label: "component for everyone" },
-      { value: "3", label: "sub-brands, the same structure" },
+      { value: "3", label: "sub-brand themes, the same structure" },
     ],
     resultLabel: "Outcome",
     result:
@@ -223,17 +223,48 @@ export const galleryEn: GalleryContent = {
   },
   lines: {
     kicker: "Sub-brands",
-    title: "Three characters, the same component.",
-    body: "The manufacturer is split into three lines. Each one dresses the gallery in its own colour, without redrawing it.",
-    notes: {
-      core: { title: "Core: blue", detail: "The everyday line. Clear and neutral, it follows the page background." },
-      sport: { title: "Sport: red", detail: "A stronger headline, and the open gallery in black." },
-      luxury: { title: "Luxury: gold and beige", detail: "A lighter headline, and the open gallery in beige." },
+    title: "The site changes theme. The gallery follows.",
+    body: "The manufacturer's site has three themes, one per sub-brand. Each has its own colours, typography, photography and content. The component is always the same, and inherits the theme of the page.",
+    themes: {
+      core: {
+        note: "Blue, neutral type, studio light and technical detail.",
+        title: "Made for every day",
+        body: "Clear technology, within the driver's reach.",
+        texts: [
+          { overline: "Light", headline: "It sees before you do", description: "The headlight follows the road, bend by bend." },
+          { overline: "The film", headline: "A whole day at the wheel", description: "Ten seconds, from first light to last bend." },
+          { overline: "Display", headline: "Everything in one touch", description: "Navigation, music and driving in the same place." },
+          { overline: "Interior", headline: "A place for everything", description: "Controls where the hand looks for them." },
+        ],
+      },
+      sport: {
+        note: "Red, strong capitals, high contrast and movement.",
+        title: "Born on the track",
+        body: "Fewer words. More road.",
+        texts: [
+          { overline: "Brakes", headline: "Brake later", description: "Red calipers, slim spokes, no hesitation." },
+          { overline: "The film", headline: "Leave the city behind", description: "Ten seconds. One rhythm." },
+          { overline: "Rear", headline: "This is what others see", description: "One stroke of light, side to side." },
+          { overline: "Cockpit", headline: "Hands on the wheel", description: "Everything else can wait." },
+        ],
+      },
+      luxury: {
+        note: "Gold and beige, light and open type, warm light and materials.",
+        title: "The art of arriving slowly",
+        body: "Time is the first of the materials.",
+        texts: [
+          { overline: "At dusk", headline: "Light does the rest", description: "Surfaces polished until they mirror the sky." },
+          { overline: "Cabin", headline: "A place of your own", description: "The door closes and the world lowers its voice." },
+          { overline: "Presence", headline: "Discreet, from afar", description: "A single line of light is enough to know it." },
+          { overline: "Serenity", headline: "One gesture, and all responds", description: "Technology appears only when it is needed." },
+        ],
+      },
     },
     rules: [
-      { title: "Colour changes", detail: "Overline, buttons and the background of the open gallery." },
-      { title: "Type weight changes", detail: "Strong for sport, light for luxury." },
-      { title: "Structure stays", detail: "Formats, columns, order and gestures are the same." },
+      { title: "Colour", detail: "Background, overline, buttons and open gallery follow the theme." },
+      { title: "Typography", detail: "Weight, case and letter spacing change. The scale stays." },
+      { title: "Photography", detail: "Each theme has its own subjects, light and contrast." },
+      { title: "Content", detail: "Each sub-brand speaks in its own voice, in the same three fields." },
     ],
   },
   demo: {
@@ -285,7 +316,7 @@ export const galleryEn: GalleryContent = {
         "2:3 in place of 9:16, with the calculation redone",
         "The six compositions, which may differ from the originals",
         "The focal point, the warnings, the lighter video and the swipe",
-        "The three sub-brands, in similar colours and not the official ones",
+        "The version for each theme, with colours, type, images and texts that are not the official ones",
         "The adaptation to each language, with translations native speakers have yet to review",
       ],
     },
