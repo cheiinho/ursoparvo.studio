@@ -24,13 +24,33 @@ const PATHS = {
   plus: "M12 5v14M5 12h14",
   ltr: "M4 8h16M16 4l4 4-4 4M4 16h10",
   rtl: "M20 8H4M8 4 4 8l4 4M20 16H10",
+  dot: "M13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z",
+  cross: "M6 6l12 12M18 6 6 18",
+  arrow: "M4 12h16M14 6l6 6-6 6",
+  unknown: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 16.5h.01",
+  car: "M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v3M18 16v3M7.5 14h.01M16.5 14h.01",
+  people: "M12 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM3 20c0-4 2.5-6 6-6s6 2 6 6M15.5 5.3a3 3 0 0 1 0 5.4M17.5 14.5c2.3.7 3.5 2.6 3.5 5.5",
+  person: "M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20c0-4 3-6 7-6s7 2 7 6",
+  review: "M4 4h16v10M4 4v16h7M8 8h8M8 12h4M19 16.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM18.3 18.3 21 21",
+  eye: "M2.5 12C5 7.5 8.2 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.7 6.5-9.5 6.5S5 16.5 2.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  shield: "M12 3l8 3v6c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V6l8-3ZM8.5 12l2.5 2.5 4.5-5",
+  path: "M8 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7",
+  day: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M12 13v4M10 15h4",
+  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3.5 2",
+  gap: "M3 17l5-3 4 1 9-3M12 11l4-6 5 1M16 8v3",
+  replace: "M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4",
+  away: "M13 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20c0-4 2.5-6 6-6 1.6 0 3 .4 4 1.2M16 18h5",
+  peak: "M3 19h18M4 16c4 0 4-11 8-11s4 11 8 11",
+  more: "M13 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20c0-4 2.5-6 6-6 1.6 0 3 .4 4 1.2M16 18h5M18.5 15.5v5",
+  target: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 12h.01",
+  stop: "M4 12h9M9 8l4 4-4 4M18 4v16",
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
 export default function Icon({ name }: { name: IconName }) {
   return (
-    <svg className="gg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg className="case-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d={PATHS[name]} />
     </svg>
   );

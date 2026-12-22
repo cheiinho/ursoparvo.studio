@@ -12,9 +12,9 @@ import {
   type MediaText,
 } from "@/content/gallery/types";
 import Choice from "./Choice";
-import { fill } from "./fill";
+import { fill } from "@/components/case/fill";
 import Gallery from "./Gallery";
-import Icon, { type IconName } from "./Icon";
+import Icon, { type IconName } from "@/components/case/Icon";
 
 /** Four tiles fit a screen, so the whole grid is in view when it mirrors. */
 const COUNT = 4;

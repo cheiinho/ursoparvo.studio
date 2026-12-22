@@ -5,7 +5,7 @@ import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { FORMATS } from "@/content/gallery/layout";
 import { MEDIA } from "@/content/gallery/media";
 import type { GalleryUi } from "@/content/gallery/types";
-import { fill } from "./fill";
+import { fill } from "@/components/case/fill";
 import type { GalleryItem } from "./Gallery";
 import { pieceOffset } from "./pieces";
 import VideoSources from "./VideoSources";

@@ -34,7 +34,7 @@ import {
   type TilePart,
 } from "@/content/gallery/types";
 import Choice from "./Choice";
-import { fill } from "./fill";
+import { fill } from "@/components/case/fill";
 import FocusPicker from "./FocusPicker";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
 import { DEVICE_WIDTH, DEVICES } from "./layout-style";
@@ -222,7 +222,7 @@ export default function GalleryBuilder({
             }}
           />
           <div className="gg-picker" role="group" aria-label={ui.chooseTile}>
-            <p className="gg-label" aria-hidden="true">
+            <p className="case-label" aria-hidden="true">
               {ui.chooseTile}
             </p>
             <div
@@ -298,7 +298,7 @@ export default function GalleryBuilder({
           ) : (
             <>
               <fieldset className="gg-parts">
-                <legend className="gg-label">{ui.partsLegend}</legend>
+                <legend className="case-label">{ui.partsLegend}</legend>
                 {TILE_PARTS.map((part) => {
                   const on = !off.has(`${id}.${part}`);
                   const props = {
@@ -370,7 +370,7 @@ export default function GalleryBuilder({
           onChange={(value) => goTo(DEVICE_WIDTH[value])}
         />
         <div className="gg-widths__drag">
-          <label htmlFor={`${field}-width`} className="gg-label">
+          <label htmlFor={`${field}-width`} className="case-label">
             {ui.width}
           </label>
           <div className="gg-widths__row">

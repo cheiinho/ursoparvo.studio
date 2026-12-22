@@ -1,7 +1,15 @@
-import "../case/evidence-tag.css";
+import {
+  Cards,
+  CaseStudy,
+  Checklist,
+  Limits,
+  More,
+  Section,
+  Tag,
+} from "@/components/case/blocks";
+import { fill } from "@/components/case/fill";
 import "./gallery.css";
 
-import CaseSpec from "@/components/case/CaseSpec";
 import MockGuide from "@/components/case/MockGuide";
 import {
   bestTile,
@@ -27,99 +35,12 @@ import BuildScene from "./BuildScene";
 import CompositionMap from "./CompositionMap";
 import CompositionSets from "./CompositionSets";
 import Gallery from "./Gallery";
-import { fill } from "./fill";
 import GalleryBuilder from "./GalleryBuilder";
-import Icon, { type IconName } from "./Icon";
 import { inLanguage } from "./layout-style";
 import LanguageShowcase from "./LanguageShowcase";
-import SectionNav from "./SectionNav";
 
 const worstCase = (trio: readonly Format[]) =>
   Math.min(...FORMAT_LIST.map((source) => kept(source, bestTile(source, trio))));
-
-function Section({
-  id,
-  kicker,
-  title,
-  tag,
-  children,
-}: {
-  id: string;
-  kicker: string;
-  title: string;
-  tag: { kind: GalleryTag; labels: Record<GalleryTag, string> };
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="gg-section" aria-labelledby={`${id}-title`}>
-      <div className="gg-section__head">
-        <p className="type-meta text-secondary">{kicker}</p>
-        <span className={`evidence-tag evidence-tag--${tag.kind}`}>{tag.labels[tag.kind]}</span>
-      </div>
-      <h2 id={`${id}-title`} className="type-h1">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-type Item = { title: string; detail: string };
-
-/** One idea per card: an icon, a name and a line. */
-function Cards({
-  items,
-  icons,
-  strong = false,
-}: {
-  items: readonly Item[];
-  icons: readonly IconName[];
-  /** Ink background, for what has to stand out from the cards around it. */
-  strong?: boolean;
-}) {
-  return (
-    <ul className={`gg-cards ${strong ? "gg-cards--strong" : ""}`}>
-      {items.map((item, index) => (
-        <li key={item.title}>
-          <Icon name={icons[index]} />
-          <div>
-            <h3 className="type-h5">{item.title}</h3>
-            <p>{item.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Detail for whoever wants it, one press away. */
-function More({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <details className="gg-more">
-      <summary>
-        {title}
-        <Icon name="plus" />
-      </summary>
-      <div>{children}</div>
-    </details>
-  );
-}
-
-function Checklist({ title, items, icon }: { title: string; items: readonly string[]; icon: IconName }) {
-  return (
-    <div className="gg-checklist">
-      <h3 className="type-h4">{title}</h3>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>
-            <Icon name={icon} />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 const FIELD = 40;
 
@@ -168,7 +89,7 @@ function Trio({
         ))}
       </ul>
       <p>
-        <span className="gg-figure">{closings.total}</span> {c.closings}
+        <span className="case-figure">{closings.total}</span> {c.closings}
       </p>
       <p className="type-nota">{fill(c.portrait, { n: closings.portrait })}</p>
       <div className="gg-trio__counts">
@@ -206,52 +127,30 @@ const SKETCHES = {
 
 export default function GalleryCaseStudy({ content: c }: { content: GalleryContent }) {
   const worst = Math.round(worstCase(TILE_FORMATS) * 100);
-  const tag = (kind: GalleryTag) => ({ kind, labels: c.labels });
+  const tag = (kind: GalleryTag) => ({ kind, label: c.labels[kind] });
 
   return (
-    <article className="gg site-container site-container--wide" aria-labelledby="gg-title">
-      <header className="gg-cover">
-        <p className="type-meta text-secondary">{c.cover.kicker}</p>
-        <h1 id="gg-title" className="type-display">
-          {c.cover.title}
-        </h1>
-        <p className="gg-cover__subtitle type-h2">{c.cover.subtitle}</p>
-        <p className="type-lede">{c.cover.lead}</p>
-        <p className="type-nota text-secondary gg-measure">{c.cover.disclosure}</p>
-      </header>
-
-      <div className="gg-preview">
-        <Gallery
-          slots={COMPOSITIONS[6]}
-          items={STARTING_MEDIA[6].map((id) => ({ id, text: c.ui.library[id] }))}
-          ui={c.ui}
-          language={c.ui.language}
-        />
-      </div>
-
-      <div className="gg-summary">
-        <div className="gg-result">
-          <p className="type-meta text-secondary">{c.cover.resultLabel}</p>
-          <p className="type-h3">{c.cover.result}</p>
+    <CaseStudy
+      id="gg"
+      className="gg"
+      cover={c.cover}
+      contents={c.contents}
+      hero={
+        <div className="gg-preview">
+          <Gallery
+            slots={COMPOSITIONS[6]}
+            items={STARTING_MEDIA[6].map((id) => ({ id, text: c.ui.library[id] }))}
+            ui={c.ui}
+            language={c.ui.language}
+          />
         </div>
-        <ul className="gg-numbers">
-          {c.cover.numbers.map((item) => (
-            <li key={item.label}>
-              <span className="gg-figure">{item.value}</span>
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        <CaseSpec rows={c.cover.facts} />
-      </div>
-
-      <SectionNav label={c.contents.label} items={c.contents.items} />
-
+      }
+    >
       <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("context")}>
         <p className="type-lede">{c.problem.body}</p>
         <figure className="gg-shift">
           <div>
-            <p className="gg-label">{c.problem.beforeLabel}</p>
+            <p className="case-label">{c.problem.beforeLabel}</p>
             <ul className="gg-shift__before">
               {(Object.keys(SKETCHES) as (keyof typeof SKETCHES)[]).map((key, index) => (
                 <li key={key}>
@@ -276,15 +175,15 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             </ul>
           </div>
           <div>
-            <p className="gg-label">{c.problem.afterLabel}</p>
+            <p className="case-label">{c.problem.afterLabel}</p>
             <CompositionMap slots={COMPOSITIONS[8]} />
           </div>
           <figcaption className="type-nota text-secondary">{c.problem.caption}</figcaption>
         </figure>
-        <div className="gg-group">
-          <p className="gg-label">
+        <div className="case-group">
+          <p className="case-label">
             {c.problem.costsTitle}{" "}
-            <span className="evidence-tag evidence-tag--inference">{c.labels.inference}</span>
+            <Tag {...tag("inference")} />
           </p>
           <Cards items={c.problem.costs} icons={["brand", "repeat", "fix"]} />
         </div>
@@ -330,7 +229,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
           })}
         </ul>
 
-        <div className="gg-group">
+        <div className="case-group">
           <h3 className="type-h3">{c.formats.compareTitle}</h3>
           <ul className="gg-trios">
             <Trio
@@ -363,7 +262,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       >
         <p className="type-lede">{c.compositions.body}</p>
         <CompositionSets content={c.compositions} ui={c.ui} />
-        <p className="type-corpo gg-measure">{c.compositions.rule}</p>
+        <p className="type-corpo case-measure">{c.compositions.rule}</p>
       </Section>
 
       <Section
@@ -378,14 +277,14 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
           decimal={c.formats.decimal}
           translations={TRANSLATIONS}
         />
-        <div className="gg-group">
+        <div className="case-group">
           <h3 className="type-h3">{c.languages.changesTitle}</h3>
           <Cards
             items={c.languages.changes}
             icons={["mirror", "swipe", "wrap", "type", "speech", "device"]}
           />
         </div>
-        <div className="gg-group">
+        <div className="case-group">
           <h3 className="type-h3">{c.languages.staysTitle}</h3>
           <Cards items={c.languages.stays} icons={["image", "grid", "lines"]} strong />
         </div>
@@ -457,19 +356,12 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
 
       <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title} tag={tag("context")}>
         <p className="type-lede">{c.outcome.body}</p>
-        <div className="gg-outcome">
+        <div className="case-outcome">
           <Checklist {...c.outcome.delivered} icon="check" />
           <Checklist {...c.outcome.added} icon="plus" />
         </div>
-        <div className="gg-group">
-          <h3 className="type-h4">{c.outcome.limitsTitle}</h3>
-          <ul className="gg-limits gg-measure">
-            {c.outcome.limits.map((limit) => (
-              <li key={limit}>{limit}</li>
-            ))}
-          </ul>
-        </div>
+        <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
       </Section>
-    </article>
+    </CaseStudy>
   );
 }

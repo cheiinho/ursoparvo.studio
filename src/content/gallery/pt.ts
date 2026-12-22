@@ -18,7 +18,7 @@ export const galleryPt: GalleryContent = {
     subtitle: "Um componente no lugar de uma galeria por mercado.",
     lead: "Cada mercado de um fabricante automóvel mostrava fotografia e vídeo à sua maneira. O trabalho foi desenhar uma galeria única, que qualquer mercado pudesse montar.",
     facts: [
-      { term: "Setor", detail: "Indústria automóvel · sites públicos" },
+      { term: "Sector", detail: "Indústria automóvel · sites públicos" },
       { term: "Ano", detail: "2025" },
       { term: "Papel", detail: "UI design, na equipa de User Interface Design" },
       { term: "Com quem", detail: "Design System, Marketing, Desenvolvimento", tags: true },

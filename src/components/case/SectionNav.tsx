@@ -42,7 +42,7 @@ export default function SectionNav({
   }, [current]);
 
   return (
-    <nav className="gg-contents" aria-label={label}>
+    <nav className="case-nav" aria-label={label}>
       <ol ref={list}>
         {items.map((item) => (
           <li key={item.id}>

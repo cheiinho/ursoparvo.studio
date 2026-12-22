@@ -1,397 +1,198 @@
+import {
+  Cards,
+  CaseStudy,
+  Checklist,
+  Limits,
+  Quote,
+  Section,
+  Steps,
+  Tag,
+} from "@/components/case/blocks";
 import CasePhoto from "@/components/case/CasePhoto";
-import "../case/evidence-tag.css";
+import { fill } from "@/components/case/fill";
 import "./carpool.css";
 
-import CaseSpec from "@/components/case/CaseSpec";
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
-import type { CarpoolContent, EvidenceKind } from "@/content/carpool/types";
+import type { CarpoolContent, EvidenceKind, Finding } from "@/content/carpool/types";
 
-type Props = { content: CarpoolContent };
-
-function Tag({
-  kind,
-  labels,
-}: {
-  kind: EvidenceKind;
-  labels: Record<EvidenceKind, string>;
-}) {
-  return <span className={`evidence-tag evidence-tag--${kind}`}>{labels[kind]}</span>;
-}
-
-function Section({
-  id,
-  kicker,
-  title,
-  titleClass = "type-display cp-statement",
-  tag,
-  children,
-  className = "",
-}: {
-  id: string;
-  kicker: string;
-  title: string;
-  titleClass?: string;
-  tag?: React.ReactNode;
-  children?: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <section id={id} className={`cp-section ${className}`} aria-labelledby={`${id}-title`}>
-      <div className="cp-section__head">
-        <p className="cp-kicker type-meta">{kicker}</p>
-        {tag}
-      </div>
-      <h2 id={`${id}-title`} className={titleClass}>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-export default function CarpoolCaseStudy({ content: c }: Props) {
-  const L = c.labels;
+export default function CarpoolCaseStudy({ content: c }: { content: CarpoolContent }) {
+  const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
 
   return (
-    <article className="cp site-container site-container--wide" aria-labelledby="cp-title">
-      {/* Cover */}
-      <header className="cp-cover">
-        <p className="cp-kicker type-meta">{c.cover.kicker}</p>
-        <h1 id="cp-title" className="cp-cover__title">
-          {c.cover.title}
-          <span className="cp-cover__subtitle">{c.cover.subtitle}</span>
-        </h1>
-        <p className="cp-cover__lead type-lede">{c.cover.lead}</p>
-
-        <CaseSpec rows={c.cover.facts} />
-
-        <div className="cp-result">
-          <p className="cp-result__label type-meta">{c.cover.resultLabel}</p>
-          <p className="cp-result__text">{c.cover.result}</p>
-        </div>
-
-        <p className="cp-disclosure type-nota">{c.cover.disclosure}</p>
-
-        <nav className="cp-contents" aria-label={c.contents.label}>
-          <p className="type-meta" aria-hidden="true">
-            {c.contents.label}
-          </p>
-          <ol>
-            {c.contents.items.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`}>{item.label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </header>
-
-      {/* 01 Brief */}
-      <Section
-        id="brief"
-        kicker={c.brief.kicker}
-        title={c.brief.statement}
-        tag={<Tag kind="context" labels={L} />}
-      >
-        <p className="cp-body type-lede">{c.brief.body}</p>
-        <figure className="cp-chain" aria-labelledby="brief-chain">
-          <figcaption id="brief-chain" className="type-meta">
-            {c.brief.chainLabel}
-          </figcaption>
-          <ol>
-            {c.brief.chain.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </figure>
-        <p className="cp-body cp-emphasis">{c.brief.turn}</p>
+    <CaseStudy
+      id="cp"
+      className="cp"
+      cover={c.cover}
+      contents={c.contents}
+      hero={
+        <CasePhoto
+          src="/images/photos/parking.webp"
+          alt={c.photos.parking}
+          credit={c.photos.credit}
+          className="case-wide"
+        />
+      }
+    >
+      <Section id="brief" kicker={c.brief.kicker} title={c.brief.statement} tag={tag("context")}>
+        <p className="type-lede">{c.brief.body}</p>
+        <Steps items={c.brief.chain.map((title) => ({ title }))} across={3} />
       </Section>
 
-      <CasePhoto src="/images/photos/parking.webp" alt={c.photos.parking} credit={c.photos.credit} />
-
-      {/* 02 Research */}
       <Section
         id="research"
         kicker={c.research.kicker}
         title={c.research.headline}
-        titleClass="type-heading cp-heading"
-        tag={<Tag kind="research" labels={L} />}
+        tag={tag("research")}
       >
-        <p className="cp-body type-lede">{c.research.intro}</p>
-        <ol className="cp-methods">
-          {c.research.activities.map((activity, index) => (
-            <li key={activity.title}>
-              <span className="cp-methods__index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="cp-methods__title">{activity.title}</h3>
-              <p>{activity.detail}</p>
-            </li>
-          ))}
-        </ol>
-
+        <p className="type-lede">{c.research.intro}</p>
+        <Cards items={c.research.activities} icons={["car", "speech", "review", "people"]} />
         <ParticipantTable c={c} />
       </Section>
 
-      {/* 03 Turning point */}
-      <Section
-        id="turning"
-        className="cp-turning"
-        titleClass="type-display cp-display"
-        kicker={c.turning.kicker}
-        title={c.turning.statement}
-        tag={<Tag kind="research" labels={L} />}
-      >
-        <figure className="cp-quote">
-          <blockquote lang={c.turning.quoteLang}>
-            <p>“{c.turning.quote}”</p>
-          </blockquote>
-          <figcaption className="type-nota">{c.turning.quoteSource}</figcaption>
-        </figure>
-        <p className="cp-body type-lede">{c.turning.body}</p>
-      </Section>
-
-      {/* 04 Findings */}
-      <Section
-        id="findings"
-        kicker={c.findings.kicker}
-        title={c.findings.headline}
-        titleClass="type-heading cp-heading"
-      >
-        <p className="cp-body type-lede">{c.findings.intro}</p>
+      <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
+        <p className="type-lede">{c.findings.intro}</p>
         <ol className="cp-findings">
           {c.findings.items.map((finding, index) => (
-            <li key={finding.id} id={`finding-${finding.id}`} className="cp-finding">
-              <article aria-labelledby={`finding-${finding.id}-title`}>
-                <p className="cp-finding__num" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 id={`finding-${finding.id}-title`} className="cp-finding__title">
-                  {finding.title}
-                </h3>
-
-                <div className="cp-finding__grid">
-                  <div className="cp-finding__text">
-                    <div className="cp-finding__block">
-                      <h4 className="type-meta">
-                        {c.findings.evidenceLabel} <Tag kind="research" labels={L} />
-                      </h4>
-                      <ul className="cp-list">
-                        {finding.evidence.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {finding.quote ? (
-                      <figure className="cp-quote cp-quote--small">
-                        <blockquote lang={finding.quote.lang}>
-                          <p>“{finding.quote.text}”</p>
-                        </blockquote>
-                        {finding.quote.note ? (
-                          <figcaption className="type-nota">{finding.quote.note}</figcaption>
-                        ) : null}
-                      </figure>
-                    ) : null}
-
-                    <div className="cp-finding__block">
-                      <h4 className="type-meta">
-                        {c.findings.implicationLabel} <Tag kind="inference" labels={L} />
-                      </h4>
-                      <p>{finding.implication}</p>
-                    </div>
-                    <div className="cp-finding__block">
-                      <h4 className="type-meta">
-                        {c.findings.recommendationLabel} <Tag kind="research" labels={L} />
-                      </h4>
-                      <p>{finding.recommendation}</p>
-                    </div>
-                  </div>
-
-                  <FindingFigure
-                    finding={{
-                      scene: finding.scene,
-                      captionFound: finding.captionFound,
-                      captionExplored: finding.captionExplored,
-                      explore: finding.explore,
-                    }}
-                    ui={c.ui}
-                    labels={L}
-                    view={{
-                      label: `${c.findings.viewLabel}: ${finding.title}`,
-                      found: c.findings.viewFound,
-                      explored: c.findings.viewExplored,
-                      guide: c.findings.exploreTitle,
-                    }}
-                  />
-                </div>
-              </article>
-            </li>
+            <FindingItem key={finding.id} c={c} finding={finding} index={index} />
           ))}
         </ol>
       </Section>
 
-      {/* 05 Expert review */}
       <Section
         id="review"
         kicker={c.review.kicker}
         title={c.review.headline}
-        titleClass="type-heading cp-heading"
-        tag={<Tag kind="research" labels={L} />}
+        tag={tag("research")}
       >
-        <p className="cp-body type-lede">{c.review.intro}</p>
-        <div className="cp-themes">
-          {c.review.themes.map((theme) => (
-            <section key={theme.title} aria-label={theme.title}>
-              <h3 className="cp-themes__title">{theme.title}</h3>
-              <ul className="cp-list">
-                {theme.examples.map((example) => (
-                  <li key={example}>{example}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <p className="type-lede">{c.review.intro}</p>
+        <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
       </Section>
 
-      <CasePhoto src="/images/photos/road.webp" alt={c.photos.road} credit={c.photos.credit} />
+      <Section
+        id="turning"
+        kicker={c.turning.kicker}
+        title={c.turning.statement}
+        tag={tag("research")}
+      >
+        <p className="type-lede">{c.turning.body}</p>
+        <Quote text={c.turning.quote} lang={c.turning.quoteLang} strong>
+          {c.turning.quoteSource}
+        </Quote>
+      </Section>
 
-      {/* 06 Service model */}
       <Section
         id="service"
         kicker={c.service.kicker}
         title={c.service.statement}
-        tag={<Tag kind="inference" labels={L} />}
+        tag={tag("inference")}
       >
-        <p className="cp-body type-lede">{c.service.body}</p>
-        <figure className="cp-service">
-          <ol>
-            {c.service.steps.map((step, index) => (
-              <li
-                key={step}
-                className={index === c.service.screenIndex ? "is-screen" : undefined}
-              >
-                <span className="cp-service__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="cp-service__step">{step}</span>
-                {index === c.service.screenIndex ? (
-                  <span className="cp-service__flag">{c.service.screenLabel}</span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-          <figcaption className="type-nota">{c.service.note}</figcaption>
-        </figure>
-      </Section>
-
-      {/* 07 Boundaries */}
-      <Section
-        id="scope"
-        kicker={c.scope.kicker}
-        title={c.scope.headline}
-        titleClass="type-heading cp-heading"
-        tag={<Tag kind="inference" labels={L} />}
-      >
-        <div className="cp-scope">
-          <div className="cp-scope__col cp-scope__col--can">
-            <h3 className="type-meta">{c.scope.could.title}</h3>
-            <ul>
-              {c.scope.could.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="cp-scope__col cp-scope__col--cannot">
-            <h3 className="type-meta">{c.scope.couldNot.title}</h3>
-            <ul>
-              {c.scope.couldNot.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
+        <p className="type-lede">{c.service.body}</p>
+        <Steps
+          items={c.service.steps.map((title, index) =>
+            index === c.service.screenIndex
+              ? { title, detail: c.service.screenLabel, marked: true }
+              : { title },
+          )}
+          across={6}
+        />
+        <p className="type-nota text-secondary">{c.service.note}</p>
+        <div className="case-outcome">
+          <Checklist {...c.service.could} icon="check" />
+          <Checklist {...c.service.couldNot} icon="cross" />
         </div>
       </Section>
 
-      {/* 08 Investment */}
       <Section
         id="investment"
         kicker={c.investment.kicker}
         title={c.investment.statement}
-        titleClass="type-heading cp-heading cp-heading--large"
-        tag={<Tag kind="context" labels={L} />}
+        tag={tag("context")}
       >
-        <ol className="cp-invest">
-          {c.investment.chain.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-        <p className="cp-note type-nota">{c.investment.note}</p>
+        <p className="type-lede">{c.investment.body}</p>
+        <Steps items={c.investment.chain} across={5} />
+        <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
       </Section>
 
-      {/* 09 Outcome */}
-      <section id="outcome" className="cp-section cp-outcome" aria-labelledby="outcome-title">
-        <p className="cp-kicker type-meta">{c.outcome.kicker}</p>
-        <h2 id="outcome-title" className="type-display cp-display">
-          {c.outcome.statement}
-        </h2>
-        <div className="cp-shift">
+      <Section
+        id="outcome"
+        kicker={c.outcome.kicker}
+        title={c.outcome.statement}
+        tag={tag("research")}
+      >
+        <p className="type-lede">{c.outcome.body}</p>
+        <dl className="cp-shift">
           <div>
-            <p className="type-meta">{c.outcome.beforeLabel}</p>
-            <p className="cp-shift__q cp-shift__q--before">{c.outcome.before}</p>
+            <dt className="type-nota">{c.outcome.beforeLabel}</dt>
+            <dd className="type-h3">{c.outcome.before}</dd>
           </div>
-          <span className="cp-shift__arrow" aria-hidden="true">
-            →
-          </span>
           <div>
-            <p className="type-meta">{c.outcome.afterLabel}</p>
-            <p className="cp-shift__q">{c.outcome.after}</p>
+            <dt className="type-nota">{c.outcome.afterLabel}</dt>
+            <dd className="type-h3">{c.outcome.after}</dd>
           </div>
+        </dl>
+        <div className="case-outcome">
+          <Checklist {...c.outcome.delivered} icon="check" />
+          <Checklist {...c.outcome.next} icon="arrow" />
         </div>
-        <p className="cp-body type-lede">{c.outcome.body}</p>
+        <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+      </Section>
+    </CaseStudy>
+  );
+}
 
-        <div className="cp-outcome__cols">
-          <div>
-            <h3 className="type-meta">{c.outcome.deliveredTitle}</h3>
-            <ul className="cp-list cp-list--check">
-              {c.outcome.delivered.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+/** One finding: what it means, what backs it and what to do, then the screen. */
+function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Finding; index: number }) {
+  const f = c.findings;
+  const titleId = `finding-${finding.id}-title`;
+  const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
+
+  return (
+    <li id={`finding-${finding.id}`}>
+      <article className="cp-finding" aria-labelledby={titleId}>
+        <header>
+          <div className="case-section__head">
+            <p className="type-meta text-secondary">
+              {fill(f.position, { n: index + 1, total: f.items.length })}
+            </p>
+            <Tag {...tag("research")} />
           </div>
-          <div>
-            <h3 className="type-meta">{c.outcome.nextTitle}</h3>
-            <ul className="cp-list">
-              {c.outcome.next.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="cp-note type-nota">{c.outcome.nextNote}</p>
-          </div>
-        </div>
-      </section>
-
-      <CasePhoto src="/images/photos/trails.webp" alt={c.photos.trails} credit={c.photos.credit} />
-
-      {/* Reflection */}
-      <section id="reflection" className="cp-section cp-reflection" aria-labelledby="reflection-title">
-        <h2 id="reflection-title" className="cp-kicker type-meta">
-          {c.reflection.kicker}
-        </h2>
-        {c.reflection.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="cp-body type-lede">
-            {paragraph}
+          <h3 id={titleId} className="type-h2">
+            {finding.title}
+          </h3>
+          <p className="type-lede">
+            {finding.implication} <Tag {...tag("inference")} />
           </p>
-        ))}
-        <h3 className="type-meta">{c.reflection.limitsTitle}</h3>
-        <ul className="cp-list">
-          {c.reflection.limits.map((limit) => (
-            <li key={limit}>{limit}</li>
-          ))}
-        </ul>
-        <p className="cp-disclosure type-nota">{c.cover.disclosure}</p>
-      </section>
-    </article>
+        </header>
+
+        <div className="case-outcome">
+          <Checklist title={f.evidenceLabel} items={finding.evidence} icon="dot" />
+          <Checklist title={f.recommendationLabel} items={finding.recommendation} icon="arrow" />
+        </div>
+
+        {finding.quote ? (
+          <Quote text={finding.quote.text} lang={finding.quote.lang}>
+            {finding.quote.note}
+          </Quote>
+        ) : null}
+
+        <FindingFigure
+          finding={{
+            scene: finding.scene,
+            captionFound: finding.captionFound,
+            captionExplored: finding.captionExplored,
+            explore: finding.explore,
+          }}
+          ui={c.ui}
+          labels={c.labels}
+          view={{
+            label: `${f.viewLabel}: ${finding.title}`,
+            found: f.viewFound,
+            explored: f.viewExplored,
+            guide: f.exploreTitle,
+          }}
+        />
+      </article>
+    </li>
   );
 }
 
@@ -403,10 +204,7 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
 
   return (
     <figure className="cp-people">
-      <figcaption>
-        <span className="cp-people__title">{r.participantsTitle}</span>
-        <span className="type-nota"> {r.participantsIntro}</span>
-      </figcaption>
+      <figcaption className="type-h3">{r.participantsTitle}</figcaption>
       <table>
         <thead>
           <tr>
@@ -443,8 +241,7 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
           ))}
         </tbody>
       </table>
-      <p className="cp-people__summary">{r.participantsSummary}</p>
-      <p className="cp-note type-nota">{r.caveat}</p>
+      <p className="type-nota text-secondary">{r.caveat}</p>
     </figure>
   );
 }

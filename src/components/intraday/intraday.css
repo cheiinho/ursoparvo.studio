@@ -1,42 +1,17 @@
 /* Intraday Reforecasting
-   A reconstructed workforce management product, and the case around it.
-   The product layer is deliberately light and self-contained so the site theme
-   never retints an interface that is presented as a reconstruction. */
+   The reconstructed workforce management product. The page around it is
+   src/components/case; this file has only what happens inside the screens. */
 
-.intraday {
-  /* Surfaces follow the site theme: white or black, with one field grey. */
-  --ix-plum: var(--surface);
-  --ix-plum-deep: var(--surface);
-  --ix-stage-end: var(--surface);
-  --ix-lilac: var(--field);
-  --ix-cream: var(--text);
-  --ix-on-plum: var(--text);
-  --ix-on-plum-soft: color-mix(in srgb, var(--ix-on-plum) 72%, transparent);
-  --ix-accent: #5b1fe0;
-  --ix-problem-ink: var(--text);
-
-  --ix-space-1: 4px;
-  --ix-space-2: 8px;
-  --ix-space-3: 12px;
-  --ix-space-4: 16px;
-  --ix-space-6: 24px;
-  --ix-space-8: 32px;
-  --ix-space-12: 48px;
-  --ix-space-16: 64px;
-  --ix-space-24: 96px;
-
-  /* Same gutter as the site header and footer, so the edges line up */
-  --ix-gutter: var(--container-gutter);
-  --ix-max: 100rem;
-
-  /* Walkthrough console height and border, plus everything pinned above the product */
-
-  display: block;
-  color: var(--text);
+/* The day in one chart, under the cover */
+.ix-day,
+.ix-screen {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.dark .intraday {
-  --ix-accent: #b49cff;
+.ix-day__chart {
+  border-radius: var(--p-r-lg);
 }
 
 /* ---------------------------------------------------------------- product */
@@ -93,341 +68,18 @@
   background-color: #3a2f12;
 }
 
+.dark .pchart {
+  --pchart-current: #b49cff;
+  --pchart-previous: #a1a1aa;
+  --pchart-actual: #86efac;
+}
+
 .dark .pchart__band {
   background: var(--p-warn-bg);
 }
 
 .dark .pbanner__icon {
   color: #0a0a0a;
-}
-
-.intraday-field {
-  padding-block: clamp(4.5rem, 11vh, 8rem);
-}
-
-.intraday-field--system {
-  background: var(--ix-plum);
-  color: var(--ix-on-plum);
-}
-
-/* ------------------------------------------------------------------- hero */
-
-.ix-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.ix-hero__inner {
-  min-width: 0;
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-  display: grid;
-  gap: clamp(1.25rem, 3vh, 2rem);
-}
-
-.ix-hero__title {
-  margin: 0;
-  max-width: 14em;
-  font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 1.4rem + 4.8vw, 6rem);
-  overflow-wrap: break-word;
-  font-weight: var(--fw-semibold);
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.ix-hero__thesis {
-  margin: 0;
-  max-width: 34em;
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-  line-height: 1.5;
-  color: var(--ix-on-plum);
-}
-
-/* At-a-glance summary: problem, what was done, result */
-.ix-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--ix-space-6);
-  margin: 0;
-  max-width: 68rem;
-}
-
-.ix-summary div {
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-}
-
-.ix-summary dt {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--ix-on-plum-soft);
-}
-
-.ix-summary dd {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--ix-on-plum);
-}
-
-/* The whole navigation of the page: five links, named after the solutions. */
-
-.ix-toc {
-  margin-top: clamp(0.5rem, 2vh, 1.5rem);
-  padding-top: var(--ix-space-6);
-  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 20%, transparent);
-}
-
-.ix-toc__label {
-  margin: 0 0 0.9rem;
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--ix-on-plum-soft);
-}
-
-.ix-toc__list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-width: 44rem;
-}
-
-.ix-toc__list a {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ix-on-plum) 14%, transparent);
-  color: var(--ix-cream);
-  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
-  line-height: 1.4;
-  text-decoration: none;
-  transition: color 0.16s ease, border-color 0.16s ease;
-}
-
-.ix-toc__list a:hover {
-  color: var(--ix-accent);
-  border-bottom-color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
-}
-
-.ix-toc__list a:focus-visible {
-  outline: 2px solid var(--ix-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* --------------------------------------------------------------- problem */
-
-.ix-problem {
-  padding-block: clamp(3rem, 8vh, 5.5rem);
-  background: var(--ix-lilac);
-  color: var(--ix-problem-ink);
-}
-
-.ix-problem__inner {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-  display: grid;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
-}
-
-.ix-problem__head {
-  display: grid;
-  gap: 0.85rem;
-  max-width: 44rem;
-}
-
-.ix-problem__lede {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
-  line-height: 1.32;
-  letter-spacing: -0.012em;
-}
-
-.ix-story {
-  margin: 0;
-  max-width: 44rem;
-  padding-left: clamp(1rem, 2.5vw, 1.6rem);
-  border-left: 2px solid currentcolor;
-}
-
-.ix-story > p {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
-  line-height: 1.55;
-  font-weight: 500;
-}
-
-.ix-story cite {
-  font-style: normal;
-}
-
-.ix-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin: 0;
-}
-
-.ix-facts div {
-  display: grid;
-  gap: 0.3rem;
-  align-content: start;
-  padding-top: 0.85rem;
-  border-top: 1px solid color-mix(in srgb, currentcolor 26%, transparent);
-}
-
-.ix-facts dt {
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.ix-facts dd {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  opacity: 0.82;
-}
-
-.ix-problem__note {
-  margin: 0;
-  max-width: 44rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  opacity: 0.82;
-}
-
-/* The studio header is fixed, so anything the contents list jumps to has to
-   clear it. */
-.intraday :target,
-.ix-problem,
-.ix-stage,
-.ix-scene,
-.ix-notes {
-  scroll-margin-top: calc(var(--header-offset) + 1.5rem);
-}
-
-/* ------------------------------------------------------------- solutions */
-
-.ix-stage {
-  background: var(--ix-plum-deep);
-  padding-block: clamp(3.5rem, 9vh, 6rem);
-  color: var(--ix-on-plum);
-}
-
-.ix-stage__inner {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-}
-
-.ix-stage__head {
-  display: grid;
-  gap: 1rem;
-  max-width: 44rem;
-  padding-bottom: clamp(2rem, 5vh, 3.25rem);
-}
-
-.ix-stage__heading {
-  font-family: var(--font-sans);
-  margin: 0;
-  font-size: var(--t-h1);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-h1);
-  letter-spacing: var(--track-h1);
-}
-
-.ix-stage__lede {
-  margin: 0;
-  max-width: 38rem;
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--ix-on-plum) 82%, transparent);
-}
-
-/* --------------------------------------------------------------- a scene */
-
-.ix-scene {
-  padding-block: clamp(2.75rem, 7vh, 4.5rem);
-  border-top: 1px solid color-mix(in srgb, var(--ix-on-plum) 16%, transparent);
-}
-
-.ix-scene__inner {
-  display: grid;
-  gap: clamp(1.25rem, 3vh, 1.75rem);
-}
-
-.ix-scene__head {
-  display: grid;
-  align-items: start;
-}
-
-.ix-scene__copy {
-  display: grid;
-  gap: 0.7rem;
-  max-width: 46rem;
-}
-
-.ix-scene__label {
-  font-family: var(--font-sans);
-  margin: 0;
-  font-size: var(--t-h2);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--track-h2);
-}
-
-.ix-scene__statement {
-  margin: 0;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  line-height: 1.55;
-  color: var(--ix-on-plum);
-}
-
-.ix-scene__line {
-  margin: 0;
-  max-width: 40rem;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: color-mix(in srgb, var(--ix-on-plum) 74%, transparent);
-}
-
-/* The one thing to look at, so the screen is not a puzzle. */
-.ix-scene__look {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--ix-accent) 92%, transparent);
-}
-
-.ix-scene__look span {
-  color: color-mix(in srgb, var(--ix-accent) 85%, transparent);
-}
-
-.ix-recon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0.75rem;
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--ix-on-plum) 62%, transparent);
 }
 
 /* -------------------------------------------------------- product window */
@@ -853,7 +505,7 @@
   gap: 0.3rem;
 }
 
-.psurface__title h4 {
+.psurface__title h3 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 600;
@@ -1084,7 +736,12 @@
 
 /* ------------------------------------------------------------------ chart */
 
+/* The legend keys read the same inks, so chart and legend cannot drift. */
 .pchart {
+  --pchart-current: #5b1fe0;
+  --pchart-previous: #7b8591;
+  --pchart-actual: #0f7a4a;
+
   display: grid;
   gap: 0.6rem;
   margin: 0;
@@ -1225,22 +882,22 @@
 
 .pchart__key--current,
 .pchart__key--next {
-  background: #5b1fe0;
+  background: var(--pchart-current);
 }
 
 .pchart__key--previous {
-  background: #8f99a3;
+  background: var(--pchart-previous);
 }
 
 .pchart__key.is-dashed {
-  background: repeating-linear-gradient(90deg, #8f99a3 0 5px, transparent 5px 9px);
+  background: repeating-linear-gradient(90deg, var(--pchart-previous) 0 5px, transparent 5px 9px);
 }
 
 .pchart__key--actual {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #0f7a4a;
+  background: var(--pchart-actual);
 }
 
 .pchart__key--band {
@@ -1349,6 +1006,7 @@
 
 .pissue {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
   padding: 1.15rem 1.25rem 1.25rem;
   background: var(--p-surface);
@@ -1642,230 +1300,11 @@
   text-align: center;
 }
 
-.intraday-kicker {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--p-muted);
-}
-
 .intraday-insights__text {
   margin: 0.4rem 0 0;
   max-width: 46em;
   color: var(--p-ink);
   line-height: 1.55;
-}
-
-/* ------------------------------------------------------------------ notes */
-
-.ix-notes {
-  padding-block: clamp(3.5rem, 9vh, 6.5rem);
-}
-
-.ix-notes__inner {
-  width: 100%;
-  max-width: var(--ix-max);
-  margin-inline: auto;
-  padding-inline: var(--ix-gutter);
-  display: grid;
-  gap: clamp(1.75rem, 4vh, 3rem);
-}
-
-.ix-notes__head {
-  display: grid;
-  gap: 0.6rem;
-  max-width: 44em;
-}
-
-.ix-notes__kicker {
-  margin: 0;
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  opacity: 0.7;
-}
-
-.ix-notes__lede {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  font-weight: var(--fw-semibold);
-  line-height: 1.22;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-/*
- * A ledger, not cards. The label sits in its own column and a hairline divides
- * the rows, so the notes read as record rather than as four more boxes.
- */
-.ix-ledger {
-  display: grid;
-}
-
-.ix-ledger__row {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.1rem, 2vw, 1.6rem) 0;
-  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-}
-
-.ix-ledger__row:last-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-}
-
-.ix-ledger__label {
-  display: grid;
-  gap: 0.45rem;
-  align-content: start;
-  justify-items: start;
-}
-
-.ix-ledger__label h3 {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.ix-ledger__body {
-  display: grid;
-  gap: 0.7rem;
-  align-content: start;
-  max-width: 44rem;
-}
-
-.ix-ledger__body p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.ix-ledger__list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.ix-ledger__list li {
-  position: relative;
-  padding-left: 1rem;
-}
-
-.ix-ledger__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.55;
-}
-
-@media (max-width: 52rem) {
-  .ix-ledger__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
-  }
-}
-
-.ix-more {
-  border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
-}
-
-.ix-more > summary {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--text-secondary);
-}
-
-.ix-more > summary:hover {
-  color: var(--text);
-}
-
-/* A visible disclosure cue: a closed section must not read as an empty heading */
-.ix-more > summary {
-  list-style: none;
-  gap: 0.75rem;
-}
-
-.ix-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.ix-more > summary::before {
-  content: "+";
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  line-height: 1;
-}
-
-.ix-more[open] > summary::before {
-  content: "\2212";
-}
-
-.ix-more > summary:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.ix-more__body {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 46em;
-  padding-bottom: 1.5rem;
-}
-
-.ix-more__body p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.ix-more__story {
-  font-weight: 500;
-  color: var(--text) !important;
-}
-
-.ix-more__list {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-/* ----------------------------------------------------------- responsive */
-
-@media (max-width: 52rem) {
-  .ix-scene__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
 }
 
 @media (max-width: 62rem) {
@@ -1921,6 +1360,18 @@
   }
 }
 
+@media (max-width: 60rem) {
+  .pwin__ws {
+    display: none;
+  }
+
+  .pwin__brand,
+  .pwin__place,
+  .pbell__text {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 56rem) {
   .intraday-schedscroll {
     display: none;
@@ -1932,19 +1383,6 @@
 }
 
 @media (max-width: 44.99rem) {
-  /* Tighter than the other sections so the walkthrough cue clears the fold
-     on a phone rather than sitting just under it. */
-  .ix-hero {
-    padding-block: clamp(2.75rem, 7vh, 4.5rem);
-  }
-
-  .ix-hero__title {
-    font-size: clamp(2.6rem, 13vw, 3.6rem);
-  }
-
-  .ix-stage__inner {
-    padding-inline: 1rem;
-  }
 
   .pwin {
     border-radius: 10px;
@@ -1962,6 +1400,12 @@
     padding-left: 0;
     border-left: 0;
     font-size: 0.78rem;
+  }
+
+  .pactions > button {
+    width: 100%;
+    height: auto;
+    white-space: normal;
   }
 
   .pbell__text {
@@ -2039,10 +1483,6 @@
   .pmetric__value strong {
     font-size: 1.7rem;
   }
-
-  .ix-ledger__row {
-    min-width: 0;
-  }
 }
 
 /* Tighten the segmented controls so the three metric labels fit a phone
@@ -2063,15 +1503,6 @@
   }
 }
 
-/* Section labels carry the accent, so the page reads violet, not grey */
-.ix-toc__label {
-  color: var(--ix-accent);
-}
-
-.ix-hero__inner > * {
-  min-width: 0;
-}
-
 /* The chart scales down with its container; ticks grow in SVG units so they stay legible. */
 @media (max-width: 640px) {
   .pchart__tick {
@@ -2088,14 +1519,4 @@
     animation: none;
     display: none;
   }
-}
-
-/* Labels read as plain text: sentence case, normal tracking. */
-.ix-summary dt,
-.ix-toc__label,
-.intraday-kicker,
-.ix-notes__kicker,
-.ix-more > summary {
-  text-transform: none;
-  letter-spacing: 0;
 }

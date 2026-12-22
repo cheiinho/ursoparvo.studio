@@ -485,11 +485,6 @@ time {
   gap: var(--space-6);
 }
 
-/* A case whose hero carries its own colour starts right under the header */
-.shell-main:has(.ix-hero) {
-  padding-top: 0;
-}
-
 .shell-main {
   flex: 1 1 auto;
   display: flex;
@@ -876,11 +871,6 @@ button.site-footer__item:hover {
 .case-photo__credit {
   margin-top: var(--space-2);
   color: var(--text-secondary);
-}
-
-/* Intraday's sections carry their own gutters; the photo gets the same */
-.ix-photo {
-  padding: var(--space-16) var(--container-gutter) 0;
 }
 
 .text-link {
@@ -1363,9 +1353,7 @@ a.form-submit {
 
 /* Metadata voice: years, numbering and labels set as data */
 .type-meta,
-.mobile-menu__num,
-.cp-kicker,
-.ix-hero__kicker {
+.mobile-menu__num {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -1407,13 +1395,6 @@ a.form-submit {
     grid-template-columns: 12rem minmax(0, 1fr);
     gap: var(--space-8);
   }
-}
-
-.ix-hero__note {
-  max-width: 46rem;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
 }
 
 /* Quiet tags for roles: outlined, sentence case, normal tracking. */

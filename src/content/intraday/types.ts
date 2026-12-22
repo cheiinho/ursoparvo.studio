@@ -63,35 +63,45 @@ export type Constraint = {
 };
 
 export type IntradayContent = {
-  /** Editorial photographs between sections: alt text and credit line. */
-  photos: { credit: string; sea: string; waves: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];
   experience: {
-    label: string;
-    heading: string;
-    lede: string;
+    /** "Solution {n} of {total}" */
+    position: string;
     solutions: Solution[];
   };
+  contents: { label: string; items: Array<{ id: string; label: string }> };
   problem: {
-    heading: string;
+    kicker: string;
+    title: string;
     lede: string;
+    /** Situations the design material records, in planners' terms. */
+    situations: Array<{ title: string; detail: string }>;
     story: string;
-    facts: Array<{ term: string; detail: string }>;
-    undefinedNote: string;
+    storySource: string;
+  };
+  rules: {
+    kicker: string;
+    title: string;
+    lede: string;
+    facts: Array<{ title: string; detail: string }>;
+    morningTitle: string;
+    morning: Array<{ title: string; detail: string; marked?: boolean }>;
   };
   cover: {
     kicker: string;
-    thesis: string;
     title: string;
-    domain: string;
-    anonymity: string;
-    transition: string;
+    subtitle: string;
+    lead: string;
+    disclosure: string;
+    heroCaption: string;
+    resultLabel: string;
+    result: string;
+    /** Only figures from the requirements and the design. */
+    numbers: Array<{ value: string; label: string }>;
     /** Spec sheet: the same fields as every case. Only what the case documents. */
-    spec: Array<{ term: string; detail: string; tags?: boolean }>;
-    /** At-a-glance summary for a quick read. Only what the case documents. */
-    summary: Array<{ term: string; detail: string }>;
+    facts: Array<{ term: string; detail: string; tags?: boolean }>;
   };
   plan: {
     heading: string;
@@ -182,13 +192,15 @@ export type IntradayContent = {
   };
   validation: {
     heading: string;
-    paragraphs: [string, string, string];
+    body: string;
+    paragraphs: [string, string];
     transition: string;
   };
   outcome: {
-    heading: string;
+    kicker: string;
+    title: string;
     lede: string;
-    design: string;
+    delivered: { title: string; items: string[] };
     unknowns: [string, string, string, string];
     transition: string;
   };

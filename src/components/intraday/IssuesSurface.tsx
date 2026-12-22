@@ -28,7 +28,7 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
           <p className="peyebrow">
             {ui.dateLabel}. {dataset.timeZone}
           </p>
-          <h4>{ui.places.issues}</h4>
+          <h3>{ui.places.issues}</h3>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">

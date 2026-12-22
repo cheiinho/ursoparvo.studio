@@ -237,21 +237,21 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   <p className="peyebrow">
                     {ui.queue}. {ui.dateLabel}. {dataset.timeZone}
                   </p>
-                  <h4>{two.surfaces[1].label}</h4>
+                  <h3>{two.surfaces[1].label}</h3>
                 </div>
               </header>
               {destination === "schedule" ? (
                 <div className="pfocus">
                   <div>
                     <p className="peyebrow">{ui.queue}</p>
-                    <h4 id={periodId("schedule")} tabIndex={-1} className="pfocus__title">
+                    <h3 id={periodId("schedule")} tabIndex={-1} className="pfocus__title">
                       {affectedPeriodLabel(
                         three.periodPrefix,
                         dataset.affected.start,
                         dataset.affected.end,
                         ui.to,
                       )}
-                    </h4>
+                    </h3>
                   </div>
                   <Button type="button" variant="ghost" onClick={() => go("issues")}>
                     <Glyph name="back" />
@@ -290,7 +290,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                   <p className="peyebrow">
                     {dataset.account}. {ui.dateLabel}
                   </p>
-                  <h4>{two.surfaces[2].label}</h4>
+                  <h3>{two.surfaces[2].label}</h3>
                 </div>
               </header>
               <InsightsBody

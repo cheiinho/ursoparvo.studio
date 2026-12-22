@@ -50,9 +50,9 @@ const PAD_T = 20;
 const PAD_B = 48;
 
 const INK = {
-  current: "#5B1FE0",
-  previous: "#8F99A3",
-  actual: "#0F7A4A",
+  current: "var(--pchart-current)",
+  previous: "var(--pchart-previous)",
+  actual: "var(--pchart-actual)",
 } as const;
 
 function seriesInk(id: string): string {
@@ -133,17 +133,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
   }
 
   return (
-    <figure
-      className="pchart"
-      // The legend keys read the same inks, so chart and legend cannot drift.
-      style={
-        {
-          "--pchart-current": INK.current,
-          "--pchart-previous": INK.previous,
-          "--pchart-actual": INK.actual,
-        } as React.CSSProperties
-      }
-    >
+    <figure className="pchart">
       <div
         className="pchart__plot"
         tabIndex={0}
@@ -183,7 +173,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
                 x2={WIDTH - PAD_R}
                 y1={yOf(tick)}
                 y2={yOf(tick)}
-                stroke={tick === 0 ? "#CDD3D8" : "#E8ECEF"}
+                stroke={tick === 0 ? "var(--p-line-strong)" : "var(--p-line)"}
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />
@@ -200,7 +190,8 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
               x2={xOf(time)}
               y1={PAD_T}
               y2={baseline}
-              stroke="#F0F2F4"
+              stroke="var(--p-line)"
+              strokeOpacity="0.6"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />
@@ -208,13 +199,13 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
 
           {band && startIndex >= 0 ? (
             <g>
-              <rect x={bandX} y={PAD_T} width={bandW} height={innerH} fill="#8A5A00" fillOpacity="0.07" />
+              <rect x={bandX} y={PAD_T} width={bandW} height={innerH} fill="var(--p-warn)" fillOpacity="0.07" />
               <line
                 x1={bandX}
                 x2={bandX}
                 y1={PAD_T}
                 y2={baseline}
-                stroke="#8A5A00"
+                stroke="var(--p-warn)"
                 strokeOpacity="0.5"
                 strokeDasharray="4 4"
                 vectorEffect="non-scaling-stroke"
@@ -224,7 +215,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
                 x2={bandX + bandW}
                 y1={PAD_T}
                 y2={baseline}
-                stroke="#8A5A00"
+                stroke="var(--p-warn)"
                 strokeOpacity="0.5"
                 strokeDasharray="4 4"
                 vectorEffect="non-scaling-stroke"
@@ -268,7 +259,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
                         cy={yOf(point.value)}
                         r="5"
                         fill={seriesInk(item.id)}
-                        stroke="#ffffff"
+                        stroke="var(--p-surface)"
                         strokeWidth="2"
                       />
                     ),
@@ -305,7 +296,7 @@ export default function ForecastChart({ axis, series, band, yLabel, region }: Pr
                     cx={xOf(focus)}
                     cy={yOf(point.value)}
                     r="4.5"
-                    fill="#ffffff"
+                    fill="var(--p-surface)"
                     stroke={seriesInk(item.id)}
                     strokeWidth="2.5"
                   />
