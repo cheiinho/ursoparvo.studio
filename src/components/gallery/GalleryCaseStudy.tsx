@@ -5,7 +5,6 @@ import {
   Limits,
   More,
   Section,
-  Tag,
 } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
 import "./gallery.css";
@@ -29,18 +28,24 @@ import {
   type GalleryContent,
   type GalleryTag,
 } from "@/content/gallery/types";
-import { AREAS, kindsPerPage, LINKED_MARKETS, SCALE } from "@/content/gallery/scale";
+import {
+  IDENTIFIED_SITES,
+  REGION_LIST,
+  REGIONS,
+  SYSTEMS,
+  type Region,
+} from "@/content/gallery/scale";
 import { STARTING_MEDIA } from "@/content/gallery/media";
 import { TRANSLATIONS } from "@/content/gallery/translations";
 import BuildScene from "./BuildScene";
-import CompositionMap from "./CompositionMap";
 import CompositionSets from "./CompositionSets";
 import Gallery from "./Gallery";
 import GalleryBuilder from "./GalleryBuilder";
 import { inLanguage } from "./layout-style";
 import LanguageShowcase from "./LanguageShowcase";
 import LineShowcase from "./LineShowcase";
-import { ScaleDashboard, ScaleSimulator } from "./ScaleDashboard";
+import { ComponentsBySite, Reach } from "./ScaleDashboard";
+import Unification from "./Unification";
 
 const worstCase = (trio: readonly Format[]) =>
   Math.min(...FORMAT_LIST.map((source) => kept(source, bestTile(source, trio))));
@@ -112,21 +117,17 @@ function Trio({
   );
 }
 
-/** Four unrelated gallery patterns: x, y, width, height on a 12 by 8 field. */
-const SKETCHES = {
-  carousel: [
-    [0, 1, 1.5, 6],
-    [2, 0, 8, 8],
-    [10.5, 1, 1.5, 6],
-  ],
-  uniform: [0, 1, 2, 3, 4, 5].map((i) => [(i % 3) * 4.15, i > 2 ? 4.15 : 0, 3.7, 3.85]),
-  list: [0, 1, 2].flatMap((i) => [
-    [0, i * 2.8, 3.4, 2.4],
-    [4, i * 2.8 + 0.4, 7, 0.4],
-    [4, i * 2.8 + 1.3, 5, 0.4],
-  ]),
-  hero: [[0, 0, 12, 5.4], ...[0, 1, 2, 3].map((i) => [i * 3.1, 5.8, 2.7, 2.2])],
-} as const;
+const countryNames = (language: string) => {
+  const names = new Intl.DisplayNames(language, { type: "region", style: "short" });
+  return Object.fromEntries(
+    REGION_LIST.map((region) => [
+      region,
+      REGIONS[region]
+        .map((code) => names.of(code) ?? code)
+        .sort((a, b) => a.localeCompare(b, language)),
+    ]),
+  ) as Record<Region, string[]>;
+};
 
 export default function GalleryCaseStudy({ content: c }: { content: GalleryContent }) {
   const worst = Math.round(worstCase(TILE_FORMATS) * 100);
@@ -149,99 +150,24 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         </div>
       }
     >
-      <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("context")}>
+      <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("research")}>
         <p className="type-lede">{c.problem.body}</p>
-        <figure className="gg-shift">
-          <div>
-            <p className="case-label">{c.problem.beforeLabel}</p>
-            <ul className="gg-shift__before">
-              {(Object.keys(SKETCHES) as (keyof typeof SKETCHES)[]).map((key, index) => (
-                <li key={key}>
-                  <svg viewBox="0 0 12 8" aria-hidden="true">
-                    {SKETCHES[key].map(([x, y, w, h]) => (
-                      <rect
-                        key={`${x}-${y}`}
-                        x={x}
-                        y={y}
-                        width={w}
-                        height={h}
-                        className="gg-shape"
-                      />
-                    ))}
-                  </svg>
-                  <p className="type-nota">
-                    {c.problem.market} {String.fromCharCode(65 + index)}
-                    <span className="text-secondary"> · {c.problem.sketches[key]}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="case-label">{c.problem.afterLabel}</p>
-            <CompositionMap slots={COMPOSITIONS[8]} />
-          </div>
-          <figcaption className="type-nota text-secondary">{c.problem.caption}</figcaption>
-        </figure>
-        <div className="case-group">
-          <p className="case-label">
-            {c.problem.costsTitle}{" "}
-            <Tag {...tag("inference")} />
-          </p>
-          <Cards items={c.problem.costs} icons={["brand", "repeat", "fix"]} />
-        </div>
-      </Section>
-
-      <Section id="scale" kicker={c.scale.kicker} title={c.scale.title} tag={tag("research")}>
-        <p className="type-lede">{c.scale.body}</p>
-        <ScaleDashboard content={c.scale} decimal={c.formats.decimal} />
-        <div className="case-group">
-          <div className="case-section__head">
-            <h3 className="type-h3">{c.scale.simulator.title}</h3>
-            <Tag kind="inference" label={c.scale.simulator.tag} />
-          </div>
-          <ScaleSimulator content={c.scale} />
-        </div>
-        <More title={c.scale.tableTitle}>
-          <div className="gg-scroll" role="region" aria-label={c.scale.tableTitle} tabIndex={0}>
-            <table className="gg-table">
-              <caption className="sr-only">{c.scale.tableTitle}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{c.scale.headers.area}</th>
-                  <th scope="col">{c.scale.headers.pages}</th>
-                  <th scope="col">{c.scale.headers.withGallery}</th>
-                  <th scope="col">{c.scale.headers.average}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {AREAS.map((area) => (
-                  <tr key={area}>
-                    <th scope="row">{c.scale.areas[area]}</th>
-                    <td>{SCALE[area].pages}</td>
-                    <td>{SCALE[area].withGallery}</td>
-                    <td>{kindsPerPage(SCALE[area]).toFixed(1).replace(".", c.formats.decimal)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </More>
-        <More title={c.scale.methodTitle}>
-          {c.scale.method.map((text) => (
-            <p key={text}>{fill(text, { markets: LINKED_MARKETS })}</p>
+        <Reach
+          content={c.problem.reach}
+          countries={countryNames(c.ui.language === "pt" ? "pt-PT" : "en-GB")}
+        />
+        <ComponentsBySite content={c.problem.components} decimal={c.formats.decimal} />
+        <More title={c.problem.methodTitle}>
+          {c.problem.method.map((text) => (
+            <p key={text}>{fill(text, { systems: SYSTEMS, sites: IDENTIFIED_SITES })}</p>
           ))}
         </More>
       </Section>
 
-      <Section
-        id="challenge"
-        kicker={c.challenge.kicker}
-        title={c.challenge.title}
-        tag={tag("context")}
-      >
-        <p className="type-lede">{c.challenge.body}</p>
-        <Cards items={c.challenge.teams} icons={["component", "image", "code"]} />
+      <Section id="unify" kicker={c.unify.kicker} title={c.unify.title} tag={tag("context")}>
+        <p className="type-lede">{c.unify.body}</p>
+        <Unification content={c.unify} names={c.problem.components.names} />
+        <Cards items={c.unify.audiences} icons={["globe", "component", "code"]} />
       </Section>
 
       <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>

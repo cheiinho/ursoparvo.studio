@@ -57,8 +57,8 @@
 }
 
 .gg-trio--chosen {
-  background: none;
-  box-shadow: inset 0 0 0 2px var(--text);
+  background: var(--text);
+  color: var(--surface);
 }
 
 .gg-trio__name {
@@ -97,16 +97,19 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px dashed var(--text-secondary);
   border-radius: var(--radius-ui);
   color: var(--text-secondary);
   font-size: var(--t-body-sm);
 }
 
 .gg-trio__counts ol li[data-fits] {
-  border: 0;
   background: var(--text);
   color: var(--surface);
+}
+
+.gg-trio--chosen .gg-trio__counts ol li[data-fits] {
+  background: var(--surface);
+  color: var(--text);
 }
 
 @media (min-width: 768px) {
@@ -147,53 +150,7 @@
   fill: var(--gg-portrait);
 }
 
-.gg-map {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.gg-shift {
-  display: grid;
-  gap: var(--space-8);
-}
-
-.gg-shift > div {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-}
-
-.gg-shift__before {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-.gg-shift__before li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-}
-
-.gg-shift__before svg {
-  display: block;
-  width: 100%;
-}
-
-.gg-shift__before .gg-shape {
-  fill: var(--line);
-}
-
 @media (min-width: 768px) {
-  .gg-shift {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-8) var(--space-16);
-  }
-
-  .gg-shift figcaption {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ——— Tables ——— */
@@ -212,7 +169,6 @@
 .gg-table th,
 .gg-table td {
   padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
   font-weight: var(--fw-regular);
   vertical-align: middle;
 }
@@ -1316,27 +1272,26 @@ body:has(.gg-dialog[open]) {
   transition: background var(--dur-theme) var(--ease-standard);
 }
 
-/* ——— Scale: what was counted, and what it multiplies into ——— */
+/* ——— The size of the problem ——— */
 
-.gg-scale,
-.gg-simulator {
+.gg-panelled {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-6);
+}
+
+.gg-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  max-width: 56rem;
+  font-size: var(--t-body-sm);
+  line-height: 1.7;
 }
 
 .gg-scale__figures {
   display: grid;
-  gap: var(--space-2);
-}
-
-.gg-scale__figures li,
-.gg-scale__chart,
-.gg-simulator__ranges,
-.gg-simulator__sides > div {
-  padding: var(--space-4);
-  border-radius: 8px;
-  background: var(--field);
+  gap: var(--space-4);
 }
 
 .gg-scale__figures li {
@@ -1345,128 +1300,98 @@ body:has(.gg-dialog[open]) {
   gap: var(--space-1);
 }
 
-.gg-scale__chart {
-  display: grid;
-  gap: var(--space-6);
-  margin: 0;
-}
-
-.gg-scale__chart ul {
+.gg-scale__bars {
   display: grid;
   gap: var(--space-4);
 }
 
-.gg-scale__chart li {
+.gg-scale__bars li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 3rem;
   gap: var(--space-1) var(--space-4);
-  align-items: baseline;
+  align-items: center;
 }
 
-.gg-scale__name,
+.gg-scale__name {
+  grid-column: 1 / -1;
+}
+
 .gg-scale__value {
   font-weight: var(--fw-medium);
-}
-
-.gg-scale__value {
   font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 
 .gg-scale__track {
-  grid-column: 1 / -1;
   height: 12px;
-  border-radius: 0 4px 4px 0;
-  background: var(--line);
+  background: var(--field);
 }
 
 .gg-scale__track > span {
   display: block;
   width: var(--share);
   height: 100%;
-  border-radius: inherit;
+  border-radius: 0 4px 4px 0;
   background: var(--text);
   transition: width var(--dur-reveal) var(--ease-out);
 }
 
-.gg-scale__detail {
-  grid-column: 1 / -1;
-}
+/* ——— Fifteen into one ——— */
 
-.gg-simulator__ranges {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.gg-simulator__ranges > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 var(--space-4);
-  align-items: baseline;
-}
-
-.gg-simulator__ranges input {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-height: 44px;
-  accent-color: var(--text);
-}
-
-.gg-simulator__sides {
+.gg-unify {
   display: grid;
   gap: var(--space-2);
 }
 
-.gg-simulator__sides > div {
+.gg-unify > div {
   display: grid;
   align-content: start;
-  gap: var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: 8px;
+  background: var(--field);
 }
 
-.gg-simulator__cells {
+.gg-unify ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-4);
+  font-size: var(--t-body-sm);
+  line-height: 1.7;
 }
 
-.gg-simulator__cells span {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
+.gg-unify .gg-unify__after {
   background: var(--text);
+  color: var(--surface);
 }
 
-@media (min-width: 640px) {
+.gg-map {
+  display: block;
+  width: min(100%, 14rem);
+  margin-top: var(--space-4);
+}
+
+.gg-unify .case-figure {
+  font-size: var(--t-display);
+}
+
+@media (min-width: 768px) {
   .gg-scale__figures {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .gg-simulator__ranges {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .gg-scale__bars li {
+    grid-template-columns: 14rem minmax(0, 1fr) 3rem;
   }
 
-  .gg-simulator__sides {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .gg-scale__chart li {
-    grid-template-columns: 12rem minmax(0, 1fr) 3rem 12rem;
-    align-items: center;
-  }
-
-  .gg-scale__track,
-  .gg-scale__detail {
+  .gg-scale__name {
     grid-column: auto;
   }
 
-  .gg-scale__value {
-    order: 1;
-    text-align: end;
-  }
-
-  .gg-scale__detail {
-    order: 2;
+  .gg-unify {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 }
 

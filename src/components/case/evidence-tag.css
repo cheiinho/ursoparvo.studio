@@ -1,49 +1,12 @@
-/* One evidence label for every case study: plain text, one scale.
-   The words carry the kind, so colour is never the only cue. */
+/* One evidence label for every case study: quiet text beside the kicker.
+   The words carry the kind, so it needs no colour. */
 
 .evidence-tag {
-  --tag-research: #0b4f9c;
-  --tag-reconstruction: #8b3a32;
-  --tag-exploration: #2a6447;
-
   display: inline-flex;
-  align-items: center;
   width: fit-content;
-  margin: 0;
-  padding: 0;
   font-size: 0.8125rem;
-  font-weight: 500;
-  font-style: normal;
+  font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
-  vertical-align: middle;
-  color: var(--text);
-}
-
-.dark .evidence-tag {
-  --tag-research: #a9cbef;
-  --tag-reconstruction: #f2aaa1;
-  --tag-exploration: #9fd8b8;
-}
-
-.evidence-tag--research,
-.evidence-tag--requirement {
-  color: var(--tag-research);
-}
-
-.evidence-tag--reconstruction {
-  color: var(--tag-reconstruction);
-}
-
-.evidence-tag--exploration,
-.evidence-tag--designDecision {
-  color: var(--tag-exploration);
-}
-
-.evidence-tag--context {
   color: var(--text-secondary);
-}
-
-.evidence-tag--inference {
-  border-style: dotted;
 }

@@ -1,5 +1,6 @@
 /** One line set, drawn on a 24px field. Always next to its text, so always decorative. */
 const PATHS = {
+  globe: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c3 2.7 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9Z",
   brand: "M12 3 21 8l-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5",
   repeat: "M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5",
   fix: "M14.5 6.5a4 4 0 0 1 5-2.3L17 6.8 17.6 9l2.2.6 2.4-2.6a4.2 4.2 0 0 1-5.7 5L8 20.5a2 2 0 0 1-3-3L13.5 9a4 4 0 0 1 1-2.5Z",

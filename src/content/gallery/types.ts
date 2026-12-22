@@ -1,5 +1,5 @@
 import type { MediaId } from "./media";
-import type { Area, GalleryKind } from "./scale";
+import type { GalleryComponent, Region, Site } from "./scale";
 
 export type GalleryTag = "research" | "context" | "inference" | "reconstruction" | "exploration";
 
@@ -127,43 +127,28 @@ export type GalleryContent = {
     kicker: string;
     title: string;
     body: string;
-    beforeLabel: string;
-    afterLabel: string;
-    market: string;
-    sketches: { carousel: string; uniform: string; list: string; hero: string };
-    caption: string;
-    costsTitle: string;
-    costs: Titled[];
+    reach: { title: string; label: string; regions: Record<Region | "all", string> };
+    components: {
+      title: string;
+      label: string;
+      sites: Record<Site, string>;
+      figures: { components: string; average: string; mixed: string };
+      names: Record<GalleryComponent, string>;
+      /** Uses {n} and {total}. */
+      note: string;
+    };
+    methodTitle: string;
+    /** One of them uses {sites} and {systems}. */
+    method: string[];
   };
-  scale: {
+  unify: {
     kicker: string;
     title: string;
     body: string;
-    areaLabel: string;
-    areas: Record<Area, string>;
-    figures: { kinds: string; average: string; mixed: string };
-    chartTitle: string;
-    /** Uses {n} and {total}. */
-    chartNote: string;
-    kinds: Record<GalleryKind, string>;
-    /** Uses {pages} and {blocks}. */
-    bar: string;
-    simulator: {
-      title: string;
-      tag: string;
-      markets: string;
-      kinds: string;
-      before: string;
-      after: string;
-      note: string;
-    };
-    tableTitle: string;
-    headers: { area: string; pages: string; withGallery: string; average: string };
-    methodTitle: string;
-    /** One of them uses {markets}. */
-    method: string[];
+    before: { value: string; label: string };
+    after: { value: string; label: string; points: string[] };
+    audiences: Titled[];
   };
-  challenge: { kicker: string; title: string; body: string; teams: Titled[] };
   build: {
     kicker: string;
     title: string;
