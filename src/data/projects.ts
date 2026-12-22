@@ -1,4 +1,4 @@
-import { BUYON_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { KIOSK_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -70,19 +70,19 @@ const PROJECTS: readonly Project[] = [
     href: INTRADAY_PATH,
   },
   {
-    slug: "buyon",
+    slug: "kiosk",
     kind: "product",
-    title: { pt: "Buyon", en: "Buyon" },
+    title: { pt: "Quiosque", en: "Kiosk" },
     meta: {
-      pt: "Product design · Escolher, pagar, seguir caminho",
-      en: "Product design · Pick, tap, go",
+      pt: "Marca e product design · O ecrã é só a parte que se vê",
+      en: "Brand and product design · The screen is only the part you see",
     },
     facts: {
       year: "2020",
-      sector: { pt: "Vending e restauração", en: "Vending and restaurants" },
-      role: { pt: "Product design", en: "Product design" },
+      sector: { pt: "Vending e self-service", en: "Vending and self-service" },
+      role: { pt: "Marca, Product design", en: "Brand, Product design" },
     },
-    href: BUYON_PATH,
+    href: KIOSK_PATH,
   },
 ];
 
