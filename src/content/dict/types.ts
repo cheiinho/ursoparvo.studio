@@ -50,6 +50,14 @@ export type ContactDict = {
   sentNote: string;
 };
 
+/** The bear animation on the home page. */
+export type SceneDict = {
+  alt: string;
+  /** The button says what it does next. */
+  play: string;
+  pause: string;
+};
+
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
@@ -57,6 +65,7 @@ export type Dict = {
   skipLink: string;
   home: {
     intro: string;
+    scene: SceneDict;
     ctaLabel: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
