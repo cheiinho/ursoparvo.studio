@@ -30,7 +30,7 @@ const de: Record<MediaId, MediaText> = {
   film: {
     overline: "Der Film",
     headline: "Die Stadt ist die Bühne",
-    description: "Zehn Sekunden, vom ersten Licht bis zur letzten Kurve.",
+    description: "Zehn Sekunden auf der Straße, nach Einbruch der Dunkelheit.",
     alt: "Film eines grauen Coupés: Scheinwerfer, Felge, Innenraum, Heck und das Auto auf nächtlicher Fahrt durch eine Stadt.",
   },
   filmTall: {
@@ -48,7 +48,7 @@ const de: Record<MediaId, MediaText> = {
   headlight: {
     overline: "Licht",
     headline: "Die Nacht macht Platz",
-    description: "Eine einzige Lichtlinie prägt den Blick und zeigt die Straße.",
+    description: "Das Licht ist vor Ihnen in der Kurve.",
     alt: "Nahaufnahme eines Scheinwerfers mit einer abgewinkelten Lichtlinie.",
   },
   wheel: {
@@ -77,8 +77,8 @@ const de: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "Cockpit",
-    headline: "Hier beginnt alles",
-    description: "Instrumente, Bildschirm und Bedienelemente, alles dem Fahrer zugewandt.",
+    headline: "Alles in Reichweite",
+    description: "Instrumente, Bildschirm und Bedienelemente wenden sich Ihnen zu. Der Blick bleibt auf der Straße.",
     alt: "Dunkler Innenraum eines Autos mit Lenkrad, Bildschirmen und rotem Ambientelicht.",
   },
   steeringWheel: {
@@ -112,7 +112,7 @@ const fi: Record<MediaId, MediaText> = {
   film: {
     overline: "Elokuva",
     headline: "Kaupunki on näyttämö",
-    description: "Kymmenen sekuntia ensimmäisestä valosta viimeiseen mutkaan.",
+    description: "Kymmenen sekuntia kadulla, pimeän tultua.",
     alt: "Elokuva harmaasta coupésta: ajovalo, vanne, sisätilat, takaosa ja auto ajamassa kaupungissa yöllä.",
   },
   filmTall: {
@@ -130,7 +130,7 @@ const fi: Record<MediaId, MediaText> = {
   headlight: {
     overline: "Valo",
     headline: "Yö antaa tietä",
-    description: "Yksi ainoa valoviiva muotoilee katseen ja näyttää tien.",
+    description: "Valo ehtii mutkaan ennen sinua.",
     alt: "Lähikuva ajovalosta, jossa on kulmikas valoviiva.",
   },
   wheel: {
@@ -159,8 +159,8 @@ const fi: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "Kuljettajan paikka",
-    headline: "Kaikki alkaa tästä",
-    description: "Mittarit, näyttö ja hallintalaitteet, kaikki kuljettajaan päin käännettyinä.",
+    headline: "Kaikki käden ulottuvilla",
+    description: "Mittarit, näyttö ja hallintalaitteet kääntyvät sinua kohti. Katse pysyy tiessä.",
     alt: "Auton tumma sisätila, jossa on ohjauspyörä, näyttöjä ja punainen tunnelmavalo.",
   },
   steeringWheel: {
@@ -194,7 +194,7 @@ const ar: Record<MediaId, MediaText> = {
   film: {
     overline: "الفيلم",
     headline: "المدينة هي المسرح",
-    description: "عشر ثوانٍ، من أول ضوء إلى آخر منعطف.",
+    description: "عشر ثوانٍ في الشارع، بعد حلول الظلام.",
     alt: "فيلم لسيارة كوبيه رمادية: المصباح الأمامي والعجلة والمقصورة والمؤخرة، ثم السيارة وهي تسير في المدينة ليلًا.",
   },
   filmTall: {
@@ -212,7 +212,7 @@ const ar: Record<MediaId, MediaText> = {
   headlight: {
     overline: "الإضاءة",
     headline: "الليل يفسح الطريق",
-    description: "خط واحد من الضوء يرسم النظرة وينير الطريق.",
+    description: "يصل الضوء إلى المنعطف قبلك.",
     alt: "لقطة قريبة لمصباح أمامي بخط ضوئي مائل.",
   },
   wheel: {
@@ -241,8 +241,8 @@ const ar: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "مقصورة القيادة",
-    headline: "كل شيء يبدأ من هنا",
-    description: "العدادات والشاشة وأدوات التحكم، كلها موجّهة نحو السائق.",
+    headline: "كل شيء في متناولك",
+    description: "العدادات والشاشة وأدوات التحكم موجّهة نحوك، ويبقى نظرك على الطريق.",
     alt: "مقصورة سيارة داكنة فيها عجلة قيادة وشاشات وإضاءة محيطية حمراء.",
   },
   steeringWheel: {
@@ -275,7 +275,7 @@ const ja: Record<MediaId, MediaText> = {
   film: {
     overline: "ザ・フィルム",
     headline: "この街が、舞台になる",
-    description: "最初の光から最後のコーナーまで、10秒。",
+    description: "暗くなった街路での、10秒間。",
     alt: "グレーのクーペの映像。ヘッドライト、ホイール、室内、リア、そして夜の街を走る姿。",
   },
   filmTall: {
@@ -293,7 +293,7 @@ const ja: Record<MediaId, MediaText> = {
   headlight: {
     overline: "ライト",
     headline: "夜が、道をあける",
-    description: "一本の光が表情をつくり、行く道を照らす。",
+    description: "光は、あなたより先にカーブへ届く。",
     alt: "角度のついた光のラインを持つヘッドライトのクローズアップ。",
   },
   wheel: {
@@ -322,8 +322,8 @@ const ja: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "コックピット",
-    headline: "すべてはここから",
-    description: "メーター、スクリーン、操作系。すべてがドライバーを向いている。",
+    headline: "すべてが手の届くところに",
+    description: "メーターも、スクリーンも、操作系も、あなたのほうへ。視線は、道に置いたまま。",
     alt: "ステアリング、スクリーン、赤いアンビエントライトのある暗い車内。",
   },
   steeringWheel: {
@@ -356,7 +356,7 @@ const zh: Record<MediaId, MediaText> = {
   film: {
     overline: "影片",
     headline: "城市就是舞台",
-    description: "十秒，从第一束光到最后一个弯道。",
+    description: "入夜后的街头，十秒。",
     alt: "一辆灰色双门轿跑的影片：大灯、轮毂、内饰、车尾，以及夜间驶过城市的画面。",
   },
   filmTall: {
@@ -374,7 +374,7 @@ const zh: Record<MediaId, MediaText> = {
   headlight: {
     overline: "灯光",
     headline: "夜色为它让路",
-    description: "一道光线勾勒眼神，也照亮前路。",
+    description: "光，先你一步抵达弯道。",
     alt: "大灯特写，带有折角的光线。",
   },
   wheel: {
@@ -403,8 +403,8 @@ const zh: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "驾驶舱",
-    headline: "一切从这里开始",
-    description: "仪表、屏幕与操控，全都朝向驾驶者。",
+    headline: "一切触手可及",
+    description: "仪表、屏幕与操控都朝向你。目光，始终在路上。",
     alt: "昏暗的车内，有方向盘、屏幕和红色氛围灯。",
   },
   steeringWheel: {

@@ -116,6 +116,9 @@ export default function OpenGallery({
           <div
             ref={track}
             className="gg-open__track"
+            role="group"
+            aria-label={ui.gallery}
+            tabIndex={0}
             onPointerDown={release}
             onWheel={release}
             onScroll={({ currentTarget: { scrollLeft, clientWidth } }) => {
@@ -201,7 +204,7 @@ function OpenPiece({
       </div>
       <div className="gg-open__text">
         {text.overline ? <p className="gg-open__overline">{text.overline}</p> : null}
-        {text.headline ? <h3>{text.headline}</h3> : null}
+        {text.headline ? <h2>{text.headline}</h2> : null}
         {text.description ? <p>{text.description}</p> : null}
       </div>
     </div>

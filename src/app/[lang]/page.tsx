@@ -4,6 +4,7 @@ import PublicShell from "@/components/PublicShell";
 import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
 import { hasLang, HOME_PATH, LANGS, OTHER_LANG } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -18,18 +19,12 @@ export async function generateMetadata({
   if (!hasLang(lang)) return {};
   const dict = getDict(lang);
 
-  return {
+  return pageMetadata({
+    lang,
+    path: HOME_PATH,
     title: dict.home.metaTitle,
     description: dict.home.metaDescription,
-    alternates: {
-      canonical: HOME_PATH[lang],
-      languages: {
-        "pt-PT": HOME_PATH.pt,
-        en: HOME_PATH.en,
-        "x-default": HOME_PATH.pt,
-      },
-    },
-  };
+  });
 }
 
 export default async function HomePage({ params }: PageParams) {
@@ -47,6 +42,7 @@ export default async function HomePage({ params }: PageParams) {
       current="work"
     >
       <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
+        <p className="home-intro type-corpo">{dict.home.intro}</p>
         <h1 id="cases" className="work-head type-overline">
           {dict.header.workNav}
         </h1>

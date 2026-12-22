@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
+import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
 import { buyonEn } from "@/content/buyon/en";
@@ -11,6 +12,9 @@ import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
 import { TRANSLATIONS } from "@/content/gallery/translations";
 import { intradayEn } from "@/content/intraday/en";
+import { intradayPt } from "@/content/intraday/pt";
+import { pagesEn } from "@/content/pages/en";
+import { pagesPt } from "@/content/pages/pt";
 
 const EM_DASH = "\u2014";
 
@@ -31,14 +35,6 @@ const POST_AO = [
   /\batual/i,
   /\bótimo/i,
   /\bseção/i,
-];
-
-const CREDENTIALS = [
-  /BMW/i,
-  /Mercedes/i,
-  /Talkdesk/i,
-  /Segurança Social/i,
-  /Politécnico/i,
 ];
 
 const FIRST_PERSON = [/\beu\b/i, /\bnós\b/i];
@@ -70,7 +66,12 @@ function stringsOf(value: unknown, path = ""): Array<{ path: string; text: strin
 }
 
 describe("user-facing copy", () => {
-  const live = [...stringsOf(dictPt, "dict.pt"), ...stringsOf(dictEn, "dict.en")];
+  const live = [
+    ...stringsOf(dictPt, "dict.pt"),
+    ...stringsOf(dictEn, "dict.en"),
+    ...stringsOf(pagesPt, "pages.pt"),
+    ...stringsOf(pagesEn, "pages.en"),
+  ];
   const caseStudies = [
     ...stringsOf(buyonPt, "buyon.pt"),
     ...stringsOf(buyonEn, "buyon.en"),
@@ -81,6 +82,7 @@ describe("user-facing copy", () => {
     ...stringsOf(galleryEn, "gallery.en"),
     ...stringsOf(TRANSLATIONS, "gallery.markets"),
     ...stringsOf(intradayEn, "intraday.en"),
+    ...stringsOf(intradayPt, "intraday.pt"),
   ];
   const corpus = [...live, ...caseStudies];
 
@@ -97,14 +99,14 @@ describe("user-facing copy", () => {
 
   it("keeps live Portuguese on pre-1990 spelling", () => {
     const portuguese = corpus.filter(
-      ({ path }) => /^(dict|carpool|gallery|buyon)\.pt/.test(path),
+      ({ path }) => /\.pt/.test(path),
     );
     const hits = portuguese.filter(({ text }) => POST_AO.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
-  it("does not use client names as credentials", () => {
-    const hits = live.filter(({ text }) => CREDENTIALS.some((pattern) => pattern.test(text)));
+  it.skipIf(!HAS_BLOCKLIST)("does not use client names as credentials", () => {
+    const hits = live.filter(({ text }) => BLOCKLIST.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
@@ -136,7 +138,7 @@ describe("user-facing copy", () => {
       "name",
       "email",
     ]);
-    assert.equal(dictPt.contact.submit, "Enviar projecto");
-    assert.equal(dictEn.contact.submit, "Send a project");
+    assert.equal(dictPt.contact.submit, "Enviar mensagem");
+    assert.equal(dictEn.contact.submit, "Send message");
   });
 });

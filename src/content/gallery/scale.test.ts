@@ -17,10 +17,8 @@ import {
 } from "./scale";
 
 describe("size of the problem", () => {
-  it("counts each country once", () => {
-    const codes = REGION_LIST.flatMap((region) => [...REGIONS[region]]);
-    assert.equal(new Set(codes).size, COUNTRIES);
-    for (const code of codes) assert.match(code, /^[A-Z]{2}$/);
+  it("adds the regions up to the total", () => {
+    assert.equal(REGION_LIST.reduce((sum, region) => sum + REGIONS[region], 0), COUNTRIES);
   });
 
   it("never counts more pages than there are", () => {

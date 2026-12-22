@@ -6,7 +6,7 @@ export const buyonEn: BuyonContent = {
     description:
       "From hunting for coins to tapping a card: redesigning how people buy at vending machines and restaurant kiosks, accessible from the ground up, with a working simulator.",
   },
-  labels: { context: "Project context", exploration: "Design proposal" },
+  labels: { context: "Project context", exploration: "Design exploration" },
   cover: {
     kicker: "Case study · Self-service",
     title: "Buyon",

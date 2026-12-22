@@ -6,6 +6,7 @@ import PublicShell from "@/components/PublicShell";
 import { getGalleryContent } from "@/content/gallery";
 import { getDict } from "@/content/dict";
 import { GALLERY_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -20,24 +21,13 @@ export async function generateMetadata({
   if (lang !== "en") return {};
   const content = getGalleryContent("en");
 
-  return {
+  return pageMetadata({
+    lang: "en",
+    path: GALLERY_PATH,
     title: content.meta.title,
     description: content.meta.description,
-    alternates: {
-      canonical: GALLERY_PATH.en,
-      languages: {
-        "pt-PT": GALLERY_PATH.pt,
-        en: GALLERY_PATH.en,
-        "x-default": GALLERY_PATH.pt,
-      },
-    },
-    openGraph: {
-      title: content.meta.title,
-      description: content.meta.description,
-      type: "article",
-      locale: "en",
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function GalleryWorkPage({ params }: PageParams) {

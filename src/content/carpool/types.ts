@@ -178,6 +178,8 @@ export type SceneCopy = {
       resultTitle: string;
       result: string;
       resultMeta: string;
+      book: string;
+      booked: string;
       waitlist: string;
       waitlistOn: string;
     };
@@ -225,7 +227,10 @@ export type SceneCopy = {
       reason: string;
       alternativesTitle: string;
       alternatives: readonly string[];
+      choose: string;
+      chosen: string;
       waitlist: string;
+      waitlistOn: string;
     };
   };
   rules: {

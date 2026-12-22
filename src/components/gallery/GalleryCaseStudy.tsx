@@ -30,10 +30,7 @@ import {
 } from "@/content/gallery/types";
 import {
   IDENTIFIED_SITES,
-  REGION_LIST,
-  REGIONS,
   SYSTEMS,
-  type Region,
 } from "@/content/gallery/scale";
 import { STARTING_MEDIA } from "@/content/gallery/media";
 import { TRANSLATIONS } from "@/content/gallery/translations";
@@ -117,18 +114,6 @@ function Trio({
   );
 }
 
-const countryNames = (language: string) => {
-  const names = new Intl.DisplayNames(language, { type: "region", style: "short" });
-  return Object.fromEntries(
-    REGION_LIST.map((region) => [
-      region,
-      REGIONS[region]
-        .map((code) => names.of(code) ?? code)
-        .sort((a, b) => a.localeCompare(b, language)),
-    ]),
-  ) as Record<Region, string[]>;
-};
-
 export default function GalleryCaseStudy({ content: c }: { content: GalleryContent }) {
   const worst = Math.round(worstCase(TILE_FORMATS) * 100);
   const tag = (kind: GalleryTag) => ({ kind, label: c.labels[kind] });
@@ -152,10 +137,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
     >
       <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("research")}>
         <p className="type-lede">{c.problem.body}</p>
-        <Reach
-          content={c.problem.reach}
-          countries={countryNames(c.ui.language === "pt" ? "pt-PT" : "en-GB")}
-        />
+        <Reach content={c.problem.reach} />
         <ComponentsBySite content={c.problem.components} decimal={c.formats.decimal} />
         <More title={c.problem.methodTitle}>
           {c.problem.method.map((text) => (

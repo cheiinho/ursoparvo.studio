@@ -3,16 +3,17 @@
 import { motion } from "framer-motion";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
+import { SITE } from "@/content/site";
 
 const STRINGS = {
   pt: {
-    heading: "Isto falhou.",
-    body: "Tente de novo.",
+    heading: "A página não carregou.",
+    body: "Tente de novo. Se continuar, escreva para",
     tryAgain: "Tentar de novo",
   },
   en: {
-    heading: "Something broke.",
-    body: "Please try again.",
+    heading: "This page did not load.",
+    body: "Try again. If it continues, write to",
     tryAgain: "Try again",
   },
 } as const;
@@ -37,7 +38,12 @@ export default function Error({
       style={{ padding: "var(--space-6)" }}
     >
       <p className="type-display">{strings.heading}</p>
-      <p className="type-corpo text-secondary">{strings.body}</p>
+      <p className="type-corpo text-secondary">{strings.body}{" "}
+        <a href={`mailto:${SITE.email}`} className="text-link">
+          {SITE.email}
+        </a>
+        .
+      </p>
       <motion.button
         type="button"
         className="form-submit"

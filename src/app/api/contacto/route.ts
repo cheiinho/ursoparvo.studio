@@ -25,8 +25,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, reason: "invalid" }, { status: 400 });
   }
 
-  // Honeypot: bots fill every field. Pretend success and drop the message.
-  if (asTrimmedString(payload.website, 200) !== "") {
+  // Honeypot: bots fill every field. Its name is one no browser autofills. Pretend success and drop the message.
+  if (asTrimmedString(payload.leaveEmpty, 200) !== "") {
     return Response.json({ ok: true });
   }
 

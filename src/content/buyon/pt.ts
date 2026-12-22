@@ -6,7 +6,7 @@ export const buyonPt: BuyonContent = {
     description:
       "Do trocar moedas ao aproximar o cartão: o redesign de um ecrã de compra para vending e restauração, acessível de raiz, com um simulador para experimentar.",
   },
-  labels: { context: "Contexto do projecto", exploration: "Proposta de design" },
+  labels: { context: "Contexto do projecto", exploration: "Exploração de design" },
   cover: {
     kicker: "Caso de estudo · Self-service",
     title: "Buyon",

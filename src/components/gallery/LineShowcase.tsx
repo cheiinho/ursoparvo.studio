@@ -43,6 +43,7 @@ export default function LineShowcase({
             }))}
             ui={ui}
             language={ui.language}
+            name={ui.lines[line]}
             line={line}
           />
         </div>

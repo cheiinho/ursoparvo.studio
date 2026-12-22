@@ -4,6 +4,7 @@ import PublicShell from "@/components/PublicShell";
 import StudioSections from "@/components/StudioSections";
 import { getDict } from "@/content/dict";
 import { STUDIO_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -18,18 +19,12 @@ export async function generateMetadata({
   if (lang !== "en") return {};
   const dict = getDict("en");
 
-  return {
+  return pageMetadata({
+    lang: "en",
+    path: STUDIO_PATH,
     title: dict.studio.metaTitle,
     description: dict.studio.metaDescription,
-    alternates: {
-      canonical: STUDIO_PATH.en,
-      languages: {
-        "pt-PT": STUDIO_PATH.pt,
-        en: STUDIO_PATH.en,
-        "x-default": STUDIO_PATH.pt,
-      },
-    },
-  };
+  });
 }
 
 export default async function StudioPage({ params }: PageParams) {

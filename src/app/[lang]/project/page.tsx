@@ -5,6 +5,7 @@ import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
 import { PROJECT_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -19,18 +20,12 @@ export async function generateMetadata({
   if (lang !== "en") return {};
   const dict = getDict("en");
 
-  return {
+  return pageMetadata({
+    lang: "en",
+    path: PROJECT_PATH,
     title: `${dict.contact.title} · ${dict.site.title}`,
-    description: dict.contact.intro,
-    robots: { index: false, follow: false },
-    alternates: {
-      canonical: PROJECT_PATH.en,
-      languages: {
-        "pt-PT": PROJECT_PATH.pt,
-        en: PROJECT_PATH.en,
-      },
-    },
-  };
+    description: dict.contact.metaDescription,
+  });
 }
 
 export default async function ProjectPage({ params }: PageParams) {
@@ -47,7 +42,7 @@ export default async function ProjectPage({ params }: PageParams) {
       langHref={PROJECT_PATH.pt}
       current="contact"
     >
-      <ProjectInquiry dict={dict} email={SITE.email} />
+      <ProjectInquiry dict={dict} lang="en" email={SITE.email} />
     </PublicShell>
   );
 }

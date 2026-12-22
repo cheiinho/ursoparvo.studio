@@ -75,6 +75,7 @@ export default function LanguageShowcase({
           items={STARTING_MEDIA[COUNT].map((id) => ({ id, text: library[id] }))}
           ui={ui}
           language={language}
+          name={LANGUAGES[language].name}
         />
       </div>
     </div>

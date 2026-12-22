@@ -8,7 +8,7 @@ export function hasLang(value: string): value is Lang {
 
 export const HTML_LANG: Record<Lang, string> = {
   pt: "pt-PT",
-  en: "en",
+  en: "en-GB",
 };
 
 export const OTHER_LANG: Record<Lang, Lang> = {
@@ -29,6 +29,16 @@ export const STUDIO_PATH: Record<Lang, string> = {
 export const PROJECT_PATH: Record<Lang, string> = {
   pt: "/pt/projecto",
   en: "/en/project",
+};
+
+export const SITE_PATH: Record<Lang, string> = {
+  pt: "/pt/este-site",
+  en: "/en/this-site",
+};
+
+export const PRIVACY_PATH: Record<Lang, string> = {
+  pt: "/pt/privacidade",
+  en: "/en/privacy",
 };
 
 export const CARPOOL_PATH: Record<Lang, string> = {

@@ -6,6 +6,7 @@ import PublicShell from "@/components/PublicShell";
 import { getCarpoolContent } from "@/content/carpool";
 import { getDict } from "@/content/dict";
 import { CARPOOL_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -20,24 +21,13 @@ export async function generateMetadata({
   if (lang !== "pt") return {};
   const content = getCarpoolContent("pt");
 
-  return {
+  return pageMetadata({
+    lang: "pt",
+    path: CARPOOL_PATH,
     title: content.meta.title,
     description: content.meta.description,
-    alternates: {
-      canonical: CARPOOL_PATH.pt,
-      languages: {
-        "pt-PT": CARPOOL_PATH.pt,
-        en: CARPOOL_PATH.en,
-        "x-default": CARPOOL_PATH.pt,
-      },
-    },
-    openGraph: {
-      title: content.meta.title,
-      description: content.meta.description,
-      type: "article",
-      locale: "pt_PT",
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function CarpoolTrabalhoPage({ params }: PageParams) {

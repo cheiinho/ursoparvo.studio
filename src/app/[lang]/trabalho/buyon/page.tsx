@@ -6,6 +6,7 @@ import PublicShell from "@/components/PublicShell";
 import { getBuyonContent } from "@/content/buyon";
 import { getDict } from "@/content/dict";
 import { BUYON_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -20,24 +21,13 @@ export async function generateMetadata({
   if (lang !== "pt") return {};
   const content = getBuyonContent("pt");
 
-  return {
+  return pageMetadata({
+    lang: "pt",
+    path: BUYON_PATH,
     title: content.meta.title,
     description: content.meta.description,
-    alternates: {
-      canonical: BUYON_PATH.pt,
-      languages: {
-        "pt-PT": BUYON_PATH.pt,
-        en: BUYON_PATH.en,
-        "x-default": BUYON_PATH.pt,
-      },
-    },
-    openGraph: {
-      title: content.meta.title,
-      description: content.meta.description,
-      type: "article",
-      locale: "pt_PT",
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function BuyonTrabalhoPage({ params }: PageParams) {

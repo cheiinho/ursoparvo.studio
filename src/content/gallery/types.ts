@@ -127,7 +127,7 @@ export type GalleryContent = {
     kicker: string;
     title: string;
     body: string;
-    reach: { title: string; label: string; regions: Record<Region | "all", string> };
+    reach: { title: string; regions: Record<Region, string> };
     components: {
       title: string;
       label: string;

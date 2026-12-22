@@ -4,7 +4,7 @@ export const pt: Dict = {
   site: {
     title: "Urso-Parvo Studio",
     description:
-      "Estúdio de desenho visual. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
+      "Estúdio de João Pedro Leite, em Coimbra. Identidade visual, design de produto e UX research.",
   },
 
   header: {
@@ -13,23 +13,31 @@ export const pt: Dict = {
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     menuTagline: "Identidade visual · Grafismo · Direcção de arte · Produto · UX research",
-    workNav: "Cases",
-    contactNav: "Contacto",
+    workNav: "Casos",
+    contactNav: "Falar sobre um projecto",
     langLabel: "EN",
     langAria: "EN, view this page in English",
     langAriaHome: "EN, home page in English",
     langHrefLang: "en",
   },
 
+  footer: {
+    label: "Sobre o site",
+    site: "Este site",
+    privacy: "Privacidade",
+  },
+
   skipLink: "Saltar para o conteúdo",
 
   home: {
+    intro:
+      "Urso-Parvo é o estúdio de João Pedro Leite, em Coimbra. Desenha marcas e produtos digitais da mesma maneira: primeiro a razão de existir, depois a forma.",
     ctaLabel: "Falar sobre um projecto",
     nextCase: "Próximo caso de estudo",
-    allWork: "Todos os casos de produto",
-    metaTitle: "Urso-Parvo Studio",
+    allWork: "Ver os casos",
+    metaTitle: "Urso-Parvo Studio · Marcas e produtos digitais",
     metaDescription:
-      "Estúdio de desenho visual em Coimbra. Identidade, grafismo, direcção de arte, e research de produto quando necessário.",
+      "Estúdio de João Pedro Leite, em Coimbra. Identidade visual, design de produto e UX research. Casos de estudo com o que se sabe e o que não se sabe.",
   },
 
   studio: {
@@ -52,22 +60,22 @@ export const pt: Dict = {
       "Uma identidade forte não precisa de parecer actual para sempre. Precisa de ter uma razão para continuar a existir.",
       "E essa razão está na raiz. O resto pode crescer.",
     ],
-    note: "O estúdio trabalha a partir de Coimbra. João Pedro Leite.",
+    bridge:
+      "O mesmo vale para um produto digital: antes do ecrã, há uma razão para ele existir, e é por aí que começam os casos deste site.",
+    note: "João Pedro Leite, a partir de Coimbra.",
     invite: {
-      title: "Projecto",
-      cta: "Enviar projecto",
+      cta: "Falar sobre um projecto",
     },
     metaTitle: "Estúdio · Urso-Parvo Studio",
     metaDescription:
-      "Uma identidade não é uma tendência. Estúdio de desenho visual em Coimbra.",
+      "O estúdio de João Pedro Leite, em Coimbra. Marcas e produtos digitais que começam pela razão de existir.",
   },
 
 
-
-
   contact: {
-    title: "Projecto",
-    intro: "Conte o essencial. O resto descobre-se em conversa.",
+    title: "Falar sobre um projecto",
+    metaDescription: "Fale com João Pedro Leite sobre uma marca ou um produto digital.",
+    intro: "Conte o essencial. A resposta chega por email.",
     fields: {
       about: "Em que está a trabalhar?",
       change: "O que gostaria que fosse diferente?",
@@ -75,17 +83,27 @@ export const pt: Dict = {
       name: "Nome",
       email: "Email",
     },
-    submit: "Enviar projecto",
+    optional: "(opcional)",
+    limit: "Até 2000 caracteres.",
+    errors: {
+      about: "Escreva em que está a trabalhar, mesmo em poucas palavras.",
+      name: "Escreva o nome.",
+      emailEmpty: "Escreva o email onde quer receber a resposta.",
+      emailInvalid: "O email parece incompleto. Exemplo: nome@dominio.pt",
+    },
+    privacyLink: "Ler a informação de privacidade",
+    submit: "Enviar mensagem",
     sending: "A enviar…",
     subjectPrefix: "Projecto",
-    sentConfirmation: "Mensagem enviada. A resposta chega ao contacto que indicou.",
+    sentConfirmation: "Mensagem enviada. A resposta segue para {email}.",
     sendError:
-      "A mensagem não saiu daqui, mas não se perdeu. Pode abri-la no seu email ou copiá-la.",
+      "A mensagem não foi enviada. O texto continua aqui. Tente de novo ou escreva para {email}.",
     openEmail: "Abrir no email",
     copy: "Copiar mensagem",
+    copyFailed: "A mensagem não foi copiada. Seleccione o texto no formulário.",
     copied: "Mensagem copiada.",
     sentNote:
-      "O seu programa de email deve ter aberto. Se não abriu, escreva directamente para:",
+      "A mensagem ainda não foi enviada. Abriu-se no seu programa de email: envie-a a partir daí. Se nada abriu, escreva para:",
   },
 
   theme: {
@@ -94,7 +112,7 @@ export const pt: Dict = {
   },
 
   notFound: {
-    heading: "Esta página não existe, ou mudou de sítio.",
-    action: "Voltar ao início",
+    heading: "Esta página não existe.",
+    action: "Ver os casos",
   },
 };

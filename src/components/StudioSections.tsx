@@ -38,6 +38,7 @@ export default function StudioSections({ dict, lang }: StudioSectionsProps) {
             {paragraph}
           </p>
         ))}
+        <p className="type-corpo measure">{dict.studio.bridge}</p>
         <p className="studio-note type-nota type-italic text-secondary measure">
           {dict.studio.note}
         </p>

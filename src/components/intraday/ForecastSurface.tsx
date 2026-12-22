@@ -8,14 +8,14 @@ import DataTable from "./DataTable";
 import ForecastChart, { type ChartSeries } from "./ForecastChart";
 import { Glyph } from "./icons";
 import { useAnnounce } from "./Announcer";
-import { useExperience } from "./store";
+import { focusSoon, useExperience } from "./store";
 
 function textValue(value: number | null, empty: string): string {
   return value === null ? empty : String(value);
 }
 
 export default function ForecastSurface({ content }: { content: IntradayContent }) {
-  const { phase, showPrevious, setShowPrevious, destination, setPlace, filterOn, periodId } =
+  const { phase, showPrevious, setShowPrevious, destination, setPlace, filterOn, periodId, titleId } =
     useExperience();
   const announce = useAnnounce();
   const chart = content.chart;
@@ -77,15 +77,16 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
   const columns = updated
     ? [content.decisionThree.columns.time, content.decisionThree.columns.previous, content.decisionThree.columns.current, content.decisionThree.columns.actual]
     : [content.decisionThree.columns.time, chart.forecast, content.decisionThree.columns.actual];
+  const empty = showActuals ? chart.pending : chart.empty;
   const rows = dataset.quarters.map((quarter) =>
     updated
       ? [
           quarter.time,
           String(quarter.previous),
           String(currentOf(quarter)),
-          textValue(quarter.actual, chart.empty),
+          textValue(quarter.actual, empty),
         ]
-      : [quarter.time, String(quarter.previous), textValue(showActuals ? quarter.actual : null, chart.empty)],
+      : [quarter.time, String(quarter.previous), textValue(showActuals ? quarter.actual : null, empty)],
   );
 
   function toggle(next: boolean) {
@@ -127,7 +128,10 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
               {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end, ui.to)}
             </h3>
           </div>
-          <Button type="button" variant="ghost" onClick={() => setPlace("issues")}>
+          <Button type="button" variant="ghost" onClick={() => {
+              setPlace("issues");
+              focusSoon(titleId);
+            }}>
             <Glyph name="back" />
             {ui.places.issues}
           </Button>

@@ -8,6 +8,7 @@ import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
+import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
 import { intradayEn } from "@/content/intraday/en";
 
 /**
@@ -15,26 +16,8 @@ import { intradayEn } from "@/content/intraday/en";
  * company's internal name, internal team names and product codenames must
  * never reach the site, the source or the docs in this repository.
  *
- * Patterns are assembled from parts so this file does not itself contain
- * the names it guards against.
+ * The names are read from a file outside the repository: see blocklist.ts.
  */
-const FORBIDDEN: RegExp[] = [
-  ["B", "MW"],
-  ["Talk", "desk"],
-  ["Mer", "cedes"],
-  ["Strong", "hold"],
-  ["Cob", "alt"],
-  ["Ava", "lon"],
-  ["apo", "llo"],
-].map(([a, b]) => new RegExp(`\\b${a}${b}\\b`, "i"));
-
-/** Brand and company names that are also ordinary words: match the exact casing. */
-const FORBIDDEN_CASED: RegExp[] = [
-  ["MI", "NI"],
-  ["Mi", "ni "],
-  ["C", "TW"],
-].map(([a, b]) => new RegExp(`\\b${a}${b}`));
-
 /** Numbers the research does not support and must not be invented. */
 const INVENTED = [/\bROI\b/, /\bsaved\s+€/i, /\bconversion\s+(rate|increase)/i, /\bsuccess rate of\b/i];
 
@@ -46,7 +29,7 @@ function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return walk(path);
-    return SCANNED_EXT.test(entry.name) && !entry.name.endsWith(".test.ts") ? [path] : [];
+    return SCANNED_EXT.test(entry.name) ? [path] : [];
   });
 }
 
@@ -57,16 +40,12 @@ function stringsOf(value: unknown): string[] {
   return [];
 }
 
-const ALL_FORBIDDEN = [...FORBIDDEN, ...FORBIDDEN_CASED];
-
-function hits(text: string): string[] {
-  return ALL_FORBIDDEN
-    .filter((pattern) => pattern.test(text))
-    .map((pattern) => pattern.source);
-}
+/** Which lines of the list matched, by number: the report must not print the names. */
+const hits = (text: string): number[] =>
+  BLOCKLIST.flatMap((pattern, index) => (pattern.test(text) ? [index + 1] : []));
 
 describe("confidentiality", () => {
-  it("keeps client and internal names out of source and docs", () => {
+  it.skipIf(!HAS_BLOCKLIST)("keeps client and internal names out of source and docs", () => {
     const found = SCANNED_DIRS.flatMap((dir) => walk(join(ROOT, dir)))
       .map((file) => ({ file: relative(ROOT, file), hits: hits(readFileSync(file, "utf8")) }))
       .filter((entry) => entry.hits.length > 0);
