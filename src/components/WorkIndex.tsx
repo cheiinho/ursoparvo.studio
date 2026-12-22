@@ -1,48 +1,54 @@
 import Link from "next/link";
 import Tags from "@/components/case/Tags";
-import WorkPicture from "@/components/WorkPicture";
 import { projectLink, projectsByKind } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
+const COLUMNS: Record<Lang, { case: string; sector: string; role: string; year: string }> = {
+  pt: { case: "Caso", sector: "Sector", role: "Papel", year: "Ano" },
+  en: { case: "Case", sector: "Sector", role: "Role", year: "Year" },
+};
+
 /**
- * The product cases. On a wide screen the first one takes the whole width and
- * the others share the row below; on a phone they stack.
+ * Product case studies as one table: case, sector, role and year.
+ * Explicit roles keep the table semantics when small screens restack the cells.
  */
-export default function WorkIndex({ lang }: { lang: Lang }) {
+export function ProductCards({ lang }: { lang: Lang }) {
+  const items = projectsByKind("product");
+  const col = COLUMNS[lang];
+
   return (
-    <ul className="work-list">
-      {projectsByKind("product").map((project) => {
-        const link = projectLink(project, lang);
-        return (
-          <li key={project.slug} className="work-item">
-            {/* The name comes first for a screen reader; the picture is drawn above it. */}
-            <div className="work-item__text">
-              <h2 className="work-item__title">
+    <table className="work-table" role="table">
+      <thead role="rowgroup">
+        <tr role="row" className="work-table__head">
+          <th role="columnheader" scope="col">{col.case}</th>
+          <th role="columnheader" scope="col">{col.sector}</th>
+          <th role="columnheader" scope="col">{col.role}</th>
+          <th role="columnheader" scope="col">{col.year}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {items.map((project) => {
+          const link = projectLink(project, lang);
+          return (
+            <tr key={project.slug} role="row" className="work-table__row">
+              <th role="rowheader" scope="row" className="work-table__case">
                 {link ? (
-                  <Link href={link.href} hrefLang={link.hrefLang} className="work-item__link">
+                  <Link href={link.href} hrefLang={link.hrefLang} className="work-table__link">
                     {project.title[lang]}
                   </Link>
                 ) : (
                   project.title[lang]
                 )}
-              </h2>
-              <p className="work-item__line">{project.line[lang]}</p>
-              {project.facts ? (
-                <div className="work-item__facts">
-                  <Tags items={project.facts.role[lang].split(", ")} />
-                  <p className="work-item__context">
-                    <span>{project.facts.sector[lang]}</span>
-                    <span>{project.facts.year}</span>
-                  </p>
-                </div>
-              ) : null}
-            </div>
-            <div className="work-item__picture">
-              <WorkPicture slug={project.slug} lang={lang} />
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+              </th>
+              <td role="cell" className="work-table__sector">{project.facts?.sector[lang]}</td>
+              <td role="cell" className="work-table__role">
+                {project.facts ? <Tags items={project.facts.role[lang].split(", ")} /> : null}
+              </td>
+              <td role="cell" className="work-table__year">{project.facts?.year}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }

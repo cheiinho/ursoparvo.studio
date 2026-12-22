@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import HeroScene from "@/components/HeroScene";
 import PublicShell from "@/components/PublicShell";
-import WorkIndex from "@/components/WorkIndex";
+import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
 import { hasLang, HOME_PATH, LANGS, OTHER_LANG } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -51,7 +51,7 @@ export default async function HomePage({ params }: PageParams) {
         <h1 id="cases" className="sr-only">
           {dict.header.workNav}
         </h1>
-        <WorkIndex lang={lang} />
+        <ProductCards lang={lang} />
       </section>
     </PublicShell>
   );

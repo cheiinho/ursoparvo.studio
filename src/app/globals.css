@@ -841,12 +841,12 @@ button.site-footer__item:hover {
   }
 }
 
-/* On a wide screen the bear is a band, so the first case shows under it. The
+/* On a wide screen the bear is a band, so the cases show under it. The
    video keeps its shape, centred on its own yellow, and the empty yellow below
    the river is trimmed. */
 @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
   .home-hero {
-    --frame-h: min(56.25vw, 0.68 * var(--view-h));
+    --frame-h: min(56.25vw, 0.6 * var(--view-h));
 
     margin-bottom: calc(-1 * var(--space-16));
     overflow: hidden;
@@ -885,223 +885,135 @@ button.site-footer__item:hover {
   height: 34.375%;
 }
 
-/* The cases. The picture shows the work; the name under it is the link. */
-.work-list {
-  display: grid;
-  gap: var(--space-12) var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.work-item {
-  position: relative;
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: var(--space-4);
-  min-width: 0;
-}
-
-.work-item__picture {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: 4px;
+/* The cases: one table in one card, rows separated by a single hairline */
+.work-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
   background: var(--field);
+  text-align: left;
 }
 
-.work-item__picture img {
-  object-fit: cover;
+.work-table th,
+.work-table td {
+  padding: var(--space-4) var(--space-6);
+  vertical-align: baseline;
+  font-weight: inherit;
 }
 
-.work-item__text {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.work-item__text :is(h2, p) {
-  margin: 0;
-}
-
-.work-item__title {
-  font-size: var(--t-h2);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--track-h2);
-}
-
-.work-item__line {
-  max-width: 32ch;
-  font-size: var(--t-body-lg);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-.work-item__facts {
-  display: grid;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
-}
-
-.work-item__context {
-  display: flex;
-  gap: var(--space-4);
+.work-table__head th {
+  padding-block: var(--space-4) var(--space-3);
   color: var(--text-secondary);
   font-size: var(--t-body-sm);
-  font-variant-numeric: tabular-nums;
 }
 
-.work-item__link {
+.work-table__row {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.work-table__case {
+  font-size: var(--t-h3, 1.25rem);
+  font-weight: var(--fw-medium);
+}
+
+.work-table__row td {
+  color: var(--text-secondary);
+}
+
+.work-table__year {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.work-table__head th:last-child {
+  text-align: right;
+}
+
+.work-table__link {
   color: inherit;
   text-decoration: none;
 }
 
-/* The hit area of the name covers the picture and the text */
-.work-item__link::after {
+/* The case name is the link; its hit area covers the row */
+.work-table__link::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-}
-
-/* The focus ring goes round the whole case where the browser can do it */
-@supports selector(:has(a)) {
-  .work-item__link:focus-visible {
-    outline: none;
-  }
-
-  .work-item:has(.work-item__link:focus-visible) {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: var(--space-2);
-  }
 }
 
 @media (hover: hover) {
-  .work-item:hover .work-item__link {
+  .work-table__row:hover .work-table__link {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
   }
 }
 
-.work-gallery {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template: repeat(2, minmax(0, 1fr)) / 2fr 1fr;
-  gap: var(--space-2);
-  background: var(--surface);
+.work-table__row:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
-.work-gallery > div {
-  position: relative;
+.work-table__link:focus-visible {
+  outline: none;
 }
 
-.work-gallery > :first-child {
-  grid-row: 1 / -1;
+/* Desktop: the names lead. Same row height, so the four cases fit under the bear */
+@media (min-width: 1200px) {
+  .work-table__case {
+    font-size: var(--t-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--track-h2);
+  }
 }
 
-.work-kiosk {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #123fc1; /* the kiosk's own blue */
-}
-
-.work-kiosk img {
-  width: 86%;
-  height: auto;
-  border-radius: 4px;
-}
-
-.work-forecast {
-  --ink: #5b21d6;
-
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: #ece7fb;
-  fill: none;
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
-.dark .work-forecast {
-  --ink: #b49cff;
-
-  background: #1e1638;
-}
-
-.work-forecast__band {
-  fill: #f0b429;
-  fill-opacity: 0.3;
-}
-
-.work-forecast__area {
-  fill: var(--ink);
-  fill-opacity: 0.12;
-}
-
-.work-forecast__current {
-  stroke: var(--ink);
-}
-
-.work-forecast__previous {
-  stroke: var(--text-secondary);
-  stroke-width: 2.5;
-  stroke-dasharray: 8 8;
-}
-
-.work-forecast__actual {
-  stroke: #15803d;
-}
-
-.dark .work-forecast__actual {
-  stroke: #86efac;
-}
-
-@media (min-width: 768px) {
-  .work-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Small screens: each row restacks as case + year, then sector and role */
+@media (max-width: 719px) {
+  .work-table,
+  .work-table tbody {
+    display: block;
   }
 
-  /* 9:4 closes exactly with one 3:2 tile and two half its size */
-  .work-item:first-child {
+  .work-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .work-table__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-5, 20px) var(--space-5, 20px);
+  }
+
+  .work-table tbody .work-table__row:first-child {
+    border-top: 0;
+  }
+
+  .work-table .work-table__row > * {
+    padding: 0;
+  }
+
+  .work-table__case {
+    grid-column: 1;
+  }
+
+  .work-table__year {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-table__sector,
+  .work-table__role {
     grid-column: 1 / -1;
   }
 
-  .work-item:first-child .work-item__picture {
-    aspect-ratio: 9 / 4;
-  }
-}
-
-@media (min-width: 1024px) {
-  .work-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: var(--space-16);
-  }
-
-  .work-item:first-child .work-item__text {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: baseline;
-    column-gap: var(--space-6);
-  }
-
-  .work-item:first-child .work-item__title {
-    font-size: var(--t-h1);
-    line-height: var(--lh-h1);
-    letter-spacing: var(--track-h1);
-  }
-
-  .work-item:first-child .work-item__facts {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    padding-top: 0;
+  .work-table .work-table__role {
+    padding-top: var(--space-2);
   }
 }
 
@@ -1697,5 +1609,10 @@ a.form-submit {
   font-size: var(--t-body-sm);
   line-height: 1.4;
   white-space: nowrap;
+}
+
+/* The table card is --field too, so its tags take the page colour to stand out */
+.work-table .tags__item {
+  background: var(--surface);
 }
 
