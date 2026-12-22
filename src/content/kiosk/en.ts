@@ -134,10 +134,10 @@ export const kioskEn: KioskContent = {
     body: "It all hangs on a line 1.22 m from the floor, as far as a seated person can reach. Above it, things to look at. Below it, the buttons that matter. Drag to take the colour away: if the structure can’t stand on its own, colour won’t save it.",
     steps: [
       { title: "Start", detail: "One button, impossible to miss. The ad sits above the line." },
-      { title: "Choose", detail: "Touch the price to add. The same button becomes the counter." },
+      { title: "Choose", detail: "The screen is the window: shelves, codes and how many are left. Touch the price to add." },
       { title: "Look", detail: "Photo, allergens and price, enough to decide with confidence." },
       { title: "Pay", detail: "The reader is ready the moment the basket opens. Just tap." },
-      { title: "Collect", detail: "A number or an arrow: what to do next, at a glance." },
+      { title: "Collect", detail: "Each product is seen leaving its place. In a restaurant, a number to collect." },
     ],
     format: "Screen",
     structure: "Structure",
@@ -424,7 +424,7 @@ export const kioskEn: KioskContent = {
       needs: { picture: "It still needs a picture.", name: "It still needs a name.", both: "It still needs a picture and a name." },
       preview: "On screen",
       guides: "Safe margin",
-      guidesNote: "Pictures are trimmed and centred for you. No product touches the edge.",
+      guidesNote: "Pictures are trimmed and aligned for you. No product touches the edge.",
     },
     ads: {
       list: "Campaigns",

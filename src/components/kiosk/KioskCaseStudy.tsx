@@ -22,6 +22,7 @@ import Reach from "./Reach";
 import Ecosystem from "./Ecosystem";
 import "./case.css";
 import "./kiosk.css";
+import "./shelf.css";
 import Icon from "@/components/case/Icon";
 
 export default function KioskCaseStudy({ content: c, lang }: { content: KioskContent; lang: Lang }) {

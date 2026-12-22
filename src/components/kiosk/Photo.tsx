@@ -31,11 +31,24 @@ export default function Photo({
 export const litBy = (config: Config, id: ProductId) =>
   ({ "--light": lightOf(config, id) }) as CSSProperties;
 
-/** The same picture on its lit shelf. */
-export function Lit({ config, id }: { config: Config; id: ProductId }) {
+/** The same picture in its place. Behind the glass, up to two more stand behind it: that is the stock. */
+export function Lit({ config, id, left = 1 }: { config: Config; id: ProductId; left?: number }) {
   return (
     <span className="by-lit" style={litBy(config, id)}>
+      {Array.from({ length: Math.min(3, left) - 1 }, (_, i) => (
+        <Photo key={i} config={config} id={id} className={`by-photo by-photo--behind-${i + 1}`} />
+      )).reverse()}
       <Photo config={config} id={id} />
+    </span>
+  );
+}
+
+/** The edge of a shelf, with the code the machine gives to that place. */
+export function Ledge({ id }: { id: ProductId }) {
+  const { slot } = PRODUCTS[id];
+  return (
+    <span className="by-ledge" aria-hidden="true">
+      {slot ? <b>{slot}</b> : null}
     </span>
   );
 }
