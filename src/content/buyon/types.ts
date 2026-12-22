@@ -1,3 +1,4 @@
+import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { BlockNames } from "./kiosk";
 import type { Format, Venue } from "./machine";
@@ -35,7 +36,7 @@ export type SimulatorText = {
   jam: string;
   remote: string;
   remoteNote: string;
-  tabs: { layout: string; products: string; machine: string };
+  tabs: { layout: string; machine: string };
   blocks: BlockNames;
   /** Both use {block}. */
   up: string;
@@ -44,13 +45,39 @@ export type SimulatorText = {
   themes: { light: string; dark: string };
   combo: string;
   service: string;
-  columns: { product: string; price: string; offer: string; onSale: string; stock: string };
-  /** Both use {product}. */
-  cheaper: string;
-  dearer: string;
   restock: string;
   publish: string;
-  publishing: Record<"published" | "changes" | "waiting" | "blocked", string>;
+  publishing: Record<"published" | "changes" | "waiting" | "blocked" | "unfinished", string>;
+  products: {
+    list: Record<Venue, string>;
+    add: string;
+    discard: string;
+    stock: string;
+    offSale: string;
+    drop: string;
+    rules: string;
+    browse: string;
+    unreadable: string;
+    checks: Record<PictureCheck, { ok: string; fail: string }>;
+    samplesTitle: string;
+    samples: Record<"clear" | "table" | "tall", string>;
+    name: string;
+    nameExample: string;
+    detail: string;
+    detailExample: string;
+    price: string;
+    priceError: string;
+    shelf: string;
+    offer: string;
+    discount: string;
+    /** Uses {from} and {to}. */
+    result: string;
+    onSale: string;
+    needs: Record<Need | "both", string>;
+    preview: string;
+    guides: string;
+    guidesNote: string;
+  };
   ads: {
     list: string;
     names: Record<CampaignId, string>;
@@ -118,7 +145,11 @@ export type BuyonContent = {
     title: string;
     body: string;
     steps: Titled[];
-    legend: Record<"picture" | "text" | "touch" | "main" | "reach", string>;
+    format: string;
+    structure: string;
+    final: string;
+    slider: string;
+    reach: string;
     decisionsTitle: string;
     decisions: Titled[];
   };
@@ -136,6 +167,7 @@ export type BuyonContent = {
     beyond: Titled[];
   };
   demo: { kicker: string; title: string; body: string; stepsTitle: string; steps: string[] };
+  backoffice: { kicker: string; title: string; body: string; rules: Titled[] };
   ads: { kicker: string; title: string; body: string; rules: Titled[] };
   anywhere: { kicker: string; title: string; body: string; pathTitle: string; path: Titled[] };
   outcome: {

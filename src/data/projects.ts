@@ -129,8 +129,8 @@ const PROJECTS: readonly Project[] = [
         en: "Every product meant more coins, on a screen not everyone could use.",
       },
       nature: {
-        pt: "Product design: wireframes, acessibilidade, gestão de campanhas e um simulador para experimentar.",
-        en: "Product design: wireframes, accessibility, campaign management and a simulator to try.",
+        pt: "Product design: ecrã de compra, back-office, publicidade, acessibilidade e um simulador para experimentar.",
+        en: "Product design: buying screen, back office, ads, accessibility and a simulator to try.",
       },
     },
     href: BUYON_PATH,

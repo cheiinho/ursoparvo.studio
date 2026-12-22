@@ -1,5 +1,6 @@
 /** The machine behind the simulator: catalogue, prices and what each action does. Money is in cents. */
 import { INITIAL_CAMPAIGNS, type Campaign, type Daypart } from "./campaigns";
+import type { Picture } from "./catalogue";
 import { NO_PREFS, type Prefs } from "./prefs";
 
 export const VENUES = ["vending", "restaurant"] as const;
@@ -8,6 +9,8 @@ export const FORMATS = ["portrait", "landscape"] as const;
 export type Format = (typeof FORMATS)[number];
 
 export const PRODUCT_IDS = [
+  // The one the operator adds
+  "fresh",
   "burger",
   "veggie",
   "bowl",
@@ -46,9 +49,11 @@ export type Filter =
 
 export type Method = "card" | "mbway" | "alipay" | "money" | "voucher" | "counter";
 
+export type Shelf = Exclude<CategoryId, "offers">;
+
 type Product = {
   venues: readonly Venue[];
-  category: Exclude<CategoryId, "offers">;
+  category: Shelf;
   image: string;
   /** A photograph that fills its frame, not a product cut out on its own. */
   cover?: boolean;
@@ -77,6 +82,7 @@ const packed = (
 const PLANT = ["vegetarian", "noGluten", "noMilk"] as const;
 
 export const PRODUCTS: Record<ProductId, Product> = {
+  fresh: packed("drinks", "no-picture", "C1", 6, [], VENUES),
   burger: food("meals", "burger", 20, []),
   veggie: food("meals", "veggie-burger", 12, ["vegetarian"]),
   bowl: food("meals", "bowl", 9, PLANT),
@@ -110,15 +116,15 @@ export const VENUE: Record<Venue, VenueSpec> = {
     categories: ["snacks", "drinks", "coffee", "offers"],
     filters: ["noSugar", "noCaffeine", "upToOne"],
     methods: ["card", "mbway", "alipay", "money", "voucher"],
-    popular: ["cola", "water", "espresso", "iceTea"],
-    more: ["vinegar", "cheese", "ketchup"],
+    popular: ["cola", "vinegar", "espresso", "water"],
+    more: ["iceTea", "cheese", "ketchup"],
     combo: { pair: ["drinks", "snacks"], discount: 30 },
   },
   restaurant: {
     categories: ["meals", "sides", "drinks", "desserts"],
     filters: ["vegetarian", "noGluten", "noMilk"],
     methods: ["card", "mbway", "alipay", "counter"],
-    popular: ["burger", "bowl", "veggie", "fries"],
+    popular: ["burger", "fries", "bowl", "veggie"],
     more: ["soup", "fruit", "cake"],
     combo: { pair: ["drinks", "meals"], discount: 100 },
   },
@@ -132,6 +138,19 @@ export const COINS = [50, 100, 200] as const;
 export const BLOCKS = ["banner", "popular", "more", "categories"] as const;
 export type BlockId = (typeof BLOCKS)[number];
 
+export type Sold = {
+  price: number;
+  offer: boolean;
+  /** Percent taken off while it is on offer. */
+  off: number;
+  on: boolean;
+  /** Written by the operator, in one language. Empty means the translated text. */
+  name: string;
+  detail: string;
+  picture: Picture | null;
+  shelf: Shelf;
+};
+
 /** Everything the remote management decides. */
 export type Config = {
   service: boolean;
@@ -139,35 +158,51 @@ export type Config = {
   combo: boolean;
   campaigns: readonly Campaign[];
   blocks: { id: BlockId; on: boolean }[];
-  products: Record<ProductId, { price: number; offer: boolean; on: boolean }>;
+  products: Record<ProductId, Sold>;
 };
 
-const product = (price: number, offer = false) => ({ price, offer, on: true });
+const PRICES: Record<ProductId, number> = {
+  fresh: 150,
+  burger: 790,
+  veggie: 750,
+  bowl: 850,
+  fries: 250,
+  soup: 280,
+  cola: 100,
+  water: 50,
+  iceTea: 100,
+  vinegar: 120,
+  cheese: 120,
+  ketchup: 120,
+  espresso: 40,
+  double: 60,
+  decaf: 40,
+  cake: 320,
+  fruit: 290,
+};
 
 export const INITIAL_CONFIG: Config = {
   service: true,
   theme: "light",
   combo: true,
   campaigns: INITIAL_CAMPAIGNS,
-  blocks: BLOCKS.map((id) => ({ id, on: true })),
-  products: {
-    burger: product(790),
-    veggie: product(750),
-    bowl: product(850),
-    fries: product(250),
-    soup: product(280),
-    cola: product(100),
-    water: product(50, true),
-    iceTea: product(100),
-    vinegar: product(120),
-    cheese: product(120, true),
-    ketchup: product(120),
-    espresso: product(40),
-    double: product(60),
-    decaf: product(40),
-    cake: product(320),
-    fruit: product(290),
-  },
+  // A second row is there for whoever wants it. Without it, everything else has room.
+  blocks: BLOCKS.map((id) => ({ id, on: id !== "more" })),
+  products: Object.fromEntries(
+    PRODUCT_IDS.map((id): [ProductId, Sold] => [
+      id,
+      {
+        price: PRICES[id],
+        offer: id === "water" || id === "cheese",
+        off: 20,
+        on: id !== "fresh",
+        name: "",
+        detail: "",
+        picture: null,
+        shelf: PRODUCTS[id].category,
+      },
+    ]),
+  ) as Record<ProductId, Sold>,
 };
 
 export type Extras = { sugar: number; cream: boolean };
@@ -209,11 +244,11 @@ export type Machine = {
 const fullStock = () =>
   Object.fromEntries(PRODUCT_IDS.map((id) => [id, PRODUCTS[id].stock])) as Machine["stock"];
 
-export function initialMachine(venue: Venue = "vending"): Machine {
+export function initialMachine(venue: Venue = "vending", config: Config = INITIAL_CONFIG): Machine {
   return {
     venue,
     format: "portrait",
-    config: INITIAL_CONFIG,
+    config,
     pending: null,
     prefs: NO_PREFS,
     time: "afternoon",
@@ -260,22 +295,24 @@ export type Action =
 // ——— Prices and stock ———
 
 export function priceOf(config: Config, id: ProductId): number {
-  const { price, offer } = config.products[id];
-  return offer ? Math.round(price * 0.8) : price;
+  const { price, offer, off } = config.products[id];
+  return offer ? Math.round((price * (100 - off)) / 100) : price;
 }
 
 export const linePrice = (config: Config, line: Pick<Line, "id" | "extras">) =>
   priceOf(config, line.id) + (line.extras?.cream ? CREAM_PRICE : 0);
 
-const countOf = (lines: readonly Line[], category: CategoryId) =>
-  lines.reduce((sum, l) => sum + (PRODUCTS[l.id].category === category ? l.qty : 0), 0);
+export const shelfOf = (config: Config, id: ProductId): Shelf => config.products[id].shelf;
+
+const countOf = (config: Config, lines: readonly Line[], category: CategoryId) =>
+  lines.reduce((sum, l) => sum + (shelfOf(config, l.id) === category ? l.qty : 0), 0);
 
 /** No place sells the other's pair, so both can be counted without asking where we are. */
 export function comboDiscount(config: Config, lines: readonly Line[]): number {
   if (!config.combo) return 0;
   return VENUES.reduce((sum, venue) => {
     const { pair, discount } = VENUE[venue].combo;
-    return sum + Math.min(countOf(lines, pair[0]), countOf(lines, pair[1])) * discount;
+    return sum + Math.min(countOf(config, lines, pair[0]), countOf(config, lines, pair[1])) * discount;
   }, 0);
 }
 
@@ -290,7 +327,16 @@ export const dueOf = (m: Machine) => Math.max(0, totalOf(m.config, m.lines) - m.
 export const unitsOf = (lines: readonly Line[]) => lines.reduce((sum, l) => sum + l.qty, 0);
 
 const sells = (m: Pick<Machine, "config" | "venue">, id: ProductId) =>
-  m.config.products[id].on && PRODUCTS[id].venues.includes(m.venue);
+  m.config.products[id].on &&
+  PRODUCTS[id].venues.includes(m.venue) &&
+  VENUE[m.venue].categories.includes(shelfOf(m.config, id));
+
+/** What the start of the menu shows. Something new goes first and takes the last one's place. */
+export function popularIn(m: Pick<Machine, "config" | "venue">): ProductId[] {
+  const { popular } = VENUE[m.venue];
+  const all = sells(m, "fresh") ? (["fresh", ...popular.slice(0, 3)] as const) : popular;
+  return all.filter((id) => sells(m, id));
+}
 
 /** How many more of a product fit in the basket. */
 export function available(m: Machine, id: ProductId): number {
@@ -305,7 +351,7 @@ export function productsIn(
 ): ProductId[] {
   return PRODUCT_IDS.filter((id) => {
     if (!sells(m, id)) return false;
-    if (category === "offers" ? !m.config.products[id].offer : PRODUCTS[id].category !== category) {
+    if (category === "offers" ? !m.config.products[id].offer : shelfOf(m.config, id) !== category) {
       return false;
     }
     return filters.every((filter) =>
@@ -317,10 +363,10 @@ export function productsIn(
 /** What goes with the basket: first what completes a pair, then what the credit left still buys. */
 export function suggestions(m: Machine, count: number): ProductId[] {
   const [a, b] = VENUE[m.venue].combo.pair;
-  const missing = countOf(m.lines, a) - countOf(m.lines, b);
+  const missing = countOf(m.config, m.lines, a) - countOf(m.config, m.lines, b);
   const left = m.credit - totalOf(m.config, m.lines);
   const score = (id: ProductId) => {
-    const { category } = PRODUCTS[id];
+    const category = shelfOf(m.config, id);
     const pairs = m.config.combo && ((category === a && missing < 0) || (category === b && missing > 0));
     return (pairs ? 2 : 0) + (left > 0 && priceOf(m.config, id) <= left ? 1 : 0);
   };
@@ -367,7 +413,7 @@ function step(m: Machine, action: Action): Machine {
       return busy ? m : { ...m, screen: action.screen, payment: null };
     case "add": {
       if (busy || !sells(m, action.id) || available(m, action.id) < 1) return m;
-      const extras = PRODUCTS[action.id].category === "coffee"
+      const extras = shelfOf(m.config, action.id) === "coffee"
         ? (action.extras ?? { sugar: 2, cream: false })
         : null;
       const key = extras ? `${action.id}-${extras.sugar}-${extras.cream}` : action.id;
@@ -446,8 +492,7 @@ function step(m: Machine, action: Action): Machine {
     case "venue":
       if (action.venue === m.venue) return m;
       return {
-        ...initialMachine(action.venue),
-        config: m.pending ?? m.config,
+        ...initialMachine(action.venue, m.pending ?? m.config),
         format: m.format,
         prefs: m.prefs,
         time: m.time,

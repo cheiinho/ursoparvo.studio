@@ -1,9 +1,19 @@
 import type { CampaignId } from "./campaigns";
-import type { BlockId, CategoryId, Filter, Method, ProductId, Venue } from "./machine";
+import type { BlockId, CategoryId, Config, Filter, Method, ProductId, Venue } from "./machine";
 import type { PrefId } from "./prefs";
 
 export const KIOSK_LANGS = ["pt", "en", "es", "de"] as const;
 export type KioskLang = (typeof KIOSK_LANGS)[number];
+
+/** What the operator wrote, or what the screen already says in this language. */
+export function textOf(config: Config, t: KioskText, id: ProductId): { name: string; detail: string } {
+  const own = config.products[id];
+  return {
+    name: own.name.trim() || t.products[id].name,
+    // A new product with nothing written says nothing
+    detail: own.detail.trim() || (id === "fresh" && own.name.trim() ? "" : t.products[id].detail),
+  };
+}
 
 /** Everything the screen of the machine says. {names} are filled in at runtime. */
 export type KioskText = {
@@ -18,6 +28,7 @@ export type KioskText = {
   popular: string;
   more: Record<Venue, string>;
   offer: string;
+  fresh: string;
   lastOnes: string;
   soldOut: string;
   add: string;
@@ -99,7 +110,8 @@ const pt: KioskText = {
   categories: { snacks: "Snacks", drinks: "Bebidas", coffee: "Café", offers: "Promoções", meals: "Pratos", sides: "Extras", desserts: "Sobremesas" },
   popular: "Mais pedidos",
   more: { vending: "Para petiscar", restaurant: "Para acompanhar" },
-  offer: "−20%",
+  offer: "−{n}%",
+  fresh: "Novo",
   lastOnes: "Últimos {n}",
   soldOut: "Esgotado",
   add: "Adicionar {product} ao cesto",
@@ -109,6 +121,7 @@ const pt: KioskText = {
   filterLabel: "Filtrar",
   noResults: "Nada com estes filtros. Tire um e veja mais.",
   products: {
+    fresh: { name: "Produto novo", detail: "Acabado de chegar" },
     burger: { name: "Hambúrguer da casa", detail: "Vaca, queijo e molho. Contém glúten, leite e ovo." },
     veggie: { name: "Hambúrguer vegetal", detail: "Quinoa, abacate e queijo. Contém glúten e leite." },
     bowl: { name: "Bowl da horta", detail: "Grão, abacate e batata doce." },
@@ -238,7 +251,8 @@ const en: KioskText = {
   categories: { snacks: "Snacks", drinks: "Drinks", coffee: "Coffee", offers: "Offers", meals: "Meals", sides: "Sides", desserts: "Desserts" },
   popular: "Most popular",
   more: { vending: "Something to nibble?", restaurant: "On the side" },
-  offer: "−20%",
+  offer: "−{n}%",
+  fresh: "New",
   lastOnes: "Last {n}",
   soldOut: "Sold out",
   add: "Add {product} to the basket",
@@ -248,6 +262,7 @@ const en: KioskText = {
   filterLabel: "Filter",
   noResults: "Nothing matches. Try removing a filter.",
   products: {
+    fresh: { name: "New product", detail: "Just in" },
     burger: { name: "House burger", detail: "Beef, cheese and sauce. Contains gluten, milk and egg." },
     veggie: { name: "Veggie burger", detail: "Quinoa, avocado and cheese. Contains gluten and milk." },
     bowl: { name: "Garden bowl", detail: "Chickpeas, avocado and sweet potato." },
@@ -377,7 +392,8 @@ const es: KioskText = {
   categories: { snacks: "Snacks", drinks: "Bebidas", coffee: "Café", offers: "Ofertas", meals: "Platos", sides: "Extras", desserts: "Postres" },
   popular: "Los más pedidos",
   more: { vending: "Para picar", restaurant: "Para acompañar" },
-  offer: "−20%",
+  offer: "−{n}%",
+  fresh: "Nuevo",
   lastOnes: "Últimos {n}",
   soldOut: "Agotado",
   add: "Añadir {product} a la cesta",
@@ -387,6 +403,7 @@ const es: KioskText = {
   filterLabel: "Filtrar",
   noResults: "Nada con estos filtros. Quite uno y verá más.",
   products: {
+    fresh: { name: "Producto nuevo", detail: "Recién llegado" },
     burger: { name: "Hamburguesa de la casa", detail: "Ternera, queso y salsa. Contiene gluten, leche y huevo." },
     veggie: { name: "Hamburguesa vegetal", detail: "Quinoa, aguacate y queso. Contiene gluten y leche." },
     bowl: { name: "Bol de la huerta", detail: "Garbanzos, aguacate y boniato." },
@@ -516,7 +533,8 @@ const de: KioskText = {
   categories: { snacks: "Snacks", drinks: "Getränke", coffee: "Kaffee", offers: "Angebote", meals: "Gerichte", sides: "Extras", desserts: "Desserts" },
   popular: "Beliebt",
   more: { vending: "Etwas zum Knabbern?", restaurant: "Dazu passt" },
-  offer: "−20%",
+  offer: "−{n}%",
+  fresh: "Neu",
   lastOnes: "Nur noch {n}",
   soldOut: "Ausverkauft",
   add: "{product} in den Warenkorb",
@@ -526,6 +544,7 @@ const de: KioskText = {
   filterLabel: "Filtern",
   noResults: "Nichts gefunden. Nehmen Sie einen Filter heraus.",
   products: {
+    fresh: { name: "Neues Produkt", detail: "Gerade eingetroffen" },
     burger: { name: "Burger des Hauses", detail: "Rind, Käse und Soße. Enthält Gluten, Milch und Ei." },
     veggie: { name: "Veggie-Burger", detail: "Quinoa, Avocado und Käse. Enthält Gluten und Milch." },
     bowl: { name: "Garten-Bowl", detail: "Kichererbsen, Avocado und Süßkartoffel." },

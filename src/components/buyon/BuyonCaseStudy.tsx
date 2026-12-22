@@ -5,9 +5,11 @@ import type { BuyonContent, BuyonTag } from "@/content/buyon/types";
 import type { Lang } from "@/lib/i18n";
 import AdManager from "./AdManager";
 import Phone from "./Phone";
+import Process from "./Process";
+import ProductEditor from "./ProductEditor";
 import Simulator from "./Simulator";
 import Buyon from "./store";
-import Wireframes, { Reach } from "./Wireframes";
+import Reach from "./Reach";
 import "./buyon.css";
 import "./kiosk.css";
 
@@ -52,7 +54,7 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
 
       <Section id="process" kicker={c.process.kicker} title={c.process.title} tag={tag("exploration")}>
         <p className="type-lede">{c.process.body}</p>
-        <Wireframes steps={c.process.steps} names={c.ui.formats} legend={c.process.legend} />
+        <Process text={c.process} formats={c.ui.formats} lang={lang} />
         <div className="case-group">
           <h3 className="type-h4">{c.process.decisionsTitle}</h3>
           <Cards items={c.process.decisions} icons={["replace", "focus", "stop"]} />
@@ -66,7 +68,7 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
             <h3 className="type-h4">{c.access.reach.title}</h3>
             <p>{c.access.reach.detail}</p>
           </div>
-          <Reach names={c.ui.formats} {...c.access.reach} />
+          <Reach names={c.ui.formats} lang={lang} {...c.access.reach} />
         </div>
         <div className="case-group">
           <h3 className="type-h4">{c.access.placesTitle}</h3>
@@ -106,6 +108,12 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
           <p className="type-lede">{c.demo.body}</p>
           <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
           <Simulator />
+        </Section>
+
+        <Section id="backoffice" kicker={c.backoffice.kicker} title={c.backoffice.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.backoffice.body}</p>
+          <ProductEditor />
+          <Cards items={c.backoffice.rules} icons={["shield", "repeat", "device"]} />
         </Section>
 
         <Section id="ads" kicker={c.ads.kicker} title={c.ads.title} tag={tag("exploration")}>

@@ -10,6 +10,7 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import { complete } from "@/content/buyon/catalogue";
 import { passes } from "@/content/buyon/campaigns";
 import type { KioskLang } from "@/content/buyon/kiosk";
 import {
@@ -26,8 +27,8 @@ const CHECK_MS = 1200;
 const DROP_MS = 1100;
 
 /** A machine that also takes its time: payments are confirmed and products come out one by one. */
-export function useMachine(venue: Venue, held = false): [Machine, Dispatch<Action>] {
-  const [machine, dispatch] = useReducer(reduce, venue, initialMachine);
+export function useMachine(venue: Venue, held = false, config?: Config): [Machine, Dispatch<Action>] {
+  const [machine, dispatch] = useReducer(reduce, venue, (at) => initialMachine(at, config));
   const checking = machine.payment?.status === "checking";
   const delivering = machine.screen.name === "dispense" && !held;
 
@@ -56,7 +57,7 @@ type Store = {
   draft: Config;
   edit: (part: Partial<Config>) => void;
   publish: () => void;
-  state: "published" | "changes" | "waiting" | "blocked";
+  state: "published" | "changes" | "waiting" | "blocked" | "unfinished";
 };
 
 const StoreContext = createContext<Store | null>(null);
@@ -95,9 +96,11 @@ export default function Buyon({
           ? machine.pending
             ? "waiting"
             : "published"
-          : draft.campaigns.every(passes)
-            ? "changes"
-            : "blocked",
+          : !draft.campaigns.every(passes)
+            ? "blocked"
+            : complete(draft)
+              ? "changes"
+              : "unfinished",
     }),
     [machine, dispatch, t, lang, draft, live],
   );

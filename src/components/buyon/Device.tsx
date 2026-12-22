@@ -1,9 +1,10 @@
 "use client";
 
 import { fill } from "@/components/case/fill";
-import { KIOSK_TEXT } from "@/content/buyon/kiosk";
+import { KIOSK_TEXT, textOf } from "@/content/buyon/kiosk";
 import { PRODUCT_IDS, PRODUCTS } from "@/content/buyon/machine";
 import Kiosk from "./Kiosk";
+import Photo from "./Photo";
 import { useStore } from "./store";
 
 const SHELVED = PRODUCT_IDS.filter((id) => PRODUCTS[id].slot).sort((a, b) =>
@@ -15,11 +16,10 @@ function Glass() {
   const { machine } = useStore();
   return (
     <ul className="by-glass" aria-hidden="true">
-      {SHELVED.map((id) => (
+      {SHELVED.filter((id) => machine.config.products[id].on).map((id) => (
         <li key={id}>
           {Array.from({ length: Math.min(3, machine.stock[id]) }, (_, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={`/images/buyon/${PRODUCTS[id].image}.webp`} alt="" />
+            <Photo key={i} config={machine.config} id={id} className="" />
           ))}
           <span>{PRODUCTS[id].slot}</span>
         </li>
@@ -31,7 +31,7 @@ function Glass() {
 /** Where products come out: the hatch of a machine, or the counter of a restaurant. */
 function Out() {
   const { machine: m, dispatch, t, lang } = useStore();
-  const names = m.hatch.map((id) => KIOSK_TEXT[lang].products[id].name).join(", ");
+  const names = m.hatch.map((id) => textOf(m.config, KIOSK_TEXT[lang], id).name).join(", ");
   const vending = m.venue === "vending";
   return (
     <div className="by-hatch" role="group" aria-label={vending ? t.hatch : t.counter}>
@@ -40,12 +40,7 @@ function Out() {
           <ul aria-hidden="true">
             {m.hatch.map((id, index) => (
               <li key={index}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/images/buyon/${PRODUCTS[id].image}.webp`}
-                  alt=""
-                  data-cover={PRODUCTS[id].cover || undefined}
-                />
+                <Photo config={m.config} id={id} className="" />
               </li>
             ))}
           </ul>

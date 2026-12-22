@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fill } from "@/components/case/fill";
-import { euros, KIOSK_TEXT } from "@/content/buyon/kiosk";
+import { euros, KIOSK_TEXT, textOf } from "@/content/buyon/kiosk";
 import {
   available,
   priceOf,
-  PRODUCTS,
   productsIn,
   totalOf,
   unitsOf,
@@ -16,6 +15,7 @@ import {
 import { NO_PREFS, type PrefId, type Prefs } from "@/content/buyon/prefs";
 import type { Place } from "@/content/buyon/types";
 import KioskIcon from "./KioskIcon";
+import Photo from "./Photo";
 import { useMachine, useStore } from "./store";
 
 const PHONE_PREFS: PrefId[] = ["large", "contrast", "simple", "calm", "voice"];
@@ -33,9 +33,9 @@ function Shop({
   onLeave: () => void;
   onHandover: () => void;
 }) {
-  const { t: page, lang, dispatch: toScreen } = useStore();
+  const { t: page, lang, machine, dispatch: toScreen } = useStore();
   const [released, setReleased] = useState(false);
-  const [m, dispatch] = useMachine(place.venue, place.venue === "vending" && !released);
+  const [m, dispatch] = useMachine(place.venue, place.venue === "vending" && !released, machine.pending ?? machine.config);
   const title = useRef<HTMLHeadingElement>(null);
   const t = page.phone;
   const kiosk = KIOSK_TEXT[lang];
@@ -48,15 +48,10 @@ function Shop({
 
   const item = (id: ProductId) => {
     const line = m.lines.find((l) => l.id === id);
-    const { name } = kiosk.products[id];
+    const { name } = textOf(m.config, kiosk, id);
     return (
       <li key={id}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/images/buyon/${PRODUCTS[id].image}.webp`}
-          alt=""
-          data-cover={PRODUCTS[id].cover || undefined}
-        />
+        <Photo config={m.config} id={id} className="" />
         <span>
           {name}
           <small>{money(priceOf(m.config, id))}</small>
@@ -115,7 +110,7 @@ function Shop({
         <ul className="by-phone__units">
           {m.units.map((unit, index) => (
             <li key={index}>
-              {kiosk.products[unit.id].name}
+              {textOf(m.config, kiosk, unit.id).name}
               <small>{unit.status === "waiting" ? kiosk.status.waiting : kiosk.status.out}</small>
             </li>
           ))}
@@ -223,7 +218,7 @@ export default function Phone() {
             setView("find");
             // The basket is drawn on the big screen first
             requestAnimationFrame(() => {
-              const title = document.querySelector<HTMLElement>(".by-screen [data-screen-title]");
+              const title = document.querySelector<HTMLElement>(".by-device [data-screen-title]");
               title?.focus({ preventScroll: true });
               title?.closest(".by-device")?.scrollIntoView({ block: "center" });
             });

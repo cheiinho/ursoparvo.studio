@@ -8,6 +8,7 @@ import {
   available,
   dueOf,
   initialMachine,
+  popularIn,
   productsIn,
   reduce,
   suggestions,
@@ -15,6 +16,7 @@ import {
   type Action,
   type Machine,
 } from "./machine";
+import { centsOf, checkPicture, complete, drawnArea, fits, missing } from "./catalogue";
 import { NO_PREFS } from "./prefs";
 
 const COMBO_DISCOUNT = VENUE.vending.combo.discount;
@@ -25,7 +27,60 @@ const deliver = (m: Machine) => {
 };
 const total = (m: Machine) => totalOf(m.config, m.lines);
 
+const FRESH = {
+  ...INITIAL_CONFIG,
+  products: {
+    ...INITIAL_CONFIG.products,
+    fresh: {
+      ...INITIAL_CONFIG.products.fresh,
+      on: true,
+      name: "Sumo",
+      price: 200,
+      offer: true,
+      off: 30,
+      picture: { src: "data:", clear: true },
+    },
+  },
+};
+
 describe("buyon machine", () => {
+  it("shows a new product first, only where its shelf exists", () => {
+    const m = run([{ type: "publish", config: FRESH }]);
+    assert.equal(popularIn(m)[0], "fresh");
+    assert.equal(popularIn(m).length, 4);
+    assert.ok(!popularIn(initialMachine()).includes("fresh"));
+    assert.equal(total(reduce(m, { type: "add", id: "fresh" })), 140);
+    const coffee = { ...FRESH, products: { ...FRESH.products, fresh: { ...FRESH.products.fresh, shelf: "coffee" as const } } };
+    assert.ok(!popularIn(initialMachine("restaurant", coffee)).includes("fresh"));
+  });
+
+  it("does not publish a new product without a picture or a name", () => {
+    assert.ok(complete(INITIAL_CONFIG));
+    assert.ok(complete(FRESH));
+    const { fresh } = FRESH.products;
+    assert.deepEqual(missing("fresh", { ...fresh, picture: null, name: " " }), ["picture", "name"]);
+    assert.deepEqual(missing("fresh", { ...fresh, picture: null, on: false }), []);
+  });
+
+  it("takes square and landscape pictures, and prefers no background", () => {
+    const ok = (width: number, height: number, clear = true) => fits(checkPicture({ width, height, clear }));
+    assert.ok(ok(800, 800) && ok(1600, 900) && ok(800, 800, false));
+    assert.ok(!ok(900, 1600) && !ok(300, 300));
+  });
+
+  it("finds the product inside a picture", () => {
+    const pixels = new Uint8ClampedArray(5 * 4 * 4);
+    assert.equal(drawnArea(pixels, 5, 4), null);
+    for (const [x, y] of [[1, 1], [3, 2]]) pixels[(y * 5 + x) * 4 + 3] = 255;
+    assert.deepEqual(drawnArea(pixels, 5, 4), { x: 1, y: 1, width: 3, height: 2, clear: true });
+    assert.equal(drawnArea(pixels.fill(255), 5, 4)?.clear, false);
+  });
+
+  it("reads a price the way people write it", () => {
+    for (const text of ["1,20", "1.2", " 1,20 € "]) assert.equal(centsOf(text), 120, text);
+    for (const text of ["", "abc", "0", "1,234", "-1", "999"]) assert.equal(centsOf(text), null, text);
+  });
+
   it("has a picture for every product", () => {
     for (const { image } of Object.values(PRODUCTS)) {
       assert.ok(existsSync(`public/images/buyon/${image}.webp`), image);
@@ -111,7 +166,7 @@ describe("buyon machine", () => {
   it("holds a new version until the purchase ends", () => {
     const config = {
       ...INITIAL_CONFIG,
-      products: { ...INITIAL_CONFIG.products, cola: { price: 150, offer: false, on: true } },
+      products: { ...INITIAL_CONFIG.products, cola: { ...INITIAL_CONFIG.products.cola, price: 150 } },
     };
     const buying = run([{ type: "add", id: "cola" }, { type: "publish", config }]);
     assert.equal(total(buying), 100);

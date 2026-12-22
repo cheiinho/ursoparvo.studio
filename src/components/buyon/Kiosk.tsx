@@ -12,21 +12,8 @@ import { dueOf, totalOf, unitsOf, type Machine } from "@/content/buyon/machine";
 import { NO_PREFS, PREF_IDS, type PrefId } from "@/content/buyon/prefs";
 import Keypad, { type Key } from "./Keypad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
-import {
-  Attract,
-  Basket,
-  BasketRail,
-  Category,
-  countText,
-  Delivery,
-  Home,
-  Knob,
-  ProductPage,
-  Switch,
-  Thumbs,
-  Title,
-  type Ctx,
-} from "./screens";
+import Frame, { type Tool } from "./Frame";
+import { countText, Switch, Title, type Ctx } from "./screens";
 import { useStore } from "./store";
 import { describe, reveal, stopsIn, useVoice } from "./voice";
 
@@ -308,7 +295,7 @@ export default function Kiosk() {
     say(describe(element, t.voice));
   };
 
-  const tools: { icon: KioskIconName; name: string; on?: boolean; run: () => void }[] = [
+  const tools: Tool[] = [
     {
       icon: "access",
       name: t.tools.access,
@@ -361,70 +348,7 @@ export default function Kiosk() {
             </div>
           ) : (
             <>
-              <div className="by-frame" data-screen={screen.name} inert={covered}>
-                {screen.name === "attract" ? (
-                  <Attract c={c} />
-                ) : (
-                  <>
-                    <header className="by-status">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/images/buyon/logo.webp" alt="Buyon" />
-                      <p>{t.place[m.venue]}</p>
-                      {m.venue === "vending" || m.credit > 0 ? (
-                        <p className="by-credit" data-on={m.credit > 0 || undefined}>
-                          {t.credit} <strong>{c.money(m.credit)}</strong>
-                        </p>
-                      ) : null}
-                    </header>
-                    <div key={place} className={`by-view by-view--${screen.name}`}>
-                      {screen.name === "home" ? <Home c={c} /> : null}
-                      {screen.name === "category" ? <Category c={c} id={screen.id} /> : null}
-                      {screen.name === "product" ? <ProductPage c={c} id={screen.id} /> : null}
-                      {screen.name === "basket" ? <Basket c={c} /> : null}
-                      {screen.name === "dispense" || screen.name === "done" ? <Delivery c={c} /> : null}
-                    </div>
-                    {wide && choosing ? <BasketRail c={c} /> : null}
-                    {!wide && choosing ? (
-                      <button
-                        type="button"
-                        className="by-bar"
-                        disabled={count === 0}
-                        onClick={() => dispatch({ type: "go", screen: { name: "basket" } })}
-                      >
-                        {count === 0 ? (
-                          <>
-                            <KioskIcon name="basket" />
-                            <span>{t.emptyTitle}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Thumbs lines={m.lines} />
-                            <span className="by-bar__count">{countText(t, count)}</span>
-                            <span className="by-bar__go">{t.checkout}</span>
-                            <strong key={count}>{c.money(totalOf(config, m.lines))}</strong>
-                            <Knob icon="next" />
-                          </>
-                        )}
-                      </button>
-                    ) : null}
-                  </>
-                )}
-                <ul className="by-tools">
-                  {tools.map(({ icon, name, on, run }) => (
-                    <li key={icon}>
-                      <button
-                        type="button"
-                        data-on={on || undefined}
-                        disabled={screen.name === "dispense" && icon === "home"}
-                        onClick={run}
-                      >
-                        <KioskIcon name={icon} />
-                        {name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Frame c={c} tools={tools} covered={covered} />
 
               {payment ? (
                 <PaymentSheet key={payment.status} c={c} payment={payment} />

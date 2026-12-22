@@ -78,6 +78,49 @@
   color-scheme: dark;
 }
 
+/* The same screen without colour or pictures */
+.by-screen[data-theme="wire"] {
+  --k-bg: #ffffff;
+  --k-card: #ffffff;
+  --k-well: #f1f2f4;
+  --k-line: #8b909c;
+  --k-ink: #23262d;
+  --k-soft: #595e69;
+  --k-blue: #23262d;
+  --k-on-blue: #ffffff;
+  --k-tint: #f1f2f4;
+  --k-tint-ink: #23262d;
+  --k-good: #23262d;
+  --k-good-bg: #f1f2f4;
+  --k-warn: #23262d;
+  --k-warn-bg: #f1f2f4;
+}
+
+.by-screen[data-theme="wire"]
+  :is(.by-tile, .by-chip, .by-option, .by-credit, .by-badge, .by-pay, .by-rail, .by-categories button,
+  .by-methods button, .by-units li, .by-button--quiet, .by-product__photo, .by-buy:not([data-on]), .by-round) {
+  box-shadow: inset 0 0 0 3px var(--k-line);
+}
+
+.by-screen[data-theme="wire"] img {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
+    #f7f7f8 !important;
+  box-shadow: inset 0 0 0 3px var(--k-line);
+  object-position: -9999px 0;
+}
+
+.by-screen[data-theme="wire"] :is(.by-status img, .by-thumbs img, .by-brand) {
+  background: var(--k-line) !important;
+  box-shadow: none;
+}
+
+.by-screen[data-theme="wire"] .by-ad {
+  background: #f1f2f4 !important;
+  color: var(--k-ink) !important;
+}
+
 /* Where colour no longer separates things, a line does */
 .by-screen[data-theme="contrast"]
   :is(.by-tile, .by-round, .by-buy, .by-switch, .by-ticket, .by-chip, .by-option, .by-credit, .by-badge, .by-sheet, .by-pay, .by-rail, .by-alert,
@@ -184,7 +227,7 @@
   flex-direction: column;
   gap: 40px;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   padding: 16px 48px 48px;
   scrollbar-width: none;
   animation: by-enter 220ms var(--ease-out);
@@ -295,38 +338,6 @@
   gap: 20px;
 }
 
-.by-row--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.by-row--4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.by-row--4 .by-tile {
-  padding: 24px 14px 14px;
-}
-
-.by-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px 24px 24px;
-  border-radius: 32px;
-  background: var(--k-card);
-}
-
-.by-tile > .by-photo {
-  align-self: center;
-  width: 100%;
-  height: 210px;
-}
-
-.by-grid .by-tile > .by-photo {
-  height: 260px;
-}
-
 .by-tile[data-out] > .by-photo {
   opacity: 0.35;
 }
@@ -338,15 +349,6 @@
   font-size: 28px;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-}
-
-.by-tile__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-height: 184px;
 }
 
 .by-stage .by-tile__open {
@@ -370,28 +372,101 @@
   outline: 8px solid var(--k-ink);
 }
 
-.by-tile--wide {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 12px;
-  padding: 20px 14px;
-}
-
-.by-tile--wide > .by-photo {
-  height: 156px;
-  align-self: center;
-}
-
-.by-tile--wide .by-tile__text {
-  min-height: 160px;
-  font-size: 28px;
-}
-
 .by-tile--wide .by-badge {
   top: 12px;
   left: 12px;
   padding: 4px 12px;
   font-size: 28px;
+}
+
+.by-row--main,
+.by-row--side {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.by-screen[data-format="landscape"] .by-row--main {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.by-screen[data-format="landscape"] .by-row--side {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* A tile keeps its layers to itself, below any panel */
+.by-tile {
+  --margin: 28px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--margin);
+  border-radius: 40px;
+  background: var(--k-card);
+  font-size: 34px;
+}
+
+/* Every picture is centred in the same safe area, whatever its shape */
+.by-tile > .by-photo {
+  flex: 1 1 220px;
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  max-height: 420px;
+}
+
+.by-tile > .by-photo[data-cover] {
+  border-radius: 24px;
+}
+
+.by-tile__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.by-tile--wide {
+  --margin: 20px;
+
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.by-tile--wide > .by-photo {
+  height: 150px;
+}
+
+.by-tile--wide .by-tile__text {
+  align-self: stretch;
+  font-size: 30px;
+}
+
+/* The menu takes the height there is, so a taller screen means larger pictures and not more things */
+.by-view--home {
+  gap: 32px;
+  padding-bottom: 32px;
+}
+
+.by-view--home > [data-block="popular"] {
+  display: grid;
+  flex: 1 0 auto;
+}
+
+.by-popular {
+  display: flex;
+  flex-direction: column;
+}
+
+.by-popular > .by-row {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.by-grid .by-tile > .by-photo {
+  flex-basis: 280px;
 }
 
 .by-categories {
@@ -425,6 +500,30 @@
   width: 150px;
   height: 118px;
   border-radius: 0 0 0 59px;
+}
+
+/* In the menu they are a way out, not the subject */
+.by-stage [data-block="categories"] button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 108px;
+  padding: 0 18px 0 16px;
+  border-radius: 54px;
+  font-size: 30px;
+}
+
+.by-stage [data-block="categories"] .by-photo {
+  flex: none;
+  width: 60px;
+  height: 68px;
+  border-radius: 0;
+}
+
+.by-stage [data-block="categories"] .by-photo[data-cover] {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
 }
 
 /* Category */
@@ -1439,7 +1538,7 @@ button:active > .by-knob {
 }
 
 .by-ad__text {
-  padding: 6cqmin 5cqmin 0;
+  padding: 7cqmin 7cqmin 0;
 }
 
 .by-ad--banner .by-ad__text {
@@ -1451,8 +1550,8 @@ button:active > .by-knob {
 }
 
 .by-ad__line {
-  max-width: 16ch;
-  font-size: 9.5cqmin;
+  max-width: 18ch;
+  font-size: 7.5cqmin;
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1460,7 +1559,7 @@ button:active > .by-knob {
 
 .by-ad--banner .by-ad__line {
   max-width: none;
-  font-size: 5cqw;
+  font-size: 4.6cqw;
 }
 
 .by-stage .by-ad__label {
@@ -1472,18 +1571,23 @@ button:active > .by-knob {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2cqmin;
+  gap: 6cqmin;
   height: 100%;
   min-height: 0;
-  padding: 3cqmin;
+  padding: 8cqmin 10cqmin;
 }
 
 .by-ad__pictures img {
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 48%;
+  max-width: 38%;
   height: 100%;
   object-fit: contain;
+}
+
+.by-ad--banner .by-ad__pictures {
+  gap: 2cqw;
+  padding: 12cqh 3cqw;
 }
 
 .by-ad[data-cover] .by-ad__pictures {
@@ -1747,24 +1851,6 @@ button:active > .by-knob {
   order: -2;
 }
 
-.by-screen[data-format="landscape"] .by-view .by-categories button {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 92px;
-  padding: 0 14px 0 28px;
-  border-radius: 46px;
-}
-
-.by-screen[data-format="landscape"] .by-view .by-categories .by-photo {
-  flex: none;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-}
-
 .by-screen[data-format="landscape"] .by-title {
   font-size: 52px;
 }
@@ -1772,27 +1858,6 @@ button:active > .by-knob {
 .by-screen[data-format="landscape"] .by-heading {
   margin-bottom: 10px !important;
   font-size: 32px;
-}
-
-.by-screen[data-format="landscape"] .by-view .by-tile:not(.by-tile--wide) > .by-photo {
-  height: 116px;
-}
-
-.by-screen[data-format="landscape"] .by-view .by-tile:not(.by-tile--wide) {
-  gap: 12px;
-  padding-block: 20px;
-}
-
-.by-screen[data-format="landscape"] .by-tile--wide {
-  padding-block: 14px;
-}
-
-.by-screen[data-format="landscape"] .by-tile--wide > .by-photo {
-  height: 120px;
-}
-
-.by-screen[data-format="landscape"] .by-tile--wide .by-tile__text {
-  min-height: 136px;
 }
 
 .by-screen[data-format="landscape"] .by-product {
@@ -1946,7 +2011,7 @@ button:active > .by-knob {
   height: 600px;
 }
 
-.by-stage[data-large] :is(.by-row--3, .by-row--4, .by-categories) {
+.by-stage[data-large] :is(.by-row--main, .by-row--side, .by-categories) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -1995,11 +2060,6 @@ button:active > .by-knob {
   .by-ad img {
     animation: none !important;
   }
-}
-
-/* A tile keeps its layers to itself, below any panel */
-.by-tile {
-  isolation: isolate;
 }
 
 .by-stage .by-button:disabled:has(> .by-knob) {
@@ -2059,25 +2119,67 @@ button:active > .by-knob {
   min-height: 860px;
 }
 
-/* The whole menu fits, even with names on two lines */
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-view--home .by-tile:not(.by-tile--wide) > .by-photo {
-  height: 100px !important;
+
+/* Standing up there is height to spare, and long names */
+.by-screen:not([data-format="landscape"]) [data-block="categories"] button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: 136px;
+  padding: 0 8px;
+  border-radius: 36px;
+  font-size: 28px;
 }
 
-.by-stage:not([data-large]) .by-view--home {
-  gap: 28px;
+.by-screen:not([data-format="landscape"]) [data-block="categories"] .by-photo {
+  width: 72px;
+  height: 64px;
 }
 
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-view--home {
-  gap: 20px;
-  padding-bottom: 20px;
+.by-screen:not([data-format="landscape"]) [data-block="categories"] .by-photo[data-cover] {
+  width: 64px;
 }
 
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile:not(.by-tile--wide) {
-  gap: 10px;
-  padding-block: 14px;
+.by-view--home .by-tile > .by-photo {
+  flex-basis: 170px;
 }
 
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--wide {
-  padding-block: 10px;
+.by-stage .by-lines .by-row--side {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.by-ad__line {
+  text-wrap: balance;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-ticket {
+  min-height: 800px;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-product__photo,
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-product__photo .by-photo {
+  height: 280px !important;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-attract__choice .by-button {
+  gap: 8px;
+  padding: 0 14px 0 24px;
+  font-size: 36px;
+  white-space: nowrap;
+}
+
+.by-screen[data-format="landscape"] .by-attract__choice .by-knob {
+  width: 68px;
+  height: 68px;
+}
+
+.by-screen[data-format="landscape"] .by-methods:not(:has(li:nth-child(4))) button {
+  gap: 8px;
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.by-screen[data-format="landscape"] .by-methods:not(:has(li:nth-child(4))) .by-icon {
+  width: 38px;
+  height: 38px;
 }

@@ -3,7 +3,7 @@
 import { useId, useState, type Dispatch, type ReactNode } from "react";
 import { fill } from "@/components/case/fill";
 import { campaignFor, type Spot } from "@/content/buyon/campaigns";
-import type { KioskLang, KioskText } from "@/content/buyon/kiosk";
+import { textOf, type KioskLang, type KioskText } from "@/content/buyon/kiosk";
 import {
   available,
   comboDiscount,
@@ -13,7 +13,9 @@ import {
   MAX_SUGAR,
   priceOf,
   PRODUCTS,
+  popularIn,
   productsIn,
+  shelfOf,
   suggestions,
   totalOf,
   unitsOf,
@@ -29,6 +31,7 @@ import {
 } from "@/content/buyon/machine";
 import Ad from "./Ad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
+import Photo from "./Photo";
 
 const LOW_STOCK = 3;
 
@@ -41,13 +44,12 @@ export type Ctx = {
   money: (cents: number) => string;
 };
 
+/** Side by side, a tile needs half of a standing screen and a third of a lying one. */
+const across = (c: Ctx) => (c.m.format === "portrait" ? 2 : 3);
+
 export const countText = (t: KioskText, n: number) => (n === 1 ? t.item : fill(t.items, { n }));
 
-function Photo({ id }: { id: ProductId }) {
-  // Small local files at a fixed place: the optimiser has nothing to add
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="by-photo" data-cover={PRODUCTS[id].cover || undefined} src={`/images/buyon/${PRODUCTS[id].image}.webp`} alt="" draggable={false} />;
-}
+const offerText = (c: Ctx, id: ProductId) => fill(c.t.offer, { n: c.m.config.products[id].off });
 
 function Price({ c, id }: { c: Ctx; id: ProductId }) {
   const sold = c.m.config.products[id];
@@ -73,12 +75,12 @@ export function Switch({ on }: { on: boolean }) {
 }
 
 /** What is in the basket, seen and not read. */
-export function Thumbs({ lines, max = 4 }: { lines: readonly Line[]; max?: number }) {
+export function Thumbs({ c, max = 4 }: { c: Ctx; max?: number }) {
   return (
     <span className="by-thumbs" aria-hidden="true">
-      {lines.slice(-max).map((line) => (
+      {c.m.lines.slice(-max).map((line) => (
         <span key={line.key}>
-          <Photo id={line.id} />
+          <Photo config={c.m.config} id={line.id} />
         </span>
       ))}
     </span>
@@ -91,7 +93,7 @@ export function Thumbs({ lines, max = 4 }: { lines: readonly Line[]; max?: numbe
  */
 function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
   const { m, t, money, dispatch } = c;
-  const { name } = t.products[id];
+  const { name } = textOf(m.config, t, id);
   const lines = m.lines.filter((l) => l.id === id);
   const count = unitsOf(lines);
   const last = lines.at(-1);
@@ -129,8 +131,8 @@ function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
   );
 }
 
-function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }) {
-  const { name } = c.t.products[id];
+export function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }) {
+  const { name } = textOf(c.m.config, c.t, id);
   const price = useId();
   const left = c.m.stock[id];
   const chosen = c.m.lines.some((l) => l.id === id);
@@ -140,11 +142,13 @@ function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }
       : left < LOW_STOCK
         ? fill(c.t.lastOnes, { n: left })
         : c.m.config.products[id].offer
-          ? c.t.offer
-          : null;
+          ? offerText(c, id)
+          : id === "fresh"
+            ? c.t.fresh
+            : null;
   return (
     <li className={`by-tile ${wide ? "by-tile--wide" : ""}`} data-out={left === 0 || undefined}>
-      <Photo id={id} />
+      <Photo config={c.m.config} id={id} />
       <div className="by-tile__text">
         <button
           type="button"
@@ -184,7 +188,7 @@ function Categories({ c }: { c: Ctx }) {
             type="button"
             onClick={() => c.dispatch({ type: "go", screen: { name: "category", id } })}
           >
-            <Photo id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
+            <Photo config={c.m.config} id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
             {c.t.categories[id]}
           </button>
         </li>
@@ -208,16 +212,15 @@ function Campaign({ c, spot }: { c: Ctx; spot: Spot }) {
 
 export function Home({ c }: { c: Ctx }) {
   const { venue, config, prefs } = c.m;
-  const { popular, more } = VENUE[venue];
-  const sold = (ids: readonly ProductId[]) => ids.filter((id) => config.products[id].on);
+  const { more } = VENUE[venue];
   const block = {
     categories: () => <Categories c={c} />,
     banner: () => <Campaign c={c} spot="banner" />,
     popular: () => (
-      <section>
+      <section className="by-popular">
         <h4 className="by-heading">{c.t.popular}</h4>
-        <ul className="by-row by-row--4">
-          {sold(popular).map((id) => (
+        <ul className="by-row by-row--main">
+          {popularIn(c.m).map((id) => (
             <Tile key={id} c={c} id={id} />
           ))}
         </ul>
@@ -226,8 +229,8 @@ export function Home({ c }: { c: Ctx }) {
     more: () => (
       <section>
         <h4 className="by-heading">{c.t.more[venue]}</h4>
-        <ul className="by-row by-row--3">
-          {sold(more).map((id) => (
+        <ul className="by-row by-row--side">
+          {more.filter((id) => config.products[id].on).map((id) => (
             <Tile key={id} c={c} id={id} wide />
           ))}
         </ul>
@@ -240,7 +243,11 @@ export function Home({ c }: { c: Ctx }) {
       {prefs.simple ? (
         <Categories c={c} />
       ) : (
-        config.blocks.map(({ id, on }) => (on ? <div key={id}>{block[id]()}</div> : null))
+        config.blocks.map(({ id, on }) => (on ? (
+          <div key={id} data-block={id}>
+            {block[id]()}
+          </div>
+        ) : null))
       )}
     </>
   );
@@ -290,7 +297,7 @@ export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
         ))}
       </div>
       {found.length > 0 ? (
-        <ul className="by-row by-row--3 by-grid">
+        <ul className="by-row by-row--main by-grid">
           {found.map((product) => (
             <Tile key={product} c={c} id={product} />
           ))}
@@ -303,10 +310,10 @@ export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
       {c.m.prefs.simple ? null : (
         <section>
           <h4 className="by-heading">{c.t.goesWith}</h4>
-          <ul className="by-row by-row--3">
+          <ul className="by-row by-row--side">
             {suggestions(c.m, 20)
               .filter((product) => !productsIn(c.m, id).includes(product))
-              .slice(0, 3)
+              .slice(0, across(c))
               .map((product) => (
                 <Tile key={product} c={c} id={product} wide />
               ))}
@@ -319,9 +326,10 @@ export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
 
 export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
   const [extras, setExtras] = useState<Extras>({ sugar: 2, cream: false });
-  const { category, slot } = PRODUCTS[id];
+  const { slot } = PRODUCTS[id];
+  const category = shelfOf(c.m.config, id);
   const coffee = category === "coffee";
-  const text = c.t.products[id];
+  const text = textOf(c.m.config, c.t, id);
   const free = available(c.m, id) > 0;
   const add = () => c.dispatch({ type: "add", id, extras: coffee ? extras : undefined });
   const sweeten = (by: number) =>
@@ -335,13 +343,13 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
       </div>
       <div className="by-product">
         <div className="by-product__photo">
-          <Photo id={id} />
-          {c.m.config.products[id].offer ? <span className="by-badge">{c.t.offer}</span> : null}
+          <Photo config={c.m.config} id={id} />
+          {c.m.config.products[id].offer ? <span className="by-badge">{offerText(c, id)}</span> : null}
         </div>
         <div className="by-product__text" data-read>
           <Title>{text.name}</Title>
           <p>{text.detail}</p>
-          {slot ? <p>{fill(c.t.slot, { slot })}</p> : null}
+          {slot && c.m.venue === "vending" ? <p>{fill(c.t.slot, { slot })}</p> : null}
           <p className="by-product__price">
             <Price c={c} id={id} />
           </p>
@@ -408,10 +416,10 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
       </div>
       {c.m.prefs.simple ? null : <section>
         <h4 className="by-heading">{c.t.goesWith}</h4>
-        <ul className="by-row by-row--3">
+        <ul className="by-row by-row--side">
           {suggestions(c.m, 9)
-            .filter((other) => other !== id && PRODUCTS[other].category !== category)
-            .slice(0, 3)
+            .filter((other) => other !== id && shelfOf(c.m.config, other) !== category)
+            .slice(0, across(c))
             .map((other) => (
               <Tile key={other} c={c} id={other} wide />
             ))}
@@ -479,10 +487,10 @@ export function Basket({ c }: { c: Ctx }) {
       <div className="by-lines" tabIndex={0} role="region" aria-label={t.basket}>
         <ul>
           {m.lines.map((line) => {
-            const { name } = t.products[line.id];
+            const { name } = textOf(m.config, t, line.id);
             return (
               <li key={line.key}>
-                <Photo id={line.id} />
+                <Photo config={c.m.config} id={line.id} />
                 <div className="by-lines__text" data-read>
                   <p>{name}</p>
                   <p>{extrasText(c, line) ?? money(linePrice(m.config, line))}</p>
@@ -530,8 +538,8 @@ export function Basket({ c }: { c: Ctx }) {
         {m.prefs.simple ? null : (
           <>
             <h4 className="by-heading">{t.goesWith}</h4>
-            <ul className="by-row by-row--3">
-              {suggestions(m, 3).map((id) => (
+            <ul className="by-row by-row--side">
+              {suggestions(m, 2).map((id) => (
                 <Tile key={id} c={c} id={id} wide />
               ))}
             </ul>
@@ -609,9 +617,9 @@ export function BasketRail({ c }: { c: Ctx }) {
         <ul className="by-rail__lines">
           {m.lines.map((line) => (
             <li key={line.key}>
-              <Photo id={line.id} />
+              <Photo config={c.m.config} id={line.id} />
               <span>
-                {line.qty} × {t.products[line.id].name}
+                {line.qty} × {textOf(m.config, t, line.id).name}
               </span>
               <strong>{money(linePrice(m.config, line) * line.qty)}</strong>
             </li>
@@ -676,9 +684,9 @@ export function Delivery({ c }: { c: Ctx }) {
           const icon = UNIT_ICONS[unit.status];
           return (
             <li key={index} data-status={unit.status} data-read>
-              <Photo id={unit.id} />
+              <Photo config={c.m.config} id={unit.id} />
               <div>
-                <p>{t.products[unit.id].name}</p>
+                <p>{textOf(m.config, t, unit.id).name}</p>
                 <p>{food && unit.status === "waiting" ? t.food.waiting : t.status[unit.status]}</p>
               </div>
               <span className="by-units__mark">{icon ? <KioskIcon name={icon} /> : null}</span>
