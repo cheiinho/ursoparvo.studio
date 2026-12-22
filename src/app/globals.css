@@ -926,6 +926,10 @@ button.site-footer__item:hover {
   .work-table__role {
     grid-column: 1 / -1;
   }
+
+  .work-table .work-table__role {
+    padding-top: var(--space-2);
+  }
 }
 
 /* Editorial photographs inside the cases */
@@ -1269,7 +1273,6 @@ a.form-submit {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: calc(env(safe-area-inset-top, 0px) + 120px) var(--container-gutter)
     calc(env(safe-area-inset-bottom, 0px) + var(--space-8));
   background: var(--menu-bg);
@@ -1291,6 +1294,14 @@ a.form-submit {
     visibility 0s;
 }
 
+.mobile-menu__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
@@ -1305,9 +1316,7 @@ a.form-submit {
 }
 
 .mobile-menu__link {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: block;
   color: var(--menu-fg);
   text-decoration: none;
   transform: translateY(110%) rotate(4deg);
@@ -1320,15 +1329,9 @@ a.form-submit {
   transition-delay: calc(0.25s + var(--i) * 0.08s);
 }
 
-.mobile-menu__num {
-  padding-top: 0.9em;
-  font-size: 0.875rem;
-  font-weight: var(--fw-bold);
-}
-
 .mobile-menu__label {
   font-family: var(--font-sans);
-  font-size: clamp(3rem, 15vw, 5rem);
+  font-size: clamp(3rem, min(15vw, 14vh), 5rem);
   font-weight: var(--fw-semibold);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1348,35 +1351,11 @@ a.form-submit {
   text-underline-offset: 0.12em;
 }
 
-.mobile-menu__marquee {
-  overflow: hidden;
-  margin-inline: calc(var(--container-gutter) * -1);
-  border-top: 2px solid currentColor;
-  padding-top: var(--space-4);
-}
-
-.mobile-menu__marquee p {
-  display: flex;
-  width: max-content;
-  margin: 0;
-  font-size: 1.125rem;
-  white-space: nowrap;
-}
-
-.mobile-menu__marquee span {
-  padding-inline-end: 0.3em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mobile-menu.is-open .mobile-menu__marquee p {
-    animation: menu-marquee 18s linear infinite;
-  }
-}
-
-@keyframes menu-marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* The panel swaps --text for its own ink, so the button takes the panel colours */
+.mobile-menu__cta {
+  align-self: flex-start;
+  background: var(--menu-fg);
+  color: var(--menu-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1448,8 +1427,7 @@ a.form-submit {
 }
 
 /* Metadata voice: years, numbering and labels set as data */
-.type-meta,
-.mobile-menu__num {
+.type-meta {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -1491,7 +1469,7 @@ a.form-submit {
   }
 }
 
-/* Quiet tags for roles: outlined, sentence case, normal tracking. */
+/* Quiet tags for roles: filled, sentence case, normal tracking. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -1512,4 +1490,9 @@ a.form-submit {
   font-size: var(--t-body-sm);
   line-height: 1.4;
   white-space: nowrap;
+}
+
+/* The table card is --field too, so its tags take the page colour to stand out */
+.work-table .tags__item {
+  background: var(--surface);
 }
