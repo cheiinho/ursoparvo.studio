@@ -4,19 +4,19 @@
  */
 
 /**
- * Countries and territories with their own site, as ISO codes. Each one is
- * linked from the international site or was found at its official address.
+ * Countries and territories with their own site, by region. Each one is linked
+ * from the international site or was found at its official address. Only the
+ * totals are kept: the list itself would help to identify the manufacturer.
  */
 export const REGIONS = {
-  europe:
-    "PT ES FR BE LU NL DE AT CH IT GB IE DK SE NO FI IS PL CZ SK HU RO BG SI HR RS AL GR CY MT EE LV LT UA MD GE".split(" "),
-  americas: "US CA MX GT SV HN PA DO CO EC PE BO PY UY AR BR".split(" "),
-  asiaPacific: "CN HK TW JP KR TH VN MY SG ID PH IN AU NZ".split(" "),
-  middleEastAfrica: "AE SA QA KW OM BH IL TR EG MA TN NG ZA".split(" "),
-} as const satisfies Record<string, readonly string[]>;
+  europe: 36,
+  americas: 16,
+  asiaPacific: 14,
+  middleEastAfrica: 13,
+} as const;
 export type Region = keyof typeof REGIONS;
 export const REGION_LIST = Object.keys(REGIONS) as Region[];
-export const COUNTRIES = REGION_LIST.reduce((sum, region) => sum + REGIONS[region].length, 0);
+export const COUNTRIES = REGION_LIST.reduce((sum, region) => sum + REGIONS[region], 0);
 
 /**
  * Web systems behind the international site and the national ones that could be
@@ -32,7 +32,7 @@ export const IDENTIFIED_SITES = 21;
  */
 export const COMPONENTS = {
   global: ["carousel", "vertical", "layers", "scroll", "swap", "slider"],
-  northAmerica: [
+  national: [
     "highlights",
     "arrows",
     "slideshow",
@@ -46,7 +46,7 @@ export const COMPONENTS = {
 } as const;
 export type System = keyof typeof COMPONENTS;
 export type GalleryComponent = (typeof COMPONENTS)[System][number];
-export const COMPONENT_COUNT = COMPONENTS.global.length + COMPONENTS.northAmerica.length;
+export const COMPONENT_COUNT = COMPONENTS.global.length + COMPONENTS.national.length;
 
 export type SiteCount = {
   system: System;
@@ -61,8 +61,8 @@ export type SiteCount = {
 
 export const SITES = {
   international: { system: "global", pages: 399, withGallery: 270, mixed: 109, use: [166, 144, 57, 35, 21, 10] },
-  unitedStates: { system: "northAmerica", pages: 239, withGallery: 76, mixed: 36, use: [57, 27, 7, 9, 6, 12, 3, 3, 0] },
-  canada: { system: "northAmerica", pages: 243, withGallery: 90, mixed: 43, use: [40, 22, 22, 23, 13, 7, 5, 5, 3] },
+  nationalOne: { system: "national", pages: 239, withGallery: 76, mixed: 36, use: [57, 27, 7, 9, 6, 12, 3, 3, 0] },
+  nationalTwo: { system: "national", pages: 243, withGallery: 90, mixed: 43, use: [40, 22, 22, 23, 13, 7, 5, 5, 3] },
 } as const satisfies Record<string, SiteCount>;
 export type Site = keyof typeof SITES;
 export const SITE_LIST = Object.keys(SITES) as Site[];

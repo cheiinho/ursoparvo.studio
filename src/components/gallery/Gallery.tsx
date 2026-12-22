@@ -2,7 +2,7 @@
 
 import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Focus, Slot } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
@@ -32,6 +32,8 @@ type GalleryProps = {
   ui: GalleryUi;
   /** Language of the texts and controls. It sets the direction of the whole gallery. */
   language: Language;
+  /** Tells this gallery from the others on the page, for screen readers. */
+  name?: string;
   /** Line of the brand the gallery is dressed for. */
   line?: Line;
   /**
@@ -49,10 +51,12 @@ export default function Gallery({
   items,
   ui,
   language,
+  name,
   line = "core",
   layout,
   animated = true,
 }: GalleryProps) {
+  const uid = useId();
   const reduced = useReducedMotion();
   const autoplay = useAutoplay();
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -102,7 +106,7 @@ export default function Gallery({
   };
 
   return (
-    <section className="gg-gallery" data-line={line} aria-label={ui.gallery} {...inLanguage(language)}>
+    <section className="gg-gallery" data-line={line} aria-label={name ? `${ui.gallery}: ${name}` : ui.gallery} {...inLanguage(language)}>
       {hasVideo ? (
         <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
           {playing ? ui.pause : ui.play}
@@ -116,6 +120,7 @@ export default function Gallery({
         <ul ref={grid} className="gg-grid" data-layout={layout}>
           {items.map(({ id, text, focus }, index) => {
             const media = MEDIA[id];
+            const title = [text.overline, text.headline, text.description].filter(Boolean).join(". ");
             return (
               <motion.li
                 key={id}
@@ -129,9 +134,16 @@ export default function Gallery({
                 initial={settled ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
               >
-                <button type="button" className="gg-tile__button" onClick={() => show(index)}>
+                <button
+                  type="button"
+                  className="gg-tile__button"
+                  aria-label={title ? `${ui.open}: ${title}` : undefined}
+                  aria-describedby={title && text.alt ? `${uid}-${id}-image` : undefined}
+                  onClick={() => show(index)}
+                >
                   {/* The still stays underneath, so a video never opens on an empty tile */}
                   <Image
+                    id={`${uid}-${id}-image`}
                     className="gg-tile__media"
                     src={media.image}
                     alt={media.video && text.alt ? `${ui.video}: ${text.alt}` : text.alt}
@@ -143,12 +155,12 @@ export default function Gallery({
                   ) : null}
                   {text.overline || text.headline || text.description ? (
                     <span className="gg-tile__text">
-                      <span className="gg-tile__overline">{text.overline}</span>
-                      <span className="gg-tile__headline">{text.headline}</span>
+                      <span className="gg-tile__overline">{text.overline}</span>{" "}
+                      <span className="gg-tile__headline">{text.headline}</span>{" "}
                       <span className="gg-tile__description">{text.description}</span>
                     </span>
                   ) : null}
-                  <span className="sr-only">{ui.open}</span>
+                  {title ? null : <span className="sr-only">{ui.open}</span>}
                 </button>
               </motion.li>
             );

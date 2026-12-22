@@ -4,7 +4,7 @@ export const galleryPt: GalleryContent = {
   meta: {
     title: "Galeria global · Caso de estudo de UI e design system · Urso-Parvo Studio",
     description:
-      "Caso de estudo de um componente de galeria para todos os mercados de um fabricante automóvel: três formatos, três colunas, de 3 a 8 tiles, e uma lista no telemóvel.",
+      "Um fabricante automóvel com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
   },
   labels: {
     research: "Dados medidos",
@@ -16,25 +16,25 @@ export const galleryPt: GalleryContent = {
   cover: {
     kicker: "Caso de estudo · Design system",
     title: "Galeria global",
-    subtitle: "Um único componente para todos os mercados.",
-    lead: "Um fabricante automóvel tem sites próprios em pelo menos 79 países, sem uma galeria comum. O trabalho foi unificar todas num só padrão, para todos os mercados e para todas as equipas de design e desenvolvimento.",
+    subtitle: "Uma galeria, desenhada para 79 países.",
+    lead: "Um fabricante automóvel tem sites próprios em pelo menos 79 países, sem uma galeria comum. O trabalho foi desenhar um só padrão para todos os mercados e para todas as equipas de design e desenvolvimento.",
     facts: [
       { term: "Sector", detail: "Indústria automóvel · sites públicos" },
       { term: "Ano", detail: "2025" },
-      { term: "Papel", detail: "UI design, na equipa de User Interface Design" },
+      { term: "Papel", detail: "UI design, numa equipa de design de interface" },
       { term: "Com quem", detail: "Design System, Marketing, Desenvolvimento", tags: true },
       { term: "Entrega", detail: "Componente em Figma: o tile, as composições e o comportamento" },
     ],
     numbers: [
-      { value: "79", label: "países com site próprio" },
+      { value: "79", label: "países, pelo menos, com site próprio" },
       { value: "15", label: "componentes de galeria em três sites" },
       { value: "1", label: "componente para todos" },
-      { value: "3", label: "temas de sub-marca, a mesma estrutura" },
+      { value: "3 a 8", label: "tiles por galeria" },
     ],
     resultLabel: "Resultado",
     result:
       "Um só padrão. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição já está resolvida.",
-    disclosure: "Caso anonimizado e reconstruído em código, com um carro fictício. Não é o ficheiro nem o código do cliente.",
+    disclosure: "Caso anonimizado e reconstruído em código, com um carro fictício. As imagens e os vídeos são gerados por IA. Não é o ficheiro nem o código do cliente.",
   },
   contents: {
     label: "Nesta página",
@@ -53,13 +53,11 @@ export const galleryPt: GalleryContent = {
   },
   problem: {
     kicker: "Problema",
-    title: "79 países. Nenhuma galeria comum.",
-    body: "Os sites correm em pelo menos sete sistemas diferentes. Só em três sites contam-se 15 componentes de galeria, quase oito por site.",
+    title: "79 países. Só em três sites, 15 galerias diferentes",
+    body: "Os sites correm em pelo menos sete sistemas diferentes. Só em três sites contam-se 15 componentes de galeria: 6 no internacional e 9 partilhados por dois sites nacionais.",
     reach: {
       title: "Onde a marca tem site próprio",
-      label: "Região",
       regions: {
-        all: "Todas",
         europe: "Europa",
         americas: "Américas",
         asiaPacific: "Ásia e Pacífico",
@@ -69,7 +67,7 @@ export const galleryPt: GalleryContent = {
     components: {
       title: "Que galerias usa cada site",
       label: "Site",
-      sites: { international: "Internacional", unitedStates: "Estados Unidos", canada: "Canadá" },
+      sites: { international: "Internacional", nationalOne: "Nacional 1", nationalTwo: "Nacional 2" },
       figures: {
         components: "componentes de galeria diferentes",
         average: "diferentes por página, em média",
@@ -100,32 +98,32 @@ export const galleryPt: GalleryContent = {
       "Países e territórios: os 79 sites ligados pelo site internacional ou encontrados no seu endereço oficial. Pode haver mais.",
       "Sistemas: identificaram-se {systems}, no site internacional e em {sites} sites nacionais, pela forma como cada um responde e organiza os endereços.",
       "Componentes: lidas 881 páginas de três sites, os que permitem leitura automática e entregam a página completa. Os restantes não foram contados, nem as páginas que deram erro.",
-      "Dois componentes são diferentes quando têm código próprio, mesmo que façam o mesmo. Os Estados Unidos e o Canadá partilham os seus; o site internacional não usa nenhum deles.",
+      "Dois componentes são diferentes quando têm código próprio, mesmo que façam o mesmo. Os dois sites nacionais partilham os seus; o site internacional não usa nenhum deles.",
       "Conta como galeria o bloco que troca, sobrepõe ou dispõe várias imagens. Ficam de fora selectores de produto, vistas a 360 graus e mosaicos de ligações.",
     ],
   },
   unify: {
     kicker: "Unificação",
-    title: "Um padrão para todos os mercados.",
-    body: "Um único componente, desenhado para substituir todas as galerias e caber no que o software da Adobe permitia.",
+    title: "Um padrão para todos os mercados",
+    body: "Um único componente, desenhado para substituir todas as galerias e caber no que o CMS existente permitia.",
     before: { value: "15", label: "componentes, em três sites" },
     after: {
       value: "1",
       label: "componente, para todos",
-      points: ["3 formatos", "3 colunas", "3 a 8 tiles", "7 línguas", "3 sub-marcas"],
+      points: ["3 formatos", "3 colunas", "3 a 8 tiles", "Uma lista no telemóvel"],
     },
     audiences: [
-      { title: "Todos os mercados", detail: "Escolhem o conteúdo e a língua. A composição já vem resolvida." },
+      { title: "Todos os mercados", detail: "Escolhem o conteúdo. A composição já vem resolvida." },
       { title: "Todas as equipas de design", detail: "Um só componente em Figma, com as mesmas regras." },
       { title: "Todas as equipas de desenvolvimento", detail: "Um só componente para construir, corrigir e manter." },
     ],
   },
   build: {
     kicker: "Construção",
-    title: "Do tile à lista, em cinco passos.",
+    title: "Do tile à lista, em cinco passos",
     body: "Tudo é o mesmo tile, repetido com duas regras: três colunas no ecrã largo, uma lista no telemóvel.",
-    play: "Reproduzir",
-    pause: "Parar",
+    play: "Reproduzir os passos",
+    pause: "Parar os passos",
     steps: [
       { title: "O tile", detail: "Fotografia ou vídeo, com três textos opcionais." },
       { title: "Três formatos", detail: "2:3, 1:1 e 3:2. Muda a proporção, nunca as regras." },
@@ -136,7 +134,7 @@ export const galleryPt: GalleryContent = {
   },
   formats: {
     kicker: "Formatos",
-    title: "Seis formatos de origem, três na grelha.",
+    title: "Seis formatos de origem, três na grelha",
     body: "O conteúdo podia chegar em seis proporções. Misturá-las todas deixa buracos na grelha, por isso cada uma tem um tile que a recebe.",
     sourcesLabel: "Cada formato de origem e o tile que o recebe",
     decimal: ",",
@@ -158,7 +156,7 @@ export const galleryPt: GalleryContent = {
   },
   compositions: {
     kicker: "Composições",
-    title: "Seis composições, de 3 a 8 tiles.",
+    title: "Seis composições, de 3 a 8 tiles",
     body: "Cada quantidade tem uma composição pronta. Com menos de 3 tiles, as três colunas nunca fecham.",
     tiles: "{n} tiles",
     device: "Ver todos em",
@@ -171,8 +169,8 @@ export const galleryPt: GalleryContent = {
   },
   languages: {
     kicker: "Línguas e mercados",
-    title: "Um componente que muda de língua sem mudar de forma.",
-    body: "Escolha uma língua e veja a mesma galeria nesse mercado.",
+    title: "Um componente que muda de língua sem mudar de forma",
+    body: "Começa em árabe, o caso mais exigente: a grelha inteira muda de lado. Escolha outra língua para comparar.",
     choose: "Ver a galeria em",
     notes: {
       pt: "A referência para todas as outras.",
@@ -183,10 +181,10 @@ export const galleryPt: GalleryContent = {
       ja: "Não há espaços entre palavras.",
       zh: "A língua mais compacta. O espaço que sobra fica para a imagem.",
     },
-    tableTitle: "A mesma headline, sete línguas",
+    tableTitle: "O mesmo título, sete línguas",
     headers: {
       language: "Língua",
-      headline: "Headline",
+      headline: "Título",
       direction: "Direcção",
       breaks: "Quebra de linha",
       type: "Corpo e altura de linha",
@@ -207,7 +205,7 @@ export const galleryPt: GalleryContent = {
     type: "{size}% · {leading}",
     changesTitle: "O que muda com a língua",
     changes: [
-      { title: "A grelha espelha-se", detail: "Em árabe, a primeira peça começa à direita." },
+      { title: "A grelha espelha-se", detail: "Em árabe, o primeiro tile começa à direita." },
       { title: "O gesto segue a leitura", detail: "Deslize, setas e botões trocam de lado." },
       { title: "A linha parte no sítio certo", detail: "Com hífen em alemão, entre expressões em japonês, nos browsers que o permitem." },
       { title: "A letra ganha espaço", detail: "O árabe cresce 10% e tem mais altura de linha." },
@@ -223,28 +221,28 @@ export const galleryPt: GalleryContent = {
   },
   lines: {
     kicker: "Sub-marcas",
-    title: "O site muda de tema. A galeria acompanha.",
-    body: "O site do fabricante tem três temas, um por sub-marca. Cada um tem as suas cores, tipografia, fotografia e conteúdo. O componente é sempre o mesmo e herda o tema da página.",
+    title: "O tema muda. A galeria acompanha",
+    body: "Um site pode ter várias sub-marcas. Estes três temas foram feitos para este caso, cada um com as suas cores, letra, fotografia e textos. O componente é sempre o mesmo e herda o tema da página.",
     themes: {
       core: {
         note: "Azul, letra neutra, luz de estúdio e pormenores técnicos.",
         title: "Pensado para todos os dias",
-        body: "Tecnologia clara, à mão de quem conduz.",
+        body: "Para o caminho de sempre e para o que ainda não conhece.",
         texts: [
-          { overline: "Luz", headline: "Vê antes de si", description: "O farol ajusta-se à estrada, curva a curva." },
-          { overline: "O filme", headline: "Um dia inteiro ao volante", description: "Dez segundos, da primeira luz à última curva." },
-          { overline: "Ecrã", headline: "Tudo num só toque", description: "Navegação, música e condução no mesmo lugar." },
+          { overline: "Luz", headline: "A estrada à vista", description: "O farol abre o caminho. O resto da noite espera." },
+          { overline: "O filme", headline: "A cidade, à hora certa", description: "Dez segundos na rua, depois de escurecer." },
+          { overline: "Ecrã", headline: "O carro ao seu ritmo", description: "Escolha o modo antes de arrancar." },
           { overline: "Interior", headline: "Cada coisa no seu sítio", description: "Comandos onde a mão os procura." },
         ],
       },
       sport: {
         note: "Vermelho, itálico extra bold, contraste alto e movimento.",
-        title: "Nascido na pista",
+        title: "Pronto antes de arrancar",
         body: "Menos palavras. Mais estrada.",
         texts: [
-          { overline: "Travões", headline: "Trava mais tarde", description: "Pinças vermelhas, raios finos, zero hesitação." },
-          { overline: "O filme", headline: "A cidade fica para trás", description: "Dez segundos. Um só ritmo." },
-          { overline: "Traseira", headline: "É isto que os outros vêem", description: "Um traço de luz, de lado a lado." },
+          { overline: "Travões", headline: "Pára onde quer", description: "Pinças vermelhas, raios finos, zero hesitação." },
+          { overline: "O filme", headline: "A cidade, de noite", description: "Um filme de dez segundos. Um só ritmo." },
+          { overline: "Traseira", headline: "Sai. Fica a luz", description: "Um traço de luz, de lado a lado." },
           { overline: "Cockpit", headline: "Mãos no volante", description: "Tudo o resto pode esperar." },
         ],
       },
@@ -256,12 +254,12 @@ export const galleryPt: GalleryContent = {
           { overline: "Ao fim do dia", headline: "A luz faz o resto", description: "Superfícies polidas até reflectirem o céu." },
           { overline: "Habitáculo", headline: "Um lugar só seu", description: "Fecha-se a porta e o mundo baixa a voz." },
           { overline: "Presença", headline: "Discreta, à distância", description: "Uma linha de luz basta para a reconhecer." },
-          { overline: "Serenidade", headline: "Um gesto, e tudo responde", description: "A tecnologia aparece só quando é precisa." },
+          { overline: "Serenidade", headline: "Basta um toque", description: "A tecnologia aparece só quando é precisa." },
         ],
       },
     },
     rules: [
-      { title: "Cor", detail: "Fundo, overline, botões e galeria aberta seguem o tema." },
+      { title: "Cor", detail: "Fundo, antetítulo, botões e galeria aberta seguem o tema." },
       { title: "Tipografia", detail: "Uma só família, do itálico extra bold à letra mais fina." },
       { title: "Fotografia", detail: "Cada tema tem os seus motivos, a sua luz e o seu contraste." },
       { title: "Conteúdo", detail: "Cada sub-marca fala com a sua voz, nos mesmos três campos." },
@@ -269,8 +267,8 @@ export const galleryPt: GalleryContent = {
   },
   demo: {
     kicker: "Protótipo",
-    title: "Montar uma galeria.",
-    body: "Funciona a sério, do lado de quem monta e do lado de quem visita.",
+    title: "Montar uma galeria",
+    body: "Funciona para quem monta a página e para quem a visita.",
     stepsTitle: "Como explorar",
     steps: [
       "Escolha o número de tiles.",
@@ -282,20 +280,20 @@ export const galleryPt: GalleryContent = {
   },
   behaviour: {
     kicker: "Comportamento",
-    title: "As regras que viajam com o componente.",
+    title: "As regras que viajam com o componente",
     items: [
       { title: "Três colunas ou uma", detail: "Decide a largura do componente, não a do ecrã." },
       { title: "O corte tem um foco", detail: "O ponto escolhido nunca fica de fora." },
-      { title: "O autoplay pode parar", detail: "Sem som, só quando visível, e parado para quem pede menos movimento." },
+      { title: "O vídeo pode parar", detail: "Sem som, só quando visível, e parado para quem pede menos movimento." },
       { title: "O texto cede à imagem", detail: "Num tile estreito, a descrição sai. Em grande, aparece inteira." },
       { title: "Aberta, não corta", detail: "Cada ficheiro aparece na sua proporção." },
-      { title: "Funciona com teclado", detail: "Tab percorre, setas mudam, Escape fecha." },
+      { title: "Funciona com teclado", detail: "Tab percorre, setas mudam de tile, Escape fecha." },
     ],
   },
   outcome: {
     kicker: "Resultado",
-    title: "O componente ficou feito e seguiu para desenvolvimento.",
-    body: "O que antes se decidia em cada mercado passou a estar decidido no componente.",
+    title: "O componente ficou feito e seguiu para desenvolvimento",
+    body: "O componente responde ao que antes se decidia em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
       "A participação terminou antes do lançamento. Não há dados de adopção nem dos mercados que o usam.",
@@ -304,7 +302,7 @@ export const galleryPt: GalleryContent = {
     delivered: {
       title: "Fez parte da entrega",
       items: [
-        "Um tile, com overline, headline e descrição",
+        "Um tile, com antetítulo, título e descrição",
         "Três colunas, e uma lista no telemóvel",
         "De 3 a 8 tiles, em 1:1, 3:2 e 9:16",
         "Fotografia, vídeo em autoplay e galeria aberta",
@@ -334,8 +332,8 @@ export const galleryPt: GalleryContent = {
     media: "Media",
     photo: "Foto",
     video: "Vídeo",
-    parts: { overline: "Subtítulo / overline", headline: "Headline", description: "Descrição" },
-    partNames: { overline: "overline", headline: "headline", description: "descrição" },
+    parts: { overline: "Antetítulo", headline: "Título", description: "Descrição" },
+    partNames: { overline: "antetítulo", headline: "título", description: "descrição" },
     partsLegend: "O tile leva",
     panes: { media: "Imagem", text: "Textos" },
     fit: "Origem {source} num tile {tile}: {kept}% da imagem visível.",
@@ -375,7 +373,7 @@ export const galleryPt: GalleryContent = {
       film: {
         overline: "O filme",
         headline: "A cidade é o palco",
-        description: "Dez segundos, da primeira luz à última curva.",
+        description: "Dez segundos na rua, depois de escurecer.",
         alt: "Filme de um coupé cinzento: farol, jante, interior, traseira e o carro a andar numa cidade à noite.",
       },
       filmTall: {
@@ -393,7 +391,7 @@ export const galleryPt: GalleryContent = {
       headlight: {
         overline: "Luz",
         headline: "A noite abre caminho",
-        description: "Uma só linha de luz desenha o olhar e mostra a estrada.",
+        description: "A luz chega à curva antes de si.",
         alt: "Pormenor de um farol com uma linha de luz em ângulo.",
       },
       wheel: {
@@ -422,8 +420,8 @@ export const galleryPt: GalleryContent = {
       },
       dashboard: {
         overline: "Posto de condução",
-        headline: "Tudo parte daqui",
-        description: "Instrumentos, ecrã e comandos voltados para quem conduz.",
+        headline: "Tudo à mão",
+        description: "Instrumentos, ecrã e comandos virados para si. O olhar fica na estrada.",
         alt: "Interior escuro de um carro, com volante, ecrãs e luz ambiente vermelha.",
       },
       steeringWheel: {

@@ -810,7 +810,7 @@
 
 /* Tracking made for Latin letters pulls Arabic ones apart and crowds the rest */
 :is(.gg-gallery, .gg-script):is(:lang(ar), :lang(ja), :lang(zh)),
-.gg-gallery:is(:lang(ar), :lang(ja), :lang(zh)) :is(h3, p, span) {
+.gg-gallery:is(:lang(ar), :lang(ja), :lang(zh)) :is(h2, h3, p, span) {
   font-family: var(--font-sans);
   letter-spacing: 0;
 }
@@ -1141,7 +1141,7 @@ body:has(.gg-dialog[open]) {
   max-width: var(--measure-lede);
 }
 
-.gg-open__text h3 {
+.gg-open__text h2 {
   font-size: calc(var(--t-h3) * var(--script-size, 1));
   font-weight: var(--fw-medium);
   line-height: var(--script-leading, var(--lh-h3));
@@ -1241,7 +1241,7 @@ body:has(.gg-dialog[open]) {
 }
 
 .gg-gallery .gg-tile__headline,
-.gg-gallery .gg-open__text h3,
+.gg-gallery .gg-open__text h2,
 .gg-theme__intro h3 {
   font-weight: var(--line-weight, var(--fw-medium));
   letter-spacing: var(--line-track, normal);
@@ -1322,15 +1322,6 @@ body:has(.gg-dialog[open]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-}
-
-.gg-countries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  max-width: 56rem;
-  font-size: var(--t-body-sm);
-  line-height: 1.7;
 }
 
 .gg-scale__figures {
@@ -1423,6 +1414,10 @@ body:has(.gg-dialog[open]) {
 @media (min-width: 768px) {
   .gg-scale__figures {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gg-scale__figures--regions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .gg-scale__bars li {

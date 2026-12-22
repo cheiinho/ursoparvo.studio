@@ -4,7 +4,7 @@ export const galleryEn: GalleryContent = {
   meta: {
     title: "Global Gallery · UI and design system case study · Urso-Parvo Studio",
     description:
-      "Case study of one gallery component for every market of a car manufacturer: three formats, three columns, 3 to 8 tiles, and a list on phones.",
+      "A car manufacturer with sites in at least 79 countries, and one image gallery designed for all of them. The problem, the rules and a prototype to try.",
   },
   labels: {
     research: "Measured data",
@@ -16,25 +16,25 @@ export const galleryEn: GalleryContent = {
   cover: {
     kicker: "Case study · Design system",
     title: "Global Gallery",
-    subtitle: "A single component for every market.",
-    lead: "A car manufacturer has its own sites in at least 79 countries, with no gallery in common. The job was to unify them all into one standard, for every market and for every design and development team.",
+    subtitle: "One gallery, designed for 79 countries.",
+    lead: "A car manufacturer has its own sites in at least 79 countries, with no gallery in common. The work was to design one standard for every market and for every design and development team.",
     facts: [
       { term: "Sector", detail: "Automotive · public websites" },
       { term: "Year", detail: "2025" },
-      { term: "Role", detail: "UI design, in the User Interface Design team" },
+      { term: "Role", detail: "UI design, in an interface design team" },
       { term: "With", detail: "Design System, Marketing, Development", tags: true },
-      { term: "Delivery", detail: "A Figma component: the tile, the compositions and the behaviour" },
+      { term: "Deliverables", detail: "A Figma component: the tile, the compositions and the behaviour" },
     ],
     numbers: [
-      { value: "79", label: "countries with their own site" },
+      { value: "79", label: "countries, at least, with their own site" },
       { value: "15", label: "gallery components on three sites" },
       { value: "1", label: "component for everyone" },
-      { value: "3", label: "sub-brand themes, the same structure" },
+      { value: "3 to 8", label: "tiles per gallery" },
     ],
     resultLabel: "Outcome",
     result:
       "One standard. Each market picks 3 to 8 tiles and attaches its own content. The composition is already solved.",
-    disclosure: "An anonymised case, rebuilt in code with a fictional car. It is neither the client's file nor their code.",
+    disclosure: "An anonymised case, rebuilt in code with a fictional car. The images and videos are AI-generated. It is neither the client’s file nor their code.",
   },
   contents: {
     label: "On this page",
@@ -53,13 +53,11 @@ export const galleryEn: GalleryContent = {
   },
   problem: {
     kicker: "Problem",
-    title: "79 countries. No gallery in common.",
-    body: "The sites run on at least seven different systems. Three sites alone add up to 15 gallery components, almost eight per site.",
+    title: "79 countries. On three sites alone, 15 different galleries",
+    body: "The sites run on at least seven different systems. Three sites alone add up to 15 gallery components: 6 on the international one and 9 shared by two national sites.",
     reach: {
       title: "Where the brand has its own site",
-      label: "Region",
       regions: {
-        all: "All",
         europe: "Europe",
         americas: "Americas",
         asiaPacific: "Asia Pacific",
@@ -69,7 +67,7 @@ export const galleryEn: GalleryContent = {
     components: {
       title: "Which galleries each site uses",
       label: "Site",
-      sites: { international: "International", unitedStates: "United States", canada: "Canada" },
+      sites: { international: "International", nationalOne: "National 1", nationalTwo: "National 2" },
       figures: {
         components: "different gallery components",
         average: "different ones per page, on average",
@@ -100,32 +98,32 @@ export const galleryEn: GalleryContent = {
       "Countries and territories: the 79 sites linked from the international one or found at their official address. There may be more.",
       "Systems: {systems} were identified, on the international site and {sites} national ones, from how each one responds and organises its addresses.",
       "Components: 881 pages were read on three sites, the ones that allow automated reading and deliver the whole page. The others were not counted, nor were pages that returned an error.",
-      "Two components are different when each has its own code, even if they do the same. The United States and Canada share theirs; the international site uses none of them.",
+      "Two components are different when each has its own code, even if they do the same. The two national sites share theirs; the international site uses none of them.",
       "A gallery is a block that swaps, layers or arranges several pictures. Product pickers, 360 degree views and mosaics of links are left out.",
     ],
   },
   unify: {
     kicker: "Unification",
-    title: "One standard for every market.",
-    body: "A single component, designed to replace every gallery and to fit what the Adobe software allowed.",
+    title: "One standard for every market",
+    body: "A single component, designed to replace every gallery and to fit what the existing CMS allowed.",
     before: { value: "15", label: "components, on three sites" },
     after: {
       value: "1",
       label: "component, for everyone",
-      points: ["3 formats", "3 columns", "3 to 8 tiles", "7 languages", "3 sub-brands"],
+      points: ["3 formats", "3 columns", "3 to 8 tiles", "A list on phones"],
     },
     audiences: [
-      { title: "Every market", detail: "They choose the content and the language. The composition is already solved." },
+      { title: "Every market", detail: "They choose the content. The composition is already solved." },
       { title: "Every design team", detail: "A single Figma component, with the same rules." },
       { title: "Every development team", detail: "A single component to build, fix and maintain." },
     ],
   },
   build: {
     kicker: "Construction",
-    title: "From tile to list, in five steps.",
+    title: "From tile to list, in five steps",
     body: "Everything is the same tile, repeated with two rules: three columns on a wide screen, a list on a phone.",
-    play: "Play",
-    pause: "Stop",
+    play: "Play the steps",
+    pause: "Stop the steps",
     steps: [
       { title: "The tile", detail: "A photograph or a video, with three optional texts." },
       { title: "Three formats", detail: "2:3, 1:1 and 3:2. The proportion changes, never the rules." },
@@ -136,7 +134,7 @@ export const galleryEn: GalleryContent = {
   },
   formats: {
     kicker: "Formats",
-    title: "Six source formats, three on the grid.",
+    title: "Six source formats, three on the grid",
     body: "Content could arrive in six proportions. Mixing all of them leaves gaps in the grid, so each one has a tile that receives it.",
     sourcesLabel: "Each source format and the tile that receives it",
     decimal: ".",
@@ -158,7 +156,7 @@ export const galleryEn: GalleryContent = {
   },
   compositions: {
     kicker: "Compositions",
-    title: "Six compositions, from 3 to 8 tiles.",
+    title: "Six compositions, from 3 to 8 tiles",
     body: "Each count has one composition ready. With fewer than 3 tiles, the three columns never close.",
     tiles: "{n} tiles",
     device: "View all on",
@@ -171,8 +169,8 @@ export const galleryEn: GalleryContent = {
   },
   languages: {
     kicker: "Languages and markets",
-    title: "A component that changes language without changing shape.",
-    body: "Choose a language to see the same gallery in that market.",
+    title: "A component that changes language without changing shape",
+    body: "It starts in Arabic, the most demanding case: the whole grid changes sides. Choose another language to compare.",
     choose: "See the gallery in",
     notes: {
       pt: "The reference for all the others.",
@@ -207,7 +205,7 @@ export const galleryEn: GalleryContent = {
     type: "{size}% · {leading}",
     changesTitle: "What changes with the language",
     changes: [
-      { title: "The grid mirrors", detail: "In Arabic, the first piece starts on the right." },
+      { title: "The grid mirrors", detail: "In Arabic, the first tile starts on the right." },
       { title: "The gesture follows the reading", detail: "Swipe, arrow keys and buttons change sides." },
       { title: "Lines break in the right place", detail: "Hyphenated in German, between phrases in Japanese, in browsers that allow it." },
       { title: "The type gets room", detail: "Arabic grows by 10% and gets more line height." },
@@ -223,28 +221,28 @@ export const galleryEn: GalleryContent = {
   },
   lines: {
     kicker: "Sub-brands",
-    title: "The site changes theme. The gallery follows.",
-    body: "The manufacturer's site has three themes, one per sub-brand. Each has its own colours, typography, photography and content. The component is always the same, and inherits the theme of the page.",
+    title: "The theme changes. The gallery follows",
+    body: "One site can hold several sub-brands. These three themes were made for this case, each with its own colours, type, photography and texts. The component is always the same, and inherits the theme of the page.",
     themes: {
       core: {
         note: "Blue, neutral type, studio light and technical detail.",
         title: "Made for every day",
-        body: "Clear technology, within the driver's reach.",
+        body: "For the road you know and the one you don’t.",
         texts: [
-          { overline: "Light", headline: "It sees before you do", description: "The headlight follows the road, bend by bend." },
-          { overline: "The film", headline: "A whole day at the wheel", description: "Ten seconds, from first light to last bend." },
-          { overline: "Display", headline: "Everything in one touch", description: "Navigation, music and driving in the same place." },
+          { overline: "Light", headline: "The road in sight", description: "The headlight leads. The rest of the night can wait." },
+          { overline: "The film", headline: "The city, at the right hour", description: "Ten seconds on the street, after dark." },
+          { overline: "Display", headline: "The car at your pace", description: "Choose the mode before you set off." },
           { overline: "Interior", headline: "A place for everything", description: "Controls where the hand looks for them." },
         ],
       },
       sport: {
         note: "Red, extra bold italics, high contrast and movement.",
-        title: "Born on the track",
+        title: "Ready before it moves",
         body: "Fewer words. More road.",
         texts: [
-          { overline: "Brakes", headline: "Brake later", description: "Red calipers, slim spokes, no hesitation." },
-          { overline: "The film", headline: "Leave the city behind", description: "Ten seconds. One rhythm." },
-          { overline: "Rear", headline: "This is what others see", description: "One stroke of light, side to side." },
+          { overline: "Brakes", headline: "Stops where you mean it to", description: "Red calipers, slim spokes, no hesitation." },
+          { overline: "The film", headline: "The city, by night", description: "A ten-second film. One rhythm." },
+          { overline: "Rear", headline: "It leaves. The light stays", description: "One stroke of light, side to side." },
           { overline: "Cockpit", headline: "Hands on the wheel", description: "Everything else can wait." },
         ],
       },
@@ -256,7 +254,7 @@ export const galleryEn: GalleryContent = {
           { overline: "At dusk", headline: "Light does the rest", description: "Surfaces polished until they mirror the sky." },
           { overline: "Cabin", headline: "A place of your own", description: "The door closes and the world lowers its voice." },
           { overline: "Presence", headline: "Discreet, from afar", description: "A single line of light is enough to know it." },
-          { overline: "Serenity", headline: "One gesture, and all responds", description: "Technology appears only when it is needed." },
+          { overline: "Serenity", headline: "One touch is enough", description: "Technology appears only when it is needed." },
         ],
       },
     },
@@ -269,8 +267,8 @@ export const galleryEn: GalleryContent = {
   },
   demo: {
     kicker: "Prototype",
-    title: "Build a gallery.",
-    body: "It really works, for whoever builds the page and for whoever visits it.",
+    title: "Build a gallery",
+    body: "It works for whoever builds the page and for whoever visits it.",
     stepsTitle: "How to explore",
     steps: [
       "Choose the number of tiles.",
@@ -282,20 +280,20 @@ export const galleryEn: GalleryContent = {
   },
   behaviour: {
     kicker: "Behaviour",
-    title: "The rules that travel with the component.",
+    title: "The rules that travel with the component",
     items: [
       { title: "Three columns or one", detail: "The component's width decides, not the screen's." },
       { title: "The crop has a focus", detail: "The chosen point is never left out." },
-      { title: "Autoplay can stop", detail: "No sound, only while visible, and stopped for anyone who asks for less motion." },
+      { title: "Video can stop", detail: "No sound, only while visible, and stopped for anyone who asks for less motion." },
       { title: "Text gives way to the image", detail: "On a narrow tile, the description goes. At full size, it is all there." },
       { title: "Open, nothing is cropped", detail: "Each file is shown in its own proportion." },
-      { title: "It works from the keyboard", detail: "Tab moves through, arrows change piece, Escape closes." },
+      { title: "It works from the keyboard", detail: "Tab moves through, arrows change tile, Escape closes." },
     ],
   },
   outcome: {
     kicker: "Outcome",
-    title: "The component was finished and went to development.",
-    body: "What each market used to decide is now decided in the component.",
+    title: "The component was finished and went to development",
+    body: "The component settles what each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
       "Involvement ended before launch. There is no data on adoption or on which markets use it.",
@@ -334,10 +332,10 @@ export const galleryEn: GalleryContent = {
     media: "Media",
     photo: "Photo",
     video: "Video",
-    parts: { overline: "Subtitle / overline", headline: "Headline", description: "Description" },
+    parts: { overline: "Overline", headline: "Headline", description: "Description" },
     partNames: { overline: "overline", headline: "headline", description: "description" },
     partsLegend: "The tile carries",
-    panes: { media: "Image", text: "Texts" },
+    panes: { media: "Image", text: "Text" },
     fit: "{source} source in a {tile} tile: {kept}% of the image visible.",
     focus: {
       label: "Focal point",
@@ -375,7 +373,7 @@ export const galleryEn: GalleryContent = {
       film: {
         overline: "The film",
         headline: "The city is the stage",
-        description: "Ten seconds, from the first light to the last corner.",
+        description: "Ten seconds on the street, after dark.",
         alt: "Film of a grey coupé: headlamp, wheel, interior, rear and the car driving through a city at night.",
       },
       filmTall: {
@@ -393,7 +391,7 @@ export const galleryEn: GalleryContent = {
       headlight: {
         overline: "Light",
         headline: "The night makes way",
-        description: "A single line of light shapes the gaze and reveals the road.",
+        description: "The light reaches the corner before you do.",
         alt: "Close-up of a headlamp with an angled line of light.",
       },
       wheel: {
@@ -422,8 +420,8 @@ export const galleryEn: GalleryContent = {
       },
       dashboard: {
         overline: "Cockpit",
-        headline: "It all starts here",
-        description: "Instruments, screen and controls, all turned towards the driver.",
+        headline: "Everything within reach",
+        description: "Instruments, screen and controls turn towards you. Your eyes stay on the road.",
         alt: "Dark car interior with steering wheel, screens and red ambient light.",
       },
       steeringWheel: {
