@@ -5,7 +5,7 @@
 
 .case-study {
   /* Room a picture or a product screen can take, past the reading column */
-  --full: min(100vw - 2 * var(--container-gutter) - 1rem, 82rem);
+  --full: min(100vw - 2 * var(--container-gutter) - 1rem, var(--stage));
 
   display: flex;
   flex-direction: column;
@@ -55,6 +55,26 @@
   color: var(--text-secondary);
 }
 
+.case-cover__lead {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Wide screens: the case opens across the page, then each section puts its
+   title on the left and its opening text beside it. */
+@media (min-width: 1024px) {
+  .case-cover {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    padding-bottom: var(--space-12);
+  }
+
+  .case-cover > :is(p:first-child, h1) {
+    grid-column: 1 / -1;
+  }
+}
+
 .case-result {
   display: grid;
   gap: var(--space-2);
@@ -78,6 +98,18 @@
   overflow-x: auto;
   padding-inline: var(--container-gutter);
   scrollbar-width: none;
+}
+
+/* The bar spans the window; its links line up with the centred page */
+@media (min-width: 1024px) {
+  .case-nav {
+    margin-inline-start: calc(50% - 50vw);
+  }
+
+  .case-nav ol {
+    width: calc(var(--full) + 2 * var(--container-gutter));
+    margin-inline: auto;
+  }
 }
 
 .case-nav a {
@@ -120,6 +152,32 @@
 .case-section > h2 {
   max-width: 22ch;
   margin-top: calc(var(--space-4) * -1);
+}
+
+@media (min-width: 1024px) {
+  .case-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .case-section > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .case-section > h2:has(+ .type-lede, + .case-group > .type-lede:first-child) {
+    grid-column: 1;
+  }
+
+  .case-section > h2 + :is(.type-lede, .case-group:has(> .type-lede:first-child)) {
+    grid-column: 2;
+    margin-top: calc(var(--space-4) * -1 + 0.4rem);
+  }
+
+  .case-section > .type-nota {
+    max-width: var(--measure-body);
+  }
 }
 
 .case-section__head {

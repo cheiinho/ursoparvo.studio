@@ -106,7 +106,7 @@
     grid-template-columns: 20rem minmax(0, 30rem);
   }
 
-  .by-moments th {
+  .by-norms.by-moments th {
     width: 22%;
   }
 }
@@ -899,7 +899,7 @@
 }
 
 .by-norms {
-  width: min(var(--full), 64rem);
+  width: 100%;
   border-collapse: collapse;
   line-height: 1.5;
 }

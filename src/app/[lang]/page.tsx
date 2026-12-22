@@ -48,7 +48,7 @@ export default async function HomePage({ params }: PageParams) {
     >
       <HeroScene alt={dict.home.sceneAlt} />
       <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
-        <h1 id="cases" className="work-head type-overline">
+        <h1 id="cases" className="sr-only">
           {dict.header.workNav}
         </h1>
         <ProductCards lang={lang} />
