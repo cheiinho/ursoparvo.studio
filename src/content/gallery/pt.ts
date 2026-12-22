@@ -238,7 +238,7 @@ export const galleryPt: GalleryContent = {
         ],
       },
       sport: {
-        note: "Vermelho, letra forte em maiúsculas, contraste alto e movimento.",
+        note: "Vermelho, itálico extra bold, contraste alto e movimento.",
         title: "Nascido na pista",
         body: "Menos palavras. Mais estrada.",
         texts: [
@@ -249,8 +249,8 @@ export const galleryPt: GalleryContent = {
         ],
       },
       luxury: {
-        note: "Dourado e bege, letra leve e espaçada, luz quente e materiais.",
-        title: "A arte de chegar devagar",
+        note: "Dourado e bege, letra muito fina, luz quente e materiais.",
+        title: "O raro não tem pressa",
         body: "O tempo é o primeiro dos materiais.",
         texts: [
           { overline: "Ao fim do dia", headline: "A luz faz o resto", description: "Superfícies polidas até reflectirem o céu." },
@@ -262,7 +262,7 @@ export const galleryPt: GalleryContent = {
     },
     rules: [
       { title: "Cor", detail: "Fundo, overline, botões e galeria aberta seguem o tema." },
-      { title: "Tipografia", detail: "Peso, caixa e espaço entre letras mudam. A escala fica." },
+      { title: "Tipografia", detail: "Uma só família, do itálico extra bold à letra mais fina." },
       { title: "Fotografia", detail: "Cada tema tem os seus motivos, a sua luz e o seu contraste." },
       { title: "Conteúdo", detail: "Cada sub-marca fala com a sua voz, nos mesmos três campos." },
     ],

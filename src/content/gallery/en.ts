@@ -238,7 +238,7 @@ export const galleryEn: GalleryContent = {
         ],
       },
       sport: {
-        note: "Red, strong capitals, high contrast and movement.",
+        note: "Red, extra bold italics, high contrast and movement.",
         title: "Born on the track",
         body: "Fewer words. More road.",
         texts: [
@@ -249,8 +249,8 @@ export const galleryEn: GalleryContent = {
         ],
       },
       luxury: {
-        note: "Gold and beige, light and open type, warm light and materials.",
-        title: "The art of arriving slowly",
+        note: "Gold and beige, very thin type, warm light and materials.",
+        title: "Rare is never rushed",
         body: "Time is the first of the materials.",
         texts: [
           { overline: "At dusk", headline: "Light does the rest", description: "Surfaces polished until they mirror the sky." },
@@ -262,7 +262,7 @@ export const galleryEn: GalleryContent = {
     },
     rules: [
       { title: "Colour", detail: "Background, overline, buttons and open gallery follow the theme." },
-      { title: "Typography", detail: "Weight, case and letter spacing change. The scale stays." },
+      { title: "Typography", detail: "A single family, from extra bold italics to the thinnest letter." },
       { title: "Photography", detail: "Each theme has its own subjects, light and contrast." },
       { title: "Content", detail: "Each sub-brand speaks in its own voice, in the same three fields." },
     ],
