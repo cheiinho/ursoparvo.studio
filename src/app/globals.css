@@ -324,7 +324,10 @@ time {
 }
 
 /* Editorial aside: italic, for a sentence at most */
+/* The italic is a separate file, loaded only where the token points to it */
 .type-italic {
+  --font-sans: var(--font-inter-italic), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-style: italic;
 }
 

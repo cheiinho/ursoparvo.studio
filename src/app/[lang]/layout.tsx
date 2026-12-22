@@ -3,7 +3,7 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
 import { hasLang, HTML_LANG, type Lang } from "@/lib/i18n";
-import { inter } from "@/lib/fonts";
+import { inter, interItalic } from "@/lib/fonts";
 import "../globals.css";
 
 type LayoutParams = { params: Promise<{ lang: string }> };
@@ -54,7 +54,7 @@ export default async function RootLayout({
   return (
     <html
       lang={HTML_LANG[resolveLang(lang)]}
-      className={`h-full scroll-smooth ${inter.variable}`}
+      className={`h-full scroll-smooth ${inter.variable} ${interItalic.variable}`}
       suppressHydrationWarning
     >
       <body className="relative min-h-full antialiased">

@@ -7,7 +7,7 @@ const LANDSCAPE = `(not ${PORTRAIT})`;
 
 type Shape = "mobile" | "desktop";
 
-const poster = (shape: Shape) => `/hero/pescar-${shape}-poster.jpg`;
+const poster = (shape: Shape) => `/hero/pescar-${shape}-poster.webp`;
 
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(PORTRAIT);

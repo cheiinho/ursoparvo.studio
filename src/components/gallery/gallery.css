@@ -1242,6 +1242,11 @@ body:has(.gg-dialog[open]) {
 
 .gg-gallery .gg-tile__headline,
 .gg-gallery .gg-open__text h2,
+[data-line="sport"]:not(:lang(ar), :lang(ja), :lang(zh)) .gg-theme__intro h3 {
+  --font-sans: var(--font-inter-italic), system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
 .gg-theme__intro h3 {
   font-weight: var(--line-weight, var(--fw-medium));
   letter-spacing: var(--line-track, normal);
