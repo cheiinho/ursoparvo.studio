@@ -12,6 +12,7 @@ import {
   LIST_BELOW,
   SIXTHS,
   type Count,
+  type Focus,
 } from "@/content/gallery/layout";
 import {
   MEDIA,
@@ -20,8 +21,16 @@ import {
   STARTING_MEDIA,
   type MediaId,
 } from "@/content/gallery/media";
-import { TILE_PARTS, type DemoContent, type TilePart } from "@/content/gallery/types";
+import {
+  LANGUAGES,
+  TILE_PARTS,
+  type DemoContent,
+  type Language,
+  type TilePart,
+  type TileText,
+} from "@/content/gallery/types";
 import Choice from "./Choice";
+import FocusPicker from "./FocusPicker";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
 import { DEVICE_WIDTH, DEVICES } from "./layout-style";
 import { useReducedMotion } from "./useReducedMotion";
@@ -32,10 +41,20 @@ const fill = (template: string, values: Record<string, string | number>) =>
 const MAX_LENGTH: Record<TilePart, number> = { overline: 60, headline: 80, description: 280 };
 
 /** The page builder's side: number of tiles, then the content of each one. */
-export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
+export default function GalleryBuilder({
+  ui,
+  translations,
+}: {
+  ui: DemoContent;
+  translations: Record<Language, Record<MediaId, TileText>>;
+}) {
   const [count, setCount] = useState<Count>(8);
   const [picks, setPicks] = useState(STARTING_MEDIA);
-  const [texts, setTexts] = useState(ui.library);
+  const [language, setLanguage] = useState(ui.language);
+  const [texts, setTexts] = useState(translations);
+  const [focus, setFocus] = useState<Partial<Record<MediaId, Focus>>>({});
+  /** Texts longer than their lines at the current width, as "tile.part tile.part". */
+  const [cut, setCut] = useState("");
   /** Parts taken off a tile. The text is kept, in case the part comes back. */
   const [off, setOff] = useState<ReadonlySet<string>>(new Set());
   const [selected, setSelected] = useState(0);
@@ -102,13 +121,16 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
   const media = picks[count];
   const id = media[selected];
   const slot = slots[selected];
-  const text = texts[id];
+  const text = texts[language][id];
 
   const pick = (next: MediaId) =>
     setPicks((all) => ({ ...all, [count]: placeMedia(all[count], selected, next) }));
 
   const write = (key: TilePart, value: string) =>
-    setTexts((all) => ({ ...all, [id]: { ...all[id], [key]: value } }));
+    setTexts((all) => ({
+      ...all,
+      [language]: { ...all[language], [id]: { ...all[language][id], [key]: value } },
+    }));
 
   const toggle = (part: TilePart) =>
     setOff((all) => {
@@ -119,10 +141,34 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
     });
 
   const shown = (item: MediaId) => {
-    const visible = { ...texts[item] };
+    const visible = { ...texts[language][item], alt: ui.library[item].alt };
     for (const part of TILE_PARTS) if (off.has(`${item}.${part}`)) visible[part] = "";
     return visible;
   };
+
+  // The browser breaks the lines, so it is the one to ask which texts are cut.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const tiles = preview.current?.querySelectorAll(".gg-tile") ?? [];
+      const found = Array.from(tiles).flatMap((tile, index) =>
+        TILE_PARTS.filter((part) => {
+          const line = tile.querySelector(`.gg-tile__${part}`);
+          return line && line.scrollHeight - line.clientHeight > 6;
+        }).map((part) => `${index}.${part}`),
+      );
+      setCut(found.join(" "));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [texts, language, off, picks, count, width]);
+
+  const cutList = cut
+    .split(" ")
+    .filter(Boolean)
+    .map((entry) => {
+      const [index, part] = entry.split(".");
+      return `${ui.tile.toLowerCase()} ${Number(index) + 1} (${ui.partNames[part as TilePart]})`;
+    })
+    .join(", ");
 
   return (
     <div className="gg-builder">
@@ -193,12 +239,20 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
               })}
             </p>
           </div>
+          <FocusPicker
+            id={id}
+            tile={slot.format}
+            focus={focus[id] ?? MEDIA[id].focus}
+            onChange={(next) => setFocus((all) => ({ ...all, [id]: next }))}
+            ui={ui.focus}
+          />
           <fieldset className="gg-parts">
             <legend className="gg-label">{ui.partsLegend}</legend>
             {TILE_PARTS.map((part) => {
               const on = !off.has(`${id}.${part}`);
               const props = {
                 "aria-label": ui.parts[part],
+                lang: language,
                 value: text[part],
                 disabled: !on,
                 maxLength: MAX_LENGTH[part],
@@ -219,6 +273,20 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
         </div>
       </div>
 
+      <div className="gg-language">
+        <Choice
+          legend={ui.chooseLanguage}
+          options={(Object.keys(LANGUAGES) as Language[]).map((value) => ({
+            value,
+            label: LANGUAGES[value],
+          }))}
+          value={language}
+          onChange={setLanguage}
+        />
+        <p className="type-nota" role="status">
+          {cutList ? fill(ui.overflow, { list: cutList }) : ui.allFit}
+        </p>
+      </div>
       <div className="gg-widths">
         <Choice
           legend={ui.device}
@@ -258,8 +326,9 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
       >
         <Gallery
           slots={slots}
-          items={media.map((item) => ({ id: item, text: shown(item) }))}
+          items={media.map((item) => ({ id: item, text: shown(item), focus: focus[item] }))}
           ui={ui}
+          textLanguage={language}
           layout={layout}
           animated={!dragged}
         />

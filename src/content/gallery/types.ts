@@ -6,7 +6,12 @@ export type GalleryTag = "context" | "inference" | "reconstruction" | "explorati
 export const TILE_PARTS = ["overline", "headline", "description"] as const;
 export type TilePart = (typeof TILE_PARTS)[number];
 
-export type MediaText = Record<TilePart, string> & { alt: string };
+export type TileText = Record<TilePart, string>;
+export type MediaText = TileText & { alt: string };
+
+/** Languages the tile texts can be tried in, each under its own name. */
+export const LANGUAGES = { pt: "Português", en: "English", de: "Deutsch", fi: "Suomi" } as const;
+export type Language = keyof typeof LANGUAGES;
 
 export type DemoContent = {
   count: string;
@@ -23,9 +28,26 @@ export type DemoContent = {
   photo: string;
   video: string;
   parts: Record<TilePart, string>;
+  /** Short names, for use inside a sentence. */
+  partNames: Record<TilePart, string>;
   partsLegend: string;
   /** Uses {source}, {tile} and {kept}. */
   fit: string;
+  focus: {
+    label: string;
+    x: string;
+    y: string;
+    hint: string;
+    /** Shown when the tile has the file's own proportion. */
+    whole: string;
+    centre: string;
+  };
+  /** Language of the page, and the one the prototype opens in. */
+  language: Language;
+  chooseLanguage: string;
+  allFit: string;
+  /** Uses {list}. */
+  overflow: string;
   pause: string;
   play: string;
   gallery: string;

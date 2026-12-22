@@ -17,6 +17,7 @@ import {
 } from "@/content/gallery/layout";
 import type { GalleryContent, GalleryTag } from "@/content/gallery/types";
 import { STARTING_MEDIA } from "@/content/gallery/media";
+import { TILE_TEXTS } from "@/content/gallery/translations";
 import BuildScene from "./BuildScene";
 import CompositionMap from "./CompositionMap";
 import CompositionSets from "./CompositionSets";
@@ -297,7 +298,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       >
         <p className="type-lede">{c.demo.body}</p>
         <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
-        <GalleryBuilder ui={c.ui} />
+        <GalleryBuilder ui={c.ui} translations={TILE_TEXTS} />
       </Section>
 
       <Section

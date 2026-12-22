@@ -6,6 +6,7 @@ import {
   COLUMNS,
   COMPOSITIONS,
   COUNTS,
+  cropFrame,
   FORMAT_LIST,
   FORMATS,
   gridHeight,
@@ -86,7 +87,10 @@ describe("gallery layout", () => {
 
     it(`keeps ${count} tiles in reading order`, () => {
       const order = slots.map((s) => s.top * 10 + s.column);
-      assert.deepEqual(order, [...order].sort((a, b) => a - b));
+      assert.deepEqual(
+        order,
+        [...order].sort((a, b) => a - b),
+      );
     });
 
     it(`opens ${count} tiles with distinct media, one per slot, the film once`, () => {
@@ -115,6 +119,28 @@ describe("gallery layout", () => {
             for (const media of [once, twice]) {
               assert.equal(new Set(media).size, count);
               assert.ok(media.filter((id) => MEDIA[id].kind === "video").length <= 1);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("keeps the focal point inside every crop, and centred when there is room", () => {
+    for (const source of FORMAT_LIST) {
+      for (const tile of TILE_FORMATS) {
+        for (let x = 0; x <= 100; x += 10) {
+          for (let y = 0; y <= 100; y += 10) {
+            const { x: left, y: top, w, h } = cropFrame(source, tile, { x, y });
+            assert.ok(Math.abs((w * h) / 1e4 - kept(source, tile)) < 1e-9);
+            for (const [point, start, size] of [
+              [x, left, w],
+              [y, top, h],
+            ]) {
+              assert.ok(start >= -1e-9 && start + size <= 100 + 1e-9);
+              assert.ok(point >= start - 1e-9 && point <= start + size + 1e-9);
+              const room = point >= size / 2 && point <= 100 - size / 2;
+              if (room) assert.ok(Math.abs(start + size / 2 - point) < 1e-9);
             }
           }
         }

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { COLUMNS, COMPOSITIONS, heightOf, SIXTHS } from "@/content/gallery/layout";
 import { MEDIA, STARTING_MEDIA } from "@/content/gallery/media";
 import type { GalleryContent, MediaText } from "@/content/gallery/types";
+import { focusStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { useReducedMotion } from "./useReducedMotion";
 
@@ -129,7 +130,7 @@ export default function BuildScene({
                 } as CSSProperties
               }
             >
-              <div className="gg-stage__face">
+              <div className="gg-stage__face" style={focusStyle(FILES[index], SLOTS[index].format)}>
                 <Image src={image} alt="" fill sizes="(min-width: 768px) 420px, 66vw" />
                 {video ? <LoopingVideo src={video} playing={playing && !box.hidden} /> : null}
                 {step === 0 ? (

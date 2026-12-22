@@ -1,5 +1,13 @@
 import type { CSSProperties } from "react";
-import { FORMATS, heightOf, type Slot } from "@/content/gallery/layout";
+import {
+  cropPosition,
+  FORMATS,
+  heightOf,
+  type Focus,
+  type Slot,
+  type TileFormat,
+} from "@/content/gallery/layout";
+import { MEDIA, type MediaId } from "@/content/gallery/media";
 
 export const DEVICES = ["phone", "tablet", "desktop"] as const;
 export type Device = (typeof DEVICES)[number];
@@ -13,3 +21,9 @@ export const slotStyle = ({ format, column, top, span }: Slot) =>
     "--area": `${top + 1} / ${column + 1} / span ${heightOf(format, span)} / span ${span}`,
     "--format": FORMATS[format].join(" / "),
   }) as CSSProperties;
+
+/** Holds the crop on the focal point, read by gallery.css. */
+export const focusStyle = (id: MediaId, tile: TileFormat, focus: Focus = MEDIA[id].focus) => {
+  const { x, y } = cropPosition(MEDIA[id].format, tile, focus);
+  return { "--focus": `${x}% ${y}%` } as CSSProperties;
+};

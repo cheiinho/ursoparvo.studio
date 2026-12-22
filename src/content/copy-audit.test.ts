@@ -6,6 +6,7 @@ import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
+import { TILE_TEXTS } from "@/content/gallery/translations";
 import { intradayEn } from "@/content/intraday/en";
 
 const EM_DASH = "\u2014";
@@ -72,6 +73,7 @@ describe("user-facing copy", () => {
     ...stringsOf(carpoolEn, "carpool.en"),
     ...stringsOf(galleryPt, "gallery.pt"),
     ...stringsOf(galleryEn, "gallery.en"),
+    ...stringsOf(TILE_TEXTS, "gallery.tiles"),
     ...stringsOf(intradayEn, "intraday.en"),
   ];
   const corpus = [...live, ...caseStudies];

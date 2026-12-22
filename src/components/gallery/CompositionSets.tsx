@@ -7,7 +7,7 @@ import { COMPOSITIONS, COUNTS, TILE_FORMATS } from "@/content/gallery/layout";
 import { MEDIA, STARTING_MEDIA } from "@/content/gallery/media";
 import type { DemoContent, GalleryContent } from "@/content/gallery/types";
 import Choice from "./Choice";
-import { DEVICES, type Device, slotStyle } from "./layout-style";
+import { DEVICES, type Device, focusStyle, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { useReducedMotion } from "./useReducedMotion";
 
@@ -60,7 +60,7 @@ export default function CompositionSets({
                         <motion.div
                           key={id}
                           className="gg-tile gg-sets__tile"
-                          style={slotStyle(slot)}
+                          style={{ ...slotStyle(slot), ...focusStyle(id, slot.format) }}
                           layout
                           layoutDependency={device}
                         >

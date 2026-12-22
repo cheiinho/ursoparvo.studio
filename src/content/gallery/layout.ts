@@ -38,6 +38,30 @@ export function kept(source: Format, tile: Format): number {
   return Math.min(a / b, b / a);
 }
 
+/** The point of a file a crop has to keep, in percent from its top left corner. */
+export type Focus = { x: number; y: number };
+
+/**
+ * Where to hold a file so that its focus sits as near the middle of the tile
+ * as the edges allow. The result is a CSS object-position, in percent.
+ */
+export function cropPosition(source: Format, tile: Format, focus: Focus): Focus {
+  const ratio = FORMATS[source][0] / FORMATS[source][1] / (FORMATS[tile][0] / FORMATS[tile][1]);
+  // `scale` is how many times the file is longer than the tile along one side.
+  const along = (point: number, scale: number) =>
+    scale <= 1 ? 50 : Math.min(100, Math.max(0, (point * scale - 50) / (scale - 1)));
+  return { x: along(focus.x, ratio), y: along(focus.y, 1 / ratio) };
+}
+
+/** The part of the file the tile shows, in percent of the file. */
+export function cropFrame(source: Format, tile: Format, focus: Focus) {
+  const ratio = FORMATS[source][0] / FORMATS[source][1] / (FORMATS[tile][0] / FORMATS[tile][1]);
+  const w = 100 * Math.min(1, 1 / ratio);
+  const h = 100 * Math.min(1, ratio);
+  const position = cropPosition(source, tile, focus);
+  return { x: (position.x * (100 - w)) / 100, y: (position.y * (100 - h)) / 100, w, h };
+}
+
 /** The tile format that trims a source the least. */
 export function bestTile<T extends Format>(source: Format, tiles: readonly T[]): T {
   return tiles.reduce((best, tile) => (kept(source, tile) > kept(source, best) ? tile : best));

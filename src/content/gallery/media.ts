@@ -1,4 +1,4 @@
-import type { Count, Format } from "./layout";
+import type { Count, Focus, Format } from "./layout";
 
 export const MEDIA_IDS = [
   "film",
@@ -22,6 +22,8 @@ export type Media = {
   kind: "photo" | "video";
   /** Proportion of the file as supplied. */
   format: Format;
+  /** Where the crop is held until someone moves it. */
+  focus: Focus;
   /** Photograph, or the video's poster. */
   image: string;
   video?: string;
@@ -29,16 +31,18 @@ export type Media = {
 
 const file = (name: string) => `/images/gallery/car/${name}`;
 
-const photo = (name: string, format: Format): Media => ({
+const photo = (name: string, format: Format, x = 50, y = 50): Media => ({
   kind: "photo",
   format,
+  focus: { x, y },
   image: file(`${name}.webp`),
 });
 
 /** The files carry no audio track. */
-const video = (name: string, format: Format): Media => ({
+const video = (name: string, format: Format, x = 50, y = 50): Media => ({
   kind: "video",
   format,
+  focus: { x, y },
   image: file(`${name}.webp`),
   video: file(`${name}.mp4`),
 });
@@ -51,17 +55,17 @@ const video = (name: string, format: Format): Media => ({
 export const MEDIA: Record<MediaId, Media> = {
   film: video("film", "16:9"),
   filmTall: video("film-tall", "9:16"),
-  front: photo("front", "2:3"),
-  headlight: photo("headlight", "1:1"),
+  front: photo("front", "2:3", 48, 38),
+  headlight: photo("headlight", "1:1", 62, 42),
   wheel: photo("wheel", "1:1"),
-  mirror: photo("mirror", "1:1"),
-  spoiler: photo("spoiler", "2:3"),
-  rear: photo("rear", "4:3"),
-  dashboard: photo("dashboard", "3:2"),
-  steeringWheel: photo("steering-wheel", "2:3"),
-  display: photo("display", "3:2"),
-  cabin: photo("cabin", "3:2"),
-  seat: photo("seat", "2:3"),
+  mirror: photo("mirror", "1:1", 60, 42),
+  spoiler: photo("spoiler", "2:3", 62, 56),
+  rear: photo("rear", "4:3", 60, 37),
+  dashboard: photo("dashboard", "3:2", 40, 50),
+  steeringWheel: photo("steering-wheel", "2:3", 55, 53),
+  display: photo("display", "3:2", 58, 34),
+  cabin: photo("cabin", "3:2", 72, 45),
+  seat: photo("seat", "2:3", 45, 50),
 };
 
 /**

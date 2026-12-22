@@ -283,6 +283,7 @@
 
 .gg-sets__tile img {
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
 }
 
 .gg-sets__tile span {
@@ -365,6 +366,7 @@
 }
 
 .gg-stage__face img {
+  object-position: var(--focus, 50% 50%);
   object-fit: cover;
 }
 
@@ -611,6 +613,76 @@
   opacity: 0.45;
 }
 
+.gg-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3) var(--space-6);
+}
+
+/* Level with the options, and room for two lines so the gallery below stays put */
+.gg-language p {
+  display: grid;
+  flex: 1 1 20rem;
+  align-content: center;
+  min-height: 44px;
+}
+
+.gg-focus {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.gg-focus__pad {
+  position: relative;
+  width: min(100%, 15rem * var(--ratio));
+  aspect-ratio: var(--ratio);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.gg-focus__image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-ui);
+}
+
+.gg-focus__frame {
+  position: absolute;
+  outline: 1px solid #ffffff;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6);
+}
+
+/* 44px to grab, 20px to look at */
+.gg-focus__point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gg-focus__point::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
+}
+
+.gg-focus:has(input:focus-visible) .gg-focus__point::before {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .gg-widths {
   display: flex;
   flex-wrap: wrap;
@@ -747,6 +819,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
 }
 
 .gg-tile__text {
@@ -763,7 +836,19 @@
   display: none;
 }
 
+/* One line of overline, two of headline. What is cut here is whole in the open gallery */
+.gg-tile__overline,
+.gg-tile__headline {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 4 4;
+}
+
 .gg-tile__overline {
+  -webkit-line-clamp: 1;
   font-size: var(--t-caption);
   line-height: 1.3;
 }
@@ -837,17 +922,44 @@ body:has(.gg-dialog[open]) {
 
 .gg-open {
   display: grid;
+  position: relative;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   height: 100%;
-  padding: var(--space-4) var(--container-gutter) var(--space-6);
+  padding-block: var(--space-4) var(--space-6);
 }
 
 .gg-open__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-inline: var(--container-gutter);
   font-variant-numeric: tabular-nums;
+}
+
+/* One piece per screen, side by side. The finger moves them, the snap settles them. */
+.gg-open__track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gg-open__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gg-open__piece {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 /* The frame is the largest box of the source's proportion that fits the stage */
@@ -861,7 +973,7 @@ body:has(.gg-dialog[open]) {
   position: relative;
   width: min(100cqw, 100cqh * var(--ratio));
   aspect-ratio: var(--ratio);
-  background: var(--field);
+  background: var(--field) center / 100% 100%;
 }
 
 .gg-open__frame video {
@@ -870,17 +982,14 @@ body:has(.gg-dialog[open]) {
   height: 100%;
 }
 
-.gg-open__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
-}
-
 .gg-open__text {
   display: grid;
+  align-content: end;
   gap: var(--space-1);
+  padding-inline: var(--container-gutter);
+}
+
+.gg-open__text > * {
   max-width: var(--measure-lede);
 }
 
@@ -895,6 +1004,38 @@ body:has(.gg-dialog[open]) {
 }
 
 .gg-open__nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
+  margin-inline: var(--container-gutter);
+}
+
+@media (min-width: 768px) {
+  .gg-open__stage {
+    margin-inline: var(--container-gutter);
+  }
+
+  .gg-open__text {
+    padding-right: calc(var(--container-gutter) + 16rem);
+  }
+
+  .gg-open__nav {
+    position: absolute;
+    right: var(--container-gutter);
+    bottom: var(--space-6);
+    margin-inline: 0;
+  }
+}
+
+/* A tile grows into its open piece, and shrinks back */
+::view-transition-group(gg-piece) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(gg-piece),
+::view-transition-new(gg-piece) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
