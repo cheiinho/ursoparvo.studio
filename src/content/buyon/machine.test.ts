@@ -38,7 +38,7 @@ const FRESH = {
       price: 200,
       offer: true,
       off: 30,
-      picture: { src: "data:", clear: true },
+      picture: { src: "data:", clear: true, light: "#ff9900" },
     },
   },
 };

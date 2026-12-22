@@ -18,6 +18,7 @@ export type SimulatorText = {
   scenarios: Record<Venue, Record<Format, Titled>>;
   keys: Record<"label" | "plug" | "unplug" | "back" | "previous" | "ok" | "next", string>;
   hardware: string;
+  sides: string;
   hardwareNote: string;
   coins: string;
   insert: string;

@@ -1,4 +1,5 @@
 import { checkPicture, drawnArea, fits, type Picture, type PictureCheck } from "@/content/buyon/catalogue";
+import { lightFrom } from "@/content/buyon/light";
 
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
 /** Enough for the largest place a product has on the glass. */
@@ -35,5 +36,6 @@ export async function readPicture(file: Blob): Promise<Reading | null> {
   if (!fits(checks)) return { checks, picture: null };
   const trimmed = paper(area.width, area.height);
   trimmed.pen?.drawImage(canvas, -area.x, -area.y);
-  return { checks, picture: { src: trimmed.canvas.toDataURL("image/webp", 0.9), clear: area.clear } };
+  const light = lightFrom(trimmed.pen?.getImageData(0, 0, area.width, area.height).data ?? new Uint8ClampedArray());
+  return { checks, picture: { src: trimmed.canvas.toDataURL("image/webp", 0.9), clear: area.clear, light } };
 }

@@ -37,42 +37,48 @@ export default function Remote() {
       {tab === "layout" ? (
         <div className="by-fields">
           <ol className="by-blocks">
-            {draft.blocks.map(({ id, on }, index) => (
-              <li key={id}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={on}
-                    onChange={(event) =>
-                      edit({
-                        blocks: draft.blocks.map((b) =>
-                          b.id === id ? { ...b, on: event.target.checked } : b,
-                        ),
-                      })
-                    }
-                  />
-                  {t.blocks[id]}
-                </label>
-                <button
-                  type="button"
-                  className="by-small"
-                  aria-label={fill(t.up, { block: t.blocks[id] })}
-                  disabled={index === 0}
-                  onClick={() => move(index, -1)}
-                >
-                  <KioskIcon name="up" />
-                </button>
-                <button
-                  type="button"
-                  className="by-small"
-                  aria-label={fill(t.down, { block: t.blocks[id] })}
-                  disabled={index === draft.blocks.length - 1}
-                  onClick={() => move(index, 1)}
-                >
-                  <KioskIcon name="down" />
-                </button>
-              </li>
-            ))}
+            {draft.blocks.map(({ id, on }, index) => {
+              // The campaign has a place of its own, so it only turns on and off
+              const fixed = id === "banner";
+              return (
+                <li key={id}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      onChange={(event) =>
+                        edit({
+                          blocks: draft.blocks.map((b) => (b.id === id ? { ...b, on: event.target.checked } : b)),
+                        })
+                      }
+                    />
+                    {t.blocks[id]}
+                  </label>
+                  {fixed ? null : (
+                    <>
+                      <button
+                        type="button"
+                        className="by-small"
+                        aria-label={fill(t.up, { block: t.blocks[id] })}
+                        disabled={index === 0}
+                        onClick={() => move(index, -1)}
+                      >
+                        <KioskIcon name="up" />
+                      </button>
+                      <button
+                        type="button"
+                        className="by-small"
+                        aria-label={fill(t.down, { block: t.blocks[id] })}
+                        disabled={draft.blocks[index + 1]?.id === "banner"}
+                        onClick={() => move(index, 1)}
+                      >
+                        <KioskIcon name="down" />
+                      </button>
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </div>
       ) : null}

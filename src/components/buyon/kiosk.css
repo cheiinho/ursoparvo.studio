@@ -5,13 +5,14 @@
  */
 
 .by-screen {
-  --k-bg: #f3f4f7;
-  --k-card: #ffffff;
-  --k-well: #f3f4f7;
-  --k-line: #c9cedb;
+  --k-bg: #e8edf8;
+  --k-card: #f4f7fd;
+  --k-well: #e3e9f6;
+  --k-line: #c3cce0;
   --k-ink: #0e1220;
-  --k-soft: #434a5c;
+  --k-soft: #3f465a;
   --k-blue: #123fc2;
+  --k-blue-top: #1c49d4;
   --k-on-blue: #ffffff;
   --k-tint: #e4ebff;
   --k-tint-ink: #0f3199;
@@ -19,6 +20,17 @@
   --k-good-bg: #dcf3e8;
   --k-warn: #6b3000;
   --k-warn-bg: #ffe9d2;
+
+  /* Relief: what can be pressed stands out, what is pressed goes in. The light comes from above. */
+  --high: #ffffff;
+  --low: rgb(116 134 184 / 38%);
+  --raise: -10px -10px 24px var(--high), 14px 18px 36px var(--low);
+  --raise-small: -5px -5px 12px var(--high), 7px 9px 18px var(--low);
+  --press: inset 6px 8px 16px var(--low), inset -6px -6px 14px var(--high);
+  --key: linear-gradient(170deg, var(--k-blue-top), var(--k-blue) 60%);
+  --key-shadow: inset 0 3px 2px rgb(255 255 255 / 34%), inset 0 -8px 16px rgb(4 18 82 / 34%), 0 18px 34px -10px rgb(18 63 194 / 55%);
+  /* How strong the shelf lights are */
+  --lamp: 72%;
 
   --w: 1080px;
   --h: 1920px;
@@ -41,6 +53,9 @@
 }
 
 .by-screen[data-theme="dark"] {
+  --high: rgb(120 140 200 / 9%);
+  --low: rgb(0 0 0 / 62%);
+  --lamp: 58%;
   --k-bg: #090b10;
   --k-card: #161a23;
   --k-well: #222734;
@@ -48,6 +63,7 @@
   --k-ink: #f4f6fb;
   --k-soft: #bcc3d3;
   --k-blue: #9db8ff;
+  --k-blue-top: #bccdff;
   --k-on-blue: #060d22;
   --k-tint: #1b2a55;
   --k-tint-ink: #cddaff;
@@ -60,6 +76,12 @@
 }
 
 .by-screen[data-theme="contrast"] {
+  --high: #0000;
+  --low: #0000;
+  --key: var(--k-blue);
+  --key-shadow: 0 0 #0000;
+  --lamp: 0%;
+  --k-blue-top: #ffe600;
   --k-bg: #000000;
   --k-card: #000000;
   --k-well: #000000;
@@ -80,6 +102,11 @@
 
 /* The same screen without colour or pictures */
 .by-screen[data-theme="wire"] {
+  --high: #0000;
+  --low: #0000;
+  --key: var(--k-blue);
+  --key-shadow: 0 0 #0000;
+  --lamp: 0%;
   --k-bg: #ffffff;
   --k-card: #ffffff;
   --k-well: #f1f2f4;
@@ -97,12 +124,13 @@
 }
 
 .by-screen[data-theme="wire"]
-  :is(.by-tile, .by-chip, .by-option, .by-credit, .by-badge, .by-pay, .by-rail, .by-categories button,
-  .by-methods button, .by-units li, .by-button--quiet, .by-product__photo, .by-buy:not([data-on]), .by-round) {
+  :is(.by-tile, .by-chip, .by-option, .by-credit, .by-badge, .by-pay, .by-rail,
+  .by-methods button, .by-units li, .by-button--quiet, .by-product__photo, .by-buy:not([data-on]), .by-round, .by-lit) {
   box-shadow: inset 0 0 0 3px var(--k-line);
 }
 
 .by-screen[data-theme="wire"] img {
+  filter: none !important;
   background:
     linear-gradient(to top right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
     linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
@@ -124,7 +152,7 @@
 /* Where colour no longer separates things, a line does */
 .by-screen[data-theme="contrast"]
   :is(.by-tile, .by-round, .by-buy, .by-switch, .by-ticket, .by-chip, .by-option, .by-credit, .by-badge, .by-sheet, .by-pay, .by-rail, .by-alert,
-  .by-categories button, .by-methods button, .by-prefs button, .by-languages button, .by-units li,
+  .by-methods button, .by-prefs button, .by-languages button, .by-units li,
   .by-button--quiet, .by-product__photo) {
   box-shadow: inset 0 0 0 4px currentColor;
 }
@@ -177,6 +205,11 @@
   outline: none;
 }
 
+.by-frame[data-screen="home"] > .by-bar {
+  height: 168px;
+  border-radius: 84px;
+}
+
 .by-frame {
   display: flex;
   flex-direction: column;
@@ -205,8 +238,9 @@
 .by-credit {
   margin-left: auto !important;
   padding: 14px 28px;
-  border-radius: 20px;
-  background: var(--k-card);
+  border-radius: 40px;
+  background: var(--k-well);
+  box-shadow: var(--press);
   color: var(--k-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -287,8 +321,13 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: var(--k-well) !important;
+  background: var(--k-card) !important;
+  box-shadow: var(--raise-small);
   font-size: 32px !important;
+}
+
+.by-stage .by-round:active:not(:disabled) {
+  box-shadow: var(--press);
 }
 
 .by-back {
@@ -306,6 +345,56 @@
   object-fit: cover;
 }
 
+/* ——— The shelf ———
+ * Each product stands in its own light, taken from its colours. The light is behind the
+ * picture and never behind words, so it can be as strong as it likes.
+ */
+.by-lit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 40px;
+  background:
+    radial-gradient(70% 62% at 50% 46%, color-mix(in oklab, var(--light) var(--lamp), #ffffff00), #ffffff00 100%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--light) calc(var(--lamp) * 0.32), var(--k-well)),
+      color-mix(in oklab, var(--light) calc(var(--lamp) * 0.62), var(--k-well)) 78%,
+      color-mix(in oklab, var(--light) calc(var(--lamp) * 0.92), var(--k-well)) 78.2%,
+      color-mix(in oklab, var(--light) calc(var(--lamp) * 0.4), var(--k-well))
+    );
+  box-shadow: inset 0 10px 24px rgb(20 30 70 / 12%), inset 0 -3px 0 rgb(255 255 255 / 45%);
+}
+
+/* Out of the flow, so a tall picture never makes a tall tile */
+.by-lit > .by-photo {
+  position: absolute;
+  inset: 0;
+  width: 74%;
+  height: 80%;
+  margin: auto;
+  filter: drop-shadow(0 18px 14px rgb(20 20 50 / 32%));
+}
+
+.by-lit:has(> [data-cover]) {
+  box-shadow: 0 26px 44px -22px color-mix(in oklab, var(--light) var(--lamp), #00000000);
+}
+
+.by-lit > .by-photo[data-cover] {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  filter: none;
+}
+
+:is(.by-screen[data-theme="contrast"], .by-screen[data-theme="wire"]) .by-lit {
+  box-shadow: none;
+}
+
 .by-price {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -321,10 +410,11 @@
 
 .by-badge {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  padding: 6px 16px;
-  border-radius: 12px;
+  z-index: 1;
+  top: 38px;
+  left: 38px;
+  padding: 8px 20px;
+  border-radius: 28px;
   background: var(--k-warn-bg);
   color: var(--k-warn);
   font-size: 28px;
@@ -335,11 +425,7 @@
 
 .by-row {
   display: grid;
-  gap: 20px;
-}
-
-.by-tile[data-out] > .by-photo {
-  opacity: 0.35;
+  gap: 36px;
 }
 
 .by-stage .by-tile__text small {
@@ -361,7 +447,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 32px;
+  border-radius: 60px;
 }
 
 .by-stage .by-tile__open:is(:focus-visible, [data-cursor]) {
@@ -370,6 +456,17 @@
 
 .by-tile__open:is(:focus-visible, [data-cursor])::after {
   outline: 8px solid var(--k-ink);
+}
+
+.by-tile--lead .by-buy {
+  min-height: 112px;
+  border-radius: 56px;
+  font-size: 44px;
+}
+
+.by-stage .by-tile--lead .by-buy button {
+  width: 100px;
+  height: 100px;
 }
 
 .by-tile--wide .by-badge {
@@ -386,57 +483,125 @@
 
 .by-screen[data-format="landscape"] .by-row--main {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr !important;
 }
 
-.by-screen[data-format="landscape"] .by-row--side {
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead {
+  grid-column: span 2;
+}
+
+.by-screen[data-format="landscape"] .by-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* A tile keeps its layers to itself, below any panel */
 .by-tile {
-  --margin: 28px;
+  --margin: 26px;
 
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
   padding: var(--margin);
-  border-radius: 40px;
+  border-radius: 60px;
   background: var(--k-card);
+  box-shadow: var(--raise);
   font-size: 34px;
 }
 
 /* Every picture is centred in the same safe area, whatever its shape */
-.by-tile > .by-photo {
-  flex: 1 1 220px;
-  align-self: center;
-  width: 100%;
-  min-height: 0;
-  max-height: 420px;
+.by-tile > .by-lit {
+  flex: 1 1 150px;
 }
 
-.by-tile > .by-photo[data-cover] {
-  border-radius: 24px;
+.by-tile[data-out] > .by-lit {
+  opacity: 0.35;
+}
+
+/* The first thing people ask for has the whole width, and its light spills over the card */
+.by-tile--lead {
+  --margin: 44px;
+
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 84% at 82% 46%, color-mix(in oklab, var(--light) var(--lamp), #ffffff00), #ffffff00 100%),
+    var(--k-card);
+}
+
+.by-tile--lead > .by-lit {
+  order: 1;
+  overflow: visible;
+  margin: calc(var(--margin) * -0.4) 0;
+  background: none;
+  box-shadow: none;
+}
+
+.by-tile--lead > .by-lit > .by-photo:not([data-cover]) {
+  width: 92%;
+  height: 100%;
+  rotate: 7deg;
+  filter: drop-shadow(18px 34px 26px rgb(20 20 50 / 38%));
+}
+
+.by-tile--lead > .by-lit > .by-photo[data-cover] {
+  inset: calc(var(--margin) * -0.7) calc(var(--margin) * -1) calc(var(--margin) * -0.7) auto;
+  width: calc(100% + var(--margin) + 30px);
+  height: calc(100% + var(--margin) * 1.4);
+  mask-image: linear-gradient(90deg, #0000, #000 34%);
+}
+
+.by-screen[data-theme="wire"] .by-tile--lead .by-photo {
+  rotate: none !important;
+}
+
+.by-tile--lead .by-tile__text {
+  padding: 0;
+}
+
+.by-stage .by-tile--lead .by-tile__open {
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.by-tile__detail {
+  margin-top: 10px !important;
+  color: var(--k-soft);
+  font-size: 32px;
+}
+
+.by-tile--lead .by-tile__text small {
+  font-size: 32px;
 }
 
 .by-tile__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 6px;
+  padding: 0 8px;
 }
 
 .by-tile--wide {
-  --margin: 20px;
+  --margin: 18px;
 
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 18px;
+  border-radius: 48px;
 }
 
-.by-tile--wide > .by-photo {
-  height: 150px;
+.by-tile--wide > .by-lit {
+  height: 160px;
+  border-radius: 32px;
 }
 
 .by-tile--wide .by-tile__text {
@@ -447,7 +612,7 @@
 /* The menu takes the height there is, so a taller screen means larger pictures and not more things */
 .by-view--home {
   gap: 32px;
-  padding-bottom: 32px;
+  padding-bottom: 20px;
 }
 
 .by-view--home > [data-block="popular"] {
@@ -462,71 +627,72 @@
 
 .by-popular > .by-row {
   flex: 1;
-  grid-auto-rows: 1fr;
-}
-
-.by-grid .by-tile > .by-photo {
-  flex-basis: 280px;
+  grid-auto-rows: minmax(0, 1.06fr) minmax(0, 1fr);
 }
 
 .by-categories {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.by-categories button {
-  display: grid;
-  align-content: end;
-  gap: 12px;
-  width: 100%;
-  height: 196px;
-  padding: 0 0 20px 24px;
-  overflow: hidden;
-  border-radius: 36px;
-  background: var(--k-card);
-  font-weight: 600;
-  text-align: left;
+  gap: 24px;
 }
 
 /* A door shows what is behind it */
-.by-categories .by-photo {
-  justify-self: end;
-  width: 136px;
-  height: 118px;
-}
-
-.by-categories .by-photo[data-cover] {
-  width: 150px;
-  height: 118px;
-  border-radius: 0 0 0 59px;
-}
-
 /* In the menu they are a way out, not the subject */
-.by-stage [data-block="categories"] button {
+.by-categories button {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+  border-radius: 40px;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.by-categories .by-lit {
+  width: 148px;
+  height: 148px;
+  border: 10px solid var(--k-card);
+  border-radius: 50%;
+  box-shadow: var(--raise-small);
+}
+
+.by-categories button:active .by-lit {
+  scale: 0.95;
+}
+
+/* Lying down there is width to spare and no height */
+.by-screen[data-format="landscape"] [data-block="categories"] button {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 108px;
-  padding: 0 18px 0 16px;
-  border-radius: 54px;
-  font-size: 30px;
+  gap: 16px;
+  height: 100px;
+  padding: 0 24px 0 8px;
+  border-radius: 50px;
+  background: var(--k-card);
+  box-shadow: var(--raise-small);
 }
 
-.by-stage [data-block="categories"] .by-photo {
-  flex: none;
-  width: 60px;
-  height: 68px;
-  border-radius: 0;
-}
-
-.by-stage [data-block="categories"] .by-photo[data-cover] {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
+.by-screen[data-format="landscape"] [data-block="categories"] .by-lit {
+  width: 84px;
+  height: 84px;
+  border: 0;
+  box-shadow: none;
 }
 
 /* Category */
+
+/* An odd one out leads */
+.by-screen:not([data-format="landscape"]) .by-grid > :first-child:nth-last-child(odd):not(:only-child) {
+  grid-column: 1 / -1;
+}
+
+.by-grid .by-tile > .by-lit {
+  flex-basis: 380px;
+}
+
+.by-screen[data-format="landscape"] .by-grid .by-tile > .by-lit {
+  flex-basis: 400px;
+}
 
 .by-tabs {
   display: flex;
@@ -541,9 +707,11 @@
   padding: 0 34px;
   border-radius: 40px;
   background: var(--k-card);
+  box-shadow: var(--raise-small);
 }
 
 .by-stage .by-chip[aria-pressed="true"] {
+  box-shadow: none;
   background: var(--k-ink);
   color: var(--k-bg);
 }
@@ -552,36 +720,55 @@
 
 .by-product {
   display: grid;
-  grid-template-columns: 460px minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
+  flex: 1 1 auto !important;
+  grid-template-rows: minmax(420px, 1fr) auto;
+  gap: 40px;
+  max-height: 1260px;
 }
 
 .by-product__photo {
   position: relative;
   display: grid;
-  place-items: center;
-  height: 520px;
-  border-radius: 40px;
-  background: var(--k-card);
+  min-height: 0;
+  margin: 0 -48px;
 }
 
-.by-product__photo .by-photo {
-  width: 340px;
-  height: 400px;
+.by-product__photo > .by-lit {
+  border-radius: 0;
+  background:
+    radial-gradient(56% 60% at 50% 48%, color-mix(in oklab, var(--light) var(--lamp), #ffffff00), #ffffff00 100%),
+    linear-gradient(180deg, #ffffff00 78%, color-mix(in oklab, var(--light) calc(var(--lamp) * 0.4), #ffffff00) 78.2%, #ffffff00);
+  box-shadow: none;
 }
 
-.by-product__photo .by-photo[data-cover] {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
+.by-product__photo > .by-lit > .by-photo:not([data-cover]) {
+  width: 62%;
+  height: 84%;
+  animation: by-land 420ms var(--ease-out);
+}
+
+.by-product__photo > .by-lit:has([data-cover]) {
+  margin: 0 48px;
+  border-radius: 60px;
+}
+
+@keyframes by-land {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
 }
 
 .by-product__text {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
   color: var(--k-soft);
   font-size: 34px;
+}
+
+.by-product__text > :not(.by-product__price) {
+  grid-column: 1;
 }
 
 .by-product__text .by-title,
@@ -590,8 +777,9 @@
 }
 
 .by-product__price {
-  margin-top: 24px !important;
-  font-size: 60px;
+  grid-area: 1 / 2 / span 3;
+  align-self: center;
+  font-size: 76px;
   letter-spacing: -0.02em;
 }
 
@@ -611,8 +799,9 @@
   width: 100%;
   min-height: 124px;
   padding: 20px 28px;
-  border-radius: 32px;
+  border-radius: 48px;
   background: var(--k-card);
+  box-shadow: var(--raise-small);
   font-size: 34px;
   text-align: left;
 }
@@ -647,6 +836,7 @@
   height: 16px;
   border-radius: 8px;
   background: var(--k-line);
+  box-shadow: var(--press);
 }
 
 .by-sugar i[data-on] {
@@ -669,7 +859,8 @@
   min-height: 124px;
   padding: 0 40px;
   border-radius: 80px;
-  background: var(--k-blue);
+  background: var(--key);
+  box-shadow: var(--key-shadow);
   color: var(--k-on-blue);
   font-size: 36px;
   font-weight: 600;
@@ -681,12 +872,17 @@
 }
 
 .by-stage .by-button--quiet {
-  background: var(--k-well);
+  background: var(--k-card);
+  box-shadow: var(--raise-small);
   color: var(--k-ink);
 }
 
 .by-view .by-button--quiet {
   background: var(--k-card);
+}
+
+.by-stage :is(.by-button, .by-tap, .by-bar):active:not(:disabled) {
+  translate: 0 4px;
 }
 
 /* Every shape ends round, like the line of the logo. The knob says where a pill leads. */
@@ -720,19 +916,20 @@ button:active > .by-knob {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 82px;
+  min-height: 92px;
   margin-top: auto;
-  padding: 4px;
-  border-radius: 40px;
+  padding: 6px;
+  border-radius: 46px;
   background: var(--k-well);
+  box-shadow: var(--press);
+  font-size: 36px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: background-color 180ms var(--ease-out);
 }
 
 .by-buy > span {
-  padding-left: 18px;
+  padding-left: 24px;
 }
 
 .by-buy--out {
@@ -744,13 +941,14 @@ button:active > .by-knob {
   display: grid;
   flex: none;
   place-items: center;
-  width: 74px;
-  height: 74px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
 }
 
 .by-buy__add {
   background: var(--k-card) !important;
+  box-shadow: var(--raise-small);
 }
 
 /* The whole pill adds, not only its end */
@@ -762,7 +960,7 @@ button:active > .by-knob {
 }
 
 .by-buy:not([data-on]) .by-buy__add::after {
-  border-radius: 40px;
+  border-radius: 46px;
 }
 
 .by-buy:has(button:active):not([data-on]) {
@@ -770,12 +968,14 @@ button:active > .by-knob {
 }
 
 .by-buy[data-on] {
-  background: var(--k-blue);
+  background: var(--key);
+  box-shadow: var(--key-shadow);
   color: var(--k-on-blue);
 }
 
 .by-buy[data-on] .by-buy__add {
   background: var(--k-on-blue) !important;
+  box-shadow: none;
   color: var(--k-blue);
 }
 
@@ -844,21 +1044,38 @@ button:active > .by-knob {
   flex: none;
   align-items: center;
   gap: 24px;
-  height: 128px;
-  margin: 0 32px;
-  padding: 0 22px 0 26px;
-  border-radius: 64px;
-  background: var(--k-blue);
+  height: 144px;
+  margin: 0 40px;
+  padding: 0 26px 0 30px;
+  border-radius: 72px;
+  background: var(--key);
+  box-shadow: var(--key-shadow);
   color: var(--k-on-blue);
   font-size: 34px;
   font-variant-numeric: tabular-nums;
   animation: by-enter 220ms var(--ease-out);
 }
 
+/* The campaign keeps the place of the basket, and leaves when there is something to pay */
+.by-foot {
+  flex: none;
+  height: 168px;
+  margin: 0 40px;
+}
+
+.by-foot .by-ad--banner {
+  height: 100%;
+  border-radius: 60px;
+}
+
+.by-foot .by-ad__line {
+  font-size: 40px;
+}
+
 /* Always there, so nothing jumps when the first product goes in */
 .by-stage .by-bar:disabled {
-  background: none;
-  box-shadow: inset 0 0 0 3px var(--k-line);
+  background: var(--k-well);
+  box-shadow: var(--press);
   color: var(--k-soft);
   opacity: 1;
 }
@@ -908,8 +1125,8 @@ button:active > .by-knob {
   display: grid;
   flex: none;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  height: 140px;
-  padding: 8px 32px !important;
+  height: 148px;
+  padding: 16px 32px !important;
 }
 
 .by-tools button {
@@ -977,16 +1194,15 @@ button:active > .by-knob {
 
 .by-lines > ul:first-child > li {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto 160px;
+  grid-template-columns: 124px minmax(0, 1fr) auto 160px;
   align-items: center;
   gap: 28px;
   padding: 24px 0;
-  border-bottom: 2px solid var(--k-line);
 }
 
-.by-lines > ul:first-child .by-photo {
-  width: 96px;
-  height: 108px;
+.by-lines > ul:first-child .by-lit {
+  height: 124px;
+  border-radius: 34px;
 }
 
 .by-lines__text p:first-child {
@@ -1027,8 +1243,9 @@ button:active > .by-knob {
   flex: none;
   gap: 28px;
   padding: 40px 48px 28px;
-  border-radius: 48px 48px 0 0;
+  border-radius: 72px 72px 0 0;
   background: var(--k-card);
+  box-shadow: 0 -24px 60px var(--low);
 }
 
 .by-bill {
@@ -1055,7 +1272,7 @@ button:active > .by-knob {
 }
 
 .by-bill__due dd {
-  font-size: 76px;
+  font-size: 96px;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -1074,7 +1291,8 @@ button:active > .by-knob {
   min-height: 172px;
   padding: 24px 32px;
   border-radius: 86px;
-  background: var(--k-blue);
+  background: var(--key);
+  box-shadow: var(--key-shadow);
   color: var(--k-on-blue);
   font-size: 40px;
   font-weight: 600;
@@ -1122,7 +1340,8 @@ button:active > .by-knob {
   width: 100%;
   height: 112px;
   border-radius: 56px;
-  background: var(--k-well);
+  background: var(--k-card);
+  box-shadow: var(--raise-small);
   font-size: 32px;
   font-weight: 500;
 }
@@ -1192,9 +1411,10 @@ button:active > .by-knob {
 .by-ticket {
   display: grid;
   gap: 28px;
-  padding: 44px 48px;
-  border-radius: 56px;
-  background: var(--k-blue);
+  padding: 56px 60px;
+  border-radius: 72px;
+  background: var(--key);
+  box-shadow: var(--key-shadow);
   color: var(--k-on-blue);
 }
 
@@ -1231,23 +1451,24 @@ button:active > .by-knob {
 .by-units {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px;
 }
 
 .by-units li {
   position: relative;
-  padding: 28px 24px 24px;
-  border-radius: 36px;
+  padding: 20px 20px 28px;
+  border-radius: 48px;
   background: var(--k-card);
+  box-shadow: var(--raise-small);
   font-size: 32px;
   font-weight: 500;
   line-height: 1.2;
 }
 
-.by-units .by-photo {
-  width: 100%;
-  height: 150px;
+.by-units .by-lit {
+  height: 190px;
   margin-bottom: 20px;
+  border-radius: 32px;
 }
 
 .by-units p + p {
@@ -1269,8 +1490,10 @@ button:active > .by-knob {
   background: var(--k-well);
 }
 
-.by-units li[data-status="waiting"] .by-photo {
-  opacity: 0.45;
+/* The shelf goes dark until it is its turn */
+.by-units li[data-status="waiting"] .by-lit {
+  filter: saturate(0.2);
+  opacity: 0.5;
 }
 
 .by-units li[data-status="out"] .by-units__mark {
@@ -1301,7 +1524,7 @@ button:active > .by-knob {
   inset: 0;
   display: flex;
   align-items: flex-end;
-  background: rgb(5 8 18 / 60%);
+  background: rgb(10 18 52 / 58%);
 }
 
 .by-sheet {
@@ -1410,8 +1633,9 @@ button:active > .by-knob {
   width: 100%;
   height: 124px;
   padding: 0 32px;
-  border-radius: 28px;
-  background: var(--k-well);
+  border-radius: 40px;
+  background: var(--k-card);
+  box-shadow: var(--raise-small);
   font-size: 36px;
 }
 
@@ -1441,8 +1665,8 @@ button:active > .by-knob {
 
 .by-attract__menu {
   display: grid;
-  gap: 32px;
-  padding: 44px 48px 24px;
+  gap: 40px;
+  padding: 52px 48px 28px;
 }
 
 .by-stage .by-attract__menu .by-button,
@@ -1500,7 +1724,7 @@ button:active > .by-knob {
 }
 
 /* What is only looked at gives its place to what is touched */
-.by-stage[data-low] :is(.by-status img, .by-view--home > div:has(> .by-ad)) {
+.by-stage[data-low] .by-status img {
   display: none;
 }
 
@@ -1511,6 +1735,7 @@ button:active > .by-knob {
   container-type: size;
   display: grid;
   overflow: hidden;
+  background: var(--paper);
 }
 
 .by-ad--start {
@@ -1550,8 +1775,8 @@ button:active > .by-knob {
 }
 
 .by-ad__line {
-  max-width: 18ch;
-  font-size: 7.5cqmin;
+  max-width: 16ch;
+  font-size: 8.4cqmin;
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1571,10 +1796,27 @@ button:active > .by-knob {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6cqmin;
+  gap: 5cqmin;
   height: 100%;
   min-height: 0;
-  padding: 8cqmin 10cqmin;
+  padding: 6cqmin 10cqmin 9cqmin;
+}
+
+/* The light is only where the pictures are. The words keep the colour that was checked. */
+.by-ad:not([data-cover], .by-ad--brand) .by-ad__pictures {
+  background: radial-gradient(52% 60% at 50% 58%, color-mix(in oklab, var(--light) 78%, #ffffff00), #ffffff00 100%);
+}
+
+.by-ad:not([data-cover]) .by-ad__pictures img {
+  filter: drop-shadow(0 3cqmin 3cqmin rgb(0 0 20 / 42%));
+}
+
+.by-ad--start:not([data-cover]) .by-ad__pictures img:first-child {
+  rotate: -6deg;
+}
+
+.by-ad--start:not([data-cover]) .by-ad__pictures img:last-child:not(:first-child) {
+  rotate: 9deg;
 }
 
 .by-ad__pictures img {
@@ -1653,7 +1895,7 @@ button:active > .by-knob {
 .by-prefs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px;
 }
 
 .by-prefs button {
@@ -1665,8 +1907,9 @@ button:active > .by-knob {
   height: 100%;
   min-height: 160px;
   padding: 20px;
-  border-radius: 28px;
-  background: var(--k-well);
+  border-radius: 40px;
+  background: var(--k-card);
+  box-shadow: var(--raise-small);
   font-size: 32px;
   font-weight: 600;
   line-height: 1.2;
@@ -1684,6 +1927,11 @@ button:active > .by-knob {
 .by-prefs .by-icon {
   width: 48px;
   height: 48px;
+}
+
+.by-stage .by-prefs button[aria-pressed="true"],
+.by-stage .by-languages button[aria-pressed="true"] {
+  box-shadow: var(--press);
 }
 
 .by-stage .by-prefs button[aria-pressed="true"] {
@@ -1785,6 +2033,7 @@ button:active > .by-knob {
   min-height: 0;
   padding: 36px 36px 28px;
   background: var(--k-card);
+  box-shadow: 0 0 60px var(--low);
 }
 
 .by-rail .by-heading {
@@ -1794,6 +2043,7 @@ button:active > .by-knob {
 .by-rail .by-ad {
   height: 300px;
   margin-top: auto;
+  border-radius: 48px;
 }
 
 .by-rail .by-ad__line {
@@ -1839,10 +2089,6 @@ button:active > .by-knob {
   margin-top: 0;
 }
 
-.by-screen[data-format="landscape"] .by-view--home > div:has(> .by-ad) {
-  display: none;
-}
-
 .by-screen[data-format="landscape"] .by-view--home > div:has(> .by-categories) {
   order: -1;
 }
@@ -1861,19 +2107,29 @@ button:active > .by-knob {
 }
 
 .by-screen[data-format="landscape"] .by-product {
-  grid-template-columns: 400px minmax(0, 1fr);
-}
-
-.by-screen[data-format="landscape"] .by-product__photo .by-photo[data-cover] {
-  height: 330px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
 }
 
 .by-screen[data-format="landscape"] .by-product__photo {
-  height: 330px;
+  align-self: stretch;
+  min-height: 300px;
+  margin: 0;
 }
 
-.by-screen[data-format="landscape"] .by-product__photo .by-photo:not([data-cover]) {
-  height: 290px;
+.by-screen[data-format="landscape"] .by-product__photo > .by-lit:has([data-cover]) {
+  margin: 0;
+}
+
+.by-screen[data-format="landscape"] .by-product__text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.by-screen[data-format="landscape"] .by-product__price {
+  grid-area: auto;
+  justify-self: start;
+  margin-top: 16px !important;
 }
 
 .by-screen[data-format="landscape"] .by-options {
@@ -1955,14 +2211,6 @@ button:active > .by-knob {
 
 .by-stage[data-left] .by-attract {
   flex-direction: row-reverse !important;
-}
-
-.by-screen[data-format="landscape"] .by-attract .by-categories {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.by-screen[data-format="landscape"] .by-attract .by-categories button {
-  height: 150px;
 }
 
 .by-screen[data-format="landscape"] .by-veil {
@@ -2108,11 +2356,6 @@ button:active > .by-knob {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.by-screen[data-format="landscape"] .by-attract .by-categories .by-photo {
-  width: 108px;
-  height: 84px;
-}
-
 /* Standing up, the good news fills the height of the eyes */
 .by-stage:not([data-large]) .by-ticket {
   align-content: space-between;
@@ -2121,29 +2364,6 @@ button:active > .by-knob {
 
 
 /* Standing up there is height to spare, and long names */
-.by-screen:not([data-format="landscape"]) [data-block="categories"] button {
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  height: 136px;
-  padding: 0 8px;
-  border-radius: 36px;
-  font-size: 28px;
-}
-
-.by-screen:not([data-format="landscape"]) [data-block="categories"] .by-photo {
-  width: 72px;
-  height: 64px;
-}
-
-.by-screen:not([data-format="landscape"]) [data-block="categories"] .by-photo[data-cover] {
-  width: 64px;
-}
-
-.by-view--home .by-tile > .by-photo {
-  flex-basis: 170px;
-}
-
 .by-stage .by-lines .by-row--side {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2156,10 +2376,6 @@ button:active > .by-knob {
   min-height: 800px;
 }
 
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-product__photo,
-.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-product__photo .by-photo {
-  height: 280px !important;
-}
 
 .by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-attract__choice .by-button {
   gap: 8px;
@@ -2182,4 +2398,159 @@ button:active > .by-knob {
 .by-screen[data-format="landscape"] .by-methods:not(:has(li:nth-child(4))) .by-icon {
   width: 38px;
   height: 38px;
+}
+
+.by-rail__lines li {
+  border: 0 !important;
+}
+
+/* The shelves light up one after the other, once */
+.by-view--home .by-lit {
+  animation: by-switch-on 700ms var(--ease-out) backwards;
+}
+
+.by-view--home li:nth-child(2) > .by-lit {
+  animation-delay: 120ms;
+}
+
+.by-view--home li:nth-child(3) > .by-lit {
+  animation-delay: 240ms;
+}
+
+@keyframes by-switch-on {
+  from {
+    filter: brightness(0.55) saturate(0.3);
+  }
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead {
+  --margin: 36px;
+
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead .by-tile__open {
+  font-size: 46px;
+}
+
+.by-screen[data-format="landscape"] .by-tile--lead .by-tile__detail {
+  font-size: 28px;
+}
+
+.by-screen[data-format="landscape"] .by-tile--lead > .by-lit > .by-photo[data-cover] {
+  width: calc(100% + var(--margin));
+}
+
+.by-stage .by-rail .by-button:disabled {
+  box-shadow: var(--press);
+}
+
+/* The moment it is yours: what you bought, in its own light */
+.by-ticket {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.by-ticket::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(46% 44% at 74% 40%, color-mix(in oklab, var(--light) calc(var(--lamp) * 1.1), #ffffff00), #ffffff00 100%);
+}
+
+.by-ticket__photo {
+  position: absolute;
+  z-index: -1;
+  top: 13%;
+  right: 7%;
+  width: 40%;
+  height: 54%;
+  object-fit: contain;
+  rotate: 8deg;
+  filter: drop-shadow(0 40px 30px rgb(4 10 50 / 50%));
+  animation: by-land 520ms var(--ease-out);
+}
+
+.by-ticket__photo[data-cover] {
+  width: auto;
+  aspect-ratio: 1;
+  border: 12px solid var(--k-on-blue);
+  border-radius: 50%;
+  object-fit: cover;
+  rotate: none;
+}
+
+.by-screen[data-format="landscape"] .by-ticket__photo {
+  top: 34%;
+  height: 42%;
+  width: 48%;
+}
+
+.by-screen[data-format="landscape"] .by-ticket__photo[data-cover] {
+  width: auto;
+  height: 38%;
+}
+
+.by-stage[data-large] .by-ticket__photo {
+  display: none;
+}
+
+.by-row--main > .by-tile:not(.by-tile--lead) > .by-lit > .by-photo:not([data-cover]) {
+  height: 88%;
+}
+
+/* A photograph brings its own light */
+.by-tile--lead:has(> .by-lit > [data-cover]) {
+  background: var(--k-card);
+}
+
+.by-product__photo > .by-lit::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 30%;
+  background: linear-gradient(var(--k-bg), #ffffff00);
+}
+
+.by-screen[data-format="landscape"] .by-attract .by-categories {
+  gap: 4px;
+}
+
+.by-screen[data-format="landscape"] .by-attract .by-categories button {
+  font-size: 28px;
+}
+
+.by-screen[data-format="landscape"] .by-ticket__photo[data-cover] {
+  top: 45%;
+  height: 34%;
+}
+
+/* The outline follows the shape of the door: a circle standing up, a bar lying down */
+:is(.by-screen[data-theme="contrast"], .by-screen[data-theme="wire"]) .by-categories .by-lit {
+  border-color: var(--k-line);
+  border-width: 4px;
+}
+
+:is(.by-screen[data-theme="contrast"], .by-screen[data-theme="wire"])[data-format="landscape"] [data-block="categories"] button {
+  box-shadow: inset 0 0 0 4px var(--k-line);
+}
+
+.by-screen:not([data-format="landscape"]) .by-grid .by-tile > .by-lit {
+  flex-basis: 320px;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-row--main > .by-tile:not(.by-tile--lead) {
+  --margin: 20px;
+}
+
+.by-screen[data-format="landscape"] .by-row--main > .by-tile:not(.by-tile--lead) .by-tile__text {
+  padding: 0;
+}
+
+.by-screen[data-format="landscape"] .by-row--main .by-buy > span {
+  padding-left: 18px;
 }

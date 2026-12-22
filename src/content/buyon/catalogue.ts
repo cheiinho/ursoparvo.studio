@@ -15,6 +15,8 @@ export type Picture = {
   src: string;
   /** Nothing behind the product, so it sits on the tile by itself. */
   clear: boolean;
+  /** Colour of the light behind it, taken from the picture itself. */
+  light: string;
 };
 
 export const PICTURE_CHECKS = ["shape", "size", "clear"] as const;

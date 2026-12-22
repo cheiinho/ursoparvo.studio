@@ -31,7 +31,7 @@ import {
 } from "@/content/buyon/machine";
 import Ad from "./Ad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
-import Photo from "./Photo";
+import Photo, { Lit, litBy } from "./Photo";
 
 const LOW_STOCK = 3;
 
@@ -43,9 +43,6 @@ export type Ctx = {
   lang: KioskLang;
   money: (cents: number) => string;
 };
-
-/** Side by side, a tile needs half of a standing screen and a third of a lying one. */
-const across = (c: Ctx) => (c.m.format === "portrait" ? 2 : 3);
 
 export const countText = (t: KioskText, n: number) => (n === 1 ? t.item : fill(t.items, { n }));
 
@@ -131,8 +128,8 @@ function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
   );
 }
 
-export function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }) {
-  const { name } = textOf(c.m.config, c.t, id);
+export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: ProductId; wide?: boolean; lead?: boolean }) {
+  const { name, detail } = textOf(c.m.config, c.t, id);
   const price = useId();
   const left = c.m.stock[id];
   const chosen = c.m.lines.some((l) => l.id === id);
@@ -147,8 +144,12 @@ export function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: bo
             ? c.t.fresh
             : null;
   return (
-    <li className={`by-tile ${wide ? "by-tile--wide" : ""}`} data-out={left === 0 || undefined}>
-      <Photo config={c.m.config} id={id} />
+    <li
+      className={`by-tile ${wide ? "by-tile--wide" : ""} ${lead ? "by-tile--lead" : ""}`}
+      data-out={left === 0 || undefined}
+      style={litBy(c.m.config, id)}
+    >
+      <Lit config={c.m.config} id={id} />
       <div className="by-tile__text">
         <button
           type="button"
@@ -158,6 +159,7 @@ export function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: bo
         >
           {name}
         </button>
+        {lead ? <p className="by-tile__detail">{detail}</p> : null}
         {/* This line keeps its place, so nothing moves under the finger */}
         <small id={chosen ? price : undefined}>
           {left === 0 ? null : chosen ? (
@@ -188,7 +190,7 @@ function Categories({ c }: { c: Ctx }) {
             type="button"
             onClick={() => c.dispatch({ type: "go", screen: { name: "category", id } })}
           >
-            <Photo config={c.m.config} id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
+            <Lit config={c.m.config} id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
             {c.t.categories[id]}
           </button>
         </li>
@@ -205,23 +207,31 @@ export function Title({ children }: { children: ReactNode }) {
   );
 }
 
-function Campaign({ c, spot }: { c: Ctx; spot: Spot }) {
+/** The first thing asked for, and two more. Fewer things, seen from further away. */
+const SHOWN = 3;
+
+export function Campaign({ c, spot }: { c: Ctx; spot: Spot }) {
   const { config, venue, time, visits } = c.m;
   return <Ad campaign={campaignFor(config.campaigns, { venue, time, visits, spot })} t={c.t} spot={spot} />;
 }
+
+/** Never for whoever asked for the essential, nor where only what is touched has room. */
+export const hasBanner = ({ prefs, config }: Machine) =>
+  !prefs.simple && !prefs.low && config.blocks.some(({ id, on }) => id === "banner" && on);
 
 export function Home({ c }: { c: Ctx }) {
   const { venue, config, prefs } = c.m;
   const { more } = VENUE[venue];
   const block = {
     categories: () => <Categories c={c} />,
-    banner: () => <Campaign c={c} spot="banner" />,
+    // The campaign is not in the menu: it keeps the place of the basket until there is one
+    banner: null,
     popular: () => (
       <section className="by-popular">
         <h4 className="by-heading">{c.t.popular}</h4>
         <ul className="by-row by-row--main">
-          {popularIn(c.m).map((id) => (
-            <Tile key={id} c={c} id={id} />
+          {popularIn(c.m).slice(0, SHOWN).map((id, index) => (
+            <Tile key={id} c={c} id={id} lead={index === 0} />
           ))}
         </ul>
       </section>
@@ -243,11 +253,14 @@ export function Home({ c }: { c: Ctx }) {
       {prefs.simple ? (
         <Categories c={c} />
       ) : (
-        config.blocks.map(({ id, on }) => (on ? (
-          <div key={id} data-block={id}>
-            {block[id]()}
-          </div>
-        ) : null))
+        config.blocks.map(({ id, on }) => {
+          const show = on ? block[id] : null;
+          return show ? (
+            <div key={id} data-block={id}>
+              {show()}
+            </div>
+          ) : null;
+        })
       )}
     </>
   );
@@ -307,19 +320,6 @@ export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
           {c.t.noResults}
         </p>
       )}
-      {c.m.prefs.simple ? null : (
-        <section>
-          <h4 className="by-heading">{c.t.goesWith}</h4>
-          <ul className="by-row by-row--side">
-            {suggestions(c.m, 20)
-              .filter((product) => !productsIn(c.m, id).includes(product))
-              .slice(0, across(c))
-              .map((product) => (
-                <Tile key={product} c={c} id={product} wide />
-              ))}
-          </ul>
-        </section>
-      )}
     </>
   );
 }
@@ -342,8 +342,8 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
         <p className="by-crumb">{c.t.categories[category]}</p>
       </div>
       <div className="by-product">
-        <div className="by-product__photo">
-          <Photo config={c.m.config} id={id} />
+        <div className="by-product__photo" style={litBy(c.m.config, id)}>
+          <Lit config={c.m.config} id={id} />
           {c.m.config.products[id].offer ? <span className="by-badge">{offerText(c, id)}</span> : null}
         </div>
         <div className="by-product__text" data-read>
@@ -414,17 +414,6 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
           <Knob icon="next" />
         </button>
       </div>
-      {c.m.prefs.simple ? null : <section>
-        <h4 className="by-heading">{c.t.goesWith}</h4>
-        <ul className="by-row by-row--side">
-          {suggestions(c.m, 9)
-            .filter((other) => other !== id && shelfOf(c.m.config, other) !== category)
-            .slice(0, across(c))
-            .map((other) => (
-              <Tile key={other} c={c} id={other} wide />
-            ))}
-        </ul>
-      </section>}
     </>
   );
 }
@@ -490,7 +479,7 @@ export function Basket({ c }: { c: Ctx }) {
             const { name } = textOf(m.config, t, line.id);
             return (
               <li key={line.key}>
-                <Photo config={c.m.config} id={line.id} />
+                <Lit config={c.m.config} id={line.id} />
                 <div className="by-lines__text" data-read>
                   <p>{name}</p>
                   <p>{extrasText(c, line) ?? money(linePrice(m.config, line))}</p>
@@ -535,7 +524,7 @@ export function Basket({ c }: { c: Ctx }) {
             <Switch on={m.meal.table} />
           </button>
         ) : null}
-        {m.prefs.simple ? null : (
+        {m.prefs.simple || (m.format === "landscape" && m.venue === "restaurant") ? null : (
           <>
             <h4 className="by-heading">{t.goesWith}</h4>
             <ul className="by-row by-row--side">
@@ -602,7 +591,6 @@ export function Basket({ c }: { c: Ctx }) {
 export function BasketRail({ c }: { c: Ctx }) {
   const { m, t, money, dispatch } = c;
   const count = unitsOf(m.lines);
-  const advert = !m.prefs.simple && m.config.blocks.some(({ id, on }) => id === "banner" && on);
   return (
     <aside className="by-rail" aria-label={t.basket}>
       <h4 className="by-heading">{t.basket}</h4>
@@ -611,7 +599,7 @@ export function BasketRail({ c }: { c: Ctx }) {
           <p className="by-note" data-read>
             {t.emptyBody}
           </p>
-          {advert ? <Campaign c={c} spot="banner" /> : null}
+          {hasBanner(m) ? <Campaign c={c} spot="banner" /> : null}
         </>
       ) : (
         <ul className="by-rail__lines">
@@ -652,6 +640,7 @@ export function Delivery({ c }: { c: Ctx }) {
   const food = m.venue === "restaurant";
   const refund = m.units.reduce((sum, u) => sum + (u.status === "stuck" ? u.refund : 0), 0);
   const seated = !m.meal.away && m.meal.table;
+  const last = (m.units.findLast((u) => u.status === "out") ?? m.units[0])?.id;
   const title = food ? fill(t.order, { n: m.order }) : done ? t.done : t.delivering;
   const lead = !food
     ? done
@@ -662,7 +651,8 @@ export function Delivery({ c }: { c: Ctx }) {
       : t.food.preparing;
   return (
     <div className="by-delivery">
-      <div className="by-ticket" data-done={done || undefined}>
+      <div className="by-ticket" data-done={done || undefined} style={last ? litBy(m.config, last) : undefined}>
+        {last ? <Photo key={last} config={m.config} id={last} className="by-ticket__photo" /> : null}
         <span className="by-ticket__sign" aria-hidden="true">
           {food ? m.order : <KioskIcon name="below" />}
         </span>
@@ -684,7 +674,7 @@ export function Delivery({ c }: { c: Ctx }) {
           const icon = UNIT_ICONS[unit.status];
           return (
             <li key={index} data-status={unit.status} data-read>
-              <Photo config={c.m.config} id={unit.id} />
+              <Lit config={c.m.config} id={unit.id} />
               <div>
                 <p>{textOf(m.config, t, unit.id).name}</p>
                 <p>{food && unit.status === "waiting" ? t.food.waiting : t.status[unit.status]}</p>
