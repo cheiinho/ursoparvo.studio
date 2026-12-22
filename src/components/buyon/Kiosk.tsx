@@ -247,10 +247,11 @@ export default function Kiosk() {
 
   // ——— Voice and keys ———
 
-  const point = (element: HTMLElement | null) => {
+  // A finger already knows where it is: only keys and voice need the outline
+  const point = (element: HTMLElement | null, outlined = true) => {
     cursor.current?.removeAttribute("data-cursor");
     cursor.current = element;
-    element?.setAttribute("data-cursor", "");
+    if (outlined) element?.setAttribute("data-cursor", "");
     if (element) reveal(element);
   };
   const announceScreen = useEffectEvent((intro: boolean) => {
@@ -336,7 +337,7 @@ export default function Kiosk() {
         onKeyDown={() => setTouched((n) => n + 1)}
         onFocus={(event) => {
           if (event.target instanceof HTMLButtonElement) {
-            point(event.target);
+            point(event.target, prefs.voice || event.target.matches(":focus-visible"));
             say(describe(event.target, t.voice));
           }
         }}
