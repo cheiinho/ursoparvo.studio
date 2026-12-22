@@ -51,24 +51,66 @@
   max-width: 46rem;
 }
 
+/* Stays at the top. Runs the full width of the page, past the reading column. */
+.gg-contents {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: 100vw;
+  margin-inline-start: calc(var(--container-gutter) * -1);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+
 .gg-contents ol {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-6);
+  gap: var(--space-6);
+  overflow-x: auto;
+  padding-inline: var(--container-gutter);
+  scrollbar-width: none;
 }
 
 .gg-contents a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
+  color: var(--text-secondary);
+  font-size: var(--t-body-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gg-contents a:hover {
+  color: var(--text);
+}
+
+.gg-contents a[aria-current] {
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  box-shadow: inset 0 -2px var(--text);
+}
+
+.gg-contents a:focus-visible {
+  outline-offset: -2px;
 }
 
 .gg-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  padding-block: var(--space-16);
-  scroll-margin-top: var(--space-8);
+  padding-block: var(--space-12);
+  scroll-margin-top: -4px; /* The rule above it goes under the navigation */
+}
+
+.gg-section + .gg-section {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .gg-section {
+    padding-block: var(--space-24);
+  }
 }
 
 .gg-section > h2 {
@@ -90,16 +132,298 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.gg-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-8);
+/* ——— Cards: one idea each ——— */
+
+.gg-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.gg-columns li {
+/* On a phone the icon sits beside the text, so a card is three lines tall */
+.gg-cards {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-cards li {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-cards li > div {
   display: grid;
   align-content: start;
+  gap: var(--space-1);
+}
+
+.gg-cards p {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.gg-cards--strong li {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.gg-cards--strong p {
+  color: color-mix(in srgb, var(--surface) 78%, var(--text));
+}
+
+@media (min-width: 768px) {
+  .gg-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-cards li {
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+}
+
+.gg-figure {
+  display: block;
+  font-size: var(--t-data-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: var(--track-h2);
+  font-variant-numeric: tabular-nums;
+}
+
+.gg-summary {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+}
+
+.gg-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
+}
+
+.gg-numbers li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+  font-size: var(--t-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+@media (min-width: 768px) {
+  .gg-numbers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-numbers li {
+    padding: var(--space-6);
+  }
+}
+
+.gg-more {
+  border-block: 1px solid var(--line);
+}
+
+.gg-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.gg-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.gg-more .gg-icon {
+  transition: rotate var(--dur-micro) var(--ease-standard);
+}
+
+.gg-more[open] .gg-icon {
+  rotate: 45deg;
+}
+
+.gg-more > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+.gg-more p {
+  max-width: var(--measure-lede);
+}
+
+/* ——— Source formats and the two trios ——— */
+
+.gg-sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.gg-sources li {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-crop {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+.gg-crop__source {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.gg-trios {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-trio {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-trio--chosen {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.gg-trio__name {
+  font-weight: var(--fw-medium);
+}
+
+.gg-trio__formats {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.gg-trio__formats li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  font-size: var(--t-body-sm);
+}
+
+.gg-trio__formats .gg-crop {
+  width: 48px;
+  height: 48px;
+}
+
+.gg-trio__counts {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-trio__counts ol {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.gg-trio__counts ol li {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--text-secondary);
+  border-radius: var(--radius-ui);
+  color: var(--text-secondary);
+  font-size: var(--t-body-sm);
+}
+
+.gg-trio__counts ol li[data-fits] {
+  border: 0;
+  background: var(--text);
+  color: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .gg-sources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-sources li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .gg-trios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-trio {
+    padding: var(--space-6);
+  }
+}
+
+.gg-outcome {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-checklist {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-checklist ul {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gg-checklist li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .gg-outcome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-checklist {
+    padding: var(--space-6);
+  }
 }
 
 .gg-limits {
@@ -117,21 +441,9 @@
   fill: var(--gg-square);
 }
 
-.gg-shape--2x3 {
-  fill: var(--gg-portrait);
-}
-
-/* Source formats that never become a tile are drawn in outline */
-.gg-shape--4x3,
-.gg-shape--16x9,
+.gg-shape--2x3,
 .gg-shape--9x16 {
-  fill: none;
-  stroke: var(--text-secondary);
-  stroke-width: 1.5;
-}
-
-.gg-format {
-  overflow: visible;
+  fill: var(--gg-portrait);
 }
 
 .gg-map {
@@ -214,12 +526,6 @@
   white-space: nowrap;
 }
 
-.gg-table__format {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
 /* ——— Compositions, all at once ——— */
 
 .gg-sets {
@@ -257,6 +563,29 @@
     --across: 6;
 
     column-gap: var(--space-6);
+  }
+}
+
+/* On a phone the six go side by side, with the next one in sight */
+@media (max-width: 767px) {
+  .gg-sets__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--container-gutter);
+    margin-inline: calc(var(--container-gutter) * -1);
+    padding-inline: var(--container-gutter);
+  }
+
+  .gg-sets__list--phone {
+    grid-auto-columns: 36%;
+  }
+
+  .gg-sets__list > li {
+    scroll-snap-align: start;
   }
 }
 
@@ -450,6 +779,17 @@
   }
 }
 
+/* On a phone, only the step in view explains itself */
+@media (max-width: 767px) {
+  .gg-build__steps li button {
+    padding-block: var(--space-2);
+  }
+
+  .gg-build__steps li button:not([aria-current]) .gg-build__detail {
+    display: none;
+  }
+}
+
 /* ——— Builder ——— */
 
 .gg-builder {
@@ -459,8 +799,18 @@
 }
 
 .gg-panel {
+  --control: var(--surface);
+
   display: grid;
   gap: var(--space-8);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-panel .gg-button,
+.gg-panel .field :is(input, select, textarea) {
+  background: var(--control);
 }
 
 .gg-panel__layout,
@@ -515,7 +865,7 @@
   min-height: 44px;
   padding-inline: var(--space-3);
   border-radius: var(--radius-ui);
-  background: var(--field);
+  background: var(--control, var(--field));
   font-variant-numeric: tabular-nums;
 }
 
@@ -555,7 +905,7 @@
   width: 100%;
   height: 100%;
   border-radius: 2px;
-  background: var(--field);
+  background: var(--control);
 }
 
 .gg-picker button:hover span {
@@ -593,6 +943,7 @@
   .gg-panel {
     grid-template-columns: 22rem minmax(0, 1fr);
     gap: var(--space-12);
+    padding: var(--space-6);
   }
 }
 
@@ -821,16 +1172,64 @@
 
 .gg-languages {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
+.gg-languages__card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
 /* The longest note sets the height, so the gallery stays put from one language to the next */
-.gg-languages__note {
-  min-height: 4lh;
+.gg-languages__card > p {
+  min-height: 3lh;
+}
+
+.gg-languages dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.gg-languages dl > div {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+
+.gg-languages dl .gg-icon {
+  grid-row: span 2;
+}
+
+.gg-languages dt {
+  color: var(--text-secondary);
+  font-size: var(--t-body-sm);
+}
+
+.gg-languages dd {
+  margin: 0;
 }
 
 @media (min-width: 768px) {
-  .gg-languages__note {
+  .gg-languages__card {
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .gg-languages__card > p {
+    min-height: 1lh;
+  }
+
+  .gg-languages dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .gg-languages dd {
     min-height: 2lh;
   }
 }

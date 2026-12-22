@@ -7,9 +7,9 @@ import {
   bestTile,
   CLOSINGS,
   COMPOSITIONS,
+  COUNTS,
   FORMAT_LIST,
   FORMATS,
-  heightOf,
   kept,
   TALL_TRIO,
   TILE_FORMATS,
@@ -29,10 +29,10 @@ import CompositionSets from "./CompositionSets";
 import Gallery from "./Gallery";
 import { fill } from "./fill";
 import GalleryBuilder from "./GalleryBuilder";
+import Icon, { type IconName } from "./Icon";
 import { inLanguage } from "./layout-style";
 import LanguageShowcase from "./LanguageShowcase";
-
-const percent = (value: number) => `${Math.round(value * 100)}%`;
+import SectionNav from "./SectionNav";
 
 const worstCase = (trio: readonly Format[]) =>
   Math.min(...FORMAT_LIST.map((source) => kept(source, bestTile(source, trio))));
@@ -64,32 +64,127 @@ function Section({
   );
 }
 
-function Columns({ items }: { items: readonly { title: string; detail: string }[] }) {
+type Item = { title: string; detail: string };
+
+/** One idea per card: an icon, a name and a line. */
+function Cards({
+  items,
+  icons,
+  strong = false,
+}: {
+  items: readonly Item[];
+  icons: readonly IconName[];
+  /** Ink background, for what has to stand out from the cards around it. */
+  strong?: boolean;
+}) {
   return (
-    <ul className="gg-columns">
-      {items.map((item) => (
+    <ul className={`gg-cards ${strong ? "gg-cards--strong" : ""}`}>
+      {items.map((item, index) => (
         <li key={item.title}>
-          <h3 className="type-h4">{item.title}</h3>
-          <p>{item.detail}</p>
+          <Icon name={icons[index]} />
+          <div>
+            <h3 className="type-h5">{item.title}</h3>
+            <p>{item.detail}</p>
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-function FormatShape({ format }: { format: Format }) {
-  const [w, h] = FORMATS[format];
-  const size = 24 / Math.max(w, h);
+/** Detail for whoever wants it, one press away. */
+function More({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <svg className="gg-format" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        x={(24 - w * size) / 2}
-        y={(24 - h * size) / 2}
-        width={w * size}
-        height={h * size}
-        className={`gg-shape gg-shape--${format.replace(":", "x")}`}
-      />
+    <details className="gg-more">
+      <summary>
+        {title}
+        <Icon name="plus" />
+      </summary>
+      <div>{children}</div>
+    </details>
+  );
+}
+
+function Checklist({ title, items, icon }: { title: string; items: readonly string[]; icon: IconName }) {
+  return (
+    <div className="gg-checklist">
+      <h3 className="type-h4">{title}</h3>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>
+            <Icon name={icon} />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const FIELD = 40;
+
+/** A source file in outline, with the part a tile keeps filled in. */
+function CropShape({ source, tile }: { source: Format; tile: Format }) {
+  const [w, h] = FORMATS[source];
+  const [tw, th] = FORMATS[tile];
+  const size = FIELD / Math.max(w, h);
+  const fit = Math.min(w / tw, h / th) * size;
+  const box = (width: number, height: number) => ({
+    x: (FIELD - width) / 2,
+    y: (FIELD - height) / 2,
+    width,
+    height,
+  });
+  return (
+    <svg className="gg-crop" viewBox={`-1 -1 ${FIELD + 2} ${FIELD + 2}`} aria-hidden="true">
+      <rect {...box(tw * fit, th * fit)} className={`gg-shape gg-shape--${tile.replace(":", "x")}`} />
+      <rect {...box(w * size, h * size)} className="gg-crop__source" />
     </svg>
+  );
+}
+
+function Trio({
+  name,
+  trio,
+  closings,
+  content: c,
+  chosen = false,
+}: {
+  name: string;
+  trio: readonly Format[];
+  closings: { total: number; portrait: number; counts: readonly number[] };
+  content: GalleryContent["formats"];
+  chosen?: boolean;
+}) {
+  return (
+    <li className={`gg-trio ${chosen ? "gg-trio--chosen" : ""}`}>
+      <p className="gg-trio__name">{name}</p>
+      <ul className="gg-trio__formats">
+        {trio.map((format) => (
+          <li key={format}>
+            <CropShape source={format} tile={format} />
+            {format}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <span className="gg-figure">{closings.total}</span> {c.closings}
+      </p>
+      <p className="type-nota">{fill(c.portrait, { n: closings.portrait })}</p>
+      <div className="gg-trio__counts">
+        <p className="type-nota">
+          {c.counts}
+          <span className="sr-only">: {closings.counts.join(", ")}</span>
+        </p>
+        <ol aria-hidden="true">
+          {COUNTS.map((count) => (
+            <li key={count} data-fits={closings.counts.includes(count) || undefined}>
+              {count}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </li>
   );
 }
 
@@ -110,6 +205,7 @@ const SKETCHES = {
 } as const;
 
 export default function GalleryCaseStudy({ content: c }: { content: GalleryContent }) {
+  const worst = Math.round(worstCase(TILE_FORMATS) * 100);
   const tag = (kind: GalleryTag) => ({ kind, labels: c.labels });
 
   return (
@@ -121,23 +217,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         </h1>
         <p className="gg-cover__subtitle type-h2">{c.cover.subtitle}</p>
         <p className="type-lede">{c.cover.lead}</p>
-        <CaseSpec rows={c.cover.facts} />
-        <div className="gg-result">
-          <p className="type-meta text-secondary">{c.cover.resultLabel}</p>
-          <p className="type-h3">{c.cover.result}</p>
-        </div>
         <p className="type-nota text-secondary gg-measure">{c.cover.disclosure}</p>
-        <nav className="gg-contents" aria-label={c.contents.label}>
-          <ol>
-            {c.contents.items.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} className="text-link">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </header>
 
       <div className="gg-preview">
@@ -148,6 +228,24 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
           language={c.ui.language}
         />
       </div>
+
+      <div className="gg-summary">
+        <div className="gg-result">
+          <p className="type-meta text-secondary">{c.cover.resultLabel}</p>
+          <p className="type-h3">{c.cover.result}</p>
+        </div>
+        <ul className="gg-numbers">
+          {c.cover.numbers.map((item) => (
+            <li key={item.label}>
+              <span className="gg-figure">{item.value}</span>
+              {item.label}
+            </li>
+          ))}
+        </ul>
+        <CaseSpec rows={c.cover.facts} />
+      </div>
+
+      <SectionNav label={c.contents.label} items={c.contents.items} />
 
       <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("context")}>
         <p className="type-lede">{c.problem.body}</p>
@@ -188,7 +286,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             {c.problem.costsTitle}{" "}
             <span className="evidence-tag evidence-tag--inference">{c.labels.inference}</span>
           </p>
-          <Columns items={c.problem.costs} />
+          <Cards items={c.problem.costs} icons={["brand", "repeat", "fix"]} />
         </div>
       </Section>
 
@@ -199,7 +297,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         tag={tag("context")}
       >
         <p className="type-lede">{c.challenge.body}</p>
-        <Columns items={c.challenge.teams} />
+        <Cards items={c.challenge.teams} icons={["component", "image", "code"]} />
       </Section>
 
       <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>
@@ -214,77 +312,46 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         tag={tag("reconstruction")}
       >
         <p className="type-lede">{c.formats.body}</p>
-        <div className="gg-scroll" role="region" aria-label={c.formats.tableLabel} tabIndex={0}>
-          <table className="gg-table">
-            <caption className="sr-only">{c.formats.tableLabel}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{c.formats.headers.format}</th>
-                <th scope="col">{c.formats.headers.height}</th>
-                <th scope="col">{c.formats.headers.tile}</th>
-                <th scope="col">{c.formats.headers.kept}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FORMAT_LIST.map((format) => {
-                const tile = bestTile(format, TILE_FORMATS);
-                const height = heightOf(format);
-                return (
-                  <tr key={format}>
-                    <th scope="row">
-                      <span className="gg-table__format">
-                        <FormatShape format={format} />
-                        {format}
-                      </span>
-                    </th>
-                    <td>
-                      {Number.isInteger(height)
-                        ? height
-                        : height.toFixed(1).replace(".", c.formats.decimal)}
-                    </td>
-                    <td>{tile}</td>
-                    <td>{percent(kept(format, tile))}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ul className="gg-sources" aria-label={c.formats.sourcesLabel}>
+          {FORMAT_LIST.map((format) => {
+            const tile = bestTile(format, TILE_FORMATS);
+            return (
+              <li key={format}>
+                <CropShape source={format} tile={tile} />
+                <div>
+                  <p className="type-h4">{format}</p>
+                  <p className="type-nota">{fill(c.formats.into, { tile })}</p>
+                  <p className="type-nota text-secondary">
+                    {fill(c.formats.kept, { kept: Math.round(kept(format, tile) * 100) })}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="gg-group">
           <h3 className="type-h3">{c.formats.compareTitle}</h3>
-          <p className="type-corpo gg-measure">{c.formats.compareBody}</p>
-          <div className="gg-scroll" role="region" aria-label={c.formats.compareTitle} tabIndex={0}>
-            <table className="gg-table">
-              <caption className="sr-only">{c.formats.compareTitle}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{c.formats.compareHeaders.trio}</th>
-                  <th scope="col">{c.formats.compareHeaders.worst}</th>
-                  <th scope="col">{c.formats.compareHeaders.closings}</th>
-                  <th scope="col">{c.formats.compareHeaders.portrait}</th>
-                  <th scope="col">{c.formats.compareHeaders.counts}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">{TALL_TRIO.join(" · ")}</th>
-                  <td>{percent(worstCase(TALL_TRIO))}</td>
-                  <td>{CLOSINGS.tall.total}</td>
-                  <td>{CLOSINGS.tall.portrait}</td>
-                  <td>{CLOSINGS.tall.counts.join(", ")}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{TILE_FORMATS.join(" · ")}</th>
-                  <td>{percent(worstCase(TILE_FORMATS))}</td>
-                  <td>{CLOSINGS.chosen.total}</td>
-                  <td>{CLOSINGS.chosen.portrait}</td>
-                  <td>{CLOSINGS.chosen.counts.join(", ")}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="type-corpo gg-measure">{c.formats.conclusion}</p>
+          <ul className="gg-trios">
+            <Trio
+              name={c.formats.original}
+              trio={TALL_TRIO}
+              closings={CLOSINGS.tall}
+              content={c.formats}
+            />
+            <Trio
+              name={c.formats.chosen}
+              trio={TILE_FORMATS}
+              closings={CLOSINGS.chosen}
+              content={c.formats}
+              chosen
+            />
+          </ul>
+          <More title={c.formats.methodTitle}>
+            {c.formats.method.map((line) => (
+              <p key={line}>{fill(line, { worst })}</p>
+            ))}
+          </More>
         </div>
       </Section>
 
@@ -306,9 +373,23 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         tag={tag("exploration")}
       >
         <p className="type-lede">{c.languages.body}</p>
-        <LanguageShowcase content={c.languages} translations={TRANSLATIONS} />
+        <LanguageShowcase
+          content={c.languages}
+          decimal={c.formats.decimal}
+          translations={TRANSLATIONS}
+        />
         <div className="gg-group">
-          <h3 className="type-h3">{c.languages.tableTitle}</h3>
+          <h3 className="type-h3">{c.languages.changesTitle}</h3>
+          <Cards
+            items={c.languages.changes}
+            icons={["mirror", "swipe", "wrap", "type", "speech", "device"]}
+          />
+        </div>
+        <div className="gg-group">
+          <h3 className="type-h3">{c.languages.staysTitle}</h3>
+          <Cards items={c.languages.stays} icons={["image", "grid", "lines"]} strong />
+        </div>
+        <More title={c.languages.tableTitle}>
           <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
             <table className="gg-table gg-table--text">
               <caption className="sr-only">{c.languages.tableTitle}</caption>
@@ -348,15 +429,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
               </tbody>
             </table>
           </div>
-        </div>
-        <div className="gg-group">
-          <h3 className="type-h3">{c.languages.changesTitle}</h3>
-          <Columns items={c.languages.changes} />
-        </div>
-        <div className="gg-group">
-          <h3 className="type-h3">{c.languages.staysTitle}</h3>
-          <Columns items={c.languages.stays} />
-        </div>
+        </More>
       </Section>
 
       <Section
@@ -376,11 +449,18 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         title={c.behaviour.title}
         tag={tag("exploration")}
       >
-        <Columns items={c.behaviour.items} />
+        <Cards
+          items={c.behaviour.items}
+          icons={["columns", "focus", "pause", "text", "expand", "keyboard"]}
+        />
       </Section>
 
       <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title} tag={tag("context")}>
         <p className="type-lede">{c.outcome.body}</p>
+        <div className="gg-outcome">
+          <Checklist {...c.outcome.delivered} icon="check" />
+          <Checklist {...c.outcome.added} icon="plus" />
+        </div>
         <div className="gg-group">
           <h3 className="type-h4">{c.outcome.limitsTitle}</h3>
           <ul className="gg-limits gg-measure">

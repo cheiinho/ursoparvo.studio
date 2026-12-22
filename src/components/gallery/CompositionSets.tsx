@@ -40,7 +40,11 @@ export default function CompositionSets({
         {playing ? ui.pause : ui.play}
       </button>
       <MotionConfig reducedMotion="user" transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-        <ul className={`gg-sets__list gg-sets__list--${device}`}>
+        <ul
+          className={`gg-sets__list gg-sets__list--${device}`}
+          tabIndex={0}
+          aria-label={c.kicker}
+        >
           {COUNTS.map((count) => {
             const slots = COMPOSITIONS[count];
             const used = TILE_FORMATS.flatMap((format) => {

@@ -64,6 +64,8 @@ export type DemoContent = GalleryUi & {
   /** Short names, for use inside a sentence. */
   partNames: Record<TilePart, string>;
   partsLegend: string;
+  /** The two sides of a tile, edited one at a time. */
+  panes: { media: string; text: string };
   /** Uses {source}, {tile} and {kept}. */
   fit: string;
   focus: {
@@ -107,7 +109,8 @@ export type GalleryContent = {
     title: string;
     subtitle: string;
     lead: string;
-    facts: { term: string; detail: string }[];
+    facts: { term: string; detail: string; tags?: boolean }[];
+    numbers: { value: string; label: string }[];
     resultLabel: string;
     result: string;
     disclosure: string;
@@ -138,19 +141,22 @@ export type GalleryContent = {
     kicker: string;
     title: string;
     body: string;
-    headers: { format: string; height: string; tile: string; kept: string };
-    tableLabel: string;
+    sourcesLabel: string;
     decimal: string;
+    /** Uses {tile}. */
+    into: string;
+    /** Uses {kept}. */
+    kept: string;
     compareTitle: string;
-    compareBody: string;
-    compareHeaders: {
-      trio: string;
-      worst: string;
-      closings: string;
-      portrait: string;
-      counts: string;
-    };
-    conclusion: string;
+    original: string;
+    chosen: string;
+    closings: string;
+    counts: string;
+    /** Uses {n}. */
+    portrait: string;
+    methodTitle: string;
+    /** One of them uses {worst}. */
+    method: string[];
   };
   compositions: {
     kicker: string;
@@ -193,6 +199,8 @@ export type GalleryContent = {
     body: string;
     limitsTitle: string;
     limits: string[];
+    delivered: { title: string; items: string[] };
+    added: { title: string; items: string[] };
   };
   ui: DemoContent;
 };
