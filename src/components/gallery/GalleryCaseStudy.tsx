@@ -6,7 +6,7 @@ import {
   More,
   Part,
   Pick,
-  pickSections,
+  piecesOf,
   Section,
 } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
@@ -127,6 +127,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       className="gg"
       cover={c.cover}
       contents={c.contents}
+      pieces={piecesOf(c.contents, "build", "languages")}
       hero={
         <div className="gg-preview">
           <Gallery
@@ -158,7 +159,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       </Part>
 
       <Part>
-        <Pick {...pickSections(c.contents, "build")}>
+        <Pick part="build">
           <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>
             <p className="type-lede">{c.build.body}</p>
             <BuildScene content={c.build} sample={c.ui.library[STARTING_MEDIA[7][2]]} />
@@ -228,7 +229,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       </Part>
 
       <Part>
-        <Pick {...pickSections(c.contents, "languages")}>
+        <Pick part="languages">
           <Section
             id="languages"
             kicker={c.languages.kicker}

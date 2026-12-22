@@ -174,7 +174,7 @@
   }
 
   .by-sim[data-format="portrait"] {
-    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 40rem) minmax(18rem, 1fr);
   }
 }
 
@@ -350,6 +350,18 @@
 .by-keys .by-jack[aria-pressed="true"] {
   background: #ffe600;
   color: #000000;
+}
+
+/* Beside the controls the device is narrower: the headphones take a row of
+   their own, so the keys stay together */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .by-sim[data-format="portrait"] .by-keys .by-jack {
+    flex: 1 0 100%;
+  }
+
+  .by-sim[data-format="portrait"] .by-keys .by-hardkey {
+    flex: 1;
+  }
 }
 
 /* Told apart by touch: round, with OK wider and raised */
@@ -963,7 +975,7 @@
 
 @media (min-width: 1024px) {
   .by-ads {
-    grid-template-columns: 16rem minmax(0, 1fr) 19rem;
+    grid-template-columns: 14rem minmax(0, 1fr) 15rem;
     align-items: start;
   }
 
@@ -1116,6 +1128,12 @@
 @media (min-width: 1024px) {
   .by-ads__previews {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .by-ads {
+    grid-template-columns: 16rem minmax(0, 1fr) 19rem;
   }
 }
 

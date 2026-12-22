@@ -91,6 +91,7 @@ export const intradayEn: IntradayContent = {
   contents: {
     label: "Parts of the case",
     next: "Next",
+    close: "Close",
     overview: "Overview",
     parts: [
       { id: "problem", label: "Problem", icon: "alert" },

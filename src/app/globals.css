@@ -664,7 +664,7 @@ button.site-footer__item:hover {
 
 /* High contrast mode drops backgrounds and shadows: say what is chosen with the system's own colours */
 @media (forced-colors: active) {
-  :is([aria-selected="true"], [aria-pressed="true"], input:checked + span) {
+  :is([aria-pressed="true"], .case-list [aria-current], input:checked + span) {
     forced-color-adjust: none;
     background: Highlight !important;
     color: HighlightText !important;

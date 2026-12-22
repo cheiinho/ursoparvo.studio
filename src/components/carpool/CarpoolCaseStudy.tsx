@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   Cards,
   CaseStudy,
@@ -26,6 +27,12 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
       className="cp"
       cover={c.cover}
       contents={c.contents}
+      pieces={{
+        findings: [
+          ...c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title })),
+          ...c.contents.items.filter(({ id }) => id === "review"),
+        ],
+      }}
       hero={
         <CasePhoto
           src="/images/photos/parking.webp"
@@ -54,28 +61,27 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
       </Part>
 
       <Part>
-        <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
-          <p className="type-lede">{c.findings.intro}</p>
-          <Pick
-            label={c.findings.kicker}
-            next={c.contents.next}
-            items={c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title }))}
+        <Pick part="findings">
+          {c.findings.items.map((finding, index) => (
+            <Fragment key={finding.id}>
+              {index === 0 ? (
+                <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
+                  <p className="type-lede">{c.findings.intro}</p>
+                </Section>
+              ) : null}
+              <FindingItem c={c} finding={finding} index={index} />
+            </Fragment>
+          ))}
+          <Section
+            id="review"
+            kicker={c.review.kicker}
+            title={c.review.headline}
+            tag={tag("research")}
           >
-            {c.findings.items.map((finding, index) => (
-              <FindingItem key={finding.id} c={c} finding={finding} index={index} />
-            ))}
-          </Pick>
-        </Section>
-
-        <Section
-          id="review"
-          kicker={c.review.kicker}
-          title={c.review.headline}
-          tag={tag("research")}
-        >
-          <p className="type-lede">{c.review.intro}</p>
-          <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
-        </Section>
+            <p className="type-lede">{c.review.intro}</p>
+            <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
+          </Section>
+        </Pick>
       </Part>
 
       <Part>
@@ -157,6 +163,8 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
 /** One finding: what it means, what backs it and what to do, then the screen. */
 function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Finding; index: number }) {
   const f = c.findings;
+  // The first one opens under the title of the part
+  const Title = index === 0 ? "h3" : "h2";
   const titleId = `finding-${finding.id}-title`;
   const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
 
@@ -169,9 +177,9 @@ function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Findin
           </p>
           <Tag {...tag("research")} />
         </div>
-        <h3 id={titleId} className="type-h2">
+        <Title id={titleId} className="type-h2">
           {finding.title}
-        </h3>
+        </Title>
         <p className="type-lede">
           {finding.implication} <Tag {...tag("inference")} />
         </p>

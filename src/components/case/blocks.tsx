@@ -3,8 +3,8 @@ import "./case.css";
 
 import { Children } from "react";
 import type { CaseContents, CaseItem } from "@/content/case";
+import CaseIndex, { Pieces } from "./CaseIndex";
 import CaseSpec from "./CaseSpec";
-import CaseTabs from "./CaseTabs";
 import Icon, { type IconName } from "./Icon";
 
 /**
@@ -28,13 +28,23 @@ type CaseStudyProps = {
     facts: readonly { term: string; detail: string; tags?: boolean }[];
   };
   contents: CaseContents;
+  /** The parts shown one piece at a time, by id. Each holds a `Pick`. */
+  pieces: Record<string, readonly CaseItem[]>;
   /** The picture that opens the overview. */
   hero: React.ReactNode;
   /** One `Part` for each of `contents.parts`, in order. */
   children: React.ReactNode;
 };
 
-export function CaseStudy({ id, className = "", cover, contents, hero, children }: CaseStudyProps) {
+export function CaseStudy({
+  id,
+  className = "",
+  cover,
+  contents,
+  pieces,
+  hero,
+  children,
+}: CaseStudyProps) {
   const overview = (
     <div id="overview" className="case-overview">
       {hero}
@@ -79,44 +89,38 @@ export function CaseStudy({ id, className = "", cover, contents, hero, children 
         <style>{"@layer theme{.case-panel[hidden]{display:block!important}}"}</style>
       </noscript>
 
-      <CaseTabs
-        label={contents.label}
-        next={contents.next}
-        items={[{ id: "overview", label: contents.overview, icon: "eye" }, ...contents.parts]}
+      <CaseIndex
+        labels={contents}
+        parts={[
+          { id: "overview", label: contents.overview, icon: "eye" },
+          ...contents.parts.map((part) => ({ ...part, pieces: pieces[part.id] })),
+        ]}
         panels={[overview, ...Children.toArray(children)]}
       />
     </article>
   );
 }
 
-/** What one tab of the case holds: its sections, one after the other, or a `Pick`. */
+/** What one part of the case holds: its sections, one after the other, or a `Pick`. */
 export function Part({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-/** Pieces of the same weight, shown one at a time. One child for each item. */
-export function Pick({
-  label,
-  next,
-  items,
-  children,
-}: {
-  label: string;
-  next: string;
-  items: readonly CaseItem[];
-  children: React.ReactNode;
-}) {
-  return (
-    <CaseTabs nested label={label} next={next} items={items} panels={Children.toArray(children)} />
-  );
+/** Pieces of the same weight, shown one at a time. One child for each of the part's pieces. */
+export function Pick({ part, children }: { part: string; children: React.ReactNode }) {
+  return <Pieces of={part} panels={Children.toArray(children)} />;
 }
 
-/** The sections of one part, from its first to the start of the next, for a `Pick`. */
-export function pickSections({ parts, items, next }: CaseContents, id: string) {
-  const at = parts.findIndex((part) => part.id === id);
-  const start = items.findIndex((item) => item.id === id);
-  const end = items.findIndex((item) => item.id === parts[at + 1]?.id);
-  return { label: parts[at].label, next, items: items.slice(start, end < 0 ? undefined : end) };
+/** The sections of each part, from its first to the start of the next. */
+export function piecesOf({ parts, items }: CaseContents, ...ids: string[]) {
+  return Object.fromEntries(
+    ids.map((id) => {
+      const at = parts.findIndex((part) => part.id === id);
+      const start = items.findIndex((item) => item.id === id);
+      const end = items.findIndex((item) => item.id === parts[at + 1]?.id);
+      return [id, items.slice(start, end < 0 ? undefined : end)];
+    }),
+  );
 }
 
 /** What kind of evidence stands behind a block, in words. */

@@ -6,7 +6,7 @@ import {
   Limits,
   Part,
   Pick,
-  pickSections,
+  piecesOf,
   Section,
   Steps,
 } from "@/components/case/blocks";
@@ -34,6 +34,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       className="by"
       cover={c.cover}
       contents={c.contents}
+      pieces={piecesOf(c.contents, "process", "prototype")}
       hero={
         <figure className="by-hero case-wide">
           <div>
@@ -76,7 +77,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       </Part>
 
       <Part>
-        <Pick {...pickSections(c.contents, "process")}>
+        <Pick part="process">
           <Section id="process" kicker={c.process.kicker} title={c.process.title} tag={tag("exploration")}>
             <p className="type-lede">{c.process.body}</p>
             <Process text={c.process} formats={c.ui.formats} lang={lang} />
@@ -134,7 +135,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
 
       <Part>
         <KioskProvider t={c.ui} lang={lang}>
-          <Pick {...pickSections(c.contents, "prototype")}>
+          <Pick part="prototype">
             <Section id="prototype" kicker={c.demo.kicker} title={c.demo.title} tag={tag("exploration")}>
               <p className="type-lede">{c.demo.body}</p>
               <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />

@@ -51,6 +51,7 @@ export const carpoolPt: CarpoolContent = {
   contents: {
     label: "Partes do caso",
     next: "A seguir",
+    close: "Fechar",
     overview: "Resumo",
     parts: [
       { id: "brief", label: "Problema", icon: "alert" },

@@ -42,6 +42,7 @@ export const kioskPt: KioskContent = {
   contents: {
     label: "Partes do caso",
     next: "A seguir",
+    close: "Fechar",
     overview: "Resumo",
     parts: [
       { id: "ecosystem", label: "Problema", icon: "alert" },

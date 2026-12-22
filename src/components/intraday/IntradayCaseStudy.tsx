@@ -5,7 +5,7 @@ import {
   More,
   Part,
   Pick,
-  pickSections,
+  piecesOf,
   Quote,
   Section,
   Steps,
@@ -26,6 +26,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
       className="intraday"
       cover={content.cover}
       contents={content.contents}
+      pieces={piecesOf(content.contents, "allow")}
       hero={<DayChart content={content} />}
     >
       <Part>
@@ -52,7 +53,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
       </Part>
 
       <Part>
-        <Pick {...pickSections(content.contents, "allow")}>
+        <Pick part="allow">
           {content.experience.solutions.map((solution, index) => (
             <Scene key={solution.id} content={content} solution={solution} index={index} />
           ))}
