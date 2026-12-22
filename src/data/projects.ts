@@ -1,4 +1,4 @@
-import { CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { BUYON_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -107,6 +107,33 @@ const PROJECTS: readonly Project[] = [
       },
     },
     href: INTRADAY_PATH,
+  },
+  {
+    slug: "buyon",
+    kind: "product",
+    title: { pt: "Buyon", en: "Buyon" },
+    meta: {
+      pt: "Product design · Uma máquina de vending com cesto, um só pagamento e sem trocos",
+      en: "Product design · A vending machine with a basket, a single payment and no change",
+    },
+    facts: {
+      year: "2020",
+      sector: { pt: "Vending e pagamentos", en: "Vending and payments" },
+      role: { pt: "Product design", en: "Product design" },
+      context: {
+        pt: "Ecrã táctil para máquinas de vending, gerido à distância pelo operador.",
+        en: "A touch screen for vending machines, managed remotely by the operator.",
+      },
+      problem: {
+        pt: "Cada produto era uma compra, paga com moedas e com troco.",
+        en: "Every product was a separate purchase, paid with coins and with change.",
+      },
+      nature: {
+        pt: "Product design: interface do ecrã, em modo claro e escuro, e um simulador que funciona.",
+        en: "Product design: the screen interface, in light and dark mode, and a working simulator.",
+      },
+    },
+    href: BUYON_PATH,
   },
 ];
 

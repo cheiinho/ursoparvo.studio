@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "vitest";
+import { buyonEn } from "./buyon/en";
+import { buyonPt } from "./buyon/pt";
 import { carpoolEn } from "./carpool/en";
 import { carpoolPt } from "./carpool/pt";
 import { galleryEn } from "./gallery/en";
@@ -14,6 +16,7 @@ const CASES = [
   { page: "../components/gallery/GalleryCaseStudy.tsx", contents: [galleryPt, galleryEn] },
   { page: "../components/carpool/CarpoolCaseStudy.tsx", contents: [carpoolPt, carpoolEn] },
   { page: "../components/intraday/IntradayCaseStudy.tsx", contents: [intradayPt, intradayEn] },
+  { page: "../components/buyon/BuyonCaseStudy.tsx", contents: [buyonPt, buyonEn] },
 ];
 
 describe("every case study is built on the same page", () => {

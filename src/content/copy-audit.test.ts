@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
+import { buyonEn } from "@/content/buyon/en";
+import { KIOSK_TEXT } from "@/content/buyon/kiosk";
+import { buyonPt } from "@/content/buyon/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
 import { galleryEn } from "@/content/gallery/en";
@@ -69,6 +72,9 @@ function stringsOf(value: unknown, path = ""): Array<{ path: string; text: strin
 describe("user-facing copy", () => {
   const live = [...stringsOf(dictPt, "dict.pt"), ...stringsOf(dictEn, "dict.en")];
   const caseStudies = [
+    ...stringsOf(buyonPt, "buyon.pt"),
+    ...stringsOf(buyonEn, "buyon.en"),
+    ...stringsOf(KIOSK_TEXT, "buyon"),
     ...stringsOf(carpoolPt, "carpool.pt"),
     ...stringsOf(carpoolEn, "carpool.en"),
     ...stringsOf(galleryPt, "gallery.pt"),
@@ -91,7 +97,7 @@ describe("user-facing copy", () => {
 
   it("keeps live Portuguese on pre-1990 spelling", () => {
     const portuguese = corpus.filter(
-      ({ path }) => /^(dict|carpool|gallery)\.pt/.test(path),
+      ({ path }) => /^(dict|carpool|gallery|buyon)\.pt/.test(path),
     );
     const hits = portuguese.filter(({ text }) => POST_AO.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
