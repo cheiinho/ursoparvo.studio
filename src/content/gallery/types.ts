@@ -34,7 +34,7 @@ export const LANGUAGES = {
 export type Language = keyof typeof LANGUAGES;
 export const LANGUAGE_LIST = Object.keys(LANGUAGES) as Language[];
 
-/** The lines of the brand. Each one dresses the same component in its own colour. */
+/** The lines of the brand. Each one is a theme of the site, and the component inherits it. */
 export const LINES = ["core", "sport", "luxury"] as const;
 export type Line = (typeof LINES)[number];
 
@@ -215,7 +215,17 @@ export type GalleryContent = {
     kicker: string;
     title: string;
     body: string;
-    notes: Record<Line, Titled>;
+    themes: Record<
+      Line,
+      {
+        /** What the theme changes, in one line. */
+        note: string;
+        title: string;
+        body: string;
+        /** One per tile, in the order of THEME_MEDIA. */
+        texts: Record<TilePart, string>[];
+      }
+    >;
     rules: Titled[];
   };
   demo: { kicker: string; title: string; body: string; steps: string[]; stepsTitle: string };

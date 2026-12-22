@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import { COMPOSITIONS } from "@/content/gallery/layout";
-import { STARTING_MEDIA } from "@/content/gallery/media";
+import { THEME_MEDIA } from "@/content/gallery/media";
 import { LINES, type DemoContent, type GalleryContent, type Line } from "@/content/gallery/types";
 import Choice from "./Choice";
 import Gallery from "./Gallery";
 
-const COUNT = 4;
-
-/** One gallery, dressed for each line of the brand. */
+/** The same gallery on a page of each sub-brand, taking on its theme. */
 export default function LineShowcase({
   content: c,
   ui,
@@ -18,6 +16,7 @@ export default function LineShowcase({
   ui: DemoContent;
 }) {
   const [line, setLine] = useState<Line>("sport");
+  const theme = c.themes[line];
   return (
     <div className="gg-lines">
       <Choice
@@ -26,21 +25,27 @@ export default function LineShowcase({
         value={line}
         onChange={setLine}
       />
-      <div className="gg-lines__card" data-line={line} aria-live="polite">
-        <span className="gg-lines__swatch" aria-hidden="true" />
-        <div>
-          <p className="type-h4">{c.notes[line].title}</p>
-          <p>{c.notes[line].detail}</p>
+      <p className="text-secondary" aria-live="polite">
+        {theme.note}
+      </p>
+      <div className="gg-theme" data-line={line}>
+        <div className="gg-theme__intro">
+          <h3>{theme.title}</h3>
+          <p>{theme.body}</p>
         </div>
-      </div>
-      <div className="gg-preview">
-        <Gallery
-          slots={COMPOSITIONS[COUNT]}
-          items={STARTING_MEDIA[COUNT].map((id) => ({ id, text: ui.library[id] }))}
-          ui={ui}
-          language={ui.language}
-          line={line}
-        />
+        <div className="gg-preview">
+          <Gallery
+            key={line}
+            slots={COMPOSITIONS[4]}
+            items={THEME_MEDIA[line].map((id, index) => ({
+              id,
+              text: { ...theme.texts[index], alt: ui.library[id].alt },
+            }))}
+            ui={ui}
+            language={ui.language}
+            line={line}
+          />
+        </div>
       </div>
     </div>
   );
