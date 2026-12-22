@@ -134,10 +134,10 @@ export const kioskPt: KioskContent = {
     body: "Tudo parte de uma linha a 1,22 m do chão, até onde chega uma pessoa sentada. Acima dela, o que se vê. Abaixo, os botões que contam. Arraste e tire a cor ao ecrã: se a estrutura não se aguentar sozinha, a cor não a salva.",
     steps: [
       { title: "Começar", detail: "Um só botão, impossível de falhar. O anúncio fica acima da linha." },
-      { title: "Escolher", detail: "Tocar no preço adiciona. O mesmo botão passa a contador." },
+      { title: "Escolher", detail: "O ecrã é o vidro: prateleiras, códigos e quantos restam. Tocar no preço adiciona." },
       { title: "Ver", detail: "Fotografia, alergénios e preço, para decidir com confiança." },
       { title: "Pagar", detail: "O leitor está pronto assim que o cesto abre. Basta o cartão." },
-      { title: "Levantar", detail: "Um número ou uma seta: o que fazer a seguir, à primeira." },
+      { title: "Levantar", detail: "Vê-se cada produto cair do seu lugar. No restaurante, um número para levantar." },
     ],
     format: "Ecrã",
     structure: "Estrutura",
@@ -424,7 +424,7 @@ export const kioskPt: KioskContent = {
       needs: { picture: "Falta a imagem.", name: "Falta o nome.", both: "Faltam a imagem e o nome." },
       preview: "No ecrã",
       guides: "Margem de segurança",
-      guidesNote: "A imagem é recortada e centrada sozinha. Nenhum produto toca nas margens.",
+      guidesNote: "A imagem é recortada e alinhada sozinha. Nenhum produto toca nas margens.",
     },
     ads: {
       list: "Campanhas",

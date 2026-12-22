@@ -30,7 +30,8 @@ import {
 } from "@/content/kiosk/machine";
 import Ad from "./Ad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
-import Photo, { Lit, litBy } from "./Photo";
+import Cabinet from "./Cabinet";
+import Photo, { Ledge, Lit, litBy } from "./Photo";
 
 const LOW_STOCK = 3;
 
@@ -127,11 +128,15 @@ function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
   );
 }
 
+/** What is still on the shelf. The last one stays in sight, even once it is in the basket. */
+const behindGlass = (c: Ctx, id: ProductId) => (PRODUCTS[id].slot ? Math.max(1, available(c.m, id)) : 1);
+
 export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: ProductId; wide?: boolean; lead?: boolean }) {
   const { name, detail } = textOf(c.m.config, c.t, id);
   const price = useId();
   const left = c.m.stock[id];
   const chosen = c.m.lines.some((l) => l.id === id);
+  const shelved = c.m.venue === "vending" && !wide;
   const badge =
     left === 0 || wide
       ? null
@@ -148,7 +153,8 @@ export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: Produc
       data-out={left === 0 || undefined}
       style={litBy(c.m.config, id)}
     >
-      <Lit config={c.m.config} id={id} />
+      <Lit config={c.m.config} id={id} left={shelved ? behindGlass(c, id) : 1} />
+      {shelved ? <Ledge id={id} /> : null}
       <div className="by-tile__text">
         <button
           type="button"
@@ -346,7 +352,8 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
       </div>
       <div className="by-product">
         <div className="by-product__photo">
-          <Lit config={c.m.config} id={id} />
+          <Lit config={c.m.config} id={id} left={c.m.venue === "vending" ? behindGlass(c, id) : 1} />
+          {c.m.venue === "vending" ? <Ledge id={id} /> : null}
           {c.m.config.products[id].offer ? <span className="by-badge">{offerText(c, id)}</span> : null}
         </div>
         <div className="by-product__text" data-read>
@@ -627,6 +634,8 @@ export function Delivery({ c }: { c: Ctx }) {
   const done = m.screen.name === "done";
   const food = m.venue === "restaurant";
   const refund = m.units.reduce((sum, u) => sum + (u.status === "stuck" ? u.refund : 0), 0);
+  const { simple, low, large } = m.prefs;
+  const cabinet = !food && !simple && !low && !large;
   const seated = !m.meal.away && m.meal.table;
   const title = food ? fill(t.order, { n: m.order }) : done ? t.done : t.delivering;
   const lead = !food
@@ -638,7 +647,7 @@ export function Delivery({ c }: { c: Ctx }) {
       : t.food.preparing;
   return (
     <div className="by-delivery">
-      <div className="by-ticket" data-done={done || undefined}>
+      <div className="by-ticket" data-done={done || undefined} data-cabinet={cabinet || undefined}>
         <span className="by-ticket__sign" aria-hidden="true">
           {food ? m.order : <KioskIcon name="below" />}
         </span>
@@ -648,6 +657,7 @@ export function Delivery({ c }: { c: Ctx }) {
             {lead}
           </p>
         </div>
+        {cabinet ? <Cabinet m={m} /> : null}
       </div>
       {m.unpaid ? (
         <p className="by-alert" data-read>
