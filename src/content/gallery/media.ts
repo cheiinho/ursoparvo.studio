@@ -65,14 +65,27 @@ export const MEDIA: Record<MediaId, Media> = {
 };
 
 /**
- * What each composition opens with, one file per slot. All of them carry
- * the film, and those with portrait tiles also its vertical cut.
+ * What each composition opens with, one file per slot. Each carries the film
+ * once: the horizontal and the vertical cut never share a grid.
  */
 export const STARTING_MEDIA: Record<Count, readonly MediaId[]> = {
   3: ["film", "rear", "cabin"],
   4: ["wheel", "film", "rear", "dashboard"],
   5: ["film", "headlight", "wheel", "dashboard", "cabin"],
   6: ["film", "wheel", "dashboard", "mirror", "headlight", "rear"],
-  7: ["front", "film", "wheel", "rear", "filmTall", "mirror", "display"],
-  8: ["filmTall", "wheel", "seat", "rear", "front", "spoiler", "display", "film"],
+  7: ["front", "film", "wheel", "rear", "seat", "mirror", "display"],
+  8: ["filmTall", "wheel", "seat", "rear", "front", "spoiler", "display", "cabin"],
 };
+
+/**
+ * Puts `next` on a tile. A tile that already holds it, or holds the other cut
+ * of the film, takes the outgoing file, so a grid never repeats either.
+ */
+export function placeMedia(media: readonly MediaId[], tile: number, next: MediaId): MediaId[] {
+  const clashes = (held: MediaId) =>
+    held === next || (MEDIA[held].kind === "video" && MEDIA[next].kind === "video");
+  return media.map((held, index) => {
+    if (index === tile) return next;
+    return clashes(held) ? media[tile] : held;
+  });
+}

@@ -15,7 +15,7 @@ import {
   TILE_FORMATS,
   type Format,
 } from "./layout";
-import { MEDIA, STARTING_MEDIA } from "./media";
+import { MEDIA, MEDIA_IDS, placeMedia, STARTING_MEDIA } from "./media";
 
 /** Eighteenths of a column: every format in either trio is a whole number of them. */
 const UNIT = 18;
@@ -89,11 +89,11 @@ describe("gallery layout", () => {
       assert.deepEqual(order, [...order].sort((a, b) => a - b));
     });
 
-    it(`opens ${count} tiles with distinct media, one per slot, video included`, () => {
+    it(`opens ${count} tiles with distinct media, one per slot, the film once`, () => {
       const media = STARTING_MEDIA[count];
       assert.equal(media.length, count);
       assert.equal(new Set(media).size, count);
-      assert.ok(media.some((id) => MEDIA[id].kind === "video"));
+      assert.equal(media.filter((id) => MEDIA[id].kind === "video").length, 1);
       // The defaults never trim a file more than the worst case the page quotes.
       media.forEach((id, i) => assert.ok(kept(MEDIA[id].format, slots[i].format) > 0.84, id));
     });
@@ -102,6 +102,23 @@ describe("gallery layout", () => {
   it("plays the film in every wide or tall source format, and only there", () => {
     for (const [id, { kind, format }] of Object.entries(MEDIA)) {
       assert.equal(kind === "video", format === "16:9" || format === "9:16", id);
+    }
+  });
+
+  it("never repeats a file or the film, whatever the reader places", () => {
+    for (const count of COUNTS) {
+      for (let tile = 0; tile < count; tile++) {
+        for (const first of MEDIA_IDS) {
+          for (const second of MEDIA_IDS) {
+            const once = placeMedia(STARTING_MEDIA[count], tile, first);
+            const twice = placeMedia(once, (tile + 1) % count, second);
+            for (const media of [once, twice]) {
+              assert.equal(new Set(media).size, count);
+              assert.ok(media.filter((id) => MEDIA[id].kind === "video").length <= 1);
+            }
+          }
+        }
+      }
     }
   });
 

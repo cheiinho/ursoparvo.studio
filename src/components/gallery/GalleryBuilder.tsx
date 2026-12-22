@@ -13,7 +13,13 @@ import {
   SIXTHS,
   type Count,
 } from "@/content/gallery/layout";
-import { MEDIA, MEDIA_IDS, STARTING_MEDIA, type MediaId } from "@/content/gallery/media";
+import {
+  MEDIA,
+  MEDIA_IDS,
+  placeMedia,
+  STARTING_MEDIA,
+  type MediaId,
+} from "@/content/gallery/media";
 import { TILE_PARTS, type DemoContent, type TilePart } from "@/content/gallery/types";
 import Choice from "./Choice";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
@@ -98,15 +104,8 @@ export default function GalleryBuilder({ ui }: { ui: DemoContent }) {
   const slot = slots[selected];
   const text = texts[id];
 
-  /** A file already on the grid trades places, so no tile repeats another. */
   const pick = (next: MediaId) =>
-    setPicks((all) => ({
-      ...all,
-      [count]: all[count].map((held, index) => {
-        if (index === selected) return next;
-        return held === next ? id : held;
-      }),
-    }));
+    setPicks((all) => ({ ...all, [count]: placeMedia(all[count], selected, next) }));
 
   const write = (key: TilePart, value: string) =>
     setTexts((all) => ({ ...all, [id]: { ...all[id], [key]: value } }));
