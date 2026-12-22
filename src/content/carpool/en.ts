@@ -8,19 +8,19 @@ export const carpoolEn: CarpoolContent = {
   meta: {
     title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
-      "Carpool UX research case study exploring vehicle availability, booking behaviour, operational constraints and how research challenged the assumption that a new platform would solve the real problem.",
+      "Employees struggled to get a company car. The plan was a new platform. The research showed that the main problem was availability.",
   },
   labels: {
     research: "Research evidence",
     context: "Project context",
     inference: "Interpretation",
-    reconstruction: "Reconstructed UI",
+    reconstruction: "Reconstructed interface",
     exploration: "Design exploration",
   },
   cover: {
     kicker: "Case study · UX research",
     title: "Carpool",
-    subtitle: "When the problem isn’t the platform.",
+    subtitle: "Company cars: when the problem isn’t the platform.",
     lead: "Employees could book company cars through an internal service. The plan was a new booking platform. Before designing it, the research looked for what kept people from getting a car.",
     facts: [
       { term: "Sector", detail: "Automotive · internal product" },
@@ -31,7 +31,7 @@ export const carpoolEn: CarpoolContent = {
         detail: "Contextual inquiry, 5 user interviews, expert review, personas",
       },
       {
-        term: "Delivery",
+        term: "Deliverables",
         detail: "5 findings with recommendations, a service model, 3 personas",
       },
       { term: "Users", detail: "People booking for leisure or work, and the team preparing the fleet" },
@@ -40,9 +40,9 @@ export const carpoolEn: CarpoolContent = {
       { value: "4 months", label: "to get a weekend, at worst" },
       { value: "9 months", label: "ahead, for those who planned the most" },
       { value: "4 of 5", label: "interviewees had at least one cancellation" },
-      { value: "5", label: "interviews with people who had booked" },
+      { value: "5", label: "interviews, leisure users only" },
     ],
-    resultLabel: "Result",
+    resultLabel: "Outcome",
     result:
       "The research changed the question before months of work began: from how to build a better platform, to why people could not use the service.",
     disclosure:
@@ -100,7 +100,7 @@ export const carpoolEn: CarpoolContent = {
   },
   findings: {
     kicker: "Findings",
-    headline: "What the research found, and what it recommended",
+    headline: "Five obstacles between a person and a car",
     intro: "Five findings. Each has a screen to try: as it was found, and an exploration of the recommendation.",
     position: "Finding {n} of {total}",
     evidenceLabel: "Evidence",
@@ -132,14 +132,14 @@ export const carpoolEn: CarpoolContent = {
         scene: "availability",
         explore: [
           "In As found, pick days in the calendar. Each try says whether any car is free.",
-          "In Exploration, start from the date you need and tick the waiting list.",
+          "In Exploration, see the dates requested, the nearest ones with a car, and the waiting list.",
         ],
         captionFound: "Reconstruction: picking days one by one to find a free car.",
         captionExplored: "Exploration: start from the dates, get the next usable option.",
       },
       {
         id: "intent",
-        title: "Work ≠ leisure",
+        title: "Work and leisure need different things",
         evidence: [
           "For work, the date and time were fixed.",
           "For leisure, people wanted the next free slot.",
@@ -157,7 +157,7 @@ export const carpoolEn: CarpoolContent = {
       },
       {
         id: "ready",
-        title: "Available ≠ ready",
+        title: "Available did not mean ready",
         evidence: [
           "Leisure cars were electric and needed time to charge.",
           "Back-to-back bookings left too little time to charge or inspect.",
@@ -175,7 +175,7 @@ export const carpoolEn: CarpoolContent = {
       },
       {
         id: "cancel",
-        title: "A reservation could disappear",
+        title: "A booking could disappear",
         evidence: [
           "Booked in January for September, cancelled about 20 days before.",
           "Several users had no explanation, response or alternative.",
@@ -185,7 +185,7 @@ export const carpoolEn: CarpoolContent = {
         recommendation: ["Explain the reason.", "Offer alternatives.", "Put the person on a waiting list."],
         scene: "cancellation",
         explore: [
-          "Press Next to move through the months of one reservation.",
+          "Press Next to move through the months of one booking.",
           "Do it again in Exploration: the same cancellation arrives with a reason and alternatives.",
         ],
         captionFound: "Reconstruction: months of waiting, then a cancellation with nothing else.",
@@ -195,7 +195,7 @@ export const carpoolEn: CarpoolContent = {
         id: "rules",
         title: "The system hid its own rules",
         evidence: [
-          "Only one active reservation was allowed, and people learned it after pressing Reserve.",
+          "Only one active booking was allowed, and people learned it after pressing Reserve.",
           "The history hid next year’s bookings.",
           "Knowing whether it was confirmed meant checking email.",
           "Actual pick-up and return times were not recorded.",
@@ -249,7 +249,7 @@ export const carpoolEn: CarpoolContent = {
     statement: "The interface wasn’t the bottleneck",
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteSource: "User III, interview notes",
-    body: "When no car was free, a better screen could not create one. Vehicle unavailability was the main problem. Usability came second.",
+    body: "When no car was free, a better screen could not create one. The lack of available cars was the main problem. Usability came second.",
   },
   service: {
     kicker: "The service behind the screen",
@@ -325,8 +325,8 @@ export const carpoolEn: CarpoolContent = {
       items: [
         "Interview the fleet team in depth",
         "Interview people who book for work",
-        "Analyse the reservation data",
-        "Mock-ups and tests with 3 to 5 people",
+        "Analyse the booking data",
+        "Prototypes and tests with 3 to 5 people",
       ],
     },
     limitsTitle: "What is not known",
@@ -358,16 +358,18 @@ export const carpoolEn: CarpoolContent = {
       },
       explored: {
         title: "When do you need a car?",
-        question: "Dates first, then cars",
+        question: "Enter your dates to see which cars are free.",
         from: "From",
-        fromValue: "Any weekend",
-        to: "Within",
-        toValue: "Next 3 months",
-        resultTitle: "Next usable option",
-        result: "Fri 25 Oct, 18:00 to Mon 28 Oct, 09:00",
+        fromValue: "12 October",
+        to: "To",
+        toValue: "14 October",
+        resultTitle: "No cars free from 12 to 14 October.",
+        result: "The nearest free dates are 25 to 28.",
         resultMeta: "Compact EV 02",
-        waitlist: "Tell me if an earlier weekend frees up",
-        waitlistOn: "You are on the waiting list for earlier weekends.",
+        book: "Book 25 to 28",
+        booked: "Booked: Compact EV 02, 25 to 28 October.",
+        waitlist: "Join the waiting list",
+        waitlistOn: "You are on the waiting list for 12 to 14 October.",
       },
     },
     intent: {
@@ -383,16 +385,16 @@ export const carpoolEn: CarpoolContent = {
         work: "Work",
         leisure: "Leisure",
         workFields: [
-          { label: "Date", value: "12 Sep" },
+          { label: "Date", value: "12 September" },
           { label: "From", value: "09:00" },
           { label: "To", value: "14:00" },
         ],
-        workResult: "2 vehicles free for this window",
+        workResult: "2 cars free at this time",
         leisureQuery: "Next free weekends",
         leisureResults: [
-          "25 to 28 Oct · Compact EV 02",
-          "8 to 11 Nov · Compact EV 01",
-          "22 to 25 Nov · Compact EV 02",
+          "25 to 28 October · Compact EV 02",
+          "8 to 11 November · Compact EV 01",
+          "22 to 25 November · Compact EV 02",
         ],
       },
     },
@@ -406,13 +408,13 @@ export const carpoolEn: CarpoolContent = {
         time: "Time",
         steps: [
           { time: "16:00", state: "Returned", detail: "Inspection required", tone: "warn" },
-          { time: "16:20", state: "Charging", detail: "2h 10m remaining", tone: "info" },
-          { time: "17:30", state: "Charging", detail: "1h remaining", tone: "info" },
+          { time: "16:20", state: "Charging", detail: "Ready at 18:30. 2 h 10 min left", tone: "info" },
+          { time: "17:30", state: "Charging", detail: "Ready at 18:30. 1 h left", tone: "info" },
           { time: "18:30", state: "Ready", detail: "Inspected and charged", tone: "ok" },
         ],
-        availableTag: "Available from 16:00",
+        availableTag: "Returned at 16:00",
         readyTag: "Ready at 18:30",
-        readyAt: "Bookable from 18:30",
+        readyAt: "Book from 18:30",
       },
     },
     cancellation: {
@@ -429,11 +431,14 @@ export const carpoolEn: CarpoolContent = {
         missing: ["No reason", "No alternative", "No reply to questions"],
       },
       explored: {
-        message: "Your car for 14 Sep is not available.",
-        reason: "Reason: the vehicle needs a repair.",
-        alternativesTitle: "Closest alternatives",
-        alternatives: ["Compact EV 01 · same dates", "Compact EV 02 · 21 to 23 Sep"],
-        waitlist: "Keep me on the waiting list for 14 Sep",
+        message: "Your booking for 12 to 14 September was cancelled: Car 07 needs repair.",
+        reason: "One car is free on the same dates and another from 21 to 23.",
+        alternativesTitle: "Free cars",
+        alternatives: ["Compact EV 01 · same dates", "Compact EV 02 · 21 to 23 September"],
+        choose: "Book Compact EV 01",
+        chosen: "Booked: Compact EV 01, 12 to 14 September.",
+        waitlistOn: "You are on the waiting list for 12 to 14 September.",
+        waitlist: "Join the waiting list",
       },
     },
     rules: {
@@ -448,11 +453,11 @@ export const carpoolEn: CarpoolContent = {
         hidden: "A booking for January next year exists, outside the filter.",
       },
       explored: {
-        notice: "You have an active leisure reservation until 21 Sep. You can book the next one after it ends.",
-        reserve: "Reserve from 22 Sep",
-        historyTitle: "My reservations",
+        notice: "You can hold one active booking at a time. Yours: 17 to 20 January.",
+        reserve: "Book from 21 January",
+        historyTitle: "My bookings",
         upcoming: "Upcoming",
-        upcomingItem: "Compact EV 02 · 17 to 20 Jan",
+        upcomingItem: "Compact EV 02 · 17 to 20 January",
         status: "Confirmed",
         timesTitle: "Last trip",
         planned: "Planned",

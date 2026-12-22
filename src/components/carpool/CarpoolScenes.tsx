@@ -189,8 +189,6 @@ function AvailabilityFound({ ui }: { ui: SceneCopy }) {
 
 function AvailabilityExplored({ ui }: { ui: SceneCopy }) {
   const t = ui.availability.explored;
-  const [waitlist, setWaitlist] = useState(false);
-  const id = useId();
 
   return (
     <div className="cp-ui">
@@ -211,19 +209,33 @@ function AvailabilityExplored({ ui }: { ui: SceneCopy }) {
         <p className="cp-ui__answer-main">{t.result}</p>
         <p className="cp-ui__hint">{t.resultMeta}</p>
       </div>
-      <div className="cp-check">
-        <input
-          id={`${id}-wait`}
-          type="checkbox"
-          checked={waitlist}
-          onChange={(event) => setWaitlist(event.target.checked)}
-        />
-        <label htmlFor={`${id}-wait`}>{t.waitlist}</label>
+      <Choices
+        book={{ label: t.book, done: t.booked }}
+        wait={{ label: t.waitlist, done: t.waitlistOn }}
+      />
+    </div>
+  );
+}
+
+type Choice = { label: string; done: string };
+
+/** The two ways on from bad news: another car, or the waiting list. */
+function Choices({ book, wait }: { book: Choice; wait: Choice }) {
+  const [done, setDone] = useState("");
+  return (
+    <>
+      <div className="cp-ui__tags">
+        <Button type="button" onClick={() => setDone(book.done)}>
+          {book.label}
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setDone(wait.done)}>
+          {wait.label}
+        </Button>
       </div>
       <p className="cp-ui__status" role="status">
-        {waitlist ? t.waitlistOn : ""}
+        {done}
       </p>
-    </div>
+    </>
   );
 }
 
@@ -429,7 +441,10 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
                   </li>
                 ))}
               </ul>
-              <p className="cp-ui__hint">{t.explored.waitlist}</p>
+              <Choices
+                book={{ label: t.explored.choose, done: t.explored.chosen }}
+                wait={{ label: t.explored.waitlist, done: t.explored.waitlistOn }}
+              />
             </div>
           )
         ) : null}

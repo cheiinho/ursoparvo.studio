@@ -8,7 +8,7 @@ export const carpoolPt: CarpoolContent = {
   meta: {
     title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
     description:
-      "Caso de estudo de UX research sobre disponibilidade de viaturas, comportamento de reserva, restrições operacionais e como a pesquisa pôs em causa a ideia de que uma nova plataforma resolveria o problema real.",
+      "Os colaboradores tinham dificuldade em conseguir um carro da empresa. O plano era uma nova plataforma. A pesquisa mostrou que o problema principal era a disponibilidade.",
   },
   labels: {
     research: "Evidência de pesquisa",
@@ -20,7 +20,7 @@ export const carpoolPt: CarpoolContent = {
   cover: {
     kicker: "Caso de estudo · UX research",
     title: "Carpool",
-    subtitle: "Quando o problema não é a plataforma.",
+    subtitle: "Carros da empresa: quando o problema não é a plataforma.",
     lead: "Os colaboradores podiam reservar carros da empresa num serviço interno. O plano era uma nova plataforma de reservas. Antes de a desenhar, a pesquisa procurou o que impedia as pessoas de conseguir um carro.",
     facts: [
       { term: "Sector", detail: "Indústria automóvel · produto interno" },
@@ -40,7 +40,7 @@ export const carpoolPt: CarpoolContent = {
       { value: "4 meses", label: "para conseguir um fim-de-semana, no pior caso" },
       { value: "9 meses", label: "de antecedência, para quem mais planeava" },
       { value: "4 de 5", label: "entrevistados com pelo menos um cancelamento" },
-      { value: "5", label: "entrevistas a quem já tinha reservado" },
+      { value: "5", label: "entrevistas, só a quem reserva para lazer" },
     ],
     resultLabel: "Resultado",
     result:
@@ -100,7 +100,7 @@ export const carpoolPt: CarpoolContent = {
   },
   findings: {
     kicker: "Conclusões",
-    headline: "O que a pesquisa encontrou, e o que recomendou",
+    headline: "Cinco obstáculos entre a pessoa e o carro",
     intro: "Cinco conclusões. Cada uma tem um ecrã para experimentar: como estava, e uma exploração da recomendação.",
     position: "Conclusão {n} de {total}",
     evidenceLabel: "Evidência",
@@ -133,14 +133,14 @@ export const carpoolPt: CarpoolContent = {
         scene: "availability",
         explore: [
           "Em Como estava, escolha dias no calendário. Cada tentativa diz se há algum carro livre.",
-          "Em Exploração, comece pela data de que precisa e marque a lista de espera.",
+          "Em Exploração, veja as datas pedidas, as mais próximas com carro e a lista de espera.",
         ],
         captionFound: "Reconstrução: escolher dias um a um até encontrar um carro livre.",
         captionExplored: "Exploração: começar pelas datas e receber a próxima opção utilizável.",
       },
       {
         id: "intent",
-        title: "Trabalho ≠ lazer",
+        title: "Trabalho e lazer pedem coisas diferentes",
         evidence: [
           "No trabalho, a data e a hora eram fixas.",
           "No lazer, as pessoas queriam a próxima vaga livre.",
@@ -158,7 +158,7 @@ export const carpoolPt: CarpoolContent = {
       },
       {
         id: "ready",
-        title: "Disponível ≠ pronto",
+        title: "Disponível não queria dizer pronto",
         evidence: [
           "Os carros de lazer eram eléctricos e precisavam de tempo para carregar.",
           "Entre reservas seguidas, faltava tempo para carregar ou inspeccionar.",
@@ -249,11 +249,11 @@ export const carpoolPt: CarpoolContent = {
   },
   turning: {
     kicker: "Ponto de viragem",
-    statement: "A interface não era o gargalo",
+    statement: "O estrangulamento não estava na interface",
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteLang: "en",
     quoteSource: "Utilizador III. «A interface não é um problema desde que haja carros disponíveis.»",
-    body: "Quando não havia carro livre, um ecrã melhor não criava um. A indisponibilidade das viaturas era o principal problema. A usabilidade vinha a seguir.",
+    body: "Quando não havia carro livre, um ecrã melhor não criava um. A falta de carros disponíveis era o principal problema. A usabilidade vinha a seguir.",
   },
   service: {
     kicker: "O serviço por trás do ecrã",
@@ -362,16 +362,18 @@ export const carpoolPt: CarpoolContent = {
       },
       explored: {
         title: "Quando precisa de um carro?",
-        question: "Primeiro as datas, depois os carros",
-        from: "Quando",
-        fromValue: "Qualquer fim-de-semana",
-        to: "Dentro de",
-        toValue: "3 meses",
-        resultTitle: "Próxima opção utilizável",
-        result: "Sex 25 Out, 18:00 a Seg 28 Out, 09:00",
+        question: "Indique as datas para ver os carros livres.",
+        from: "De",
+        fromValue: "12 de Outubro",
+        to: "Até",
+        toValue: "14 de Outubro",
+        resultTitle: "Sem carros livres de 12 a 14 de Outubro.",
+        result: "As datas livres mais próximas são 25 a 28.",
         resultMeta: "Compacto EV 02",
-        waitlist: "Avisar-me se vagar um fim-de-semana mais cedo",
-        waitlistOn: "Está na lista de espera para fins-de-semana mais cedo.",
+        book: "Reservar 25 a 28",
+        booked: "Reserva feita: Compacto EV 02, de 25 a 28 de Outubro.",
+        waitlist: "Entrar na lista de espera",
+        waitlistOn: "Está na lista de espera para 12 a 14 de Outubro.",
       },
     },
     intent: {
@@ -387,16 +389,16 @@ export const carpoolPt: CarpoolContent = {
         work: "Trabalho",
         leisure: "Lazer",
         workFields: [
-          { label: "Data", value: "12 Set" },
+          { label: "Data", value: "12 de Setembro" },
           { label: "Das", value: "09:00" },
           { label: "Às", value: "14:00" },
         ],
-        workResult: "2 viaturas livres neste intervalo",
+        workResult: "2 carros livres neste horário",
         leisureQuery: "Próximos fins-de-semana livres",
         leisureResults: [
-          "25 a 28 Out · Compacto EV 02",
-          "8 a 11 Nov · Compacto EV 01",
-          "22 a 25 Nov · Compacto EV 02",
+          "25 a 28 de Outubro · Compacto EV 02",
+          "8 a 11 de Novembro · Compacto EV 01",
+          "22 a 25 de Novembro · Compacto EV 02",
         ],
       },
     },
@@ -410,13 +412,13 @@ export const carpoolPt: CarpoolContent = {
         time: "Hora",
         steps: [
           { time: "16:00", state: "Devolvido", detail: "Inspecção necessária", tone: "warn" },
-          { time: "16:20", state: "A carregar", detail: "Faltam 2h 10m", tone: "info" },
-          { time: "17:30", state: "A carregar", detail: "Falta 1h", tone: "info" },
+          { time: "16:20", state: "A carregar", detail: "Pronto às 18:30. Faltam 2 h 10 min", tone: "info" },
+          { time: "17:30", state: "A carregar", detail: "Pronto às 18:30. Falta 1 h", tone: "info" },
           { time: "18:30", state: "Pronto", detail: "Inspeccionado e carregado", tone: "ok" },
         ],
-        availableTag: "Disponível às 16:00",
+        availableTag: "Devolvido às 16:00",
         readyTag: "Pronto às 18:30",
-        readyAt: "Reservável a partir das 18:30",
+        readyAt: "Pode reservar a partir das 18:30",
       },
     },
     cancellation: {
@@ -433,11 +435,14 @@ export const carpoolPt: CarpoolContent = {
         missing: ["Sem motivo", "Sem alternativa", "Sem resposta a perguntas"],
       },
       explored: {
-        message: "O seu carro para 14 Set não está disponível.",
-        reason: "Motivo: a viatura precisa de reparação.",
-        alternativesTitle: "Alternativas mais próximas",
-        alternatives: ["Compacto EV 01 · mesmas datas", "Compacto EV 02 · 21 a 23 Set"],
-        waitlist: "Manter-me na lista de espera para 14 Set",
+        message: "A sua reserva de 12 a 14 de Setembro foi cancelada: o Carro 07 vai para reparação.",
+        reason: "Há um carro livre nas mesmas datas e outro de 21 a 23.",
+        alternativesTitle: "Carros livres",
+        alternatives: ["Compacto EV 01 · mesmas datas", "Compacto EV 02 · 21 a 23 de Setembro"],
+        choose: "Reservar o Compacto EV 01",
+        chosen: "Reserva feita: Compacto EV 01, de 12 a 14 de Setembro.",
+        waitlistOn: "Está na lista de espera para 12 a 14 de Setembro.",
+        waitlist: "Entrar na lista de espera",
       },
     },
     rules: {
@@ -452,11 +457,11 @@ export const carpoolPt: CarpoolContent = {
         hidden: "Existe uma reserva para Janeiro do próximo ano, fora do filtro.",
       },
       explored: {
-        notice: "Tem uma reserva de lazer activa até 21 Set. Pode reservar a seguinte quando terminar.",
-        reserve: "Reservar a partir de 22 Set",
+        notice: "Pode ter uma reserva activa de cada vez. A sua: 17 a 20 de Janeiro.",
+        reserve: "Reservar a partir de 21 de Janeiro",
         historyTitle: "As minhas reservas",
         upcoming: "Próximas",
-        upcomingItem: "Compacto EV 02 · 17 a 20 Jan",
+        upcomingItem: "Compacto EV 02 · 17 a 20 de Janeiro",
         status: "Confirmada",
         timesTitle: "Última viagem",
         planned: "Previsto",
