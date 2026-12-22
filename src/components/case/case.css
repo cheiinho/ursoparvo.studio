@@ -83,111 +83,115 @@
 }
 
 /* ——— Tabs ———
- * First row: the parts of the case. It stays at the top and runs the full width
- * of the page, past the reading column.
+ * One piece in two rows. The chosen part is a tab of the same colour as the
+ * strip under it; when the part has several pieces, the strip opens and holds
+ * them. Both rows stay at the top and start on the margin of the text.
  */
+.case-tabs {
+  --tab-pad: 10px;
+  --tab-row: 60px;
+  --pick-row: 56px;
+}
+
+@media (min-width: 768px) {
+  .case-tabs {
+    --tab-pad: 14px;
+    --tab-row: 52px;
+  }
+}
+
+.case-nav,
+.case-pick__bar {
+  width: 100vw;
+  margin-inline-start: calc(var(--container-gutter) * -1);
+}
+
 .case-nav {
   position: sticky;
   top: 0;
   z-index: 5;
-  width: 100vw;
-  margin-inline-start: calc(var(--container-gutter) * -1);
-  background: var(--surface);
+  background: linear-gradient(var(--field), var(--field)) bottom / 100% 4px no-repeat var(--surface);
 }
 
-.case-nav > div {
+.case-pick__bar {
+  position: sticky;
+  top: var(--tab-row);
+  z-index: 4;
+  background: var(--field);
+}
+
+:is(.case-nav, .case-pick__bar) > div {
   position: relative;
   display: flex;
-  gap: var(--space-6);
   overflow-x: auto;
-  padding-inline: var(--container-gutter);
+  padding-inline: calc(var(--container-gutter) - var(--tab-pad));
   scrollbar-width: none;
 }
 
 /* The bar spans the window; its tabs line up with the centred page */
 @media (min-width: 1024px) {
-  .case-nav {
+  .case-nav,
+  .case-pick__bar {
     margin-inline-start: calc(50% - 50vw);
   }
 
-  .case-nav > div {
-    gap: var(--space-8);
+  .case-nav > div,
+  .case-pick__bar > div {
     width: calc(var(--full) + 2 * var(--container-gutter));
     margin-inline: auto;
   }
 }
 
-.case-nav button {
-  display: inline-flex;
+:is(.case-nav, .case-pick__bar) button {
   flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 60px;
+  padding-inline: var(--tab-pad);
   color: var(--text-secondary);
   font-size: var(--t-body-sm);
   white-space: nowrap;
   cursor: pointer;
 }
 
-.case-nav button:hover {
+:is(.case-nav, .case-pick__bar) button:hover {
   color: var(--text);
 }
 
-.case-nav button[aria-selected="true"] {
-  color: var(--text);
-  font-weight: var(--fw-medium);
-  box-shadow: inset 0 -2px var(--text);
-}
-
-.case-nav button:focus-visible {
-  outline-offset: -2px;
+:is(.case-nav, .case-pick__bar) button:focus-visible {
+  outline-offset: -3px;
 }
 
 /* On a phone the icon sits above the name, so the row grows no wider */
+.case-nav button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--tab-row);
+  border-radius: 10px 10px 0 0;
+}
+
+.case-nav button[aria-selected="true"] {
+  background: var(--field);
+  color: var(--text);
+  font-weight: var(--fw-medium);
+}
+
 @media (min-width: 768px) {
   .case-nav button {
     flex-direction: row;
     gap: var(--space-2);
-    min-height: 48px;
     font-size: var(--t-body);
   }
 }
 
-/* Second row: pieces of one part, shown one at a time */
-.case-pick {
-  --pick-bar: 60px;
-}
-
-/* A piece opens with its row of tabs in view */
-.case-pick :is(.case-panel, .case-section, .cp-finding) {
-  scroll-margin-top: var(--pick-bar);
-}
-
-.case-pick__bar {
-  z-index: 4;
-  background: var(--surface);
-}
-
 .case-pick__bar > div {
-  position: relative;
-  display: flex;
-  gap: var(--space-1);
-  overflow-x: auto;
-  padding-block: var(--space-2);
-  scrollbar-width: none;
+  align-items: center;
+  height: var(--pick-row);
 }
 
 .case-pick__bar button {
-  flex: none;
-  min-height: 44px;
-  padding-inline: var(--space-3);
+  height: 44px;
   border-radius: 8px;
-  background: var(--field);
-  font-size: var(--t-body-sm);
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 .case-pick__bar button[aria-selected="true"] {
@@ -195,27 +199,20 @@
   color: var(--surface);
 }
 
-.case-pick__bar button:focus-visible {
-  outline-offset: -2px;
+/* A piece opens with both rows in view. The page itself already leaves 48px */
+.case-panel,
+.case-section {
+  scroll-margin-top: calc(var(--tab-row) - var(--header-offset));
 }
 
-/* Phones keep one row at the top; there, the link at the end goes on */
-@media (min-width: 768px) {
+.case-pick :is(.case-panel, .case-section, .cp-finding) {
+  scroll-margin-top: calc(var(--tab-row) + var(--pick-row) - var(--header-offset));
+}
+
+/* A phone on its side has no height to spare */
+@media (max-height: 480px) {
   .case-pick__bar {
-    position: sticky;
-    top: 48px;
-  }
-}
-
-/* The first row is 12px taller on a phone than the page's own scroll padding */
-@media (max-width: 767.98px) {
-  .case-pick {
-    --pick-bar: 72px;
-  }
-
-  .case-panel,
-  .case-section {
-    scroll-margin-top: 12px;
+    position: static;
   }
 }
 

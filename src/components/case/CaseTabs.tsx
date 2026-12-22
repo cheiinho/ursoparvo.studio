@@ -57,11 +57,14 @@ export default function CaseTabs({ label, next, items, panels, nested = false }:
     return () => cleanups.forEach((cleanup) => cleanup?.());
   }, [active]);
 
-  // On a phone the row is wider than the screen: it follows the choice.
+  // On a phone the row can be wider than the screen: it follows the choice.
   useEffect(() => {
     const row = list.current;
     const tab = row?.children[active] as HTMLElement | undefined;
     if (!row || !tab) return;
+    // Already whole: moving the row would only break its margin
+    const end = tab.offsetLeft + tab.offsetWidth;
+    if (tab.offsetLeft >= row.scrollLeft && end <= row.scrollLeft + row.clientWidth) return;
     row.scrollTo({
       left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
