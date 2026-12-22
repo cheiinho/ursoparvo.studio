@@ -8,6 +8,8 @@ import { KIOSK_TEXT } from "@/content/kiosk/kiosk";
 import { kioskPt } from "@/content/kiosk/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { desksEn } from "@/content/desks/en";
+import { desksPt } from "@/content/desks/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
 import { TRANSLATIONS } from "@/content/gallery/translations";
@@ -78,6 +80,8 @@ describe("user-facing copy", () => {
     ...stringsOf(KIOSK_TEXT, "kiosk"),
     ...stringsOf(carpoolPt, "carpool.pt"),
     ...stringsOf(carpoolEn, "carpool.en"),
+    ...stringsOf(desksPt, "desks.pt"),
+    ...stringsOf(desksEn, "desks.en"),
     ...stringsOf(galleryPt, "gallery.pt"),
     ...stringsOf(galleryEn, "gallery.en"),
     ...stringsOf(TRANSLATIONS, "gallery.markets"),

@@ -46,6 +46,11 @@ export const CARPOOL_PATH: Record<Lang, string> = {
   en: "/en/work/carpool",
 };
 
+export const DESKS_PATH: Record<Lang, string> = {
+  pt: "/pt/trabalho/reserva-de-secretarias",
+  en: "/en/work/desk-booking",
+};
+
 export const GALLERY_PATH: Record<Lang, string> = {
   pt: "/pt/trabalho/galeria-global",
   en: "/en/work/global-gallery",

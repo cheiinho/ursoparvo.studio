@@ -1040,7 +1040,7 @@ button.site-footer__item:hover {
   outline: none;
 }
 
-/* Desktop: the names lead. Same row height, so the four cases fit under the bear */
+/* Desktop: the names lead. Same row height, so the list stays short under the bear */
 @media (min-width: 1200px) {
   .work-table__case {
     font-size: var(--t-h2);

@@ -5,6 +5,8 @@ import { kioskEn } from "./kiosk/en";
 import { kioskPt } from "./kiosk/pt";
 import { carpoolEn } from "./carpool/en";
 import { carpoolPt } from "./carpool/pt";
+import { desksEn } from "./desks/en";
+import { desksPt } from "./desks/pt";
 import { galleryEn } from "./gallery/en";
 import { galleryPt } from "./gallery/pt";
 import { intradayEn } from "./intraday/en";
@@ -15,6 +17,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf
 const CASES = [
   { page: "../components/gallery/GalleryCaseStudy.tsx", contents: [galleryPt, galleryEn] },
   { page: "../components/carpool/CarpoolCaseStudy.tsx", contents: [carpoolPt, carpoolEn] },
+  { page: "../components/desks/DesksCaseStudy.tsx", contents: [desksPt, desksEn] },
   { page: "../components/intraday/IntradayCaseStudy.tsx", contents: [intradayPt, intradayEn] },
   { page: "../components/kiosk/KioskCaseStudy.tsx", contents: [kioskPt, kioskEn] },
 ];

@@ -6,6 +6,8 @@ import { kioskEn } from "@/content/kiosk/en";
 import { kioskPt } from "@/content/kiosk/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { desksEn } from "@/content/desks/en";
+import { desksPt } from "@/content/desks/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
 import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
@@ -53,7 +55,7 @@ describe("confidentiality", () => {
   });
 
   it("keeps case-study copy free of invented business metrics", () => {
-    const copy = [kioskEn, kioskPt, carpoolEn, carpoolPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
+    const copy = [kioskEn, kioskPt, carpoolEn, carpoolPt, desksEn, desksPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
     const found = copy.filter((text) => INVENTED.some((pattern) => pattern.test(text)));
     assert.deepEqual(found, []);
   });

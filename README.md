@@ -11,9 +11,9 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 ## Structure
 
 - `src/app/[lang]/…` routes, in Portuguese (`/pt`, default) and English (`/en`).
-- `src/content/dict` interface copy; `src/content/carpool`, `src/content/intraday`, `src/content/gallery` and `src/content/kiosk` case-study copy and data.
+- `src/content/dict` interface copy; `src/content/carpool`, `src/content/desks`, `src/content/intraday`, `src/content/gallery` and `src/content/kiosk` case-study copy and data.
 - `src/content/pages` copy for "This site" and the privacy notice.
-- `src/components/carpool`, `src/components/intraday`, `src/components/gallery` and `src/components/kiosk` the case studies, each with its own stylesheet.
+- `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery` and `src/components/kiosk` the case studies, each with its own stylesheet.
 - `docs/` evidence audits and research notes behind the case studies.
 
 ## Commands
