@@ -37,7 +37,16 @@ export const galleryEn: GalleryContent = {
     disclosure: "An anonymised case, rebuilt in code with a fictional car. The images and videos are AI-generated. It is neither the client’s file nor their code.",
   },
   contents: {
-    label: "On this page",
+    label: "Parts of the case",
+    next: "Next",
+    overview: "Overview",
+    parts: [
+      { id: "problem", label: "Problem" },
+      { id: "build", label: "Design" },
+      { id: "languages", label: "Adaptation" },
+      { id: "component", label: "Prototype" },
+      { id: "outcome", label: "Outcome" },
+    ],
     items: [
       { id: "problem", label: "Problem" },
       { id: "unify", label: "Unification" },

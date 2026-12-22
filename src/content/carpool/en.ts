@@ -49,7 +49,15 @@ export const carpoolEn: CarpoolContent = {
       "Anonymised case. The interfaces are reconstructions. No original screenshots are shown.",
   },
   contents: {
-    label: "On this page",
+    label: "Parts of the case",
+    next: "Next",
+    overview: "Overview",
+    parts: [
+      { id: "brief", label: "Problem" },
+      { id: "findings", label: "Findings" },
+      { id: "turning", label: "Service" },
+      { id: "outcome", label: "Outcome" },
+    ],
     items: [
       { id: "brief", label: "Brief" },
       { id: "research", label: "Research" },

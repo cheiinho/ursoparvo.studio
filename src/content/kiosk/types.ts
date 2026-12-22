@@ -1,3 +1,4 @@
+import type { CaseContents } from "@/content/case";
 import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { BlockNames } from "./kiosk";
@@ -141,7 +142,7 @@ export type KioskContent = {
     disclosure: string;
   };
   hero: { vending: string; restaurant: string; caption: string };
-  contents: { label: string; items: { id: string; label: string }[] };
+  contents: CaseContents;
   ecosystem: {
     kicker: string;
     title: string;

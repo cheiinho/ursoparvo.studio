@@ -6,6 +6,7 @@
  * context comes from the designer; reconstructions and explorations are
  * fictional interfaces built from documented behaviour.
  */
+import type { CaseContents } from "@/content/case";
 export type EvidenceKind =
   | "research"
   | "context"
@@ -61,7 +62,7 @@ export type CarpoolContent = {
     result: string;
     disclosure: string;
   };
-  contents: { label: string; items: readonly { id: string; label: string }[] };
+  contents: CaseContents;
   brief: {
     kicker: string;
     statement: string;

@@ -1,3 +1,4 @@
+import type { CaseContents } from "@/content/case";
 import type { MediaId } from "./media";
 import type { GalleryComponent, Region, Site } from "./scale";
 
@@ -122,7 +123,7 @@ export type GalleryContent = {
     result: string;
     disclosure: string;
   };
-  contents: { label: string; items: { id: string; label: string }[] };
+  contents: CaseContents;
   problem: {
     kicker: string;
     title: string;

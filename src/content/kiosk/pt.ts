@@ -40,7 +40,15 @@ export const kioskPt: KioskContent = {
     caption: "O quiosque nesta revisão, numa máquina de vending e num quiosque de restaurante.",
   },
   contents: {
-    label: "Nesta página",
+    label: "Partes do caso",
+    next: "A seguir",
+    overview: "Resumo",
+    parts: [
+      { id: "ecosystem", label: "Problema" },
+      { id: "process", label: "Design" },
+      { id: "prototype", label: "Protótipo" },
+      { id: "outcome", label: "Resultado" },
+    ],
     items: [
       { id: "ecosystem", label: "Ecossistema" },
       { id: "problem", label: "Problema" },

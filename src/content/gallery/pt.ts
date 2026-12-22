@@ -37,7 +37,16 @@ export const galleryPt: GalleryContent = {
     disclosure: "Caso anonimizado e reconstruído em código, com um carro fictício. As imagens e os vídeos são gerados por IA. Não é o ficheiro nem o código do cliente.",
   },
   contents: {
-    label: "Nesta página",
+    label: "Partes do caso",
+    next: "A seguir",
+    overview: "Resumo",
+    parts: [
+      { id: "problem", label: "Problema" },
+      { id: "build", label: "Design" },
+      { id: "languages", label: "Adaptação" },
+      { id: "component", label: "Protótipo" },
+      { id: "outcome", label: "Resultado" },
+    ],
     items: [
       { id: "problem", label: "Problema" },
       { id: "unify", label: "Unificação" },
