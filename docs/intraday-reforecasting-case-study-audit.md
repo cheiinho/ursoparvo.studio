@@ -175,7 +175,7 @@ The case-study PDF is evidence of a previous presentation. It is not the informa
 - Requirements: `Intraday_reforecasting_models_e451.pdf` (text extracted).
 - Speech: `intraday_reforecasting_speech_fcc3.docx` (text extracted).
 - Case study: `Intraday-Reforecasting-under-4MB-final_8080.pdf` (20 pages, image-only; read from rendered pages and crops).
-- Figma: `https://www.figma.com/proto/V237VWTnQ1TRkcJZ69vB2k?node-id=0:1`. Not fetched. No claim in this audit depends on having opened it.
+- Figma: one prototype link (left out). Not fetched. No claim in this audit depends on having opened it.
 
 ### How disagreements were handled
 

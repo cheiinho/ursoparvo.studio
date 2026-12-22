@@ -12,6 +12,7 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 
 - `src/app/[lang]/…` routes, in Portuguese (`/pt`, default) and English (`/en`).
 - `src/content/dict` interface copy; `src/content/carpool`, `src/content/intraday` and `src/content/gallery` case-study copy and data.
+- `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/intraday` and `src/components/gallery` the case studies, each with its own stylesheet.
 - `docs/` evidence audits and research notes behind the case studies.
 
@@ -26,7 +27,9 @@ npm run build
 
 ## Rules for content
 
-- Client names, internal team names and codenames never appear in the repository. `src/content/confidentiality.test.ts` enforces this.
+Voices, glossary and interface rules: `docs/content-guide.md`.
+
+- Client names, internal team names and codenames never appear in the repository. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
 - Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
 - Case-study claims are labelled by evidence type. No metric is published unless the source documents it.
 - The `/api/contacto` route sends mail through Resend. It needs `RESEND_API_KEY`; `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` are optional.

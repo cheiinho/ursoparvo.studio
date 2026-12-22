@@ -25,11 +25,11 @@
 **DOCUMENTED EVIDENCE**
 
 - The product is referred to as **CarPool / Carpool**, presented as an **Internal Tools** UX review.
-- The live interface shown in expert review is titled **“TEST & POOL CAR MANAGEMENT”**.
+- The live interface shown in expert review is titled with an internal product name (left out).
 - Navigation tabs documented: **Pool**, **Test**, **My Reservations**.
 - Carpool is described by participants as a **benefit offered by the company**.
 - Booking categories documented: **Leisure** and **Work**.
-- Locations documented in the interface: **Lisbon**, **Oporto**, **Braga**.
+- Three locations are documented in the interface (names left out).
 - Vehicles shown include the client brand's models (electric leisure cars; hybrid work cars).
 - Leisure hours remaining are displayed in the UI (e.g. “Leisure Hours Available”).
 - Reservation statuses observed in UI screenshots include: **Open**, **Canceled / Canceled**, **Completed**, **RESERVED**, **UNAVAILABLE**.
@@ -188,7 +188,7 @@ Only methods documented in the PDF are listed. No methodologies were added.
 **Pages:** 13–33
 
 **What was done (DOCUMENTED EVIDENCE):**
-- Annotated walkthrough of the existing TEST & POOL CAR MANAGEMENT UI.
+- Annotated walkthrough of the existing booking UI.
 - Covers Pool search, vehicle cards, error toasts, reservation modal, licence registration, calendar/time availability, My Reservations list/filters/details, cancellation confirmation, Test→Confluence login path, and reservation email.
 
 **Why it was done:**
@@ -1128,7 +1128,7 @@ Do not design yet. Candidates only.
 ### Do not publish directly
 
 - The PDF file itself and page screenshots from it.
-- Internal product screenshots showing real UI of TEST & POOL CAR MANAGEMENT.
+- Internal product screenshots showing real UI of the booking tool.
 - Employee names visible in screenshots/emails (e.g. reservation holders, profile names in review captures).
 - Employee IDs, driving licence numbers, cost center placeholders tied to real formats if sensitive.
 - Licence plate numbers.
