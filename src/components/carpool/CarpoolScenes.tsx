@@ -11,6 +11,13 @@ import type {
   SceneCopy,
 } from "@/content/carpool/types";
 import Icon from "@/components/case/Icon";
+import {
+  AvailabilityExplored,
+  CancellationExplored,
+  IntentExplored,
+  ReadinessExplored,
+  RulesExplored,
+} from "./CarpoolBoard";
 
 type Mode = "found" | "explored";
 
@@ -76,7 +83,7 @@ function Scene({
     case "readiness":
       return mode === "found" ? <ReadinessFound ui={ui} /> : <ReadinessExplored ui={ui} />;
     case "cancellation":
-      return <Cancellation ui={ui} mode={mode} />;
+      return mode === "found" ? <CancellationFound ui={ui} /> : <CancellationExplored ui={ui} />;
     case "rules":
       return mode === "found" ? <RulesFound ui={ui} /> : <RulesExplored ui={ui} />;
   }
@@ -188,60 +195,6 @@ function AvailabilityFound({ ui }: { ui: SceneCopy }) {
   );
 }
 
-function AvailabilityExplored({ ui }: { ui: SceneCopy }) {
-  const t = ui.availability.explored;
-
-  return (
-    <div className="cp-ui">
-      <p className="cp-ui__title">{t.title}</p>
-      <p className="cp-ui__hint">{t.question}</p>
-      <dl className="cp-ui__fields">
-        <div>
-          <dt>{t.from}</dt>
-          <dd>{t.fromValue}</dd>
-        </div>
-        <div>
-          <dt>{t.to}</dt>
-          <dd>{t.toValue}</dd>
-        </div>
-      </dl>
-      <div className="cp-ui__answer">
-        <p className="type-meta">{t.resultTitle}</p>
-        <p className="cp-ui__answer-main">{t.result}</p>
-        <p className="cp-ui__hint">{t.resultMeta}</p>
-      </div>
-      <Choices
-        book={{ label: t.book, done: t.booked }}
-        wait={{ label: t.waitlist, done: t.waitlistOn }}
-      />
-    </div>
-  );
-}
-
-type Choice = { label: string; done: string };
-
-/** The two ways on from bad news: another car, or the waiting list. */
-function Choices({ book, wait }: { book: Choice; wait: Choice }) {
-  const [done, setDone] = useState("");
-  return (
-    <>
-      <div className="cp-ui__tags">
-        <Button type="button" onClick={() => setDone(book.done)}>
-          <Icon name="car" inline />
-          {book.label}
-        </Button>
-        <Button type="button" variant="outline" onClick={() => setDone(wait.done)}>
-          <Icon name="clock" inline />
-          {wait.label}
-        </Button>
-      </div>
-      <p className="cp-ui__status" role="status">
-        {done}
-      </p>
-    </>
-  );
-}
-
 /* ------------------------------------------------------------------ intent */
 
 function IntentFound({ ui }: { ui: SceneCopy }) {
@@ -262,59 +215,6 @@ function IntentFound({ ui }: { ui: SceneCopy }) {
         ))}
       </ul>
       <p className="cp-ui__flag">{t.mismatch}</p>
-    </div>
-  );
-}
-
-function IntentExplored({ ui }: { ui: SceneCopy }) {
-  const t = ui.intent.explored;
-  const [intent, setIntent] = useState<"work" | "leisure">("leisure");
-  const name = useId();
-
-  return (
-    <div className="cp-ui">
-      <fieldset className="cp-radio">
-        <legend className="cp-ui__title">{t.question}</legend>
-        {(["work", "leisure"] as const).map((option) => (
-          <label key={option}>
-            <input
-              type="radio"
-              name={name}
-              value={option}
-              checked={intent === option}
-              onChange={() => setIntent(option)}
-            />
-            <span>{option === "work" ? t.work : t.leisure}</span>
-          </label>
-        ))}
-      </fieldset>
-
-      <div aria-live="polite">
-        {intent === "work" ? (
-          <>
-            <dl className="cp-ui__fields cp-ui__fields--three">
-              {t.workFields.map((field) => (
-                <div key={field.label}>
-                  <dt>{field.label}</dt>
-                  <dd>{field.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="cp-ui__answer-main cp-ui__answer-main--small">{t.workResult}</p>
-          </>
-        ) : (
-          <>
-            <p className="type-meta">{t.leisureQuery}</p>
-            <ul className="cp-ui__rows">
-              {t.leisureResults.map((result) => (
-                <li key={result}>
-                  <span>{result}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
     </div>
   );
 }
@@ -341,59 +241,12 @@ function ReadinessFound({ ui }: { ui: SceneCopy }) {
   );
 }
 
-function ReadinessExplored({ ui }: { ui: SceneCopy }) {
-  const t = ui.readiness.explored;
-  const [step, setStep] = useState(0);
-  const id = useId();
-  const current = t.steps[step];
-
-  return (
-    <div className="cp-ui">
-      <p className="cp-ui__title">{ui.vehicles.car07}</p>
-      <div className="cp-ui__tags">
-        <Badge variant="secondary">{t.availableTag}</Badge>
-        <Badge variant="success">{t.readyTag}</Badge>
-      </div>
-
-      <div className={`cp-ready cp-ready--${current.tone}`} aria-live="polite">
-        <p className="cp-ready__time">{current.time}</p>
-        <p className="cp-ready__state">{current.state}</p>
-        <p className="cp-ready__detail">{current.detail}</p>
-      </div>
-
-      <label htmlFor={`${id}-time`} className="cp-range__label">
-        {t.time}: {current.time}
-      </label>
-      <input
-        id={`${id}-time`}
-        className="cp-range"
-        type="range"
-        min={0}
-        max={t.steps.length - 1}
-        step={1}
-        value={step}
-        aria-valuetext={`${current.time}, ${current.state}, ${current.detail}`}
-        onChange={(event) => setStep(Number(event.target.value))}
-      />
-
-      <ol className="cp-ready__steps">
-        {t.steps.map((s, index) => (
-          <li key={`${s.time}-${s.detail}`} aria-current={index === step ? "step" : undefined}>
-            <span>{s.time}</span> {s.state}. {s.detail}
-          </li>
-        ))}
-      </ol>
-      <p className="cp-ui__answer-main cp-ui__answer-main--small">{t.readyAt}</p>
-    </div>
-  );
-}
-
 /* ------------------------------------------------------------ cancellation */
 
 /** The timeline step at which the booking is cancelled. */
 const BREAK_STEP = 2;
 
-function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
+function CancellationFound({ ui }: { ui: SceneCopy }) {
   const t = ui.cancellation;
   const last = t.timeline.length - 1;
   const [step, setStep] = useState(0);
@@ -424,33 +277,14 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
 
       <div aria-live="polite">
         {cancelled ? (
-          mode === "found" ? (
-            <div className="cp-msg cp-msg--bad">
-              <p className="cp-msg__title">{t.found.message}</p>
-              <ul className="cp-msg__missing">
-                {t.found.missing.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className="cp-msg">
-              <p className="cp-msg__title">{t.explored.message}</p>
-              <p>{t.explored.reason}</p>
-              <p className="type-meta">{t.explored.alternativesTitle}</p>
-              <ul className="cp-ui__rows">
-                {t.explored.alternatives.map((alt) => (
-                  <li key={alt}>
-                    <span>{alt}</span>
-                  </li>
-                ))}
-              </ul>
-              <Choices
-                book={{ label: t.explored.choose, done: t.explored.chosen }}
-                wait={{ label: t.explored.waitlist, done: t.explored.waitlistOn }}
-              />
-            </div>
-          )
+          <div className="cp-msg cp-msg--bad">
+            <p className="cp-msg__title">{t.found.message}</p>
+            <ul className="cp-msg__missing">
+              {t.found.missing.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </div>
     </div>
@@ -500,60 +334,6 @@ function RulesFound({ ui }: { ui: SceneCopy }) {
         <p className="cp-ui__chip">{t.filter}</p>
         <p className="cp-ui__empty">{t.empty}</p>
         <p className="cp-ui__ghost">{t.hidden}</p>
-      </div>
-    </div>
-  );
-}
-
-function RulesExplored({ ui }: { ui: SceneCopy }) {
-  const t = ui.rules.explored;
-  const noticeId = useId();
-  return (
-    <div className="cp-ui">
-      <div className="cp-ui__panel">
-        <p id={noticeId} className="cp-msg cp-msg--info cp-msg--icon">
-          <Icon name="clock" inline />
-          {t.notice}
-        </p>
-        <Button type="button" className="self-start" aria-disabled="true" aria-describedby={noticeId}>
-          {t.reserve}
-        </Button>
-      </div>
-
-      <div className="cp-ui__panel">
-        <p className="cp-ui__title">{t.historyTitle}</p>
-        <p className="type-meta">{t.upcoming}</p>
-        <ul className="cp-ui__rows">
-          <li>
-            <span>{t.upcomingItem}</span>
-            <Badge variant="success">{t.status}</Badge>
-          </li>
-        </ul>
-      </div>
-
-      <div className="cp-ui__panel">
-        <p className="cp-ui__title">{t.timesTitle}</p>
-        <table className="cp-ui__times">
-          <thead>
-            <tr>
-              <td />
-              <th scope="col">{t.pickup}</th>
-              <th scope="col">{t.dropoff}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">{t.planned}</th>
-              <td>09:00</td>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">{t.actual}</th>
-              <td>09:07</td>
-              <td>16:42</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   );

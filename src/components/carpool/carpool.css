@@ -346,31 +346,6 @@
   line-height: 1.1;
 }
 
-.cp-ui__fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.cp-ui__fields--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.cp-ui__fields div {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--cp-rule-strong);
-  border-radius: 4px;
-}
-
-.cp-ui__fields dt {
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
-}
-
-.cp-ui__fields dd {
-  font-weight: var(--fw-medium);
-}
-
 .cp-ui__answer {
   display: grid;
   gap: var(--space-1);
@@ -389,21 +364,8 @@
   line-height: 1.25;
 }
 
-.cp-ui__answer-main--small {
-  font-size: var(--fs-corpo);
-}
-
 .cp-ui__flag {
   color: var(--cp-bad);
-  font-weight: var(--fw-medium);
-}
-
-.cp-ui__status:empty {
-  display: none;
-}
-
-.cp-ui__status {
-  color: var(--cp-ok);
   font-weight: var(--fw-medium);
 }
 
@@ -458,29 +420,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.cp-ui__times {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.cp-ui__times th,
-.cp-ui__times td {
-  overflow-wrap: anywhere;
-  padding: var(--space-2);
-  text-align: left;
-}
-
-.cp-ui__times thead th {
-  color: var(--text-secondary);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-label);
-}
-
-.cp-ui__times tbody tr:last-child td {
-  font-weight: var(--fw-bold);
 }
 
 /* Calendar */
@@ -544,58 +483,6 @@
   );
 }
 
-/* Radio intent */
-
-.cp-radio {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.cp-radio legend {
-  width: 100%;
-  margin-bottom: var(--space-2);
-  padding: 0;
-}
-
-.cp-radio label {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.cp-radio input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  margin: 0;
-  cursor: pointer;
-}
-
-.cp-radio label span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  border: 1px solid var(--cp-rule-strong);
-  border-radius: 6px;
-  font-weight: var(--fw-medium);
-}
-
-.cp-radio input:checked + span {
-  background: var(--cp-accent);
-  color: var(--primary-foreground, #ffffff);
-  border-color: var(--cp-accent);
-}
-
-.cp-radio input:focus-visible + span {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 /* Readiness: day bar */
 
 .cp-day {
@@ -625,76 +512,6 @@
   color: var(--text-secondary);
   font-size: var(--fs-label);
   font-variant-numeric: tabular-nums;
-}
-
-.cp-ready {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-4);
-  border-radius: 6px;
-}
-
-.cp-ready--warn {
-  color: var(--cp-warn);
-  background: var(--cp-warn-bg);
-}
-
-.cp-ready--info {
-  color: var(--cp-info);
-  background: var(--cp-info-bg);
-}
-
-.cp-ready--ok {
-  color: var(--cp-ok);
-  background: var(--cp-ok-bg);
-}
-
-.cp-ready__time {
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-label);
-}
-
-.cp-ready__state {
-  font-size: 1.5rem;
-  font-weight: var(--fw-bold);
-  line-height: 1.1;
-}
-
-.cp-ready__detail {
-  font-weight: var(--fw-medium);
-}
-
-.cp-range__label {
-  font-weight: var(--fw-medium);
-}
-
-.cp-range {
-  width: 100%;
-  min-height: 44px;
-  accent-color: var(--text);
-  cursor: pointer;
-}
-
-.cp-ready__steps {
-  display: grid;
-  gap: 2px;
-  color: var(--text-secondary);
-}
-
-.cp-ready__steps li {
-  padding: 2px var(--space-2);
-  border-radius: 4px;
-}
-
-.cp-ready__steps li span {
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--fw-medium);
-}
-
-.cp-ready__steps li[aria-current="step"] {
-  color: var(--text);
-  background: var(--field);
-  font-weight: var(--fw-medium);
 }
 
 /* Cancellation timeline */
@@ -774,17 +591,6 @@
   border-left-color: var(--cp-bad);
   background: var(--cp-bad-bg);
   color: var(--cp-bad);
-}
-
-.cp-msg--info {
-  border-left-color: var(--cp-info);
-  background: var(--cp-info-bg);
-  color: var(--cp-info);
-  font-weight: var(--fw-medium);
-}
-
-.cp-msg--icon {
-  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .cp-msg__title {

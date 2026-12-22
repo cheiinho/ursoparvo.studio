@@ -1,0 +1,879 @@
+/* ——— Carpool exploration: the key cabinet ———
+ * Explored screens fill the stage with an enamelled board. The only strong
+ * colours are the key tags, one per car; each also carries its number.
+ */
+
+.cp-figure--explored .cp-figure__stage {
+  --foreground: #10231f;
+  --card: transparent;
+  --muted: #dce6e3;
+  --muted-foreground: #3b514b;
+  --background: #f1f6f4;
+  --input: #6d837d;
+  --primary: #0e4a3e;
+  --primary-foreground: #ffffff;
+  --kb-panel: #c8d6d1;
+  --kb-hole: #b4c5bf;
+  --kb-shade: #a3b7b0;
+  --kb-metal: #55675f;
+  --kb-blade: #f1f4f3;
+}
+
+.dark .cp-figure--explored .cp-figure__stage {
+  --foreground: #e6f0ed;
+  --card: transparent;
+  --muted: #12201d;
+  --muted-foreground: #a9bdb7;
+  --background: #1c302b;
+  --input: #6d857e;
+  --primary: #a5e3cf;
+  --primary-foreground: #0b1c18;
+  --kb-panel: #1d322d;
+  --kb-hole: #294039;
+  --kb-shade: #3a554d;
+  --kb-metal: #b4c4be;
+  --kb-blade: #d5dfdb;
+}
+
+.cp-figure--explored .cp-figure__stage > * {
+  max-width: 42rem;
+}
+
+.kb.cp-ui {
+  padding: 0;
+  gap: var(--space-6);
+}
+
+.kb [data-slot="button"] {
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding-block: var(--space-2);
+  white-space: normal;
+  text-align: left;
+}
+
+.kb-head,
+.kb-stack,
+.kb-answer {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kb-head {
+  gap: var(--space-1);
+}
+
+.kb-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kb-answer__main {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.kb-done {
+  font-weight: 500;
+}
+
+.kb-done:empty {
+  display: none;
+}
+
+/* ——— The rail and its keys ——— */
+
+.kb-key--compact1 { --tag: #f4c430; }
+.kb-key--compact2 { --tag: #3d6fe6; }
+.kb-key--estate { --tag: #d8455f; }
+.kb-key--car07 { --tag: #ee8427; }
+
+.kb-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: 6px;
+  background: radial-gradient(circle, var(--kb-hole) 2px, transparent 2.5px) 0 0 / 18px 18px var(--kb-panel);
+}
+
+.kb-hook {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.kb-hook__name {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.kb-hook__name,
+.kb-hook__status {
+  padding-inline: 4px;
+  background: var(--kb-panel);
+}
+
+.kb-hook__status {
+  font-size: 14px;
+}
+
+.kb-key {
+  width: 88px;
+  height: 124px;
+}
+
+.kb-key__shadow .kb-key__tag,
+.kb-key__shadow .kb-key__blade {
+  fill: var(--kb-shade);
+}
+
+.kb-key__shadow .kb-key__ring {
+  fill: none;
+  stroke: var(--kb-shade);
+  stroke-width: 3;
+}
+
+.kb-key__blade {
+  fill: var(--kb-blade);
+  fill-rule: evenodd;
+  stroke: var(--kb-metal);
+  stroke-width: 1;
+}
+
+.kb-key__shadow .kb-key__blade {
+  stroke: none;
+}
+
+.kb-key__ring {
+  fill: none;
+  stroke: var(--kb-metal);
+  stroke-width: 3;
+}
+
+.kb-key__tag {
+  fill: var(--tag);
+}
+
+.kb-key__label {
+  fill: #ffffff;
+}
+
+.kb-key text {
+  fill: #10231f;
+  font-weight: 600;
+}
+
+.kb-key__hook {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.kb-key.is-out .kb-key__real {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kb-key__real {
+    transition: transform 220ms ease-out, opacity 160ms ease-out;
+  }
+
+  .kb-ready__latch {
+    transition: transform 260ms ease-out;
+  }
+}
+
+.kb-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  height: 28px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 8px 3px 3px 8px;
+  background: radial-gradient(circle at 6px 50%, var(--muted) 2px, transparent 2.5px) var(--tag);
+}
+
+.kb-chip span {
+  width: 100%;
+  border-radius: 1px;
+  background: #ffffff;
+  color: #10231f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ——— October, one row per car. The trip is the slider's own thumb ——— */
+
+.kb-strip {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.kb-strip__chips {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-top: 100px;
+}
+
+.kb-days {
+  --day: calc(100cqw / var(--days));
+  container-type: inline-size;
+}
+
+.kb-days__month {
+  display: block;
+  height: 24px;
+  font-weight: 600;
+}
+
+.kb-days__numbers {
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  height: 24px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
+}
+
+.kb-days__numbers .is-weekend {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.kb-days__slider {
+  position: relative;
+  height: 44px;
+}
+
+.kb-days__slider input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.kb-days__slider input:active {
+  cursor: grabbing;
+}
+
+.kb-days__slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(100cqw / 22 * 3);
+  height: 44px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--primary);
+}
+
+.kb-days__slider input::-moz-range-thumb {
+  width: calc(100cqw / 22 * 3);
+  height: 44px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--primary);
+}
+
+.kb-days__trip {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--start) * 100% / var(--days));
+  width: calc(var(--trip) * 100% / var(--days));
+  display: grid;
+  place-items: center;
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.kb-days__tracks {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.kb-track {
+  position: relative;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--background);
+}
+
+.kb-track__busy {
+  background: var(--kb-shade);
+}
+
+.kb-track > * {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * 100% / var(--days));
+  width: calc(var(--len) * 100% / var(--days));
+  border-radius: 3px;
+}
+
+.kb-track__trip {
+  background: var(--tag);
+}
+
+.kb-days__bracket {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--start) * 100% / var(--days));
+  width: calc(var(--trip) * 100% / var(--days));
+  border: 2px solid var(--primary);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  pointer-events: none;
+}
+
+.kb-days__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.kb-days__legend span {
+  width: 20px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.kb-days__range {
+  display: none;
+}
+
+/* On a phone 22 numbers do not fit: the weekends are enough to count from */
+@container (max-width: 420px) {
+  .kb-days__numbers span {
+    visibility: hidden;
+    overflow: visible;
+    white-space: nowrap;
+  }
+
+  .kb-days__numbers .is-weekend:nth-child(7n + 3) {
+    visibility: visible;
+  }
+
+  /* The thumb is too narrow for its dates, so they go in the label */
+  .kb-days__trip,
+  .kb-days__name {
+    display: none;
+  }
+
+  .kb-days__range {
+    display: inline;
+  }
+}
+
+/* ——— Work or leisure ——— */
+
+.kb-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kb-choice legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+}
+
+.kb-choice label,
+.kb-offers label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+.kb-choice input,
+.kb-offers input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.kb-choice label span {
+  display: grid;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.kb-choice input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.kb-choice input:focus-visible + span,
+.kb-offers input:focus-visible + span {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.kb-hours__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.kb-hours__scale span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.kb-hours {
+  margin-bottom: var(--space-2);
+  padding-inline: 8px;
+}
+
+.kb-hours__track {
+  height: 44px;
+  border-radius: 3px;
+  background: var(--background);
+}
+
+.kb-hours__slot {
+  display: grid;
+  place-items: center;
+  width: calc(100% * 5 / 12);
+  height: 100%;
+  margin-left: calc(100% / 12);
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kb-weekends {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kb-weekends li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.kb-weekends__text {
+  display: grid;
+  line-height: 1.35;
+}
+
+.kb-weekends__text > :first-child {
+  font-weight: 600;
+}
+
+.kb-weekends__days {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 6px;
+  background: var(--background);
+}
+
+.kb-weekends__days > span {
+  display: grid;
+  justify-items: center;
+  min-width: 52px;
+  padding-block: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.kb-weekends__days strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .kb-weekends li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .kb-weekends__days {
+    grid-column: auto;
+  }
+}
+
+/* ——— Ready: the latch holds the key until the car is charged ——— */
+
+.kb-ready,
+.kb-cancel {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.kb-cancel {
+  align-items: start;
+}
+
+.kb-ready__hook {
+  position: relative;
+  justify-items: center;
+  overflow: hidden;
+}
+
+.kb-ready__latch {
+  position: absolute;
+  top: 53px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--foreground);
+  transform-origin: 4px 50%;
+}
+
+.kb-ready__hook.is-open .kb-ready__latch {
+  transform: translateX(calc(-100% + 14px));
+}
+
+.kb-ready__time {
+  font-size: clamp(2.25rem, 11vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-block: var(--space-1) var(--space-3);
+}
+
+.kb-charge {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kb-charge label {
+  font-weight: 600;
+}
+
+.kb-charge__track {
+  --w: calc(100% - 28px);
+  position: relative;
+  height: 56px;
+}
+
+.kb-charge__track > span {
+  position: absolute;
+  inset-block: 6px;
+}
+
+.kb-charge__inspect {
+  left: 14px;
+  width: calc(var(--plug) * var(--w));
+  border-radius: 3px 0 0 3px;
+  background: repeating-linear-gradient(135deg, var(--kb-shade) 0 4px, var(--background) 4px 8px);
+}
+
+.kb-charge__plan {
+  left: calc(14px + var(--plug) * var(--w));
+  width: calc((var(--full) - var(--plug)) * var(--w));
+  background: var(--background);
+}
+
+.kb-charge__level {
+  left: calc(14px + var(--plug) * var(--w));
+  width: calc(clamp(0, var(--now) - var(--plug), var(--full) - var(--plug)) * var(--w));
+  background: #ee8427;
+}
+
+.kb-charge__free {
+  left: calc(14px + var(--full) * var(--w));
+  right: 14px;
+  border: 2px solid var(--primary);
+  border-radius: 0 3px 3px 0;
+}
+
+.kb-charge input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.kb-charge input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 56px;
+  border: 4px solid var(--muted);
+  border-radius: 10px;
+  background: var(--foreground);
+}
+
+.kb-charge input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 56px;
+  border: 4px solid var(--muted);
+  border-radius: 10px;
+  background: var(--foreground);
+}
+
+.kb-charge__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  font-size: 14px;
+}
+
+.kb-charge__marks strong {
+  font-weight: 600;
+}
+
+/* ——— A booking across the year ——— */
+
+.kb-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.kb-months li {
+  padding-top: var(--space-2);
+  border-top: 6px solid var(--kb-shade);
+  hyphens: auto;
+}
+
+.kb-months li.is-reached {
+  border-color: var(--primary);
+}
+
+.kb-months li[aria-current="step"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.kb-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kb-offers legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.kb-offers__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--kb-panel);
+}
+
+.kb-offers__card > span {
+  display: grid;
+}
+
+.kb-offers strong {
+  font-weight: 600;
+}
+
+.kb-offers .kb-key {
+  width: 62px;
+  height: 88px;
+}
+
+.kb-offers input:checked + span {
+  border-color: var(--primary);
+}
+
+/* ——— Rules: your one booking, and the hours of the last trip ——— */
+
+.kb-january {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  font-size: 13px;
+}
+
+.kb-january span {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--background);
+}
+
+.kb-january .is-yours {
+  background: #3d6fe6;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.kb-january .is-open {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  font-weight: 600;
+}
+
+/* Not yet possible, and still readable */
+.kb [data-slot="button"].kb-later {
+  justify-self: start;
+  border: 1px dashed var(--input);
+  background: transparent;
+  color: var(--foreground);
+  opacity: 1;
+}
+
+.kb-trips {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kb-trips th,
+.kb-trips td {
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.kb-trips td {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.kb-trips__bars {
+  display: grid;
+  gap: 4px;
+}
+
+.kb-trips__bars span {
+  position: relative;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--background);
+}
+
+.kb-trips__bars span::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--a) * 100%);
+  right: calc((1 - var(--b)) * 100%);
+  border-radius: 3px;
+  background: var(--kb-shade);
+}
+
+.kb-trips__bars span:last-child::before {
+  background: #3d6fe6;
+}
+
+@media (max-width: 479px) {
+  .kb-ready {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+
+  .kb-cancel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kb-key {
+    width: 74px;
+    height: 104px;
+  }
+
+  .kb-ready__latch {
+    top: 46px;
+  }
+
+  .kb-rail {
+    padding-inline: var(--space-1);
+  }
+}
+
+@media (max-width: 379px) {
+  .kb-key {
+    width: 62px;
+    height: 88px;
+  }
+
+  .kb-ready__latch {
+    top: 40px;
+  }
+
+  .kb-ready {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .kb-rail {
+    gap: 2px;
+    padding-inline: 2px;
+  }
+
+  .kb-hook__name,
+  .kb-hook__status {
+    padding-inline: 0;
+    font-size: 13px;
+  }
+
+  .kb-hours__scale span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .kb-hours__slot {
+    font-size: 12px;
+  }
+}
