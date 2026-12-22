@@ -32,8 +32,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "UI e design system · Uma galeria para todos os mercados",
-      en: "UI and design system · One gallery for every market",
+      pt: "UI e design system · Um único componente para todos os mercados",
+      en: "UI and design system · A single component for every market",
     },
     facts: {
       year: "2025",
