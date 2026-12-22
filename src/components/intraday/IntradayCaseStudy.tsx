@@ -4,7 +4,6 @@ import {
   Checklist,
   More,
   Part,
-  Pick,
   piecesOf,
   Quote,
   Section,
@@ -53,11 +52,9 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
       </Part>
 
       <Part>
-        <Pick part="allow">
-          {content.experience.solutions.map((solution, index) => (
-            <Scene key={solution.id} content={content} solution={solution} index={index} />
-          ))}
-        </Pick>
+        {content.experience.solutions.map((solution, index) => (
+          <Scene key={solution.id} content={content} solution={solution} index={index} />
+        ))}
       </Part>
 
       <Part>

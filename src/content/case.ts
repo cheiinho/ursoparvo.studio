@@ -7,12 +7,8 @@ export type CasePart = CaseItem & { icon: IconName };
 
 /** How a case is divided. Shared by the four cases, so they open and read alike. */
 export type CaseContents = {
-  /** Name of the index, over the list on a phone. */
+  /** Accessible name of the index. */
   label: string;
-  /** Before the name of the part or piece that follows. */
-  next: string;
-  /** Closes the index on a phone. */
-  close: string;
   /** The first part: picture, result, figures and facts. */
   overview: string;
   /** The other parts. Each takes the id of the first section it holds. */

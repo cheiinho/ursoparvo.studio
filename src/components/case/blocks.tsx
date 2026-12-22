@@ -1,9 +1,8 @@
 import "./evidence-tag.css";
 import "./case.css";
 
-import { Children } from "react";
 import type { CaseContents, CaseItem } from "@/content/case";
-import CaseIndex, { Pieces } from "./CaseIndex";
+import CaseIndex from "./CaseIndex";
 import CaseSpec from "./CaseSpec";
 import Icon, { type IconName } from "./Icon";
 
@@ -28,7 +27,7 @@ type CaseStudyProps = {
     facts: readonly { term: string; detail: string; tags?: boolean }[];
   };
   contents: CaseContents;
-  /** The parts shown one piece at a time, by id. Each holds a `Pick`. */
+  /** The topics of the parts that have several, by id of the part. */
   pieces: Record<string, readonly CaseItem[]>;
   /** The picture that opens the overview. */
   hero: React.ReactNode;
@@ -84,31 +83,26 @@ export function CaseStudy({
         </div>
       </header>
 
-      <noscript>
-        {/* Tailwind hides [hidden] with !important in a layer: only an earlier layer wins */}
-        <style>{"@layer theme{.case-panel[hidden]{display:block!important}}"}</style>
-      </noscript>
-
-      <CaseIndex
-        labels={contents}
-        parts={[
-          { id: "overview", label: contents.overview, icon: "eye" },
-          ...contents.parts.map((part) => ({ ...part, pieces: pieces[part.id] })),
-        ]}
-        panels={[overview, ...Children.toArray(children)]}
-      />
+      <div className="case-body">
+        <CaseIndex
+          label={contents.label}
+          parts={[
+            { id: "overview", label: contents.overview, icon: "eye" },
+            ...contents.parts.map((part) => ({ ...part, pieces: pieces[part.id] })),
+          ]}
+        />
+        <div className="case-main">
+          {overview}
+          {children}
+        </div>
+      </div>
     </article>
   );
 }
 
-/** What one part of the case holds: its sections, one after the other, or a `Pick`. */
+/** What one part of the case holds: its sections, one after the other. */
 export function Part({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
-}
-
-/** Pieces of the same weight, shown one at a time. One child for each of the part's pieces. */
-export function Pick({ part, children }: { part: string; children: React.ReactNode }) {
-  return <Pieces of={part} panels={Children.toArray(children)} />;
 }
 
 /** The sections of each part, from its first to the start of the next. */
