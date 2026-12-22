@@ -751,58 +751,43 @@ button.site-footer__item:hover {
 }
 
 /*
- * Home hero: the bear fishing, on the yellow of the video, in both themes.
- * The drawing fills 16% to 86% of the wide frame's height and 43% to 74% of the
- * tall one. Text and button take the empty strips; if they outgrow them they
- * push the frame away instead of covering the drawing.
+ * Home hero: the bear fishing, on the yellow of the video, in both themes. The
+ * header sits on the empty top of the frame: the drawing starts at 16% of the
+ * wide one and 43% of the tall one. Short screens get extra room above it.
  */
-.home-hero {
-  --text: #0a0a0a; /* 18.9:1 on the yellow */
-  --focus-ring: #0a0a0a;
-  --hero-header: calc(92px + env(safe-area-inset-top, 0px));
-  --hero-text: 9rem;
-  --frame-h: min(56.25vw, 100svh - var(--hero-header) - var(--hero-text));
-  --free-top: 0px;
-  --free-bottom: calc(var(--frame-h) * 0.13);
-
-  margin-top: calc(-1 * var(--header-offset));
-  background: #ffff50;
-  color: var(--text);
+.shell--hero {
+  --hero-yellow: #ffff50;
+  --header-h: calc(92px + env(safe-area-inset-top, 0px));
 }
 
-/* A phone on its side: the hero fits the screen without the header */
-@media (max-height: 500px) {
-  .home-hero {
-    --hero-header: 0px;
-    --hero-text: 10rem;
-  }
+.shell--hero .site-header {
+  --text: #0a0a0a; /* 18.9:1 on the yellow */
+  --text-secondary: #4a4a4a; /* 8.4:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
+  background: transparent;
+}
+
+.home-hero {
+  --frame-h: min(56.25vw, 100svh, (100svh - var(--header-h)) / 0.85);
+
+  margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
+  padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  background: var(--hero-yellow);
 }
 
 /* Same query as HeroScene.tsx */
 @media (max-aspect-ratio: 1/1) {
   .home-hero {
-    --frame-h: min(177.78vw, 100svh - var(--hero-header));
-    --free-top: calc(var(--frame-h) * 0.38);
-    --free-bottom: calc(var(--frame-h) * 0.25);
+    --frame-h: min(177.78vw, 100svh);
+
+    padding-top: 0;
   }
-}
-
-.home-hero__text {
-  position: relative;
-  z-index: 1;
-  min-height: var(--free-top);
-  padding-block: var(--space-6);
-}
-
-.home-intro {
-  max-width: var(--measure-body);
-  margin: 0;
 }
 
 .home-hero__frame {
   position: relative;
   height: var(--frame-h);
-  margin-top: calc(-1 * var(--free-top));
 }
 
 .home-hero__frame :is(img, video) {
@@ -811,29 +796,6 @@ button.site-footer__item:hover {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.home-hero__controls {
-  position: relative;
-  min-height: 60px;
-  margin-top: calc(-1 * min(60px, var(--free-bottom)));
-  padding: 0 var(--container-gutter) var(--space-4);
-}
-
-.home-hero__toggle {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-weight: var(--fw-medium);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.home-hero__toggle:hover {
-  text-decoration-thickness: 2px;
 }
 
 .work-head {
