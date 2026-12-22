@@ -6,6 +6,7 @@
  * context comes from the designer; reconstructions and explorations are
  * fictional interfaces built from documented behaviour.
  */
+import type { CarId, CarStatus, ChargeState } from "./board";
 import type { CaseContents } from "@/content/case";
 export type EvidenceKind =
   | "research"
@@ -172,13 +173,14 @@ export type SceneCopy = {
     explored: {
       title: string;
       question: string;
-      from: string;
-      fromValue: string;
-      to: string;
-      toValue: string;
-      resultTitle: string;
-      result: string;
-      resultMeta: string;
+      month: string;
+      range: string;
+      busy: string;
+      status: Record<CarStatus["kind"], string>;
+      none: string;
+      next: string;
+      free: string;
+      show: string;
       book: string;
       booked: string;
       waitlist: string;
@@ -197,24 +199,21 @@ export type SceneCopy = {
       question: string;
       work: string;
       leisure: string;
-      workFields: readonly { label: string; value: string }[];
+      workWhen: string;
       workResult: string;
+      free: string;
+      out: string;
       leisureQuery: string;
-      leisureResults: readonly string[];
+      weekdays: readonly string[];
+      weekends: readonly { label: string; days: readonly number[]; car: CarId }[];
     };
   };
   readiness: {
     found: { title: string; free: string; note: string };
     explored: {
       time: string;
-      steps: readonly {
-        time: string;
-        state: string;
-        detail: string;
-        tone: "warn" | "info" | "ok";
-      }[];
-      availableTag: string;
-      readyTag: string;
+      states: Record<ChargeState, { name: string; detail: string }>;
+      marks: readonly { time: string; label: string }[];
       readyAt: string;
     };
   };
@@ -226,8 +225,10 @@ export type SceneCopy = {
     explored: {
       message: string;
       reason: string;
+      held: string;
+      repair: string;
       alternativesTitle: string;
-      alternatives: readonly string[];
+      alternatives: readonly { car: CarId; when: string; dates: string }[];
       choose: string;
       chosen: string;
       waitlist: string;
@@ -248,9 +249,8 @@ export type SceneCopy = {
     explored: {
       notice: string;
       reserve: string;
-      historyTitle: string;
       upcoming: string;
-      upcomingItem: string;
+      upcomingDates: string;
       status: string;
       timesTitle: string;
       planned: string;
