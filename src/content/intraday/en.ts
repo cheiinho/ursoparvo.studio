@@ -94,6 +94,7 @@ export const intradayEn: IntradayContent = {
     parts: [
       { id: "problem", label: "Problem", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
+      { id: "sheet", label: "Exploration", icon: "lines" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -104,8 +105,51 @@ export const intradayEn: IntradayContent = {
       { id: "replace", label: "Replace" },
       { id: "compare", label: "Compare" },
       { id: "locate", label: "Locate" },
+      { id: "sheet", label: "Exploration" },
       { id: "outcome", label: "Outcome" },
     ],
+  },
+  sheet: {
+    kicker: "An alternative",
+    title: "The day on one sheet",
+    lede: "What if the five decisions fitted in one drawing? Contacts, plan and people share the same timeline.",
+    line: "This sheet was not in the prototype. It is an exploration made for this page, with the same illustrative data.",
+    explore: [
+      "Select Watch the morning, or drag the time. At 11:00 the afternoon is redrawn.",
+      "Choose an hour below the drawing to read its numbers and see who is on shift.",
+      "Switch off Turn on reforecast. The day still leaves the plan, but the forecast does not change.",
+    ],
+    caption: "Dots above the line are extra contacts. The band ties that hour to the people on shift.",
+    states: {
+      steady: { title: "The day is on plan.", detail: "Last check at {check}. Nothing to do." },
+      leaving: {
+        title: "The day is leaving the plan.",
+        detail: "Last check at {check}. The gap has not lasted long enough to change the forecast.",
+      },
+      held: {
+        title: "The day has left the plan.",
+        detail: "Reforecasting is off for this queue. The morning forecast stays.",
+      },
+      updating: { title: "Redrawing the afternoon.", detail: "The gap held between 10:00 and 11:00." },
+      updated: {
+        title: "The afternoon has a new forecast.",
+        detail: "From 11:00, 20 more contacts in every quarter hour. Check there are enough people.",
+      },
+    },
+    play: "Watch the morning",
+    pause: "Stop",
+    now: "The time is",
+    checks: "Each mark is a check.",
+    hourLabel: "Hour to read",
+    team: "Team and shifts",
+    keyLabel: "Key",
+    dot: "About 4 contacts",
+    over: "Above the plan",
+    plan: "Morning plan",
+    onShift: "On shift",
+    unfinished: "Hour not over",
+    ofTeam: "of {n} people",
+    before: "was {n}",
   },
   problem: {
     kicker: "The problem",
@@ -145,7 +189,7 @@ export const intradayEn: IntradayContent = {
     subtitle: "When the forecast changes and nobody asked.",
     lead: "In a contact centre, the day's forecast could be replaced on its own. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     disclosure:
-      "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. Launch and accuracy are not documented.",
+      "The company is not named. The decision screens are reconstructions with revised text, the day sheet is an exploration and the numbers are illustrative. Launch and accuracy are not documented.",
     heroCaption:
       "Between 10:00 and 11:00 the day pulled away from the plan. At 11:00 a new forecast took the place of the previous one. Illustrative data.",
     resultLabel: "Outcome",

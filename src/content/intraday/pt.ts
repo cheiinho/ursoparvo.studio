@@ -105,6 +105,7 @@ export const intradayPt: IntradayContent = {
     parts: [
       { id: "problem", label: "Problema", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
+      { id: "sheet", label: "Exploração", icon: "lines" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -115,8 +116,52 @@ export const intradayPt: IntradayContent = {
       { id: "replace", label: "Substituir" },
       { id: "compare", label: "Comparar" },
       { id: "locate", label: "Localizar" },
+      { id: "sheet", label: "Exploração" },
       { id: "outcome", label: "Resultado" },
     ],
+  },
+  sheet: {
+    kicker: "Uma alternativa",
+    title: "O dia numa só folha",
+    lede: "E se as cinco decisões coubessem num só desenho? Os contactos, o plano e as pessoas partilham a mesma linha do tempo.",
+    line: "Esta folha não existia no protótipo. É uma exploração feita para esta página, com os mesmos dados ilustrativos.",
+    explore: [
+      "Seleccione Ver a manhã passar, ou arraste a hora. Às 11:00, a tarde é redesenhada.",
+      "Escolha uma hora por baixo do desenho para ler os números e ver quem está no turno.",
+      "Desligue Activar reprevisão. O dia sai do plano na mesma, mas a previsão não muda.",
+    ],
+    caption: "Os pontos acima da linha são contactos a mais. A faixa liga essa hora às pessoas que estão no turno.",
+    states: {
+      steady: { title: "O dia segue o plano.", detail: "Última verificação às {check}. Nada a fazer." },
+      leaving: {
+        title: "O dia está a sair do plano.",
+        detail: "Última verificação às {check}. O desvio ainda não durou o suficiente para mudar a previsão.",
+      },
+      held: {
+        title: "O dia saiu do plano.",
+        detail: "A reprevisão está desligada nesta fila. A previsão da manhã mantém-se.",
+      },
+      updating: { title: "A refazer a tarde.", detail: "O desvio manteve-se entre as 10:00 e as 11:00." },
+      updated: {
+        title: "A tarde tem uma nova previsão.",
+        detail:
+          "A partir das 11:00, mais 20 contactos em cada quarto de hora. Confirme se há gente suficiente.",
+      },
+    },
+    play: "Ver a manhã passar",
+    pause: "Parar",
+    now: "Agora são",
+    checks: "Cada marca é uma verificação.",
+    hourLabel: "Hora a ler",
+    team: "Equipa e turnos",
+    keyLabel: "Legenda",
+    dot: "Cerca de 4 contactos",
+    over: "Acima do plano",
+    plan: "Plano da manhã",
+    onShift: "No turno",
+    unfinished: "Hora por terminar",
+    ofTeam: "de {n} pessoas",
+    before: "antes {n}",
   },
   problem: {
     kicker: "O problema",
@@ -155,7 +200,7 @@ export const intradayPt: IntradayContent = {
     subtitle: "Quando a previsão muda sem ninguém pedir.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. Lançamento e precisão não estão documentados.",
+      "A empresa não é nomeada. Os ecrãs das decisões são reconstruções com textos revistos, a folha do dia é uma exploração e os números são ilustrativos. Lançamento e precisão não estão documentados.",
     heroCaption:
       "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
     resultLabel: "Resultado",
