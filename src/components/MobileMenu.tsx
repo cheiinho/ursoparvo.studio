@@ -10,8 +10,9 @@ type Props = {
   openLabel: string;
   closeLabel: string;
   label: string;
-  tagline: string;
   links: MenuLink[];
+  /** Set apart from the sections, as a button at the foot of the menu. */
+  action: MenuLink;
 };
 
 /**
@@ -19,7 +20,7 @@ type Props = {
  * (black in light mode, yellow in dark). Focus stays inside while it is open;
  * Escape or a link closes it.
  */
-export default function MobileMenu({ openLabel, closeLabel, label, tagline, links }: Props) {
+export default function MobileMenu({ openLabel, closeLabel, label, links, action }: Props) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -85,8 +86,8 @@ export default function MobileMenu({ openLabel, closeLabel, label, tagline, link
         className="mobile-menu__panel"
         inert={!open}
       >
-        <nav aria-label={label}>
-          <ol className="mobile-menu__list">
+        <nav className="mobile-menu__nav" aria-label={label}>
+          <ul className="mobile-menu__list">
             {links.map((link, index) => (
               <li key={link.href} style={{ "--i": index } as React.CSSProperties}>
                 <Link
@@ -95,21 +96,20 @@ export default function MobileMenu({ openLabel, closeLabel, label, tagline, link
                   aria-current={link.current}
                   onClick={() => setOpen(false)}
                 >
-                  <span className="mobile-menu__num" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="mobile-menu__label">{link.label}</span>
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
+          <Link
+            href={action.href}
+            className="home-cta mobile-menu__cta"
+            aria-current={action.current}
+            onClick={() => setOpen(false)}
+          >
+            {action.label}
+          </Link>
         </nav>
-        <div className="mobile-menu__marquee" aria-hidden="true">
-          <p>
-            <span>{tagline} · </span>
-            <span>{tagline} · </span>
-          </p>
-        </div>
       </div>
     </div>
   );

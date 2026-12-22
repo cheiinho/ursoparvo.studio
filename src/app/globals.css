@@ -324,7 +324,10 @@ time {
 }
 
 /* Editorial aside: italic, for a sentence at most */
+/* The italic is a separate file, loaded only where the token points to it */
 .type-italic {
+  --font-sans: var(--font-inter-italic), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-style: italic;
 }
 
@@ -750,9 +753,58 @@ button.site-footer__item:hover {
   gap: var(--space-1);
 }
 
-.home-intro {
-  max-width: var(--measure-body);
-  margin: 0 0 var(--space-12);
+/*
+ * Home hero: the bear fishing, on the yellow of the video, in both themes. The
+ * header sits on the empty top of the frame: the drawing starts at 16% of the
+ * wide one and 43% of the tall one. Short screens get extra room above it.
+ */
+.shell--hero {
+  --hero-yellow: #ffff50;
+  --header-h: calc(92px + env(safe-area-inset-top, 0px));
+}
+
+.shell--hero .site-header {
+  --text: #0a0a0a; /* 18.9:1 on the yellow */
+  --text-secondary: #4a4a4a; /* 8.4:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
+  background: transparent;
+}
+
+.home-hero {
+  --frame-h: min(56.25vw, 100svh, (100svh - var(--header-h)) / 0.85);
+
+  margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
+  padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  background: var(--hero-yellow);
+}
+
+/* Same query as HeroScene.tsx */
+@media (max-aspect-ratio: 1/1) {
+  .home-hero {
+    --frame-h: min(177.78vw, 100svh);
+
+    padding-top: 0;
+  }
+}
+
+.home-hero__frame {
+  position: relative;
+  height: var(--frame-h);
+}
+
+.home-hero__frame :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The tall animated image holds only the rows with drawing: 528 to 968 of 1280 */
+.home-hero__frame .home-hero__animation--mobile {
+  inset: 41.25% 0 auto;
+  height: 34.375%;
 }
 
 .work-head {
@@ -876,6 +928,10 @@ button.site-footer__item:hover {
   .work-table__sector,
   .work-table__role {
     grid-column: 1 / -1;
+  }
+
+  .work-table .work-table__role {
+    padding-top: var(--space-2);
   }
 }
 
@@ -1220,7 +1276,6 @@ a.form-submit {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: calc(env(safe-area-inset-top, 0px) + 120px) var(--container-gutter)
     calc(env(safe-area-inset-bottom, 0px) + var(--space-8));
   background: var(--menu-bg);
@@ -1242,6 +1297,14 @@ a.form-submit {
     visibility 0s;
 }
 
+.mobile-menu__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
@@ -1256,9 +1319,7 @@ a.form-submit {
 }
 
 .mobile-menu__link {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: block;
   color: var(--menu-fg);
   text-decoration: none;
   transform: translateY(110%) rotate(4deg);
@@ -1271,15 +1332,9 @@ a.form-submit {
   transition-delay: calc(0.25s + var(--i) * 0.08s);
 }
 
-.mobile-menu__num {
-  padding-top: 0.9em;
-  font-size: 0.875rem;
-  font-weight: var(--fw-bold);
-}
-
 .mobile-menu__label {
   font-family: var(--font-sans);
-  font-size: clamp(3rem, 15vw, 5rem);
+  font-size: clamp(3rem, min(15vw, 14vh), 5rem);
   font-weight: var(--fw-semibold);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1299,35 +1354,11 @@ a.form-submit {
   text-underline-offset: 0.12em;
 }
 
-.mobile-menu__marquee {
-  overflow: hidden;
-  margin-inline: calc(var(--container-gutter) * -1);
-  border-top: 2px solid currentColor;
-  padding-top: var(--space-4);
-}
-
-.mobile-menu__marquee p {
-  display: flex;
-  width: max-content;
-  margin: 0;
-  font-size: 1.125rem;
-  white-space: nowrap;
-}
-
-.mobile-menu__marquee span {
-  padding-inline-end: 0.3em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mobile-menu.is-open .mobile-menu__marquee p {
-    animation: menu-marquee 18s linear infinite;
-  }
-}
-
-@keyframes menu-marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* The panel swaps --text for its own ink, so the button takes the panel colours */
+.mobile-menu__cta {
+  align-self: flex-start;
+  background: var(--menu-fg);
+  color: var(--menu-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1399,8 +1430,7 @@ a.form-submit {
 }
 
 /* Metadata voice: years, numbering and labels set as data */
-.type-meta,
-.mobile-menu__num {
+.type-meta {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -1442,7 +1472,7 @@ a.form-submit {
   }
 }
 
-/* Quiet tags for roles: outlined, sentence case, normal tracking. */
+/* Quiet tags for roles: filled, sentence case, normal tracking. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -1463,4 +1493,9 @@ a.form-submit {
   font-size: var(--t-body-sm);
   line-height: 1.4;
   white-space: nowrap;
+}
+
+/* The table card is --field too, so its tags take the page colour to stand out */
+.work-table .tags__item {
+  background: var(--surface);
 }

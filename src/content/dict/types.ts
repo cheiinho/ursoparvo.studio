@@ -4,7 +4,6 @@ export type HeaderDict = {
   sectionsLabel: string;
   menuOpen: string;
   menuClose: string;
-  menuTagline: string;
   workNav: string;
   contactNav: string;
   langLabel: string;
@@ -56,7 +55,8 @@ export type Dict = {
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
-    intro: string;
+    /** The bear animation, for those who do not see it. */
+    sceneAlt: string;
     ctaLabel: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
