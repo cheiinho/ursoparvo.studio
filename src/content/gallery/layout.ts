@@ -62,6 +62,9 @@ export function cropFrame(source: Format, tile: Format, focus: Focus) {
   return { x: (position.x * (100 - w)) / 100, y: (position.y * (100 - h)) / 100, w, h };
 }
 
+/** Below this share a crop is worth a warning. A square in a 3:2 tile, at two thirds, passes. */
+export const LOW_CROP = 0.66;
+
 /** The tile format that trims a source the least. */
 export function bestTile<T extends Format>(source: Format, tiles: readonly T[]): T {
   return tiles.reduce((best, tile) => (kept(source, tile) > kept(source, best) ? tile : best));

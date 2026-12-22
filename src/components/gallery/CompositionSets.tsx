@@ -9,7 +9,7 @@ import type { DemoContent, GalleryContent } from "@/content/gallery/types";
 import Choice from "./Choice";
 import { DEVICES, type Device, focusStyle, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
-import { useReducedMotion } from "./useReducedMotion";
+import { useAutoplay } from "./preferences";
 
 /** Every composition at once, on the device the reader picks. Uses the component's own grid. */
 export default function CompositionSets({
@@ -20,9 +20,9 @@ export default function CompositionSets({
   ui: DemoContent;
 }) {
   const [device, setDevice] = useState<Device>("desktop");
-  const reduced = useReducedMotion();
+  const autoplay = useAutoplay();
   const [choice, setChoice] = useState<boolean | null>(null);
-  const playing = choice ?? !reduced;
+  const playing = choice ?? autoplay;
   const layout = device === "phone" ? "list" : "grid";
 
   return (
@@ -65,7 +65,7 @@ export default function CompositionSets({
                           layoutDependency={device}
                         >
                           <Image src={image} alt="" fill sizes="280px" />
-                          {video ? <LoopingVideo src={video} playing={playing} /> : null}
+                          {video ? <LoopingVideo video={video} playing={playing} /> : null}
                           <span>{index + 1}</span>
                         </motion.div>
                       );

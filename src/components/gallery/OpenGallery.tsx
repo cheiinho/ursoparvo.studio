@@ -6,6 +6,7 @@ import { FORMATS } from "@/content/gallery/layout";
 import { MEDIA } from "@/content/gallery/media";
 import type { DemoContent } from "@/content/gallery/types";
 import type { GalleryItem } from "./Gallery";
+import VideoSources from "./VideoSources";
 
 type OpenGalleryProps = {
   dialog: RefObject<HTMLDialogElement | null>;
@@ -183,17 +184,28 @@ function OpenPiece({
         >
           {media.video && distance === 0 ? (
             <video
-              src={media.video}
+              lang={textLanguage}
               aria-label={text.alt}
+              // Stopped means nothing is downloaded until the reader presses play.
+              preload={autoPlay ? "auto" : "none"}
               autoPlay={autoPlay}
               muted
               loop
               playsInline
               controls
-            />
+            >
+              <VideoSources video={media.video} />
+            </video>
           ) : null}
           {!media.video && distance <= 1 ? (
-            <Image src={media.image} alt={text.alt} fill sizes="100vw" loading="eager" />
+            <Image
+              src={media.image}
+              lang={textLanguage}
+              alt={text.alt}
+              fill
+              sizes="100vw"
+              loading="eager"
+            />
           ) : null}
         </div>
       </div>

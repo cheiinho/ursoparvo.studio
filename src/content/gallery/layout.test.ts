@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
 import { describe, it } from "vitest";
 import {
   bestTile,
@@ -12,6 +13,7 @@ import {
   gridHeight,
   heightOf,
   kept,
+  LOW_CROP,
   TALL_TRIO,
   TILE_FORMATS,
   type Format,
@@ -146,6 +148,22 @@ describe("gallery layout", () => {
         }
       }
     }
+  });
+
+  it("gives every video a phone file under a third of the full one", () => {
+    const size = (path: string) => statSync(`public${path}`).size;
+    for (const { video } of Object.values(MEDIA)) {
+      if (video) assert.ok(size(video.small) < size(video.full) / 3 + 1, video.small);
+    }
+  });
+
+  it("opens every composition without a crop warning", () => {
+    for (const count of COUNTS) {
+      STARTING_MEDIA[count].forEach((id, i) =>
+        assert.ok(kept(MEDIA[id].format, COMPOSITIONS[count][i].format) >= LOW_CROP),
+      );
+    }
+    assert.ok(kept("1:1", "3:2") >= LOW_CROP);
   });
 
   it("counts the closings the case study quotes", () => {

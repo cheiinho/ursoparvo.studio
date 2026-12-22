@@ -11,7 +11,7 @@ import { focusStyle, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { morph } from "./morph";
 import OpenGallery from "./OpenGallery";
-import { useReducedMotion } from "./useReducedMotion";
+import { useAutoplay, useReducedMotion } from "./preferences";
 
 export type GalleryItem = {
   id: MediaId;
@@ -50,6 +50,7 @@ export default function Gallery({
   animated = true,
 }: GalleryProps) {
   const reduced = useReducedMotion();
+  const autoplay = useAutoplay();
   const [choice, setChoice] = useState<boolean | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   // Tiles fade in when they join a gallery that is already on the page, not on load.
@@ -59,7 +60,7 @@ export default function Gallery({
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
-  const playing = choice ?? !reduced;
+  const playing = choice ?? autoplay;
   const hasVideo = items.some(({ id }) => MEDIA[id].kind === "video");
 
   useEffect(() => {
@@ -129,12 +130,13 @@ export default function Gallery({
                   <Image
                     className="gg-tile__media"
                     src={media.image}
-                    alt={media.video ? `${ui.video}: ${text.alt}` : text.alt}
+                    lang={textLanguage}
+                    alt={media.video && text.alt ? `${ui.video}: ${text.alt}` : text.alt}
                     fill
                     sizes="(min-width: 1100px) 860px, 100vw"
                   />
                   {media.video ? (
-                    <LoopingVideo src={media.video} playing={playing && open === null} />
+                    <LoopingVideo video={media.video} playing={playing && open === null} />
                   ) : null}
                   {text.overline || text.headline || text.description ? (
                     <span className="gg-tile__text" lang={textLanguage}>

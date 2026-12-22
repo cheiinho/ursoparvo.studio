@@ -2,6 +2,7 @@
 
 import { animate } from "framer-motion";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import {
   COLUMNS,
   COMPOSITIONS,
@@ -10,6 +11,7 @@ import {
   heightOf,
   kept,
   LIST_BELOW,
+  LOW_CROP,
   SIXTHS,
   type Count,
   type Focus,
@@ -26,14 +28,15 @@ import {
   TILE_PARTS,
   type DemoContent,
   type Language,
+  type MediaText,
   type TilePart,
-  type TileText,
 } from "@/content/gallery/types";
 import Choice from "./Choice";
 import FocusPicker from "./FocusPicker";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
 import { DEVICE_WIDTH, DEVICES } from "./layout-style";
-import { useReducedMotion } from "./useReducedMotion";
+import { useReducedMotion } from "./preferences";
+import Warnings, { type Warning } from "./Warnings";
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
@@ -46,7 +49,7 @@ export default function GalleryBuilder({
   translations,
 }: {
   ui: DemoContent;
-  translations: Record<Language, Record<MediaId, TileText>>;
+  translations: Record<Language, Record<MediaId, MediaText>>;
 }) {
   const [count, setCount] = useState<Count>(8);
   const [picks, setPicks] = useState(STARTING_MEDIA);
@@ -126,7 +129,7 @@ export default function GalleryBuilder({
   const pick = (next: MediaId) =>
     setPicks((all) => ({ ...all, [count]: placeMedia(all[count], selected, next) }));
 
-  const write = (key: TilePart, value: string) =>
+  const write = (key: keyof MediaText, value: string) =>
     setTexts((all) => ({
       ...all,
       [language]: { ...all[language], [id]: { ...all[language][id], [key]: value } },
@@ -141,7 +144,7 @@ export default function GalleryBuilder({
     });
 
   const shown = (item: MediaId) => {
-    const visible = { ...texts[language][item], alt: ui.library[item].alt };
+    const visible = { ...texts[language][item] };
     for (const part of TILE_PARTS) if (off.has(`${item}.${part}`)) visible[part] = "";
     return visible;
   };
@@ -161,14 +164,31 @@ export default function GalleryBuilder({
     return () => cancelAnimationFrame(frame);
   }, [texts, language, off, picks, count, width]);
 
-  const cutList = cut
-    .split(" ")
-    .filter(Boolean)
-    .map((entry) => {
-      const [index, part] = entry.split(".");
-      return `${ui.tile.toLowerCase()} ${Number(index) + 1} (${ui.partNames[part as TilePart]})`;
-    })
-    .join(", ");
+  const warnings: Warning[] = media.flatMap((item, index) => {
+    const n = index + 1;
+    const tile = slots[index].format;
+    const share = kept(MEDIA[item].format, tile);
+    const parts = TILE_PARTS.filter((part) => cut.split(" ").includes(`${index}.${part}`));
+    const found: Warning[] = [];
+    if (share < LOW_CROP) {
+      const text = fill(ui.warnings.crop, { n, kept: Math.round(share * 100), tile });
+      found.push({ tile: index, text, field: `${field}-media` });
+    }
+    if (parts.length) {
+      const names = parts.map((part) => ui.partNames[part]).join(", ");
+      const text = fill(ui.warnings.cut, { n, parts: names });
+      found.push({ tile: index, text, field: `${field}-${parts[0]}` });
+    }
+    if (!texts[language][item].alt.trim()) {
+      found.push({ tile: index, text: fill(ui.warnings.alt, { n }), field: `${field}-alt` });
+    }
+    return found;
+  });
+
+  const goToField = (warning: Warning) => {
+    flushSync(() => setSelected(warning.tile));
+    document.getElementById(warning.field)?.focus();
+  };
 
   return (
     <div className="gg-builder">
@@ -193,6 +213,7 @@ export default function GalleryBuilder({
               style={{ aspectRatio: `${COLUMNS * SIXTHS} / ${rows}` }}
             >
               {slots.map(({ format, column, top, span }, index) => {
+                const warned = warnings.some(({ tile }) => tile === index);
                 const style: CSSProperties = {
                   left: `${(column / COLUMNS) * 100}%`,
                   top: `${(top / rows) * 100}%`,
@@ -205,10 +226,11 @@ export default function GalleryBuilder({
                     type="button"
                     style={style}
                     aria-pressed={index === selected}
-                    aria-label={`${ui.tile} ${index + 1}, ${format}, ${ui.library[media[index]].headline}`}
+                    aria-label={`${ui.tile} ${index + 1}, ${format}, ${ui.library[media[index]].headline}${warned ? `, ${ui.warnings.mark}` : ""}`}
                     onClick={() => setSelected(index)}
                   >
                     <span>{index + 1}</span>
+                    {warned ? <span className="gg-picker__mark">!</span> : null}
                   </button>
                 );
               })}
@@ -251,6 +273,7 @@ export default function GalleryBuilder({
             {TILE_PARTS.map((part) => {
               const on = !off.has(`${id}.${part}`);
               const props = {
+                id: `${field}-${part}`,
                 "aria-label": ui.parts[part],
                 lang: language,
                 value: text[part],
@@ -270,6 +293,21 @@ export default function GalleryBuilder({
               );
             })}
           </fieldset>
+          <div className="field">
+            <label htmlFor={`${field}-alt`}>{ui.alt}</label>
+            <textarea
+              id={`${field}-alt`}
+              rows={2}
+              lang={language}
+              maxLength={280}
+              value={text.alt}
+              aria-describedby={`${field}-alt-hint`}
+              onChange={(event) => write("alt", event.target.value)}
+            />
+            <p id={`${field}-alt-hint`} className="type-nota text-secondary">
+              {ui.altHint}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -283,9 +321,12 @@ export default function GalleryBuilder({
           value={language}
           onChange={setLanguage}
         />
-        <p className="type-nota" role="status">
-          {cutList ? fill(ui.overflow, { list: cutList }) : ui.allFit}
-        </p>
+        <Warnings
+          warnings={warnings}
+          title={ui.warnings.title}
+          none={ui.warnings.none}
+          onGo={goToField}
+        />
       </div>
       <div className="gg-widths">
         <Choice

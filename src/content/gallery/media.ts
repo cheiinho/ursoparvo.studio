@@ -18,6 +18,9 @@ export const MEDIA_IDS = [
 
 export type MediaId = (typeof MEDIA_IDS)[number];
 
+/** The same film twice: as supplied, and at a third of the weight for phones. */
+export type Video = { full: string; small: string };
+
 export type Media = {
   kind: "photo" | "video";
   /** Proportion of the file as supplied. */
@@ -26,7 +29,7 @@ export type Media = {
   focus: Focus;
   /** Photograph, or the video's poster. */
   image: string;
-  video?: string;
+  video?: Video;
 };
 
 const file = (name: string) => `/images/gallery/car/${name}`;
@@ -44,7 +47,7 @@ const video = (name: string, format: Format, x = 50, y = 50): Media => ({
   format,
   focus: { x, y },
   image: file(`${name}.webp`),
-  video: file(`${name}.mp4`),
+  video: { full: file(`${name}.mp4`), small: file(`${name}-small.mp4`) },
 });
 
 /**

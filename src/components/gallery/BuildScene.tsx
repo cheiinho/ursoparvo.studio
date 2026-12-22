@@ -7,7 +7,7 @@ import { MEDIA, STARTING_MEDIA } from "@/content/gallery/media";
 import type { GalleryContent, MediaText } from "@/content/gallery/types";
 import { focusStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
-import { useReducedMotion } from "./useReducedMotion";
+import { useAutoplay, useReducedMotion } from "./preferences";
 
 type Box = { x: number; y: number; w: number; h: number; hidden?: boolean };
 
@@ -70,6 +70,7 @@ export default function BuildScene({
   sample: MediaText;
 }) {
   const reduced = useReducedMotion();
+  const autoplay = useAutoplay();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -132,7 +133,9 @@ export default function BuildScene({
             >
               <div className="gg-stage__face" style={focusStyle(FILES[index], SLOTS[index].format)}>
                 <Image src={image} alt="" fill sizes="(min-width: 768px) 420px, 66vw" />
-                {video ? <LoopingVideo src={video} playing={playing && !box.hidden} /> : null}
+                {video ? (
+                  <LoopingVideo video={video} playing={autoplay && playing && !box.hidden} />
+                ) : null}
                 {step === 0 ? (
                   <span className="gg-tile__text gg-stage__text">
                     <span className="gg-tile__overline">{sample.overline}</span>

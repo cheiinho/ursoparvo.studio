@@ -6,8 +6,7 @@ export type GalleryTag = "context" | "inference" | "reconstruction" | "explorati
 export const TILE_PARTS = ["overline", "headline", "description"] as const;
 export type TilePart = (typeof TILE_PARTS)[number];
 
-export type TileText = Record<TilePart, string>;
-export type MediaText = TileText & { alt: string };
+export type MediaText = Record<TilePart, string> & { alt: string };
 
 /** Languages the tile texts can be tried in, each under its own name. */
 export const LANGUAGES = { pt: "Português", en: "English", de: "Deutsch", fi: "Suomi" } as const;
@@ -45,9 +44,20 @@ export type DemoContent = {
   /** Language of the page, and the one the prototype opens in. */
   language: Language;
   chooseLanguage: string;
-  allFit: string;
-  /** Uses {list}. */
-  overflow: string;
+  alt: string;
+  altHint: string;
+  /** Each warning uses {n}, the number of the tile. */
+  warnings: {
+    title: string;
+    none: string;
+    /** Added to the name of a tile on the map. */
+    mark: string;
+    /** Uses {kept} and {tile}, the format of the tile. */
+    crop: string;
+    /** Uses {parts}. */
+    cut: string;
+    alt: string;
+  };
   pause: string;
   play: string;
   gallery: string;
