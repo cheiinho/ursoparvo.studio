@@ -113,24 +113,24 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Buyon", en: "Buyon" },
     meta: {
-      pt: "Product design · Uma máquina de vending com cesto, um só pagamento e sem trocos",
-      en: "Product design · A vending machine with a basket, a single payment and no change",
+      pt: "Product design · Um ecrã para comprar em máquinas de vending e quiosques de restaurante",
+      en: "Product design · One screen for buying at vending machines and restaurant kiosks",
     },
     facts: {
       year: "2020",
-      sector: { pt: "Vending e pagamentos", en: "Vending and payments" },
+      sector: { pt: "Vending e restauração", en: "Vending and restaurants" },
       role: { pt: "Product design", en: "Product design" },
       context: {
-        pt: "Ecrã táctil para máquinas de vending, gerido à distância pelo operador.",
-        en: "A touch screen for vending machines, managed remotely by the operator.",
+        pt: "Ecrã táctil para vending, levado agora a quiosques de restaurante, na vertical e na horizontal.",
+        en: "A touch screen for vending, now taken to restaurant kiosks, in portrait and landscape.",
       },
       problem: {
-        pt: "Cada produto era uma compra, paga com moedas e com troco.",
-        en: "Every product was a separate purchase, paid with coins and with change.",
+        pt: "Cada produto era uma compra com moedas, num ecrã que nem todos conseguiam usar.",
+        en: "Every product was a separate coin purchase, on a screen not everyone could use.",
       },
       nature: {
-        pt: "Product design: interface do ecrã, em modo claro e escuro, e um simulador que funciona.",
-        en: "Product design: the screen interface, in light and dark mode, and a working simulator.",
+        pt: "Product design: wireframes, acessibilidade, gestão de publicidade e um simulador que funciona.",
+        en: "Product design: wireframes, accessibility, advert management and a working simulator.",
       },
     },
     href: BUYON_PATH,

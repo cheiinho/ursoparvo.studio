@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { describe, it } from "vitest";
 import {
-  COMBO_DISCOUNT,
   INITIAL_CONFIG,
   PRODUCTS,
+  VENUE,
   available,
   dueOf,
   initialMachine,
@@ -15,7 +15,9 @@ import {
   type Action,
   type Machine,
 } from "./machine";
+import { NO_PREFS } from "./prefs";
 
+const COMBO_DISCOUNT = VENUE.vending.combo.discount;
 const run = (actions: Action[], from: Machine = initialMachine()) => actions.reduce(reduce, from);
 const deliver = (m: Machine) => {
   while (m.screen.name === "dispense") m = reduce(m, { type: "drop" });
@@ -120,9 +122,37 @@ describe("buyon machine", () => {
   });
 
   it("filters, and suggests what completes a combo", () => {
-    assert.deepEqual(productsIn(INITIAL_CONFIG, "drinks", ["noSugar"]), ["water"]);
-    assert.deepEqual(productsIn(INITIAL_CONFIG, "offers"), ["water", "cheese"]);
+    assert.deepEqual(productsIn(initialMachine(), "drinks", ["noSugar"]), ["water"]);
+    assert.deepEqual(productsIn(initialMachine(), "offers"), ["water", "cheese"]);
     const [first] = suggestions(run([{ type: "add", id: "cola" }]), 3);
     assert.equal(PRODUCTS[first].category, "snacks");
+  });
+
+  it("sells each place its own products", () => {
+    for (const venue of ["vending", "restaurant"] as const) {
+      const m = initialMachine(venue);
+      const spec = VENUE[venue];
+      for (const id of spec.categories) assert.ok(productsIn(m, id).length > 0, `${venue} ${id}`);
+      for (const id of [...spec.popular, ...spec.more]) assert.ok(available(m, id) > 0, id);
+    }
+    assert.ok(!VENUE.restaurant.methods.includes("money"));
+    assert.ok(VENUE.restaurant.methods.includes("counter"));
+  });
+
+  it("forgets how one person used the screen before the next arrives", () => {
+    const m = run([{ type: "prefs", prefs: { large: true, lang: "de" } }, { type: "add", id: "cola" }]);
+    assert.equal(m.prefs.large, true);
+    const next = reduce(m, { type: "leave" });
+    assert.deepEqual(next.prefs, NO_PREFS);
+    assert.equal(next.lines.length, 0);
+  });
+
+  it("takes an order to be paid at the counter, without charging it", () => {
+    const m = run(
+      [{ type: "add", id: "burger" }, { type: "pay", method: "counter" }, { type: "settle" }],
+      initialMachine("restaurant"),
+    );
+    assert.equal(m.unpaid, true);
+    assert.ok(m.order);
   });
 });

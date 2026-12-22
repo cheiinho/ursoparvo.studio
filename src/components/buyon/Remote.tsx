@@ -1,102 +1,34 @@
 "use client";
 
-import { useState, type Dispatch } from "react";
+import { useState } from "react";
 import { fill } from "@/components/case/fill";
-import { euros, KIOSK_TEXT, type KioskLang } from "@/content/buyon/kiosk";
+import { euros, KIOSK_TEXT } from "@/content/buyon/kiosk";
 import {
-  BANNERS,
-  CAMPAIGNS,
   PRODUCT_IDS,
-  type Action,
+  PRODUCTS,
   type Config,
-  type Machine,
   type ProductId,
 } from "@/content/buyon/machine";
-import type { SimulatorText } from "@/content/buyon/types";
+import { Choice, PublishBar, Toggle } from "./Controls";
 import KioskIcon from "./KioskIcon";
+import { useStore } from "./store";
 
 const TABS = ["layout", "products", "machine"] as const;
 const PRICE_STEP = 10;
 const MIN_PRICE = 10;
-const MAX_PRICE = 500;
-
-function Choice<T extends string>({
-  legend,
-  options,
-  names,
-  value,
-  onChange,
-}: {
-  legend: string;
-  options: readonly T[];
-  names: Record<T, string>;
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div className="by-field" role="group" aria-label={legend}>
-      <span>{legend}</span>
-      <span className="by-choice">
-        {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={option === value}
-            onClick={() => onChange(option)}
-          >
-            {names[option]}
-          </button>
-        ))}
-      </span>
-    </div>
-  );
-}
-
-function Toggle({
-  label,
-  on,
-  onChange,
-}: {
-  label: string;
-  on: boolean;
-  onChange: (on: boolean) => void;
-}) {
-  return (
-    <label className="by-field">
-      <span>{label}</span>
-      <input type="checkbox" checked={on} onChange={(event) => onChange(event.target.checked)} />
-    </label>
-  );
-}
+const MAX_PRICE = 1500;
 
 /** Works on a draft. The machine only changes when it is published. */
-export default function Remote({
-  machine: m,
-  dispatch,
-  t,
-  lang,
-}: {
-  machine: Machine;
-  dispatch: Dispatch<Action>;
-  t: SimulatorText;
-  lang: KioskLang;
-}) {
-  const live = m.pending ?? m.config;
-  const [draft, setDraft] = useState<Config>(live);
+export default function Remote() {
+  const { machine: m, dispatch, t, lang, draft, edit } = useStore();
   const [tab, setTab] = useState<(typeof TABS)[number]>("layout");
-  const changed = draft !== live;
-  const set = (part: Partial<Config>) => setDraft((d) => ({ ...d, ...part }));
   const setProduct = (id: ProductId, part: Partial<Config["products"][ProductId]>) =>
-    setDraft((d) => ({
-      ...d,
-      products: { ...d.products, [id]: { ...d.products[id], ...part } },
-    }));
-  const move = (index: number, by: 1 | -1) =>
-    setDraft((d) => {
-      const blocks = [...d.blocks];
-      [blocks[index], blocks[index + by]] = [blocks[index + by], blocks[index]];
-      return { ...d, blocks };
-    });
+    edit({ products: { ...draft.products, [id]: { ...draft.products[id], ...part } } });
+  const move = (index: number, by: 1 | -1) => {
+    const blocks = [...draft.blocks];
+    [blocks[index], blocks[index + by]] = [blocks[index + by], blocks[index]];
+    edit({ blocks });
+  };
 
   return (
     <section className="by-panel by-remote" aria-labelledby="by-remote-title">
@@ -124,7 +56,7 @@ export default function Remote({
                     type="checkbox"
                     checked={on}
                     onChange={(event) =>
-                      set({
+                      edit({
                         blocks: draft.blocks.map((b) =>
                           b.id === id ? { ...b, on: event.target.checked } : b,
                         ),
@@ -154,20 +86,6 @@ export default function Remote({
               </li>
             ))}
           </ol>
-          <Choice
-            legend={t.banner}
-            options={BANNERS}
-            names={t.banners}
-            value={draft.banner}
-            onChange={(banner) => set({ banner })}
-          />
-          <Choice
-            legend={t.campaign}
-            options={CAMPAIGNS}
-            names={t.campaigns}
-            value={draft.campaign}
-            onChange={(campaign) => set({ campaign })}
-          />
         </div>
       ) : null}
 
@@ -185,7 +103,7 @@ export default function Remote({
                 </tr>
               </thead>
               <tbody>
-                {PRODUCT_IDS.map((id) => {
+                {PRODUCT_IDS.filter((id) => PRODUCTS[id].venues.includes(m.venue)).map((id) => {
                   const { name } = KIOSK_TEXT[lang].products[id];
                   const { price, offer, on } = draft.products[id];
                   return (
@@ -237,19 +155,19 @@ export default function Remote({
               </tbody>
             </table>
           </div>
-          <Toggle label={t.combo} on={draft.combo} onChange={(combo) => set({ combo })} />
+          <Toggle label={t.combo} on={draft.combo} onChange={(combo) => edit({ combo })} />
         </div>
       ) : null}
 
       {tab === "machine" ? (
         <div className="by-fields">
-          <Toggle label={t.service} on={draft.service} onChange={(service) => set({ service })} />
+          <Toggle label={t.service} on={draft.service} onChange={(service) => edit({ service })} />
           <Choice
             legend={t.theme}
             options={["light", "dark"] as const}
             names={t.themes}
             value={draft.theme}
-            onChange={(theme) => set({ theme })}
+            onChange={(theme) => edit({ theme })}
           />
           <button type="button" className="by-key" onClick={() => dispatch({ type: "restock" })}>
             {t.restock}
@@ -257,19 +175,7 @@ export default function Remote({
         </div>
       ) : null}
 
-      <footer>
-        <p className="type-nota" role="status">
-          {changed ? t.changes : m.pending ? t.waiting : t.published}
-        </p>
-        <button
-          type="button"
-          className="by-key by-key--strong"
-          disabled={!changed}
-          onClick={() => dispatch({ type: "publish", config: draft })}
-        >
-          {t.publish}
-        </button>
-      </footer>
+      <PublishBar />
     </section>
   );
 }

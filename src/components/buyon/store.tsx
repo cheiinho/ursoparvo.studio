@@ -1,0 +1,105 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+  type Dispatch,
+  type ReactNode,
+} from "react";
+import { passes } from "@/content/buyon/campaigns";
+import type { KioskLang } from "@/content/buyon/kiosk";
+import {
+  initialMachine,
+  reduce,
+  type Action,
+  type Config,
+  type Machine,
+  type Venue,
+} from "@/content/buyon/machine";
+import type { SimulatorText } from "@/content/buyon/types";
+
+const CHECK_MS = 1200;
+const DROP_MS = 1100;
+
+/** A machine that also takes its time: payments are confirmed and products come out one by one. */
+export function useMachine(venue: Venue, held = false): [Machine, Dispatch<Action>] {
+  const [machine, dispatch] = useReducer(reduce, venue, initialMachine);
+  const checking = machine.payment?.status === "checking";
+  const delivering = machine.screen.name === "dispense" && !held;
+
+  useEffect(() => {
+    if (!checking) return;
+    const timer = setTimeout(() => dispatch({ type: "settle" }), CHECK_MS);
+    return () => clearTimeout(timer);
+  }, [checking]);
+
+  useEffect(() => {
+    if (!delivering) return;
+    const timer = setTimeout(() => dispatch({ type: "drop" }), DROP_MS);
+    return () => clearTimeout(timer);
+  }, [delivering, machine.units]);
+
+  return [machine, dispatch];
+}
+
+type Store = {
+  machine: Machine;
+  dispatch: Dispatch<Action>;
+  t: SimulatorText;
+  /** Language of the page, not of the screen. */
+  lang: KioskLang;
+  /** What the operator is editing. The machine only changes when it is published. */
+  draft: Config;
+  edit: (part: Partial<Config>) => void;
+  publish: () => void;
+  state: "published" | "changes" | "waiting" | "blocked";
+};
+
+const StoreContext = createContext<Store | null>(null);
+
+export function useStore(): Store {
+  const store = useContext(StoreContext);
+  if (!store) throw new Error("Used outside <Buyon>");
+  return store;
+}
+
+/** One machine for the whole page: the screen, the operator and the phone all talk to it. */
+export default function Buyon({
+  t,
+  lang,
+  children,
+}: {
+  t: SimulatorText;
+  lang: KioskLang;
+  children: ReactNode;
+}) {
+  const [machine, dispatch] = useMachine("vending");
+  const live = machine.pending ?? machine.config;
+  const [draft, setDraft] = useState<Config>(live);
+
+  const store = useMemo<Store>(
+    () => ({
+      machine,
+      dispatch,
+      t,
+      lang,
+      draft,
+      edit: (part) => setDraft((d) => ({ ...d, ...part })),
+      publish: () => dispatch({ type: "publish", config: draft }),
+      state:
+        draft === live
+          ? machine.pending
+            ? "waiting"
+            : "published"
+          : draft.campaigns.every(passes)
+            ? "changes"
+            : "blocked",
+    }),
+    [machine, dispatch, t, lang, draft, live],
+  );
+  return <StoreContext value={store}>{children}</StoreContext>;
+}

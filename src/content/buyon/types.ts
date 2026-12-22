@@ -1,12 +1,21 @@
+import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { BlockNames } from "./kiosk";
-import type { Banner, Campaign } from "./machine";
+import type { Format, Venue } from "./machine";
 
 export type BuyonTag = "context" | "exploration";
 
 type Titled = { title: string; detail: string };
 
-/** What surrounds the screen: the hardware, and the remote management. */
+export type Place = { code: string; name: string; city: string; venue: Venue };
+
+/** What surrounds the screen: the hardware, the operator and the phone. */
 export type SimulatorText = {
+  venue: string;
+  venues: Record<Venue, string>;
+  format: string;
+  formats: Record<Format, string>;
+  scenarios: Record<Venue, Record<Format, Titled>>;
+  keys: Record<"label" | "plug" | "unplug" | "back" | "previous" | "ok" | "next", string>;
   hardware: string;
   hardwareNote: string;
   coins: string;
@@ -14,10 +23,12 @@ export type SimulatorText = {
   returnCredit: string;
   reader: string;
   card: string;
-  phone: string;
+  phoneTap: string;
   voucher: string;
   hatch: string;
   hatchEmpty: string;
+  counter: string;
+  counterEmpty: string;
   collect: string;
   faults: string;
   refuse: string;
@@ -29,10 +40,6 @@ export type SimulatorText = {
   /** Both use {block}. */
   up: string;
   down: string;
-  banner: string;
-  banners: Record<Banner, string>;
-  campaign: string;
-  campaigns: Record<Campaign, string>;
   theme: string;
   themes: { light: string; dark: string };
   combo: string;
@@ -43,9 +50,50 @@ export type SimulatorText = {
   dearer: string;
   restock: string;
   publish: string;
-  published: string;
-  changes: string;
-  waiting: string;
+  publishing: Record<"published" | "changes" | "waiting" | "blocked", string>;
+  ads: {
+    list: string;
+    names: Record<CampaignId, string>;
+    ready: string;
+    failing: string;
+    off: string;
+    clock: string;
+    times: Record<Daypart, string>;
+    on: string;
+    headline: string;
+    translated: string;
+    ownText: string;
+    colour: string;
+    colours: Record<AdColour, string>;
+    motion: string;
+    motions: Record<Motion, string>;
+    where: string;
+    spots: Record<Spot, string>;
+    when: string;
+    checksTitle: string;
+    checks: Record<Check, { ok: string; fail: string }>;
+    preview: string;
+    previews: Record<Format | "banner", string>;
+  };
+  phone: {
+    label: string;
+    tabs: { find: string; settings: string };
+    findTitle: string;
+    search: string;
+    found: string;
+    nothing: string;
+    list: Place[];
+    places: string;
+    summary: string;
+    pay: string;
+    handover: string;
+    paid: string;
+    paidBody: string;
+    release: string;
+    another: string;
+    settingsTitle: string;
+    settingsBody: string;
+  };
 };
 
 export type BuyonContent = {
@@ -62,21 +110,34 @@ export type BuyonContent = {
     result: string;
     disclosure: string;
   };
-  screens: { start: string; home: string; basket: string; caption: string };
+  hero: { vending: string; restaurant: string; caption: string };
   contents: { label: string; items: { id: string; label: string }[] };
-  problem: { kicker: string; title: string; body: string; goals: Titled[] };
-  system: { kicker: string; title: string; body: string; parts: Titled[]; pathTitle: string; path: Titled[] };
-  demo: { kicker: string; title: string; body: string; stepsTitle: string; steps: string[] };
-  evolution: {
+  problem: { kicker: string; title: string; body: string; goals: Titled[]; origin: string };
+  process: {
     kicker: string;
     title: string;
     body: string;
-    before: string;
-    after: string;
-    pairs: { title: string; detail: string; beforeAlt: string; afterAlt: string }[];
-    changesTitle: string;
-    changes: Titled[];
+    steps: Titled[];
+    legend: Record<"picture" | "text" | "touch" | "main" | "reach", string>;
+    decisionsTitle: string;
+    decisions: Titled[];
   };
+  access: {
+    kicker: string;
+    title: string;
+    body: string;
+    reach: { title: string; detail: string; high: string; low: string; floor: string; alt: string };
+    placesTitle: string;
+    places: { title: string; points: string[] }[];
+    normsTitle: string;
+    columns: { norm: string; asks: string; does: string };
+    norms: { name: string; href: string; asks: string; does: string }[];
+    beyondTitle: string;
+    beyond: Titled[];
+  };
+  demo: { kicker: string; title: string; body: string; stepsTitle: string; steps: string[] };
+  ads: { kicker: string; title: string; body: string; rules: Titled[] };
+  anywhere: { kicker: string; title: string; body: string; pathTitle: string; path: Titled[] };
   outcome: {
     kicker: string;
     title: string;

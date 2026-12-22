@@ -1,33 +1,15 @@
 import Image from "next/image";
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  Limits,
-  Section,
-  Steps,
-} from "@/components/case/blocks";
+import { Cards, CaseStudy, Checklist, Limits, Section, Steps } from "@/components/case/blocks";
 import MockGuide from "@/components/case/MockGuide";
 import type { BuyonContent, BuyonTag } from "@/content/buyon/types";
 import type { Lang } from "@/lib/i18n";
+import AdManager from "./AdManager";
+import Phone from "./Phone";
 import Simulator from "./Simulator";
+import Buyon from "./store";
+import Wireframes, { Reach } from "./Wireframes";
 import "./buyon.css";
-
-const ORIGINALS = ["original-4", "original-9"];
-const CURRENT = ["home", "basket"];
-
-function Screen({ src, alt }: { src: string; alt: string }) {
-  return (
-    <Image
-      className="by-shot"
-      src={`/images/buyon/${src}.webp`}
-      alt={alt}
-      width={720}
-      height={1280}
-      sizes="(min-width: 768px) 24rem, 45vw"
-    />
-  );
-}
+import "./kiosk.css";
 
 export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonContent; lang: Lang }) {
   const tag = (kind: BuyonTag) => ({ kind, label: c.labels[kind] });
@@ -41,65 +23,108 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
       hero={
         <figure className="by-hero case-wide">
           <div>
-            <Screen src={`screen-start-${lang}`} alt={c.screens.start} />
-            <Screen src={`screen-home-${lang}`} alt={c.screens.home} />
-            <Screen src={`screen-basket-${lang}`} alt={c.screens.basket} />
+            <Image
+              src={`/images/buyon/screen-vending-${lang}.webp`}
+              alt={c.hero.vending}
+              width={810}
+              height={1440}
+              sizes="(min-width: 768px) 22rem, 30vw"
+              priority
+            />
+            <Image
+              src={`/images/buyon/screen-restaurant-${lang}.webp`}
+              alt={c.hero.restaurant}
+              width={1600}
+              height={900}
+              sizes="(min-width: 768px) 56rem, 65vw"
+              priority
+            />
           </div>
-          <figcaption className="type-nota text-secondary">{c.screens.caption}</figcaption>
+          <figcaption className="type-nota text-secondary">{c.hero.caption}</figcaption>
         </figure>
       }
     >
       <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("context")}>
         <p className="type-lede">{c.problem.body}</p>
-        <Cards items={c.problem.goals} icons={["repeat", "clock", "plus"]} />
+        <Cards items={c.problem.goals} icons={["repeat", "component", "people"]} />
+        <p className="case-measure">{c.problem.origin}</p>
       </Section>
 
-      <Section id="system" kicker={c.system.kicker} title={c.system.title} tag={tag("context")}>
-        <p className="type-lede">{c.system.body}</p>
-        <Cards items={c.system.parts} icons={["device", "image", "grid"]} />
+      <Section id="process" kicker={c.process.kicker} title={c.process.title} tag={tag("exploration")}>
+        <p className="type-lede">{c.process.body}</p>
+        <Wireframes steps={c.process.steps} names={c.ui.formats} legend={c.process.legend} />
         <div className="case-group">
-          <h3 className="type-h4">{c.system.pathTitle}</h3>
-          <Steps items={c.system.path} across={4} />
+          <h3 className="type-h4">{c.process.decisionsTitle}</h3>
+          <Cards items={c.process.decisions} icons={["replace", "focus", "stop"]} />
         </div>
       </Section>
 
-      <Section id="prototype" kicker={c.demo.kicker} title={c.demo.title} tag={tag("exploration")}>
-        <p className="type-lede">{c.demo.body}</p>
-        <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
-        <Simulator t={c.ui} lang={lang} />
+      <Section id="accessibility" kicker={c.access.kicker} title={c.access.title} tag={tag("exploration")}>
+        <p className="type-lede">{c.access.body}</p>
+        <div className="by-reachable">
+          <div className="case-group">
+            <h3 className="type-h4">{c.access.reach.title}</h3>
+            <p>{c.access.reach.detail}</p>
+          </div>
+          <Reach names={c.ui.formats} {...c.access.reach} />
+        </div>
+        <div className="case-group">
+          <h3 className="type-h4">{c.access.placesTitle}</h3>
+          <Cards items={c.access.places} icons={["device", "expand", "people", "person"]} />
+        </div>
+        <div className="case-group">
+          <h3 className="type-h4">{c.access.normsTitle}</h3>
+          <table className="by-norms">
+            <thead>
+              <tr>
+                <th scope="col">{c.access.columns.norm}</th>
+                <th scope="col">{c.access.columns.asks}</th>
+                <th scope="col">{c.access.columns.does}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.access.norms.map((norm) => (
+                <tr key={norm.name}>
+                  <th scope="row">
+                    <a href={norm.href}>{norm.name}</a>
+                  </th>
+                  <td>{norm.asks}</td>
+                  <td>{norm.does}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="case-group">
+          <h3 className="type-h4">{c.access.beyondTitle}</h3>
+          <Cards items={c.access.beyond} icons={["target", "path", "eye", "speech", "lines", "shield"]} />
+        </div>
       </Section>
 
-      <Section
-        id="evolution"
-        kicker={c.evolution.kicker}
-        title={c.evolution.title}
-        tag={tag("exploration")}
-      >
-        <p className="type-lede">{c.evolution.body}</p>
-        {c.evolution.pairs.map((pair, index) => (
-          <div key={pair.title} className="case-group">
-            <h3 className="type-h3">{pair.title}</h3>
-            <p className="case-measure">{pair.detail}</p>
-            <div className="by-pair">
-              <figure>
-                <Screen src={ORIGINALS[index]} alt={pair.beforeAlt} />
-                <figcaption className="case-label">{c.evolution.before}</figcaption>
-              </figure>
-              <figure>
-                <Screen src={`screen-${CURRENT[index]}-${lang}`} alt={pair.afterAlt} />
-                <figcaption className="case-label">{c.evolution.after}</figcaption>
-              </figure>
+      <Buyon t={c.ui} lang={lang}>
+        <Section id="prototype" kicker={c.demo.kicker} title={c.demo.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.demo.body}</p>
+          <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
+          <Simulator />
+        </Section>
+
+        <Section id="ads" kicker={c.ads.kicker} title={c.ads.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.ads.body}</p>
+          <AdManager />
+          <Cards items={c.ads.rules} icons={["text", "pause", "people"]} />
+        </Section>
+
+        <Section id="anywhere" kicker={c.anywhere.kicker} title={c.anywhere.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.anywhere.body}</p>
+          <div className="by-anywhere">
+            <Phone />
+            <div className="case-group">
+              <h3 className="type-h4">{c.anywhere.pathTitle}</h3>
+              <Steps items={c.anywhere.path} across={1} />
             </div>
           </div>
-        ))}
-        <div className="case-group">
-          <h3 className="type-h3">{c.evolution.changesTitle}</h3>
-          <Cards
-            items={c.evolution.changes}
-            icons={["component", "replace", "lines", "target", "device", "shield"]}
-          />
-        </div>
-      </Section>
+        </Section>
+      </Buyon>
 
       <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title} tag={tag("context")}>
         <p className="type-lede">{c.outcome.body}</p>
