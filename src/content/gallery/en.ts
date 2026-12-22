@@ -20,6 +20,7 @@ export const galleryEn: GalleryContent = {
     facts: [
       { term: "Sector", detail: "Automotive · public websites" },
       { term: "Role", detail: "UI design, in the User Interface Design team" },
+      { term: "Year", detail: "2025" },
       { term: "Scope", detail: "One component for global use, in Europe and beyond" },
       { term: "With", detail: "Design System, Marketing and Development" },
       { term: "Grid", detail: "3-column masonry, a list on phones" },

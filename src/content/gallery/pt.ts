@@ -20,6 +20,7 @@ export const galleryPt: GalleryContent = {
     facts: [
       { term: "Setor", detail: "Indústria automóvel · sites públicos" },
       { term: "Papel", detail: "UI design, na equipa de User Interface Design" },
+      { term: "Ano", detail: "2025" },
       { term: "Âmbito", detail: "Um componente para uso global, na Europa e no resto do mundo" },
       { term: "Com quem", detail: "Design System, Marketing e Desenvolvimento" },
       { term: "Grelha", detail: "Masonry de 3 colunas, lista em telemóvel" },
