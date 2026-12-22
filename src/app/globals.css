@@ -798,6 +798,12 @@ button.site-footer__item:hover {
   object-fit: contain;
 }
 
+/* The tall animated image holds only the rows with drawing: 528 to 968 of 1280 */
+.home-hero__frame .home-hero__animation--mobile {
+  inset: 41.25% 0 auto;
+  height: 34.375%;
+}
+
 .work-head {
   margin: 0 0 var(--space-4);
   color: var(--text-secondary);

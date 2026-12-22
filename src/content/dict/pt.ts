@@ -31,7 +31,7 @@ export const pt: Dict = {
 
   home: {
     sceneAlt:
-      "Um urso desenhado a caneta falha um peixe, senta-se, puxa o rio com uma cana e come o peixe.",
+      "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
     ctaLabel: "Falar sobre um projecto",
     nextCase: "Próximo caso de estudo",
     allWork: "Ver os casos",
