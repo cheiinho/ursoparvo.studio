@@ -1,4 +1,4 @@
-import { SPOTSIDE_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { KIOSK_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -70,9 +70,9 @@ const PROJECTS: readonly Project[] = [
     href: INTRADAY_PATH,
   },
   {
-    slug: "spotside",
+    slug: "kiosk",
     kind: "product",
-    title: { pt: "Spotside", en: "Spotside" },
+    title: { pt: "Quiosque", en: "Kiosk" },
     meta: {
       pt: "Marca e product design · O ecrã é só a parte que se vê",
       en: "Brand and product design · The screen is only the part you see",
@@ -82,7 +82,7 @@ const PROJECTS: readonly Project[] = [
       sector: { pt: "Vending e self-service", en: "Vending and self-service" },
       role: { pt: "Marca, Product design", en: "Brand, Product design" },
     },
-    href: SPOTSIDE_PATH,
+    href: KIOSK_PATH,
   },
 ];
 

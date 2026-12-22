@@ -53,17 +53,6 @@ const nextConfig: NextConfig = {
         destination: "/en/work/carpool",
         permanent: true,
       },
-      // The Buyon case grew into the Spotside one
-      {
-        source: "/pt/trabalho/buyon",
-        destination: "/pt/trabalho/spotside",
-        permanent: true,
-      },
-      {
-        source: "/en/work/buyon",
-        destination: "/en/work/spotside",
-        permanent: true,
-      },
     ];
   },
 };
