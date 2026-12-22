@@ -26,6 +26,103 @@
   }
 }
 
+/* ——— Ecosystem: one screen, marked with the product behind each part ——— */
+
+.by-map {
+  display: grid;
+  gap: var(--space-8) var(--space-16);
+}
+
+.by-map figure {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  width: min(100%, 22rem);
+}
+
+.by-map__screen {
+  position: relative;
+}
+
+.by-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.by-map__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+}
+
+/* On the screen a white rim keeps each mark clear of what it lies on */
+.by-map__screen .by-map__mark {
+  position: absolute;
+  right: -18px;
+  border: 2px solid #ffffff;
+}
+
+.dark .by-map li .by-map__mark {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.by-map > ol {
+  display: grid;
+  align-content: center;
+  gap: var(--space-8);
+}
+
+.by-map > ol > li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.by-map li > div {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.by-map a {
+  justify-self: start;
+  padding-block: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .by-map {
+    grid-template-columns: 20rem minmax(0, 30rem);
+  }
+
+  .by-moments th {
+    width: 22%;
+  }
+}
+
+@media (max-width: 767px) {
+  .by-moments td::before {
+    content: attr(data-product) ": ";
+    color: var(--text);
+    font-weight: var(--fw-medium);
+  }
+
+  .by-moments tbody td {
+    color: var(--text-secondary);
+  }
+}
+
 /* ——— Simulator: the machine on one side, hands and operator on the other ——— */
 
 .by-icon {

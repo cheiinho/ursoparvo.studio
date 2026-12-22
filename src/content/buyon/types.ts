@@ -7,6 +7,9 @@ export type BuyonTag = "context" | "exploration";
 
 type Titled = { title: string; detail: string };
 
+/** Spotside's three products. */
+export type ProductId = "display" | "manager" | "ads";
+
 export type Place = { code: string; name: string; city: string; venue: Venue };
 
 /** What surrounds the screen: the hardware, the operator and the phone. */
@@ -139,7 +142,28 @@ export type BuyonContent = {
   };
   hero: { vending: string; restaurant: string; caption: string };
   contents: { label: string; items: { id: string; label: string }[] };
-  problem: { kicker: string; title: string; body: string; goals: Titled[]; origin: string };
+  ecosystem: {
+    kicker: string;
+    title: string;
+    body: string;
+    map: { alt: string; caption: string };
+    products: (Titled & { id: ProductId; parts: string[]; link: string; target: string })[];
+    momentsTitle: string;
+    momentsNote: string;
+    moment: string;
+    /** What each product does, in the order of `products`. */
+    moments: { title: string; does: [string, string, string] }[];
+    buyon: Titled;
+  };
+  problem: {
+    kicker: string;
+    title: string;
+    body: string;
+    goals: Titled[];
+    origin: string;
+    compareTitle: string;
+    changes: Titled[];
+  };
   process: {
     kicker: string;
     title: string;

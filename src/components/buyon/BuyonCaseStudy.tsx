@@ -10,6 +10,7 @@ import ProductEditor from "./ProductEditor";
 import Simulator from "./Simulator";
 import Buyon from "./store";
 import Reach from "./Reach";
+import Ecosystem from "./Ecosystem";
 import "./buyon.css";
 import "./kiosk.css";
 
@@ -46,10 +47,19 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
         </figure>
       }
     >
+      <Section id="ecosystem" kicker={c.ecosystem.kicker} title={c.ecosystem.title} tag={tag("context")}>
+        <p className="type-lede">{c.ecosystem.body}</p>
+        <Ecosystem text={c.ecosystem} lang={lang} />
+      </Section>
+
       <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("context")}>
         <p className="type-lede">{c.problem.body}</p>
         <Cards items={c.problem.goals} icons={["repeat", "component", "people"]} />
         <p className="case-measure">{c.problem.origin}</p>
+        <div className="case-group">
+          <h3 className="type-h4">{c.problem.compareTitle}</h3>
+          <Cards items={c.problem.changes} icons={["check", "replace", "plus"]} />
+        </div>
       </Section>
 
       <Section id="process" kicker={c.process.kicker} title={c.process.title} tag={tag("exploration")}>

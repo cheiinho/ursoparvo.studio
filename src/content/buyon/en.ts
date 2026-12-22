@@ -2,47 +2,48 @@ import type { BuyonContent } from "./types";
 
 export const buyonEn: BuyonContent = {
   meta: {
-    title: "Buyon · Product case study · Urso-Parvo Studio",
+    title: "Spotside · Product case study · Urso-Parvo Studio",
     description:
-      "From hunting for coins to tapping a card: redesigning how people buy at vending machines and restaurant kiosks, accessible from the ground up, with a working simulator.",
+      "The brand and the products behind a vending machine: Display, Manager and Ads. And Buyon, the screen where people buy, redesigned and ready to try.",
   },
   labels: { context: "Project context", exploration: "Design exploration" },
   cover: {
     kicker: "Case study · Self-service",
-    title: "Buyon",
-    subtitle: "Pick, tap, go.",
-    lead: "At a vending machine, three products can mean three payments and a fistful of coins. Buyon turns them into one purchase. This version takes the idea into restaurants, and makes sure it works for people who can’t see the screen, can’t reach the top of it, or simply need more time.",
+    title: "Spotside",
+    subtitle: "The screen is only the part you see.",
+    lead: "Buy a Coke from a machine and all you see is a screen. Behind it are stock, prices, payments, faults and advertising. Spotside runs all of that with three products: Display, Manager and Ads. This case shows how they connect, then goes deep into Buyon, the piece that faces the customer.",
     facts: [
       { term: "Category", detail: "Self-service platform (unattended retail)" },
-      { term: "Sector", detail: "Vending · restaurants · payments" },
+      { term: "Sector", detail: "Vending · payments · digital signage" },
       { term: "Year", detail: "2020, revised in 2026" },
-      { term: "Role", detail: "Product design, at Spotside" },
-      { term: "Equipment", detail: "Vending machine, Restaurant kiosk, Phone", tags: true },
-      { term: "Formats", detail: "16:9, portrait and landscape" },
+      { term: "Role", detail: "Brand, Buyon and parts of the platform, over five years at Spotside" },
+      { term: "Products", detail: "Display, Manager, Ads", tags: true },
+      { term: "Where it’s used", detail: "Vending, coffee, launderettes, car washes, parking" },
     ],
     numbers: [
+      { value: "3", label: "connected products: Display, Manager and Ads" },
       { value: "2", label: "settings, vending and restaurant" },
-      { value: "2", label: "orientations, portrait and landscape" },
       { value: "7", label: "ways to fit the screen to the person" },
       { value: "4", label: "languages" },
     ],
     resultLabel: "Outcome",
     result:
-      "The original version was tested and is in use on machines run by operators under contract with Spotside.",
+      "The original Buyon was tested and is in use on machines run by operators under contract with Spotside.",
     disclosure:
-      "What you can try on this page is a new version, built in code. It is not the software installed on the machines.",
+      "Every screen on this page was designed again, in code. None is a Spotside image or the software installed on the machines.",
   },
   hero: {
     vending:
       "Portrait screen of a vending machine, with an ad at the top and the products, basket and categories within reach.",
     restaurant:
       "Landscape screen of a restaurant kiosk, with the meals on the left and the basket always in view on the right.",
-    caption: "The same product on a vending machine and on a restaurant kiosk.",
+    caption: "Buyon in this revision, on a vending machine and on a restaurant kiosk.",
   },
   contents: {
     label: "On this page",
     items: [
-      { id: "problem", label: "Problem" },
+      { id: "ecosystem", label: "Ecosystem" },
+      { id: "problem", label: "Buyon" },
       { id: "process", label: "Structure" },
       { id: "accessibility", label: "Accessibility" },
       { id: "prototype", label: "Simulator" },
@@ -52,8 +53,58 @@ export const buyonEn: BuyonContent = {
       { id: "outcome", label: "Outcome" },
     ],
   },
+  ecosystem: {
+    kicker: "Ecosystem",
+    title: "One purchase, three products at work.",
+    body: "A machine with nobody beside it needs a screen that never stops, someone who knows what’s running low, and a way for the screen to earn its keep between customers. Spotside has a product for each, under one brand.",
+    map: {
+      alt: "Buying screen with three marks: 1 on the whole screen, 2 on the products and prices, 3 on the ad.",
+      caption: "One screen, with parts that come from three products.",
+    },
+    products: [
+      {
+        id: "display",
+        title: "Display",
+        detail: "Keeps the screen running and controls it from afar.",
+        parts: ["Its own system for the screen", "Studio, for building layouts without code", "Live status and remote control"],
+        link: "Use the screen in the simulator",
+        target: "prototype",
+      },
+      {
+        id: "manager",
+        title: "Manager",
+        detail: "Knows what’s in every machine, what it costs and how it was paid for.",
+        parts: ["Smartbox, which puts the machine online", "Products, prices, stock and routes", "Buyon, payment terminals and loyalty cards"],
+        link: "Put a product on sale",
+        target: "backoffice",
+      },
+      {
+        id: "ads",
+        title: "Ads",
+        detail: "Sells the space on the screen while nobody is buying.",
+        parts: ["A marketplace for advertising space", "Campaigns by place and by audience", "Reports on what was shown"],
+        link: "Publish an ad",
+        target: "ads",
+      },
+    ],
+    momentsTitle: "What happens in a single purchase",
+    momentsNote: "From an idle machine to the technician’s visit, nothing works alone.",
+    moment: "Moment",
+    moments: [
+      { title: "Nobody there", does: ["Keeps the screen on and up to date", "Checks what is left in the machine", "Runs a campaign"] },
+      { title: "Someone chooses", does: ["Shows the menu in their language", "Supplies products, prices and offers", "Gets out of the way"] },
+      { title: "They pay", does: ["Connects the screen to the payment terminal", "Takes cards, MB WAY or loyalty", "Stays away"] },
+      { title: "They collect", does: ["Goes back to the start, ready for the next person", "Records the sale and updates stock", "Picks the campaign up again"] },
+      { title: "Back at the office", does: ["Raises an alert if the screen fails", "Sends someone only when the machine needs it", "Counts how often the ad was shown"] },
+    ],
+    buyon: {
+      title: "And Buyon?",
+      detail:
+        "It’s the part people touch: the app for buying from a phone, and the buying screen on the machine. It relies on all three products, which makes it the best place to understand the whole. It comes next.",
+    },
+  },
   problem: {
-    kicker: "Problem",
+    kicker: "Buyon",
     title: "Three products, three hunts for coins.",
     body: "Buy from a traditional machine and you start over with every product: find the coins, key in the code, wait for the change. Restaurant kiosks already have a basket, but they assume someone standing, with good eyesight and nobody waiting behind them.",
     goals: [
@@ -63,6 +114,12 @@ export const buyonEn: BuyonContent = {
     ],
     origin:
       "Buyon started in Portuguese vending, with the rest of Europe in its sights. But the problem turns up wherever people choose and pay on a screen.",
+    compareTitle: "From the original to the revision",
+    changes: [
+      { title: "What stays", detail: "The basket at the bottom, credit in view, offers on the picture and a choice of language." },
+      { title: "What changes", detail: "From four products a row to three in all, with names you can read from half a metre. The rest is one touch away, in the categories." },
+      { title: "What’s new", detail: "Accessibility gets a button of its own, always in the same place." },
+    ],
   },
   process: {
     kicker: "Process",
@@ -176,9 +233,9 @@ export const buyonEn: BuyonContent = {
     ],
   },
   demo: {
-    kicker: "Simulator",
+    kicker: "Simulator, on Display",
     title: "Go on, buy something.",
-    body: "It all works: the screen, the reader, the coins, even the faults. Switch the equipment or the format and watch what adapts.",
+    body: "This is where the three products meet. It all works: the screen, the reader, the coins, even the faults. Switch the equipment or the format and watch what adapts.",
     stepsTitle: "Where to start",
     steps: [
       "Touch the price of a drink and a bag of crisps. Then tap your card on the reader.",
@@ -189,7 +246,7 @@ export const buyonEn: BuyonContent = {
     ],
   },
   backoffice: {
-    kicker: "Back office",
+    kicker: "Back office, in Manager",
     title: "Drop it in, price it, publish.",
     body: "The people who run the machines aren’t designers, and shouldn’t have to be. They drop in a picture, type a name and a price, and the system handles the crop, the margins and the discount. Try it with a product of your own.",
     rules: [
@@ -199,7 +256,7 @@ export const buyonEn: BuyonContent = {
     ],
   },
   ads: {
-    kicker: "Ads",
+    kicker: "Advertising, in Ads",
     title: "An ad nobody can read is wasted space.",
     body: "The operator picks the message, the colour, the place and the time. Before it goes live, the system checks that everyone can read it. Try yellow and see what happens.",
     rules: [
@@ -209,9 +266,9 @@ export const buyonEn: BuyonContent = {
     ],
   },
   anywhere: {
-    kicker: "Anywhere",
+    kicker: "Buyon, on a phone",
     title: "The kiosk also fits in a pocket.",
-    body: "For many people, the most accessible screen is the one they already know. They find the machine or the restaurant, in any city, and buy on their own phone, in their own language.",
+    body: "For many people, the most accessible screen is the one they already know. The Buyon app already finds machines nearby and takes MB WAY or cards. This version adds restaurants, personal preferences and a basket that moves from the phone to the big screen.",
     pathTitle: "Four steps, in any city",
     path: [
       { title: "Find", detail: "By name, by city or by the code on the glass." },
@@ -223,10 +280,11 @@ export const buyonEn: BuyonContent = {
   outcome: {
     kicker: "Outcome",
     title: "The essentials held. The rest grew.",
-    body: "The original version was tested and is still on some machines run by operators under contract with Spotside. This revision keeps what made it useful, one basket and one payment, and opens it up to restaurants, to landscape screens and to the people who used to be left out.",
+    body: "The original Buyon was tested and is still on some machines run by operators under contract with Spotside. This revision keeps what made it useful, one basket and one payment, and its place between Display, Manager and Ads. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
     delivered: {
       title: "From the original project",
       items: [
+        "The Spotside brand",
         "A basket with several products and a single payment",
         "Coins, voucher, card, MB WAY and Alipay",
         "Four languages, in light and dark mode",
@@ -236,14 +294,15 @@ export const buyonEn: BuyonContent = {
     added: {
       title: "New in this revision",
       items: [
-        "The restaurant kiosk and the landscape format",
+        "The restaurant menu and the landscape format",
         "The accessibility layer: voice, keys, reach and preferences",
-        "Campaign management, with automatic checks",
-        "The new interface, picture checks and buying from a phone",
+        "Automatic checks on every ad before it goes live",
+        "The new interface, picture checks and a basket that moves from phone to screen",
       ],
     },
     limitsTitle: "Still to be proven",
     limits: [
+      "The platform is the work of a team. This involvement covers the brand, Buyon and parts of the platform, not everything described here.",
       "The interface was designed to the standards, but it has not been certified or tested with disabled people. That is the next step.",
       "Measurements assume 32 and 27-inch screens at the heights shown. Other equipment needs new calculations.",
       "European law covers payment and self-service terminals. How it applies to each vending machine has to be assessed case by case.",

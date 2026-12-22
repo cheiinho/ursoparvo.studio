@@ -2,47 +2,48 @@ import type { BuyonContent } from "./types";
 
 export const buyonPt: BuyonContent = {
   meta: {
-    title: "Buyon · Caso de estudo de produto · Urso-Parvo Studio",
+    title: "Spotside · Caso de estudo de produto · Urso-Parvo Studio",
     description:
-      "Do trocar moedas ao aproximar o cartão: o redesign de um ecrã de compra para vending e restauração, acessível de raiz, com um simulador para experimentar.",
+      "A marca e os produtos por trás de uma máquina de vending: Display, Manager e Ads. E o Buyon, o ecrã onde se compra, redesenhado e pronto a experimentar.",
   },
   labels: { context: "Contexto do projecto", exploration: "Exploração de design" },
   cover: {
     kicker: "Caso de estudo · Self-service",
-    title: "Buyon",
-    subtitle: "Escolher, pagar, seguir caminho.",
-    lead: "Numa máquina de vending, três produtos podem ser três pagamentos e uma mão cheia de moedas. O Buyon faz disso uma só compra. Esta versão leva a mesma ideia aos restaurantes e garante que funciona para quem não vê, não chega ao topo do ecrã ou precisa de mais tempo.",
+    title: "Spotside",
+    subtitle: "O ecrã é só a parte que se vê.",
+    lead: "Quem compra uma Coca-Cola numa máquina vê um ecrã. Por trás há stock, preços, pagamentos, avarias e publicidade. A Spotside gere tudo isso com três produtos: Display, Manager e Ads. Este caso mostra como se ligam e aprofunda o Buyon, a peça que está à frente de quem compra.",
     facts: [
       { term: "Categoria", detail: "Plataforma de self-service (unattended retail)" },
-      { term: "Sector", detail: "Vending · restauração · pagamentos" },
+      { term: "Sector", detail: "Vending · pagamentos · digital signage" },
       { term: "Ano", detail: "2020, revisto em 2026" },
-      { term: "Papel", detail: "Product design, na Spotside" },
-      { term: "Equipamento", detail: "Máquina de vending, Quiosque de restaurante, Telemóvel", tags: true },
-      { term: "Formatos", detail: "16:9, na vertical e na horizontal" },
+      { term: "Papel", detail: "Marca, Buyon e partes da plataforma, em cinco anos na Spotside" },
+      { term: "Produtos", detail: "Display, Manager, Ads", tags: true },
+      { term: "Onde se usa", detail: "Vending, café, lavandarias, lavagem automóvel, estacionamento" },
     ],
     numbers: [
+      { value: "3", label: "produtos ligados: Display, Manager e Ads" },
       { value: "2", label: "equipamentos, da máquina ao balcão" },
-      { value: "2", label: "orientações, vertical e horizontal" },
       { value: "7", label: "formas de ajustar o ecrã a cada pessoa" },
       { value: "4", label: "idiomas" },
     ],
     resultLabel: "Resultado",
     result:
-      "A versão original foi testada e está em uso em máquinas de operadores com contrato com a Spotside.",
+      "O Buyon original foi testado e está em uso em máquinas de operadores com contrato com a Spotside.",
     disclosure:
-      "O que experimenta nesta página é uma versão nova, feita em código. Não é o software instalado nas máquinas.",
+      "Todos os ecrãs desta página foram desenhados de novo, em código. Não são imagens da Spotside nem o software instalado nas máquinas.",
   },
   hero: {
     vending:
       "Ecrã vertical de uma máquina de vending, com um anúncio em cima e os produtos, o cesto e as categorias ao alcance da mão.",
     restaurant:
       "Ecrã horizontal de um quiosque de restaurante, com os pratos à esquerda e o cesto sempre à vista à direita.",
-    caption: "O mesmo produto numa máquina de vending e num quiosque de restaurante.",
+    caption: "O Buyon nesta revisão, numa máquina de vending e num quiosque de restaurante.",
   },
   contents: {
     label: "Nesta página",
     items: [
-      { id: "problem", label: "Problema" },
+      { id: "ecosystem", label: "Ecossistema" },
+      { id: "problem", label: "Buyon" },
       { id: "process", label: "Estrutura" },
       { id: "accessibility", label: "Acessibilidade" },
       { id: "prototype", label: "Simulador" },
@@ -52,8 +53,58 @@ export const buyonPt: BuyonContent = {
       { id: "outcome", label: "Resultado" },
     ],
   },
+  ecosystem: {
+    kicker: "Ecossistema",
+    title: "Uma compra, três produtos a trabalhar.",
+    body: "Uma máquina sem ninguém ao lado precisa de um ecrã que não pare, de quem saiba o que falta lá dentro e de uma razão para o ecrã trabalhar quando ninguém compra. A Spotside tem um produto para cada coisa, sob a mesma marca.",
+    map: {
+      alt: "Ecrã de compra com três marcas: 1 no ecrã inteiro, 2 nos produtos e preços, 3 no anúncio.",
+      caption: "Um só ecrã, com partes que vêm de três produtos.",
+    },
+    products: [
+      {
+        id: "display",
+        title: "Display",
+        detail: "Põe o ecrã a funcionar e controla-o à distância.",
+        parts: ["Sistema próprio para o ecrã", "Studio, para criar layouts sem código", "Estado e controlo em tempo real"],
+        link: "Usar o ecrã no simulador",
+        target: "prototype",
+      },
+      {
+        id: "manager",
+        title: "Manager",
+        detail: "Sabe o que há em cada máquina, quanto custa e como foi pago.",
+        parts: ["Smartbox, que liga a máquina à rede", "Produtos, preços, stock e rotas", "Buyon, terminais e cartões de fidelização"],
+        link: "Pôr um produto à venda",
+        target: "backoffice",
+      },
+      {
+        id: "ads",
+        title: "Ads",
+        detail: "Vende o espaço do ecrã enquanto ninguém compra.",
+        parts: ["Marketplace de espaços publicitários", "Campanhas por local e por público", "Relatório do que foi exibido"],
+        link: "Publicar um anúncio",
+        target: "ads",
+      },
+    ],
+    momentsTitle: "O que acontece numa só compra",
+    momentsNote: "Da máquina parada à visita do técnico, nenhum produto trabalha sozinho.",
+    moment: "Momento",
+    moments: [
+      { title: "Ninguém à frente", does: ["Mantém o ecrã ligado e actualizado", "Confirma o que ainda há na máquina", "Passa uma campanha"] },
+      { title: "Alguém escolhe", does: ["Mostra o menu no idioma da pessoa", "Dá os produtos, os preços e as promoções", "Sai da frente"] },
+      { title: "Paga", does: ["Liga o ecrã ao terminal de pagamento", "Aceita cartão, MB WAY ou fidelização", "Não aparece"] },
+      { title: "Leva o produto", does: ["Volta ao início, pronto para o seguinte", "Regista a venda e desconta no stock", "Retoma a campanha"] },
+      { title: "No escritório", does: ["Avisa se o ecrã falhar", "Só manda visitar a máquina quando é preciso", "Conta as vezes que o anúncio passou"] },
+    ],
+    buyon: {
+      title: "E o Buyon?",
+      detail:
+        "É a parte que toca nas pessoas: a aplicação para comprar pelo telemóvel e o ecrã de compra na máquina. Depende dos três produtos, e por isso é o melhor sítio para perceber o conjunto. É o que se segue.",
+    },
+  },
   problem: {
-    kicker: "Problema",
+    kicker: "Buyon",
     title: "Três produtos, três vezes à procura de moedas.",
     body: "Quem compra numa máquina tradicional repete tudo a cada produto: procurar moedas, marcar o código, esperar pelo troco. Nos quiosques de restaurante o cesto já existe, mas o ecrã assume uma pessoa de pé, com boa visão e sem ninguém atrás.",
     goals: [
@@ -63,6 +114,12 @@ export const buyonPt: BuyonContent = {
     ],
     origin:
       "O Buyon nasceu para o vending português, com os olhos postos no resto da Europa. Mas o problema aparece onde quer que alguém escolha e pague num ecrã.",
+    compareTitle: "Do original à revisão",
+    changes: [
+      { title: "Fica", detail: "O cesto em baixo, o saldo à vista, as promoções na imagem e a escolha de idioma." },
+      { title: "Muda", detail: "De quatro produtos por linha para três ao todo, com nomes que se lêem a meio metro. O resto está a um toque, nas categorias." },
+      { title: "Entra", detail: "A acessibilidade passa a ter botão próprio, sempre no mesmo sítio." },
+    ],
   },
   process: {
     kicker: "Processo",
@@ -176,9 +233,9 @@ export const buyonPt: BuyonContent = {
     ],
   },
   demo: {
-    kicker: "Simulador",
+    kicker: "Simulador, no Display",
     title: "Faça uma compra.",
-    body: "Está tudo a funcionar: ecrã, leitor, moedas e avarias. Mude de equipamento ou de formato e veja o que se adapta.",
+    body: "Os três produtos encontram-se aqui. Está tudo a funcionar: ecrã, leitor, moedas e avarias. Mude de equipamento ou de formato e veja o que se adapta.",
     stepsTitle: "Por onde começar",
     steps: [
       "Toque no preço de uma bebida e de umas batatas. Depois aproxime o cartão do leitor.",
@@ -189,7 +246,7 @@ export const buyonPt: BuyonContent = {
     ],
   },
   backoffice: {
-    kicker: "Back-office",
+    kicker: "Back-office, no Manager",
     title: "Arrastar, dar um preço, publicar.",
     body: "Quem gere as máquinas não é designer, nem tem de ser. Larga a imagem, escreve o nome e o preço, e o sistema trata do recorte, das margens e do desconto. Experimente com um produto seu.",
     rules: [
@@ -199,7 +256,7 @@ export const buyonPt: BuyonContent = {
     ],
   },
   ads: {
-    kicker: "Publicidade",
+    kicker: "Publicidade, no Ads",
     title: "Um anúncio que não se lê é espaço perdido.",
     body: "O operador escolhe a mensagem, a cor, o local e a hora. Antes de publicar, o sistema confirma que toda a gente a consegue ler. Experimente o amarelo e veja o que acontece.",
     rules: [
@@ -209,9 +266,9 @@ export const buyonPt: BuyonContent = {
     ],
   },
   anywhere: {
-    kicker: "Em qualquer lugar",
+    kicker: "Buyon, no telemóvel",
     title: "O quiosque também cabe no bolso.",
-    body: "Para muita gente, o ecrã mais acessível é o que já conhece. Encontra-se a máquina ou o restaurante, em qualquer cidade, e compra-se no próprio telemóvel, no próprio idioma.",
+    body: "Para muita gente, o ecrã mais acessível é o que já conhece. A aplicação Buyon já encontra máquinas por perto e paga com MB WAY ou cartão. Esta versão junta-lhe os restaurantes, as preferências de cada pessoa e um cesto que passa do telemóvel para o ecrã grande.",
     pathTitle: "Quatro passos, em qualquer cidade",
     path: [
       { title: "Encontrar", detail: "Por nome, cidade ou pelo código que está no vidro." },
@@ -223,10 +280,11 @@ export const buyonPt: BuyonContent = {
   outcome: {
     kicker: "Resultado",
     title: "O essencial resistiu. O resto cresceu.",
-    body: "A versão original foi testada e continua em algumas máquinas de operadores com contrato com a Spotside. Esta revisão guarda o que a tornava útil, um cesto e um só pagamento, e abre-a aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
+    body: "O Buyon original foi testado e continua em algumas máquinas de operadores com contrato com a Spotside. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o Display, o Manager e o Ads. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
     delivered: {
       title: "Do projecto original",
       items: [
+        "A marca Spotside",
         "Cesto com vários produtos e um só pagamento",
         "Moedas, voucher, cartão, MB WAY e Alipay",
         "Quatro idiomas, em modo claro e escuro",
@@ -236,14 +294,15 @@ export const buyonPt: BuyonContent = {
     added: {
       title: "Novo nesta revisão",
       items: [
-        "O quiosque de restaurante e o formato horizontal",
+        "O menu de restaurante e o formato horizontal",
         "A camada de acessibilidade: voz, teclas, alcance e preferências",
-        "A gestão de campanhas, com verificação automática",
-        "A nova interface, a verificação de imagens e a compra pelo telemóvel",
+        "A verificação automática de cada anúncio, antes de publicar",
+        "A nova interface, a verificação de imagens e o cesto que passa do telemóvel para o ecrã",
       ],
     },
     limitsTitle: "O que ainda falta provar",
     limits: [
+      "A plataforma é trabalho de uma equipa. Deste percurso fazem parte a marca, o Buyon e partes da plataforma, não tudo o que aqui se descreve.",
       "A interface foi desenhada segundo as normas, mas não foi certificada nem testada com pessoas com deficiência. É o próximo passo.",
       "As medidas partem de ecrãs de 32 e 27 polegadas às alturas indicadas. Outros equipamentos pedem novos cálculos.",
       "A lei europeia abrange terminais de pagamento e de self-service. A forma como se aplica a cada máquina de vending tem de ser avaliada caso a caso.",
