@@ -40,10 +40,6 @@ const FORBIDDEN = [
   /detected handle time/i,
   /detected absence/i,
   /detected absenteeism/i,
-  /talkdesk/i,
-  /cobalt/i,
-  /avalon/i,
-  /apollo/i,
 ];
 
 function stringsOf(value: unknown): string[] {

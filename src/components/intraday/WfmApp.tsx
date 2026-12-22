@@ -13,7 +13,7 @@ import { Glyph } from "./icons";
 import InsightsBody from "./InsightsBody";
 import IssuesSurface from "./IssuesSurface";
 import ScheduleList from "./ScheduleList";
-import { useExperience } from "./store";
+import { focusSoon, useExperience } from "./store";
 
 const PLACE_ORDER: readonly PlaceId[] = ["forecast", "issues", "teamSchedule", "insights", "configurations"];
 
@@ -33,6 +33,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     filterOn,
     setFilter,
     periodId,
+    titleId,
   } = useExperience();
   const announce = useAnnounce();
   const bellRef = useRef<HTMLButtonElement>(null);
@@ -72,6 +73,12 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
     announce(PLACES.find((item) => item.id === next)?.label ?? "");
   }
 
+  /** For the buttons that vanish with the page they are on. */
+  function goToIssues() {
+    go("issues");
+    focusSoon(titleId);
+  }
+
   function toggleFilter(next: boolean) {
     setFilter(next);
     announce(next ? two.affected : two.filterOff);
@@ -97,6 +104,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
             ref={bellRef}
             type="button"
             className={`pbell${unread ? " is-unread" : ""}`}
+            aria-label={unread ? two.unread : undefined}
             aria-expanded={panelOpen}
             onClick={() => setPanel(!panelOpen)}
           >
@@ -130,6 +138,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       onClick={() => {
                         setPanel(false);
                         go("forecast");
+                        bellRef.current?.focus();
                       }}
                     >
                       {ui.viewForecast}
@@ -218,8 +227,8 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                     ) : null}
                   </>
                 ) : place === "issues" ? null : (
-                  <Button type="button" onClick={() => go("issues")}>
-                    {ui.places.issues}
+                  <Button type="button" onClick={goToIssues}>
+                    {two.viewIssues}
                   </Button>
                 )}
               </div>
@@ -253,7 +262,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       )}
                     </h3>
                   </div>
-                  <Button type="button" variant="ghost" onClick={() => go("issues")}>
+                  <Button type="button" variant="ghost" onClick={goToIssues}>
                     <Glyph name="back" />
                     {ui.places.issues}
                   </Button>

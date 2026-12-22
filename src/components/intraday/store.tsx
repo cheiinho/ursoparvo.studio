@@ -72,6 +72,8 @@ type Value = State & {
   phase: StepId;
   /** Id of the heading that takes focus at a destination, unique per scene. */
   periodId: (destination: Destination) => string;
+  /** The heading of the issues page, where focus lands when a button leads there. */
+  titleId: string;
   shell: ShellState;
   unread: boolean;
   nav: boolean;
@@ -106,6 +108,7 @@ export function ExperienceProvider({ view, children }: { view: SceneView; childr
       ...state,
       phase: view.phase,
       periodId,
+      titleId: `${uid}-issues`,
       shell: shellOf(view.phase),
       unread: view.phase >= 4 && !state.panelSeen,
       nav: view.nav ?? false,
@@ -116,10 +119,15 @@ export function ExperienceProvider({ view, children }: { view: SceneView; childr
       setPanel: (open) => dispatch({ type: "panel", open }),
       setFilter: (on) => dispatch({ type: "filter", on }),
     }),
-    [state, view.phase, view.nav, periodId, setPlace],
+    [state, view.phase, view.nav, uid, periodId, setPlace],
   );
 
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;
+}
+
+/** Moves focus once the page it belongs to has been drawn. */
+export function focusSoon(id: string) {
+  requestAnimationFrame(() => document.getElementById(id)?.focus());
 }
 
 export function useExperience(): Value {

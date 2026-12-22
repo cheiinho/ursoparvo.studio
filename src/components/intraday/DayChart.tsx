@@ -44,7 +44,7 @@ export default function DayChart({ content }: { content: IntradayContent }) {
             label: periodSpan(affected.start, affected.end, content.ui.to),
           }}
           yLabel={chart.contacts}
-          region={cover.heroCaption}
+          region={content.decisionThree.chartRegion}
         />
       </div>
       <figcaption className="type-nota text-secondary">{cover.heroCaption}</figcaption>
