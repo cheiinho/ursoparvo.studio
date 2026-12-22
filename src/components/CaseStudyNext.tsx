@@ -24,7 +24,9 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
             <span className="case-next__title type-heading">
               {next.title[lang]}
             </span>
-            <span className="type-nota text-secondary">{next.meta[lang]}</span>
+            <span className="type-nota text-secondary">
+              {next.discipline[lang]} · {next.line[lang]}
+            </span>
           </Link>
         ) : null}
         <div className="case-next__actions">

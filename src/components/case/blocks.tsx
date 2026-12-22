@@ -43,8 +43,10 @@ export function CaseStudy({ id, className = "", cover, contents, hero, children 
           {cover.title}
         </h1>
         <p className="case-cover__subtitle type-h2">{cover.subtitle}</p>
-        <p className="type-lede">{cover.lead}</p>
-        <p className="type-nota text-secondary case-measure">{cover.disclosure}</p>
+        <div className="case-cover__lead">
+          <p className="type-lede">{cover.lead}</p>
+          <p className="type-nota text-secondary case-measure">{cover.disclosure}</p>
+        </div>
       </header>
 
       {hero}

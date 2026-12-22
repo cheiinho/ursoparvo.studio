@@ -6,7 +6,9 @@ export type Project = {
   slug: string;
   kind: ProjectKind;
   title: { pt: string; en: string };
-  meta: { pt: string; en: string };
+  discipline: { pt: string; en: string };
+  /** What the case is about, in one line. */
+  line: { pt: string; en: string };
   /** Editorial facts for the product index. Only what the case study documents. */
   facts?: {
     year: string;
@@ -28,9 +30,10 @@ const PROJECTS: readonly Project[] = [
     slug: "global-gallery",
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
-    meta: {
-      pt: "UI e design system · Uma galeria, desenhada para 79 países",
-      en: "UI and design system · One gallery, designed for 79 countries",
+    discipline: { pt: "UI e design system", en: "UI and design system" },
+    line: {
+      pt: "Uma galeria, desenhada para 79 países",
+      en: "One gallery, designed for 79 countries",
     },
     facts: {
       year: "2025",
@@ -43,9 +46,10 @@ const PROJECTS: readonly Project[] = [
     slug: "carpool",
     kind: "product",
     title: { pt: "Carpool", en: "Carpool" },
-    meta: {
-      pt: "UX research · Carros da empresa: o problema era a disponibilidade, antes da interface",
-      en: "UX research · Company cars: the problem was availability, before the interface",
+    discipline: { pt: "UX research", en: "UX research" },
+    line: {
+      pt: "Carros da empresa: o problema era a disponibilidade, antes da interface",
+      en: "Company cars: the problem was availability, before the interface",
     },
     facts: {
       year: "2024",
@@ -58,9 +62,10 @@ const PROJECTS: readonly Project[] = [
     slug: "intraday-reforecasting",
     kind: "product",
     title: { pt: "Intraday Reforecasting", en: "Intraday Reforecasting" },
-    meta: {
-      pt: "Product design · Uma previsão que muda sozinha, visível e verificável",
-      en: "Product design · A forecast that changes by itself, made visible and inspectable",
+    discipline: { pt: "Product design", en: "Product design" },
+    line: {
+      pt: "Uma previsão que muda sozinha, visível e verificável",
+      en: "A forecast that changes by itself, made visible and inspectable",
     },
     facts: {
       year: "2023",
@@ -73,9 +78,10 @@ const PROJECTS: readonly Project[] = [
     slug: "kiosk",
     kind: "product",
     title: { pt: "Quiosque", en: "Kiosk" },
-    meta: {
-      pt: "Marca e product design · O ecrã é só a parte que se vê",
-      en: "Brand and product design · The screen is only the part you see",
+    discipline: { pt: "Marca e product design", en: "Brand and product design" },
+    line: {
+      pt: "O ecrã é só a parte que se vê",
+      en: "The screen is only the part you see",
     },
     facts: {
       year: "2020",

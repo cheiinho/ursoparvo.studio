@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import HeroScene from "@/components/HeroScene";
 import PublicShell from "@/components/PublicShell";
-import { ProductCards } from "@/components/WorkIndex";
+import WorkIndex from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
 import { hasLang, HOME_PATH, LANGS, OTHER_LANG } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -48,10 +48,10 @@ export default async function HomePage({ params }: PageParams) {
     >
       <HeroScene alt={dict.home.sceneAlt} />
       <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
-        <h1 id="cases" className="work-head type-overline">
+        <h1 id="cases" className="sr-only">
           {dict.header.workNav}
         </h1>
-        <ProductCards lang={lang} />
+        <WorkIndex lang={lang} />
       </section>
     </PublicShell>
   );

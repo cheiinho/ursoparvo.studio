@@ -35,12 +35,23 @@
   --cp-accent-ink: #7db3ff;
 }
 
+/* A finding opens like a section: title on the left, meaning on the right */
+@media (min-width: 1024px) {
+  .cp-findings .cp-finding > header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .cp-finding > header > .case-section__head {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ——— The five interviewees ——— */
 
 .cp-people {
   display: grid;
   gap: var(--space-4);
-  max-width: 46rem;
 }
 
 .cp-people table {
