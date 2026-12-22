@@ -1,6 +1,7 @@
 import type { MediaId } from "./media";
+import type { Area, GalleryKind } from "./scale";
 
-export type GalleryTag = "context" | "inference" | "reconstruction" | "exploration";
+export type GalleryTag = "research" | "context" | "inference" | "reconstruction" | "exploration";
 
 /** The parts a tile can carry. Each one is optional. */
 export const TILE_PARTS = ["overline", "headline", "description"] as const;
@@ -32,6 +33,10 @@ export const LANGUAGES = {
 } as const satisfies Record<string, LanguageRules>;
 export type Language = keyof typeof LANGUAGES;
 export const LANGUAGE_LIST = Object.keys(LANGUAGES) as Language[];
+
+/** The lines of the brand. Each one dresses the same component in its own colour. */
+export const LINES = ["core", "sport", "luxury"] as const;
+export type Line = (typeof LINES)[number];
 
 /** The words the component itself says. They follow the market, like the content. */
 export type GalleryUi = {
@@ -80,6 +85,8 @@ export type DemoContent = GalleryUi & {
   /** Language of the page, and the one the prototype opens in. */
   language: Language;
   chooseLanguage: string;
+  chooseLine: string;
+  lines: Record<Line, string>;
   alt: string;
   altHint: string;
   /** Each warning uses {n}, the number of the tile. */
@@ -127,6 +134,34 @@ export type GalleryContent = {
     caption: string;
     costsTitle: string;
     costs: Titled[];
+  };
+  scale: {
+    kicker: string;
+    title: string;
+    body: string;
+    areaLabel: string;
+    areas: Record<Area, string>;
+    figures: { kinds: string; average: string; mixed: string };
+    chartTitle: string;
+    /** Uses {n} and {total}. */
+    chartNote: string;
+    kinds: Record<GalleryKind, string>;
+    /** Uses {pages} and {blocks}. */
+    bar: string;
+    simulator: {
+      title: string;
+      tag: string;
+      markets: string;
+      kinds: string;
+      before: string;
+      after: string;
+      note: string;
+    };
+    tableTitle: string;
+    headers: { area: string; pages: string; withGallery: string; average: string };
+    methodTitle: string;
+    /** One of them uses {markets}. */
+    method: string[];
   };
   challenge: { kicker: string; title: string; body: string; teams: Titled[] };
   build: {
@@ -190,6 +225,13 @@ export type GalleryContent = {
     changes: Titled[];
     staysTitle: string;
     stays: Titled[];
+  };
+  lines: {
+    kicker: string;
+    title: string;
+    body: string;
+    notes: Record<Line, Titled>;
+    rules: Titled[];
   };
   demo: { kicker: string; title: string; body: string; steps: string[]; stepsTitle: string };
   behaviour: { kicker: string; title: string; items: Titled[] };

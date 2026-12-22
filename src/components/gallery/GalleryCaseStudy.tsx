@@ -29,6 +29,7 @@ import {
   type GalleryContent,
   type GalleryTag,
 } from "@/content/gallery/types";
+import { AREAS, kindsPerPage, LINKED_MARKETS, SCALE } from "@/content/gallery/scale";
 import { STARTING_MEDIA } from "@/content/gallery/media";
 import { TRANSLATIONS } from "@/content/gallery/translations";
 import BuildScene from "./BuildScene";
@@ -38,6 +39,8 @@ import Gallery from "./Gallery";
 import GalleryBuilder from "./GalleryBuilder";
 import { inLanguage } from "./layout-style";
 import LanguageShowcase from "./LanguageShowcase";
+import LineShowcase from "./LineShowcase";
+import { ScaleDashboard, ScaleSimulator } from "./ScaleDashboard";
 
 const worstCase = (trio: readonly Format[]) =>
   Math.min(...FORMAT_LIST.map((source) => kept(source, bestTile(source, trio))));
@@ -189,6 +192,48 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
         </div>
       </Section>
 
+      <Section id="scale" kicker={c.scale.kicker} title={c.scale.title} tag={tag("research")}>
+        <p className="type-lede">{c.scale.body}</p>
+        <ScaleDashboard content={c.scale} decimal={c.formats.decimal} />
+        <div className="case-group">
+          <div className="case-section__head">
+            <h3 className="type-h3">{c.scale.simulator.title}</h3>
+            <Tag kind="inference" label={c.scale.simulator.tag} />
+          </div>
+          <ScaleSimulator content={c.scale} />
+        </div>
+        <More title={c.scale.tableTitle}>
+          <div className="gg-scroll" role="region" aria-label={c.scale.tableTitle} tabIndex={0}>
+            <table className="gg-table">
+              <caption className="sr-only">{c.scale.tableTitle}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{c.scale.headers.area}</th>
+                  <th scope="col">{c.scale.headers.pages}</th>
+                  <th scope="col">{c.scale.headers.withGallery}</th>
+                  <th scope="col">{c.scale.headers.average}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {AREAS.map((area) => (
+                  <tr key={area}>
+                    <th scope="row">{c.scale.areas[area]}</th>
+                    <td>{SCALE[area].pages}</td>
+                    <td>{SCALE[area].withGallery}</td>
+                    <td>{kindsPerPage(SCALE[area]).toFixed(1).replace(".", c.formats.decimal)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </More>
+        <More title={c.scale.methodTitle}>
+          {c.scale.method.map((text) => (
+            <p key={text}>{fill(text, { markets: LINKED_MARKETS })}</p>
+          ))}
+        </More>
+      </Section>
+
       <Section
         id="challenge"
         kicker={c.challenge.kicker}
@@ -329,6 +374,12 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             </table>
           </div>
         </More>
+      </Section>
+
+      <Section id="lines" kicker={c.lines.kicker} title={c.lines.title} tag={tag("exploration")}>
+        <p className="type-lede">{c.lines.body}</p>
+        <LineShowcase content={c.lines} ui={c.ui} />
+        <Cards items={c.lines.rules} icons={["brand", "type", "grid"]} />
       </Section>
 
       <Section

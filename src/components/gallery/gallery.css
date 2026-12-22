@@ -1234,3 +1234,245 @@ body:has(.gg-dialog[open]) {
   height: 100%;
   object-fit: cover;
 }
+
+/* ——— Lines of the brand ———
+ * A line changes colour and weight only. Text on the accent keeps 5:1 or more,
+ * and the accent is a solid label, so it holds on any photograph.
+ */
+
+[data-line="core"] {
+  --line-accent: #0b5cd6;
+  --line-on-accent: #ffffff;
+}
+
+[data-line="sport"] {
+  --line-accent: #c8102e;
+  --line-on-accent: #ffffff;
+  --line-weight: var(--fw-semibold);
+}
+
+[data-line="luxury"] {
+  --line-accent: #e6d3ad;
+  --line-on-accent: #2a2112;
+  --line-weight: var(--fw-regular);
+}
+
+.gg-gallery .gg-tile__overline,
+.gg-gallery .gg-open__overline {
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px var(--space-2);
+  border-radius: 2px;
+  background: var(--line-accent);
+  color: var(--line-on-accent);
+}
+
+.gg-gallery .gg-tile__headline,
+.gg-gallery .gg-open__text h3 {
+  font-weight: var(--line-weight, var(--fw-medium));
+}
+
+.gg-gallery .gg-button {
+  background: var(--line-accent);
+  color: var(--line-on-accent);
+}
+
+.gg-gallery .gg-button:hover {
+  background: color-mix(in srgb, var(--line-accent) 88%, #000000);
+}
+
+[data-line="sport"] .gg-dialog {
+  --surface: #0d0d0d;
+  --field: #1c1c1c;
+  --text: #f5f5f5;
+  --focus-ring: #f5f5f5;
+}
+
+[data-line="luxury"] .gg-dialog {
+  --surface: #f6f0e4;
+  --field: #e9dfcc;
+  --text: #2a2112;
+  --focus-ring: #2a2112;
+}
+
+.gg-lines {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.gg-lines__card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-lines__swatch {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--line-accent);
+  transition: background var(--dur-theme) var(--ease-standard);
+}
+
+/* ——— Scale: what was counted, and what it multiplies into ——— */
+
+.gg-scale,
+.gg-simulator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.gg-scale__figures {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-scale__figures li,
+.gg-scale__chart,
+.gg-simulator__ranges,
+.gg-simulator__sides > div {
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-scale__figures li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.gg-scale__chart {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.gg-scale__chart ul {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.gg-scale__chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+}
+
+.gg-scale__name,
+.gg-scale__value {
+  font-weight: var(--fw-medium);
+}
+
+.gg-scale__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.gg-scale__track {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--line);
+}
+
+.gg-scale__track > span {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--text);
+  transition: width var(--dur-reveal) var(--ease-out);
+}
+
+.gg-scale__detail {
+  grid-column: 1 / -1;
+}
+
+.gg-simulator__ranges {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.gg-simulator__ranges > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-4);
+  align-items: baseline;
+}
+
+.gg-simulator__ranges input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--text);
+}
+
+.gg-simulator__sides {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-simulator__sides > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.gg-simulator__cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.gg-simulator__cells span {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+@media (min-width: 640px) {
+  .gg-scale__figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gg-simulator__ranges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gg-simulator__sides {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .gg-scale__chart li {
+    grid-template-columns: 12rem minmax(0, 1fr) 3rem 12rem;
+    align-items: center;
+  }
+
+  .gg-scale__track,
+  .gg-scale__detail {
+    grid-column: auto;
+  }
+
+  .gg-scale__value {
+    order: 1;
+    text-align: end;
+  }
+
+  .gg-scale__detail {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-scale__track > span,
+  .gg-lines__swatch {
+    transition: none;
+  }
+}

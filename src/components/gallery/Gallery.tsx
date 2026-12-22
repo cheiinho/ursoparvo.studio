@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Focus, Slot } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
-import { LANGUAGES, type GalleryUi, type Language, type MediaText } from "@/content/gallery/types";
+import { LANGUAGES, type GalleryUi, type Language, type Line, type MediaText } from "@/content/gallery/types";
 import { focusStyle, inLanguage, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { morph } from "./morph";
@@ -32,6 +32,8 @@ type GalleryProps = {
   ui: GalleryUi;
   /** Language of the texts and controls. It sets the direction of the whole gallery. */
   language: Language;
+  /** Line of the brand the gallery is dressed for. */
+  line?: Line;
   /**
    * Forces a layout, so a change can be animated. Left out, the component
    * chooses by its own width, in CSS.
@@ -47,6 +49,7 @@ export default function Gallery({
   items,
   ui,
   language,
+  line = "core",
   layout,
   animated = true,
 }: GalleryProps) {
@@ -99,7 +102,7 @@ export default function Gallery({
   };
 
   return (
-    <section className="gg-gallery" aria-label={ui.gallery} {...inLanguage(language)}>
+    <section className="gg-gallery" data-line={line} aria-label={ui.gallery} {...inLanguage(language)}>
       {hasVideo ? (
         <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
           {playing ? ui.pause : ui.play}
