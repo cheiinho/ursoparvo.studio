@@ -3,6 +3,9 @@ import { describe, it } from "vitest";
 import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
+import { buyonEn } from "@/content/buyon/en";
+import { KIOSK_TEXT } from "@/content/buyon/kiosk";
+import { buyonPt } from "@/content/buyon/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
 import { galleryEn } from "@/content/gallery/en";
@@ -70,6 +73,9 @@ describe("user-facing copy", () => {
     ...stringsOf(pagesEn, "pages.en"),
   ];
   const caseStudies = [
+    ...stringsOf(buyonPt, "buyon.pt"),
+    ...stringsOf(buyonEn, "buyon.en"),
+    ...stringsOf(KIOSK_TEXT, "buyon"),
     ...stringsOf(carpoolPt, "carpool.pt"),
     ...stringsOf(carpoolEn, "carpool.en"),
     ...stringsOf(galleryPt, "gallery.pt"),

@@ -7,7 +7,7 @@ import SectionNav from "./SectionNav";
 
 /**
  * The parts every case study is made of. The page order lives here too, so the
- * three cases open, navigate and read in the same way.
+ * cases open, navigate and read in the same way.
  */
 
 type CaseStudyProps = {

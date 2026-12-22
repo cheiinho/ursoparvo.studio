@@ -1,4 +1,4 @@
-import { CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { BUYON_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -68,6 +68,21 @@ const PROJECTS: readonly Project[] = [
       role: { pt: "Product design", en: "Product design" },
     },
     href: INTRADAY_PATH,
+  },
+  {
+    slug: "buyon",
+    kind: "product",
+    title: { pt: "Buyon", en: "Buyon" },
+    meta: {
+      pt: "Product design · Escolher, pagar, seguir caminho",
+      en: "Product design · Pick, tap, go",
+    },
+    facts: {
+      year: "2020",
+      sector: { pt: "Vending e restauração", en: "Vending and restaurants" },
+      role: { pt: "Product design", en: "Product design" },
+    },
+    href: BUYON_PATH,
   },
 ];
 
