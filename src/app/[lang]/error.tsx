@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { SITE } from "@/content/site";
@@ -44,14 +43,13 @@ export default function Error({
         </a>
         .
       </p>
-      <motion.button
+      <button
         type="button"
         className="form-submit"
         onClick={() => reset()}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
         {strings.tryAgain}
-      </motion.button>
+      </button>
     </div>
   );
 }

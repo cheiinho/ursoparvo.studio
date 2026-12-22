@@ -135,7 +135,7 @@ export const MAX_SUGAR = 5;
 export const VOUCHER_VALUE = 200;
 export const COINS = [50, 100, 200] as const;
 
-export const BLOCKS = ["popular", "more", "categories", "banner"] as const;
+const BLOCKS = ["popular", "more", "categories", "banner"] as const;
 export type BlockId = (typeof BLOCKS)[number];
 
 export type Sold = {

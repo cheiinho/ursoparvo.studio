@@ -5,7 +5,7 @@ A hierarquia vem do tamanho, do peso e do espaçamento. Não há segunda famíli
 
 ## Carregamento e licença
 
-- `next/font/google` descarrega a Inter no build e serve-a do próprio domínio (sem pedidos ao Google em runtime). Subset `latin` pré-carregado e `latin-ext` só quando faz falta, normal e itálico, `display: swap`.
+- `next/font/google` descarrega a Inter no build e serve-a do próprio domínio (sem pedidos ao Google em runtime). Subset `latin` pré-carregado e `latin-ext` só quando faz falta. O itálico vem num ficheiro à parte, sem pré-carregamento. `display: swap`.
 - `next/font` gera um fallback com métricas ajustadas (Arial), por isso a troca não mexe no layout.
 - Licença: SIL Open Font License 1.1. Uso livre na web, incluindo uso comercial.
 - Cobertura: a Inter tem os acentos PT completos (`ÁÀÂÃÇÉÊÍÓÔÕÚÜ áàâãçéêíóôõúü`), aspas curvas, `« »`, `…`, `€`, `º ª`.

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { inter } from "@/lib/fonts";
 import "./globals.css";
@@ -27,14 +26,13 @@ export default function GlobalError({
           <p className="type-corpo text-secondary">
             Tente de novo. <span lang="en">This page did not load. Try again.</span>
           </p>
-          <motion.button
+          <button
             type="button"
             className="form-submit"
             onClick={() => reset()}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
           >
             Tentar de novo
-          </motion.button>
+          </button>
         </div>
       </body>
     </html>

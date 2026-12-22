@@ -1,4 +1,3 @@
-import { MotionA, press } from "@/components/ui-motion";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
 import { PRIVACY_PATH, SITE_PATH, type Lang } from "@/lib/i18n";
@@ -23,13 +22,12 @@ export default function PublicFooter({ lang }: { lang: Lang }) {
               {footer.privacy}
             </Link>
           </nav>
-          <MotionA
+          <a
             href={`mailto:${SITE.email}`}
             className="site-footer__item"
-            {...press}
           >
             {SITE.email}
-          </MotionA>
+          </a>
         </div>
       </div>
     </footer>

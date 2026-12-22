@@ -4,8 +4,8 @@ import type { Config, ProductId, Sold } from "./machine";
 export const MAX_NAME = 24;
 export const MAX_DETAIL = 60;
 export const DISCOUNTS = [10, 20, 30, 50] as const;
-export const MIN_PRICE = 10;
-export const MAX_PRICE = 5000;
+const MIN_PRICE = 10;
+const MAX_PRICE = 5000;
 /** The shorter side of a picture, in pixels, to stay sharp on the glass. */
 export const MIN_SIDE = 500;
 /** A square cropped by hand is rarely exact. */
@@ -68,7 +68,7 @@ export function centsOf(text: string): number | null {
   return cents >= MIN_PRICE && cents <= MAX_PRICE ? cents : null;
 }
 
-export const NEEDS = ["picture", "name"] as const;
+const NEEDS = ["picture", "name"] as const;
 export type Need = (typeof NEEDS)[number];
 
 /** A product of our own already has a picture and a name. A new one has to be given both. */

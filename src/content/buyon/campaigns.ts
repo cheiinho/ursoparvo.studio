@@ -73,7 +73,7 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-export const MIN_CONTRAST = 7;
+const MIN_CONTRAST = 7;
 export const MAX_HEADLINE = 40;
 
 export const CHECKS = ["contrast", "motion", "length", "shown"] as const;
