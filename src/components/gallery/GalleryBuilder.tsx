@@ -26,10 +26,12 @@ import {
 import {
   LANGUAGE_LIST,
   LANGUAGES,
+  LINES,
   TILE_PARTS,
   type DemoContent,
   type GalleryUi,
   type Language,
+  type Line,
   type MediaText,
   type TilePart,
 } from "@/content/gallery/types";
@@ -61,6 +63,7 @@ export default function GalleryBuilder({
   const [count, setCount] = useState<Count>(5);
   const [picks, setPicks] = useState(STARTING_MEDIA);
   const [language, setLanguage] = useState(ui.language);
+  const [line, setLine] = useState<Line>("core");
   const [texts, setTexts] = useState(
     () =>
       Object.fromEntries(
@@ -176,7 +179,7 @@ export default function GalleryBuilder({
       setCut(found.join(" "));
     });
     return () => cancelAnimationFrame(frame);
-  }, [texts, language, off, picks, count, width]);
+  }, [texts, language, line, off, picks, count, width]);
 
   const warnings: Warning[] = media.flatMap((item, index) => {
     const n = index + 1;
@@ -346,6 +349,12 @@ export default function GalleryBuilder({
 
       <div className="gg-language">
         <Choice
+          legend={ui.chooseLine}
+          options={LINES.map((value) => ({ value, label: ui.lines[value] }))}
+          value={line}
+          onChange={setLine}
+        />
+        <Choice
           legend={ui.chooseLanguage}
           options={LANGUAGE_LIST.map((value) => ({
             value,
@@ -404,6 +413,7 @@ export default function GalleryBuilder({
           items={media.map((item) => ({ id: item, text: shown(item), focus: focus[item] }))}
           ui={translations[language].ui}
           language={language}
+          line={line}
           layout={layout}
           animated={!dragged}
         />

@@ -1,6 +1,7 @@
 import type { MediaId } from "./media";
+import type { GalleryComponent, Region, Site } from "./scale";
 
-export type GalleryTag = "context" | "inference" | "reconstruction" | "exploration";
+export type GalleryTag = "research" | "context" | "inference" | "reconstruction" | "exploration";
 
 /** The parts a tile can carry. Each one is optional. */
 export const TILE_PARTS = ["overline", "headline", "description"] as const;
@@ -32,6 +33,10 @@ export const LANGUAGES = {
 } as const satisfies Record<string, LanguageRules>;
 export type Language = keyof typeof LANGUAGES;
 export const LANGUAGE_LIST = Object.keys(LANGUAGES) as Language[];
+
+/** The lines of the brand. Each one dresses the same component in its own colour. */
+export const LINES = ["core", "sport", "luxury"] as const;
+export type Line = (typeof LINES)[number];
 
 /** The words the component itself says. They follow the market, like the content. */
 export type GalleryUi = {
@@ -80,6 +85,8 @@ export type DemoContent = GalleryUi & {
   /** Language of the page, and the one the prototype opens in. */
   language: Language;
   chooseLanguage: string;
+  chooseLine: string;
+  lines: Record<Line, string>;
   alt: string;
   altHint: string;
   /** Each warning uses {n}, the number of the tile. */
@@ -120,15 +127,28 @@ export type GalleryContent = {
     kicker: string;
     title: string;
     body: string;
-    beforeLabel: string;
-    afterLabel: string;
-    market: string;
-    sketches: { carousel: string; uniform: string; list: string; hero: string };
-    caption: string;
-    costsTitle: string;
-    costs: Titled[];
+    reach: { title: string; label: string; regions: Record<Region | "all", string> };
+    components: {
+      title: string;
+      label: string;
+      sites: Record<Site, string>;
+      figures: { components: string; average: string; mixed: string };
+      names: Record<GalleryComponent, string>;
+      /** Uses {n} and {total}. */
+      note: string;
+    };
+    methodTitle: string;
+    /** One of them uses {sites} and {systems}. */
+    method: string[];
   };
-  challenge: { kicker: string; title: string; body: string; teams: Titled[] };
+  unify: {
+    kicker: string;
+    title: string;
+    body: string;
+    before: { value: string; label: string };
+    after: { value: string; label: string; points: string[] };
+    audiences: Titled[];
+  };
   build: {
     kicker: string;
     title: string;
@@ -190,6 +210,13 @@ export type GalleryContent = {
     changes: Titled[];
     staysTitle: string;
     stays: Titled[];
+  };
+  lines: {
+    kicker: string;
+    title: string;
+    body: string;
+    notes: Record<Line, Titled>;
+    rules: Titled[];
   };
   demo: { kicker: string; title: string; body: string; steps: string[]; stepsTitle: string };
   behaviour: { kicker: string; title: string; items: Titled[] };
