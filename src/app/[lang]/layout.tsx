@@ -26,7 +26,7 @@ export async function generateMetadata({
       title: dict.site.title,
       description: dict.site.description,
       type: "website",
-      locale: resolveLang(lang) === "pt" ? "pt_PT" : "en",
+      locale: resolveLang(lang) === "pt" ? "pt_PT" : "en_GB",
     },
     twitter: {
       card: "summary",

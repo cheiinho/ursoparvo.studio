@@ -7,6 +7,7 @@ import PublicShell from "@/components/PublicShell";
 import { getIntradayContent } from "@/content/intraday";
 import { getDict } from "@/content/dict";
 import { INTRADAY_PATH } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -19,20 +20,13 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   if (lang !== "pt") return {};
   const content = getIntradayContent("pt");
 
-  return {
+  return pageMetadata({
+    lang: "pt",
+    path: INTRADAY_PATH,
     title: content.meta.title,
     description: content.meta.description,
-    alternates: {
-      canonical: INTRADAY_PATH.pt,
-      languages: { "pt-PT": INTRADAY_PATH.pt, en: INTRADAY_PATH.en, "x-default": INTRADAY_PATH.pt },
-    },
-    openGraph: {
-      title: content.meta.title,
-      description: content.meta.description,
-      type: "article",
-      locale: "pt_PT",
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function IntradayTrabalhoPage({ params }: PageParams) {
