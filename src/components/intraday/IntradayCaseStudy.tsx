@@ -10,13 +10,15 @@ import {
   Steps,
   Tag,
 } from "@/components/case/blocks";
+import MockGuide from "@/components/case/MockGuide";
 import DayChart from "@/components/intraday/DayChart";
+import DaySheetApp from "@/components/intraday/DaySheetApp";
 import Scene from "@/components/intraday/Scene";
 import type { EvidenceKind, IntradayContent } from "@/content/intraday/types";
 import "./intraday.css";
 
 export default function IntradayCaseStudy({ content }: { content: IntradayContent }) {
-  const { labels, problem, rules, outcome, target, validation, brief, caseUi } = content;
+  const { labels, problem, rules, outcome, target, validation, brief, caseUi, sheet } = content;
   const tag = (kind: EvidenceKind) => ({ kind, label: labels[kind] });
 
   return (
@@ -55,6 +57,20 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
         {content.experience.solutions.map((solution, index) => (
           <Scene key={solution.id} content={content} solution={solution} index={index} />
         ))}
+      </Part>
+
+      <Part>
+        <Section id="sheet" kicker={sheet.kicker} title={sheet.title} tag={tag("exploration")}>
+          <div className="case-group">
+            <p className="type-lede">{sheet.lede}</p>
+            <p className="text-secondary case-measure">{sheet.line}</p>
+          </div>
+          <MockGuide title={content.frame.explore} steps={sheet.explore} />
+          <figure className="case-wide ix-screen">
+            <DaySheetApp content={content} />
+            <figcaption className="type-nota text-secondary">{sheet.caption}</figcaption>
+          </figure>
+        </Section>
       </Part>
 
       <Part>

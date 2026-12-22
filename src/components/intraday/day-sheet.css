@@ -1,0 +1,445 @@
+/* ——— Intraday exploration: the day on one sheet ———
+   Contacts, plan and people share one time axis. A dot is about four
+   contacts, so a busy hour is seen spilling over the plan. */
+
+.ds,
+.ds-picture {
+  --ds-over: #c2410c;
+  --ds-dot: #3f3f46;
+  --ds-h: 340px;
+
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.dark :is(.ds, .ds-picture) {
+  --ds-over: #fb923c;
+  --ds-dot: #d4d4d8;
+}
+
+.ds {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 32px;
+}
+
+.ds-picture {
+  padding: 32px;
+}
+
+/* The sheet speaks in one sentence, not in a banner */
+.ds-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.ds-say {
+  flex: 1 1 24rem;
+  min-height: 5.5em;
+}
+
+.ds-say p {
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  font-size: var(--t-body);
+}
+
+.ds-say .ds-say__title {
+  margin-bottom: 8px;
+  color: var(--foreground);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.ds-say:is([data-state="leaving"], [data-state="held"]) .ds-say__title {
+  color: var(--ds-over);
+}
+
+.ds-say:is([data-state="updating"], [data-state="updated"]) .ds-say__title {
+  color: var(--primary);
+}
+
+/* The morning: its track is the list of checks */
+.ds-walk {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.ds-time label {
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+}
+
+.ds-time input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 6px 0;
+  border-radius: 6px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.ds-time ol {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-time li {
+  position: relative;
+  width: 16px;
+  padding-top: 14px;
+  color: var(--muted-foreground);
+  font-size: var(--t-overline);
+  line-height: 1.3;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.ds-time li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--muted-foreground);
+  border-radius: 50%;
+}
+
+.ds-time li[data-past]::before {
+  background: var(--muted-foreground);
+}
+
+.ds-time li[data-past][data-found]::before {
+  border-color: var(--ds-over);
+  background: var(--ds-over);
+}
+
+.ds-time > p {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: var(--t-caption);
+}
+
+/* ——— The sheet ——— */
+
+.ds-axis {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ds-band {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--at) * 100% / 9);
+  width: calc(100% / 9);
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.ds-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  height: var(--ds-h);
+  border-bottom: 1px solid var(--foreground);
+}
+
+.ds-plot > i {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.ds-plot b {
+  --pitch: calc(var(--ds-h) * 0.04);
+
+  display: block;
+  height: calc(var(--n) * var(--pitch));
+  background: radial-gradient(circle closest-side, var(--ds-dot) 72%, transparent 78%) bottom / 100% var(--pitch);
+}
+
+.ds-plot b.is-over {
+  background-image: radial-gradient(circle closest-side, var(--ds-over) 86%, transparent 92%);
+}
+
+.ds-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ds-plot path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ds-plan {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+}
+
+.ds-new {
+  clip-path: inset(-5% 100% 0 0);
+}
+
+.ds-plot .ds-lift {
+  fill: var(--primary);
+  fill-opacity: 0.16;
+}
+
+.ds-line {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.ds-sheet[data-updated] .ds-plan--rest {
+  stroke: var(--muted-foreground);
+  stroke-dasharray: 4 4;
+}
+
+.ds-sheet[data-updated] .ds-new {
+  clip-path: inset(-5% -1% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.ds-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--now) * 100% / var(--cols));
+  border-left: 1.5px solid var(--foreground);
+}
+
+.ds-hours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.ds-hours > * {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted-foreground);
+  font-size: var(--t-body-sm);
+  line-height: 44px;
+  text-align: center;
+}
+
+.ds-hours button {
+  cursor: pointer;
+}
+
+.ds-hours button:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ds-hours button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ds :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* People stand under the hours they work */
+.ds-people {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0 0 12px;
+  list-style: none;
+}
+
+.ds-people li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  margin-left: calc(var(--from) * 100% / 9);
+  width: calc((var(--to) - var(--from)) * 100% / 9);
+  padding: 4px 12px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: var(--t-caption);
+  line-height: 1.3;
+}
+
+.ds-people li[data-on] {
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.ds-people li[data-present] {
+  border-color: var(--foreground);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: var(--fw-medium);
+}
+
+.ds-people small {
+  color: var(--muted-foreground);
+  font-size: var(--t-overline);
+  font-weight: var(--fw-regular);
+}
+
+.ds-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  min-height: 40px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: var(--t-caption);
+  list-style: none;
+}
+
+.ds-key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-key li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ds-dot);
+}
+
+.ds-key [data-key="over"]::before {
+  background: var(--ds-over);
+}
+
+.ds-key [data-key="plan"]::before,
+.ds-key [data-key="new"]::before {
+  width: 20px;
+  height: 0;
+  border-top: 2px solid var(--foreground);
+  border-radius: 0;
+  background: none;
+}
+
+.ds-key [data-key="new"]::before {
+  border-top: 3px solid var(--primary);
+}
+
+/* ——— One hour, read ——— */
+
+.ds-read {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 3fr;
+  align-items: start;
+  gap: 16px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.ds-read__hour {
+  font-size: var(--t-h4);
+  font-weight: var(--fw-medium);
+}
+
+.ds-read dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+
+.ds-read dt {
+  color: var(--muted-foreground);
+  font-size: var(--t-body-sm);
+}
+
+.ds-read dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--t-h3);
+  font-weight: var(--fw-medium);
+}
+
+.ds-read small {
+  color: var(--muted-foreground);
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-regular);
+}
+
+.ds-table summary {
+  min-height: 32px;
+  color: var(--muted-foreground);
+  font-size: var(--t-body-sm);
+  cursor: pointer;
+}
+
+@container (max-width: 640px) {
+  .ds-sheet {
+    --ds-h: 240px;
+  }
+
+  .ds-walk,
+  .ds-read {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-hours > * > span,
+  .ds-people small,
+  .ds-time li:nth-child(even) {
+    font-size: 0;
+  }
+
+  .ds-people small {
+    display: none;
+  }
+
+  .ds-people li {
+    min-height: 28px;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ds,
+  .ds-picture {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-sheet[data-updated] .ds-new {
+    transition: none;
+  }
+}
