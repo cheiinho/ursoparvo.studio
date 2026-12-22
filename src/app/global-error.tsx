@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Icon from "@/components/case/Icon";
 import { inter } from "@/lib/fonts";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function GlobalError({
             className="form-submit"
             onClick={() => reset()}
           >
+            <Icon name="repeat" inline />
             Tentar de novo
           </button>
         </div>

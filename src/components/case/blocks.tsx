@@ -82,7 +82,7 @@ export function CaseStudy({ id, className = "", cover, contents, hero, children 
       <CaseTabs
         label={contents.label}
         next={contents.next}
-        items={[{ id: "overview", label: contents.overview }, ...contents.parts]}
+        items={[{ id: "overview", label: contents.overview, icon: "eye" }, ...contents.parts]}
         panels={[overview, ...Children.toArray(children)]}
       />
     </article>

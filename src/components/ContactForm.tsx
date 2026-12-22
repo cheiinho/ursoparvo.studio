@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { fill } from "@/components/case/fill";
 import type { ContactDict } from "@/content/dict/types";
+import Icon from "@/components/case/Icon";
 
 type ContactFormProps = {
   dict: ContactDict;
@@ -142,6 +143,7 @@ export default function ContactForm({ dict, email, privacyHref }: ContactFormPro
   const copyAction = (
     <>
       <button type="button" className="form-inline-action" onClick={copyMessage}>
+        <Icon name={copy === "copied" ? "check" : "copy"} inline />{" "}
         {copy === "copied" ? dict.copied : dict.copy}
       </button>
       {copy === "failed" ? ` ${dict.copyFailed}` : null}
@@ -154,6 +156,7 @@ export default function ContactForm({ dict, email, privacyHref }: ContactFormPro
   const errorOf = (field: Field) =>
     errors[field] ? (
       <p id={`orc-${field}-error`} className="field__error type-nota">
+        <Icon name="alert" inline />
         {errors[field]}
       </p>
     ) : null;
@@ -247,13 +250,14 @@ export default function ContactForm({ dict, email, privacyHref }: ContactFormPro
         className="form-submit"
         aria-disabled={status === "sending" || undefined}
       >
+        <Icon name={status === "sending" ? "clock" : "send"} inline />
         {status === "sending" ? dict.sending : dict.submit}
       </button>
 
       <div className="form-result" aria-live="polite">
         {status === "sent" ? (
           <p className="form-note type-nota type-italic text-secondary">
-            {fill(dict.sentConfirmation, { email: sentTo })}
+            <Icon name="check" inline /> {fill(dict.sentConfirmation, { email: sentTo })}
           </p>
         ) : null}
 
@@ -267,14 +271,14 @@ export default function ContactForm({ dict, email, privacyHref }: ContactFormPro
 
         {status === "error" && message ? (
           <p className="form-note type-nota text-secondary">
-            {errorBefore}
+            <Icon name="alert" inline /> {errorBefore}
             {emailLink}
             {errorAfter}{" "}
             <a
               href={mailtoHref(email, message.subject, message.body)}
               className="text-link"
             >
-              {dict.openEmail}
+              <Icon name="mail" inline /> {dict.openEmail}
             </a>
             {" · "}
             {copyAction}

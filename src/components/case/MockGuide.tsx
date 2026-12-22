@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import "./mock-guide.css";
 
 /**
@@ -7,7 +8,10 @@ import "./mock-guide.css";
 export default function MockGuide({ title, steps }: { title: string; steps: readonly string[] }) {
   return (
     <div className="mock-guide" role="note" aria-label={title}>
-      <p className="mock-guide__title">{title}</p>
+      <p className="mock-guide__title">
+        <Icon name="touch" inline />
+        {title}
+      </p>
       <ol className="mock-guide__steps">
         {steps.map((step) => (
           <li key={step}>{step}</li>

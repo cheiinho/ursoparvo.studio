@@ -53,10 +53,10 @@ export const carpoolEn: CarpoolContent = {
     next: "Next",
     overview: "Overview",
     parts: [
-      { id: "brief", label: "Problem" },
-      { id: "findings", label: "Findings" },
-      { id: "turning", label: "Service" },
-      { id: "outcome", label: "Outcome" },
+      { id: "brief", label: "Problem", icon: "alert" },
+      { id: "findings", label: "Findings", icon: "review" },
+      { id: "turning", label: "Service", icon: "path" },
+      { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
       { id: "brief", label: "Brief" },

@@ -44,10 +44,10 @@ export const kioskEn: KioskContent = {
     next: "Next",
     overview: "Overview",
     parts: [
-      { id: "ecosystem", label: "Problem" },
-      { id: "process", label: "Design" },
-      { id: "prototype", label: "Prototype" },
-      { id: "outcome", label: "Outcome" },
+      { id: "ecosystem", label: "Problem", icon: "alert" },
+      { id: "process", label: "Design", icon: "component" },
+      { id: "prototype", label: "Prototype", icon: "touch" },
+      { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
       { id: "ecosystem", label: "Ecosystem" },

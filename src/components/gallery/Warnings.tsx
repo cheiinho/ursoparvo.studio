@@ -1,5 +1,7 @@
 "use client";
 
+import Icon from "@/components/case/Icon";
+
 export type Warning = {
   /** Tile it is about, from 0. */
   tile: number;
@@ -20,6 +22,7 @@ export default function Warnings({ warnings, title, none, onGo }: WarningsProps)
   return (
     <div className="gg-warnings">
       <p className="case-label" role="status">
+        <Icon name={warnings.length ? "alert" : "check"} inline />{" "}
         {warnings.length ? `${title}: ${warnings.length}` : none}
       </p>
       {warnings.length ? (
@@ -27,7 +30,8 @@ export default function Warnings({ warnings, title, none, onGo }: WarningsProps)
           {warnings.map((warning) => (
             <li key={`${warning.tile} ${warning.field}`}>
               <button type="button" onClick={() => onGo(warning)}>
-                {warning.text}
+                {warning.text}{" "}
+                <Icon name="arrow" inline />
               </button>
             </li>
           ))}

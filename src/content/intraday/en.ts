@@ -93,9 +93,9 @@ export const intradayEn: IntradayContent = {
     next: "Next",
     overview: "Overview",
     parts: [
-      { id: "problem", label: "Problem" },
-      { id: "allow", label: "Design" },
-      { id: "outcome", label: "Outcome" },
+      { id: "problem", label: "Problem", icon: "alert" },
+      { id: "allow", label: "Design", icon: "component" },
+      { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
       { id: "problem", label: "Problem" },

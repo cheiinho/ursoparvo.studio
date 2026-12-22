@@ -783,6 +783,10 @@
   font-weight: var(--fw-medium);
 }
 
+.cp-msg--icon {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
 .cp-msg__title {
   font-weight: var(--fw-bold);
 }

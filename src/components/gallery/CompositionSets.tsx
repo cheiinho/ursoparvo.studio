@@ -10,6 +10,7 @@ import Choice from "./Choice";
 import { DEVICES, type Device, focusStyle, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { useAutoplay } from "./preferences";
+import Icon from "@/components/case/Icon";
 
 /** Every composition at once, on the device the reader picks. Uses the component's own grid. */
 export default function CompositionSets({
@@ -37,6 +38,7 @@ export default function CompositionSets({
         {c.deviceNotes[device]}
       </p>
       <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
+        <Icon name={playing ? "hold" : "play"} inline />
         {playing ? ui.pause : ui.play}
       </button>
       <MotionConfig reducedMotion="user" transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>

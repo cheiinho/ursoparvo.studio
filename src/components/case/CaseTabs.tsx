@@ -109,6 +109,7 @@ export default function CaseTabs({ label, next, items, panels, nested = false }:
               tabIndex={index === active ? 0 : -1}
               onClick={() => open(index)}
             >
+              {item.icon ? <Icon name={item.icon} inline /> : null}
               {item.label}
             </button>
           ))}

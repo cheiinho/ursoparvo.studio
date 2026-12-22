@@ -1,6 +1,7 @@
 "use client";
 
 import { useStore } from "./store";
+import KioskIcon from "./KioskIcon";
 
 export function Choice<T extends string>({
   legend,
@@ -101,6 +102,7 @@ export function PublishBar() {
         disabled={state !== "changes"}
         onClick={publish}
       >
+        <KioskIcon name="upload" />
         {t.publish}
       </button>
     </footer>

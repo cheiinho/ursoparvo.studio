@@ -40,6 +40,11 @@ const PATHS = {
   coffee: "M4 9h13v5.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12.5 3v3",
   contactless: "M7 9.5a5 5 0 0 1 0 5M10.5 7a9 9 0 0 1 0 10M14 4.5a13 13 0 0 1 0 15",
   touch: "M9 12V5.5a1.5 1.5 0 0 1 3 0V11l5.5 1.2c1 .2 1.7 1.1 1.5 2.2L18.2 20h-8L5.8 14.8a1.5 1.5 0 0 1 2.2-2zM5.5 6a5 5 0 0 1 10 0",
+  cross: "M6 6l12 12M18 6 6 18",
+  upload: "M12 16V4M7 9l5-5 5 5M4 15v5h16v-5",
+  repeat: "M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5",
+  speech: "M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5",
+  screen: "M3 4.500h18v12H3zM9 20.500h6M12 16.500v4",
 } as const;
 
 export type KioskIconName = keyof typeof PATHS;

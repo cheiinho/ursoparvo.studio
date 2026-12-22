@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { SITE } from "@/content/site";
+import Icon from "@/components/case/Icon";
 
 const STRINGS = {
   pt: {
@@ -48,6 +49,7 @@ export default function Error({
         className="form-submit"
         onClick={() => reset()}
       >
+        <Icon name="repeat" inline />
         {strings.tryAgain}
       </button>
     </div>

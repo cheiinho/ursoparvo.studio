@@ -9,6 +9,7 @@ import { fill } from "@/components/case/fill";
 import type { GalleryItem } from "./Gallery";
 import { pieceOffset } from "./pieces";
 import VideoSources from "./VideoSources";
+import Icon from "@/components/case/Icon";
 
 type OpenGalleryProps = {
   dialog: RefObject<HTMLDialogElement | null>;
@@ -110,6 +111,7 @@ export default function OpenGallery({
           <div className="gg-open__bar">
             <p aria-live="polite">{fill(ui.position, { n: open + 1, total: items.length })}</p>
             <button type="button" className="gg-button" onClick={onClose}>
+              <Icon name="cross" inline />
               {ui.close}
             </button>
           </div>
@@ -145,10 +147,12 @@ export default function OpenGallery({
           </div>
           <div className="gg-open__nav">
             <button type="button" className="gg-button" onClick={() => step(-1)}>
+              <Icon name="back" inline />
               {ui.previous}
             </button>
             <button type="button" className="gg-button" onClick={() => step(1)}>
               {ui.next}
+              <Icon name="arrow" inline />
             </button>
           </div>
         </div>

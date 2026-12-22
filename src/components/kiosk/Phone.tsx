@@ -117,11 +117,13 @@ function Shop({
         </ul>
         {held ? (
           <button type="button" className="by-phone__main" onClick={() => setReleased(true)}>
+            <KioskIcon name="below" />
             {t.release}
           </button>
         ) : null}
         {step === "done" ? (
           <button type="button" className="by-phone__main" onClick={onLeave}>
+            <KioskIcon name="search" />
             {t.another}
           </button>
         ) : null}
@@ -167,6 +169,7 @@ function Shop({
             dispatch({ type: "present" });
           }}
         >
+          <KioskIcon name={paying ? "clock" : "card"} />
           {paying ? kiosk.sheet.checking : t.pay}
         </button>
         <button
@@ -178,6 +181,7 @@ function Shop({
             onHandover();
           }}
         >
+          <KioskIcon name="screen" />
           {t.handover}
         </button>
       </div>

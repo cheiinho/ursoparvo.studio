@@ -2,6 +2,7 @@ import RevealTitle from "@/components/RevealTitle";
 import type { Dict } from "@/content/dict/types";
 import { PROJECT_PATH, type Lang } from "@/lib/i18n";
 import Link from "next/link";
+import Icon from "@/components/case/Icon";
 
 type StudioSectionsProps = {
   dict: Dict;
@@ -47,6 +48,7 @@ export default function StudioSections({ dict, lang }: StudioSectionsProps) {
         href={PROJECT_PATH[lang]}
         className="form-submit"
       >
+        <Icon name="speech" inline />
         {dict.studio.invite.cta}
       </Link>
     </section>

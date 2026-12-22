@@ -2,6 +2,7 @@ import Link from "next/link";
 import Tags from "@/components/case/Tags";
 import { projectLink, projectsByKind } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
+import Icon from "@/components/case/Icon";
 
 const COLUMNS: Record<Lang, { case: string; sector: string; role: string; year: string }> = {
   pt: { case: "Caso", sector: "Sector", role: "Papel", year: "Ano" },
@@ -35,6 +36,7 @@ export function ProductCards({ lang }: { lang: Lang }) {
                 {link ? (
                   <Link href={link.href} hrefLang={link.hrefLang} className="work-table__link">
                     {project.title[lang]}
+                    <Icon name="arrow" inline />
                   </Link>
                 ) : (
                   project.title[lang]

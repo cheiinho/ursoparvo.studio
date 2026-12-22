@@ -3,6 +3,7 @@ import ByLanguage from "@/components/ByLanguage";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import { HOME_PATH, OTHER_LANG, type Lang } from "@/lib/i18n";
+import Icon from "@/components/case/Icon";
 
 function Missing({ lang }: { lang: Lang }) {
   const dict = getDict(lang);
@@ -18,7 +19,7 @@ function Missing({ lang }: { lang: Lang }) {
       <div className="site-container hero-block">
         <h1 className="type-display">{dict.notFound.heading}</h1>
         <Link href={HOME_PATH[lang]} className="text-link type-corpo">
-          {dict.notFound.action}
+          <Icon name="back" inline /> {dict.notFound.action}
         </Link>
       </div>
     </PublicShell>

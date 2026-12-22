@@ -63,6 +63,13 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - O texto alternativo diz o que a imagem acrescenta. Uma imagem decorativa tem `alt=""`.
 - O nome acessível contém o texto visível, sem o repetir.
 
+## Ícones
+
+- Um ícone acompanha o texto, nunca o substitui, e é sempre decorativo (`aria-hidden`). As excepções são os botões pequenos com nome acessível: tema, menu, mais e menos, subir, descer e eliminar.
+- Entra quando diz algo que de outra forma só se percebia pela cor, pelo peso da letra ou pelo hover (erro, aviso, estado, linha que é ligação), ou quando torna a acção reconhecível (reproduzir, fechar, copiar, enviar, mudar de língua, sair do site).
+- O mesmo ícone quer dizer sempre o mesmo. As tabs dos casos têm um por tipo de parte.
+- Não entra em títulos, em texto corrido, na segunda fila de tabs nem nos ecrãs «Como estava».
+
 ## Língua
 
 - Português europeu, ortografia anterior a 1990, meses com maiúscula. Tratamento por «você» implícito: Escolha, Carregue.

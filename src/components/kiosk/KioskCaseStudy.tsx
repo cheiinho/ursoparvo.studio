@@ -23,6 +23,7 @@ import Reach from "./Reach";
 import Ecosystem from "./Ecosystem";
 import "./case.css";
 import "./kiosk.css";
+import Icon from "@/components/case/Icon";
 
 export default function KioskCaseStudy({ content: c, lang }: { content: KioskContent; lang: Lang }) {
   const tag = (kind: KioskTag) => ({ kind, label: c.labels[kind] });
@@ -112,7 +113,9 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
                   {c.access.norms.map((norm) => (
                     <tr key={norm.name}>
                       <th scope="row">
-                        <a href={norm.href}>{norm.name}</a>
+                        <a href={norm.href}>
+                          {norm.name} <Icon name="external" inline />
+                        </a>
                       </th>
                       <td>{norm.asks}</td>
                       <td>{norm.does}</td>

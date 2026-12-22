@@ -118,10 +118,15 @@
 }
 
 .case-nav button {
+  display: inline-flex;
   flex: none;
-  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
   color: var(--text-secondary);
-  font-size: var(--t-body);
+  font-size: var(--t-body-sm);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -138,6 +143,16 @@
 
 .case-nav button:focus-visible {
   outline-offset: -2px;
+}
+
+/* On a phone the icon sits above the name, so the row grows no wider */
+@media (min-width: 768px) {
+  .case-nav button {
+    flex-direction: row;
+    gap: var(--space-2);
+    min-height: 48px;
+    font-size: var(--t-body);
+  }
 }
 
 /* Second row: pieces of one part, shown one at a time */
@@ -189,6 +204,18 @@
   .case-pick__bar {
     position: sticky;
     top: 48px;
+  }
+}
+
+/* The first row is 12px taller on a phone than the page's own scroll padding */
+@media (max-width: 767.98px) {
+  .case-pick {
+    --pick-bar: 72px;
+  }
+
+  .case-panel,
+  .case-section {
+    scroll-margin-top: 12px;
   }
 }
 

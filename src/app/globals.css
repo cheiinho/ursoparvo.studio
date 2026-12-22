@@ -580,20 +580,101 @@ button.site-footer__item:hover {
   min-width: 44px;
 }
 
-/* Crescent moon in light mode; the accent disc plays sun in dark mode */
-.theme-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  box-shadow: inset 6px -6px 0 0 var(--text);
-  transition:
-    box-shadow var(--dur-theme) var(--ease-standard),
-    background-color var(--dur-theme) var(--ease-standard);
+/* Moon in light mode, sun in dark: what the button turns on */
+.theme-icon {
+  display: inline-flex;
 }
 
-.dark .theme-dot {
-  box-shadow: inset 18px -18px 0 0 var(--accent);
-  background: var(--accent);
+.theme-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon--moon svg {
+  fill: var(--text);
+}
+
+.theme-icon--sun,
+.dark .theme-icon--moon {
+  display: none;
+}
+
+.dark .theme-icon--sun {
+  display: inline-flex;
+}
+
+.dark .theme-icon--sun svg {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* Icon beside the words of a button or a link: it follows their size */
+.ui-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(.home-cta, .form-submit, .site-header__lang, .site-footer__item, .home-close__studio) {
+  gap: var(--space-2);
+}
+
+.work-table__link .ui-icon {
+  width: 0.75em;
+  height: 0.75em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.05em;
+  color: var(--text-secondary);
+}
+
+/* Small rows: the arrow keeps the corner, so a long name never pushes it to a line of its own */
+@media (max-width: 719px) {
+  .work-table__link .ui-icon {
+    position: absolute;
+    inset-block-end: 24px;
+    inset-inline-end: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.case-next__title .ui-icon {
+  align-self: center;
+  width: 0.75em;
+  height: 0.75em;
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* High contrast mode drops backgrounds and shadows: say what is chosen with the system's own colours */
+@media (forced-colors: active) {
+  :is([aria-selected="true"], [aria-pressed="true"], input:checked + span) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .menu-glyph::before,
+  .menu-glyph::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }
 
 .theme-link:disabled {

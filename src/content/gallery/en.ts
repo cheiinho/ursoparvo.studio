@@ -41,11 +41,11 @@ export const galleryEn: GalleryContent = {
     next: "Next",
     overview: "Overview",
     parts: [
-      { id: "problem", label: "Problem" },
-      { id: "build", label: "Design" },
-      { id: "languages", label: "Adaptation" },
-      { id: "component", label: "Prototype" },
-      { id: "outcome", label: "Outcome" },
+      { id: "problem", label: "Problem", icon: "alert" },
+      { id: "build", label: "Design", icon: "component" },
+      { id: "languages", label: "Adaptation", icon: "globe" },
+      { id: "component", label: "Prototype", icon: "touch" },
+      { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
       { id: "problem", label: "Problem" },
