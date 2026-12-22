@@ -50,5 +50,19 @@
         "repo": "google/elephant-goldfish-model"
       }
     }
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify.mjs\"",
+            "timeout": 120,
+            "statusMessage": "Lint, tipos e testes"
+          }
+        ]
+      }
+    ]
   }
 }
