@@ -12,7 +12,6 @@ export const en: Dict = {
     sectionsLabel: "Main navigation",
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    menuTagline: "Visual identity · Graphic design · Art direction · Product · UX research",
     workNav: "Work",
     contactNav: "Discuss a project",
     langLabel: "PT",

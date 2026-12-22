@@ -91,9 +91,9 @@ export default function PublicShell({
             <MobileMenu
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
-              tagline={header.menuTagline}
               label={header.sectionsLabel}
-              links={links}
+              links={links.slice(0, -1)}
+              action={links[links.length - 1]}
             />
           </nav>
         </div>
