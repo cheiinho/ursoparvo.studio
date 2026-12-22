@@ -23,9 +23,9 @@ export default function GlobalError({
           className="flex min-h-dvh flex-col items-center justify-center gap-6"
           style={{ padding: "var(--space-6)" }}
         >
-          <p className="type-display">Isto falhou.</p>
+          <p className="type-display">A página não carregou.</p>
           <p className="type-corpo text-secondary">
-            Tente de novo. <span lang="en">Something broke, please try again.</span>
+            Tente de novo. <span lang="en">This page did not load. Try again.</span>
           </p>
           <motion.button
             type="button"
