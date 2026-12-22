@@ -1,22 +1,53 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { fill } from "@/components/case/fill";
 import type { ContactDict } from "@/content/dict/types";
 
 type ContactFormProps = {
   dict: ContactDict;
+  /** The studio's address. */
   email: string;
+  privacyHref: string;
 };
+
+const LONG = 2000;
+const SHORT = 200;
+
+type Field = "about" | "nome" | "email";
+/** In the order they appear, so focus goes to the first one that needs attention. */
+const REQUIRED: readonly Field[] = ["about", "nome", "email"];
+/** The same test the server makes. */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 type Message = { subject: string; body: string };
 
-export default function ContactForm({ dict, email }: ContactFormProps) {
+export default function ContactForm({ dict, email, privacyHref }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<Message | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [sentTo, setSentTo] = useState("");
+  const form = useRef<HTMLFormElement>(null);
+
+  function problemWith(field: Field, value: string): string | undefined {
+    if (field === "about") return value ? undefined : dict.errors.about;
+    if (field === "nome") return value ? undefined : dict.errors.name;
+    if (!value) return dict.errors.emailEmpty;
+    return EMAIL.test(value) ? undefined : dict.errors.emailInvalid;
+  }
+
+  /** A message goes away as soon as what it asked for is there. */
+  function recheck(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const field = event.target.name as Field;
+    if (errors[field] && !problemWith(field, event.target.value.trim())) {
+      setErrors((current) => ({ ...current, [field]: undefined }));
+    }
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,7 +61,20 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
     const change = get("change");
     const timing = get("timing");
 
-    setCopied(false);
+    const found: Partial<Record<Field, string>> = {};
+    for (const field of REQUIRED) {
+      const problem = problemWith(field, get(field));
+      if (problem) found[field] = problem;
+    }
+    setErrors(found);
+    const first = REQUIRED.find((field) => found[field]);
+    if (first) {
+      setStatus("idle");
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    setCopy("idle");
 
     const subject = `${dict.subjectPrefix}: ${nome}`;
     const body = [
@@ -56,11 +100,12 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
           about,
           change,
           timing,
-          website: get("website"),
+          leaveEmpty: get("leaveEmpty"),
         }),
       });
 
       if (response.ok) {
+        setSentTo(contacto);
         setStatus("sent");
         return;
       }
@@ -83,9 +128,9 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
       await navigator.clipboard.writeText(
         `${message.subject}\n\n${message.body.replaceAll("\r\n", "\n")}`,
       );
-      setCopied(true);
+      setCopy("copied");
     } catch {
-      setCopied(false);
+      setCopy("failed");
     }
   }
 
@@ -95,27 +140,65 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
     </a>
   );
 
+  const copyAction = (
+    <>
+      <button type="button" className="form-inline-action" onClick={copyMessage}>
+        {copy === "copied" ? dict.copied : dict.copy}
+      </button>
+      {copy === "failed" ? ` ${dict.copyFailed}` : null}
+    </>
+  );
+
+  const [errorBefore, errorAfter] = dict.sendError.split("{email}");
+
+  const optional = <span className="text-secondary">{dict.optional}</span>;
+  const errorOf = (field: Field) =>
+    errors[field] ? (
+      <p id={`orc-${field}-error`} className="field__error type-nota">
+        {errors[field]}
+      </p>
+    ) : null;
+  const describe = (field: Field, hint?: string) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": [errors[field] ? `orc-${field}-error` : "", hint ?? ""].filter(Boolean).join(" ") || undefined,
+  });
+
   return (
-    <form className="contact-form" onSubmit={onSubmit}>
+    <form ref={form} className="contact-form" onSubmit={onSubmit} noValidate>
       <div className="field">
         <label htmlFor="orc-about">{dict.fields.about}</label>
         <textarea
           id="orc-about"
           name="about"
           required
-          maxLength={2000}
+          maxLength={LONG}
           rows={5}
+          onChange={recheck}
+          {...describe("about", "orc-about-limit")}
         />
+        {errorOf("about")}
+        <p id="orc-about-limit" className="type-nota text-secondary">{dict.limit}</p>
       </div>
 
       <div className="field">
-        <label htmlFor="orc-change">{dict.fields.change}</label>
-        <textarea id="orc-change" name="change" maxLength={2000} rows={4} />
+        <label htmlFor="orc-change">
+          {dict.fields.change} {optional}
+        </label>
+        <textarea
+          id="orc-change"
+          name="change"
+          maxLength={LONG}
+          rows={4}
+          aria-describedby="orc-change-limit"
+        />
+        <p id="orc-change-limit" className="type-nota text-secondary">{dict.limit}</p>
       </div>
 
       <div className="field">
-        <label htmlFor="orc-timing">{dict.fields.timing}</label>
-        <input id="orc-timing" name="timing" type="text" maxLength={200} />
+        <label htmlFor="orc-timing">
+          {dict.fields.timing} {optional}
+        </label>
+        <input id="orc-timing" name="timing" type="text" maxLength={SHORT} />
       </div>
 
       <div className="field">
@@ -125,8 +208,12 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
           name="nome"
           type="text"
           required
+          maxLength={SHORT}
           autoComplete="name"
+          onChange={recheck}
+          {...describe("nome")}
         />
+        {errorOf("nome")}
       </div>
 
       <div className="field">
@@ -136,26 +223,30 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
           name="email"
           type="email"
           required
+          maxLength={SHORT}
           autoComplete="email"
           inputMode="email"
+          onChange={recheck}
+          {...describe("email")}
         />
+        {errorOf("email")}
       </div>
 
       <div className="hp-field" aria-hidden="true">
-        <label htmlFor="orc-website">Website</label>
-        <input
-          id="orc-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input name="leaveEmpty" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <p className="type-nota">
+        <Link href={privacyHref} className="text-link">
+          {dict.privacyLink}
+        </Link>
+      </p>
+
+      {/* aria-disabled, not disabled: a disabled button would drop the keyboard focus */}
       <motion.button
         type="submit"
         className="form-submit"
-        disabled={status === "sending"}
+        aria-disabled={status === "sending" || undefined}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
         {status === "sending" ? dict.sending : dict.submit}
@@ -164,7 +255,7 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
       <div className="form-result" aria-live="polite">
         {status === "sent" ? (
           <p className="form-note type-nota type-italic text-secondary">
-            {dict.sentConfirmation}
+            {fill(dict.sentConfirmation, { email: sentTo })}
           </p>
         ) : null}
 
@@ -172,19 +263,15 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
           <p className="form-note type-nota text-secondary">
             {dict.sentNote} {emailLink}
             {" · "}
-            <button
-              type="button"
-              className="form-inline-action"
-              onClick={copyMessage}
-            >
-              {copied ? dict.copied : dict.copy}
-            </button>
+            {copyAction}
           </p>
         ) : null}
 
         {status === "error" && message ? (
           <p className="form-note type-nota text-secondary">
-            {dict.sendError}{" "}
+            {errorBefore}
+            {emailLink}
+            {errorAfter}{" "}
             <a
               href={mailtoHref(email, message.subject, message.body)}
               className="text-link"
@@ -192,15 +279,7 @@ export default function ContactForm({ dict, email }: ContactFormProps) {
               {dict.openEmail}
             </a>
             {" · "}
-            <button
-              type="button"
-              className="form-inline-action"
-              onClick={copyMessage}
-            >
-              {copied ? dict.copied : dict.copy}
-            </button>
-            {" · "}
-            {emailLink}
+            {copyAction}
           </p>
         ) : null}
       </div>

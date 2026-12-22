@@ -1,6 +1,5 @@
 export type EvidenceKind =
   | "requirement"
-  | "designDecision"
   | "context"
   | "inference"
   | "reconstruction"
@@ -67,7 +66,7 @@ export type IntradayContent = {
   labels: Record<EvidenceKind, string>;
   legend: EvidenceKind[];
   experience: {
-    /** "Solution {n} of {total}" */
+    /** "Decision {n} of {total}" */
     position: string;
     solutions: Solution[];
   };
@@ -103,40 +102,24 @@ export type IntradayContent = {
     /** Spec sheet: the same fields as every case. Only what the case documents. */
     facts: Array<{ term: string; detail: string; tags?: boolean }>;
   };
-  plan: {
-    heading: string;
-    message: string;
-    body: [string, string];
-    caption: string;
-    transition: string;
-  };
   brief: {
     heading: string;
-    message: string;
     story: string;
     note: string;
     constraints: Constraint[];
-    transition: string;
   };
   target: { label: string; body: string };
   system: {
-    heading: string;
-    message: string;
     back: string;
     next: string;
-    algorithm: string;
-    lowVolume: string;
-    transition: string;
     steps: Array<{
       id: StepId;
       clock: string;
       stateName: string;
-      sentence: string;
     }>;
     columns: { time: string; forecast: string; actual: string };
   };
   decisionOne: {
-    heading: string;
     message: string;
     conflict: string;
     control: string;
@@ -146,11 +129,8 @@ export type IntradayContent = {
     fields: [string, string, string];
     queueLabel: string;
     disclosure: string;
-    transition: string;
   };
   decisionTwo: {
-    heading: string;
-    message: string;
     states: Array<{ id: ShellState; label: string; status: string }>;
     surfaces: Array<{ id: SurfaceId; label: string }>;
     start: string;
@@ -164,18 +144,17 @@ export type IntradayContent = {
     preview: string;
     previewReason: string;
     checkInsights: string;
+    viewIssues: string;
+    /** Name of the bell while there is a notice to read. */
+    unread: string;
     notifications: string;
     panelHeading: string;
     close: string;
     insightsBody: string;
     present: string;
     absent: string;
-    transition: string;
   };
   decisionThree: {
-    heading: string;
-    message: string;
-    baseline: string;
     showPrevious: string;
     previousHidden: string;
     delta: string;
@@ -188,13 +167,11 @@ export type IntradayContent = {
     scheduleNote: string;
     chartRegion: string;
     columns: { time: string; previous: string; current: string; actual: string };
-    transition: string;
   };
   validation: {
     heading: string;
     body: string;
     paragraphs: [string, string];
-    transition: string;
   };
   outcome: {
     kicker: string;
@@ -202,7 +179,6 @@ export type IntradayContent = {
     lede: string;
     delivered: { title: string; items: string[] };
     unknowns: [string, string, string, string];
-    transition: string;
   };
   reflection: {
     heading: string;
@@ -215,6 +191,8 @@ export type IntradayContent = {
     current: string;
     newForecast: string;
     contacts: string;
+    /** A quarter-hour that has not happened yet. */
+    pending: string;
     empty: string;
     planSummary: string;
     compareSummary: string;
@@ -224,8 +202,6 @@ export type IntradayContent = {
   caseUi: {
     domain: string;
     surfaces: string;
-    surfacesValue: string;
-    anonymity: string;
     sessionsMore: string;
     notDocumented: string;
     briefMore: string;

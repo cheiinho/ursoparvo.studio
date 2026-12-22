@@ -10,7 +10,7 @@ import { useAnnounce } from "./Announcer";
 import { useExperience } from "./store";
 
 export default function IssuesSurface({ content }: { content: IntradayContent }) {
-  const { openPeriod } = useExperience();
+  const { openPeriod, titleId } = useExperience();
   const announce = useAnnounce();
   const ui = content.ui;
   const span = periodSpan(dataset.affected.start, dataset.affected.end, ui.to);
@@ -28,7 +28,9 @@ export default function IssuesSurface({ content }: { content: IntradayContent })
           <p className="peyebrow">
             {ui.dateLabel}. {dataset.timeZone}
           </p>
-          <h3>{ui.places.issues}</h3>
+          <h3 id={titleId} tabIndex={-1}>
+            {ui.places.issues}
+          </h3>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">

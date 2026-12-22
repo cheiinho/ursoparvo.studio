@@ -7,7 +7,7 @@ type Props = {
 
 export default function DataTable({ caption, columns, rows, mark }: Props) {
   return (
-    <div className="intraday-table-wrap">
+    <div className="intraday-table-wrap" role="group" aria-label={caption} tabIndex={0}>
       <table className="intraday-table type-nota">
         <caption>{caption}</caption>
         <thead>

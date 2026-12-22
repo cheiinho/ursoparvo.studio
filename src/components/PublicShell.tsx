@@ -98,7 +98,7 @@ export default function PublicShell({
       <main id="conteudo-principal" className="shell-main">
         {children}
       </main>
-      <PublicFooter />
+      <PublicFooter lang={lang} />
     </div>
   );
 }

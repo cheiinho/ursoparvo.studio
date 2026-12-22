@@ -10,7 +10,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
     label: "Permitir, um interruptor por fila",
     statement: "Um único interruptor na fila, e nenhuma configuração de detecção.",
     line: "O cliente decide que filas podem ser reprevistas, não como a detecção funciona.",
-    look: "O interruptor fica por baixo das configurações que a fila já tinha.",
+    look: "O interruptor fica por cima das configurações que a fila já tinha.",
     explore: [
       "Use o interruptor Activar reprevisão. A etiqueta no topo alterna entre Reprevisão activa e Reprevisão inactiva.",
       "Abra Configurações existentes da fila. As configurações anteriores estão lá, inalteradas: a reprevisão não acrescenta configurações de detecção.",
@@ -18,23 +18,23 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
   },
   announce: {
     label: "Anunciar onde o planeador está",
-    statement: "A execução anuncia-se nas páginas onde a previsão vive, e no centro de notificações.",
-    line: "As verificações silenciosas não dizem nada. Só uma execução real fala.",
+    statement: "A reprevisão anuncia-se nas páginas que mostram a previsão e no centro de notificações.",
+    line: "As verificações não dizem nada. Só uma reprevisão avisa.",
     look: "O banner nomeia a fila e o período afectados. O sino tem o mesmo aviso, por ler.",
     explore: [
-      "Leia o banner. Nomeia a fila e o período afectados enquanto a execução decorre.",
+      "Leia o banner. Nomeia a fila e o período afectados enquanto a reprevisão decorre.",
       "Abra Notificações, em cima à direita. O mesmo aviso está lá, por ler. Fechar notificações devolve-o ao sino.",
-      "Marque Aplicar filtro. A fila Encomendas, que a execução não toca, sai da previsão.",
+      "Marque Aplicar filtro. A fila Encomendas, que a reprevisão não toca, sai da previsão.",
     ],
   },
   replace: {
     label: "Substituir a linha, e nomear o problema",
-    statement: "Quando a execução termina, a nova linha é a previsão, e o aviso aponta o que verificar.",
+    statement: "Quando a reprevisão termina, a nova linha é a previsão, e o aviso aponta o que verificar.",
     line: "Terminar não é o fim da tarefa: falta decidir se há gente que chegue para os novos números.",
     look: "O estado diz Previsão actualizada, e o banner leva ao problema.",
     explore: [
-      "A faixa de estado diz agora Previsão actualizada, e o banner diz que a execução terminou.",
-      "Seleccione Problemas de previsão no banner para abrir o problema para onde aponta.",
+      "A faixa de estado diz agora Previsão actualizada, e o banner diz a partir de que hora.",
+      "Seleccione Ver problemas de previsão no banner para abrir o problema para onde aponta.",
     ],
   },
   compare: {
@@ -68,38 +68,35 @@ const constraintsPt = [
   "Verificar ao longo do dia, pelo menos a cada 30 minutos. Uma verificação não é uma nova previsão.",
   "Só reprever quando os valores reais divergem da previsão, durante vários períodos, e não numa fila de baixo volume. O limiar, o número de períodos e o mínimo de volume ficaram por definir.",
   "Usar um método diferente da previsão normal. Manter a original como referência.",
-  "Pôr a nova previsão em Previsão, no horário e em Indicadores, e enviá-la para os relatórios. Desencadear uma simulação de escalas. O resultado da simulação não está no material de design.",
+  "Pôr a nova previsão em Previsão, no horário e em Indicadores, e enviá-la para os relatórios. Desencadear uma simulação de horários. O resultado da simulação não está no material de design.",
   "Sem configuração da detecção pelo cliente no lançamento. Uma flag para clientes seleccionados. Self-service mais tarde.",
 ];
 
 export const intradayPt: IntradayContent = {
   ...en,
   meta: {
-    title: "Intraday Reforecasting",
+    title: "Intraday Reforecasting · Caso de estudo de product design · Urso-Parvo Studio",
     description:
       "Caso de estudo de product design: uma previsão que pode mudar sem o planeador pedir, e o desenho que torna essa mudança permitida, visível e verificável.",
   },
   labels: {
     requirement: "Requisito",
-    designDecision: "Decisão de design",
-    context: "Contexto",
-    inference: "Inferência",
-    reconstruction: "Interface reconstruída",
-    exploration: "Exploração",
+    context: "Contexto do projecto",
+    inference: "Interpretação",
+    reconstruction: "Interface reconstruída, textos revistos",
+    exploration: "Exploração de design",
     illustrative: "Ilustrativo",
   },
   caseUi: {
     domain: "Domínio",
     surfaces: "Superfícies",
-    surfacesValue: "Previsão, Horário da equipa, Indicadores, Configurações",
-    anonymity: "Anonimato",
     sessionsMore: "O que as sessões não resolveram",
-    notDocumented: "Não documentado",
+    notDocumented: "O que não se sabe",
     briefMore: "O brief, as regras e o que o design não decidiu",
   },
   experience: {
     ...en.experience,
-    position: "Solução {n} de {total}",
+    position: "Decisão {n} de {total}",
     solutions: en.experience.solutions.map((solution) => ({ ...solution, ...solutionsPt[solution.id] })),
   },
   contents: {
@@ -152,7 +149,7 @@ export const intradayPt: IntradayContent = {
     subtitle: "Quando a previsão muda sem ninguém pedir.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs são reconstruções e os números são ilustrativos. Lançamento e precisão não estão documentados.",
+      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. Lançamento e precisão não estão documentados.",
     heroCaption:
       "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
     resultLabel: "Resultado",
@@ -173,89 +170,58 @@ export const intradayPt: IntradayContent = {
       { term: "Utilizadores", detail: "Planeadores de recursos" },
     ],
   },
-  plan: {
-    heading: "O plano",
-    message: "A previsão é a base de dimensionamento para o resto do dia. Não é um registo do que aconteceu.",
-    body: [
-      "Um planeador de recursos dimensiona o dia a partir de uma previsão. O dia é o da conta, no fuso horário da conta. A linha é o plano de quanto trabalho vem aí, e de quantas pessoas esse trabalho precisa.",
-      "Três sítios no produto levam esse plano: Previsão, Horário da equipa e Indicadores. Os relatórios também o recebem. São esses os sítios onde uma mudança posterior apareceria.",
-    ],
-    caption: "Ilustrativo. Os totais por hora são a soma dos quartos de hora do conjunto de dados.",
-    transition: "O plano só se aguenta enquanto o dia concordar com ele.",
-  },
   brief: {
     heading: "O brief",
-    message:
-      "O próprio dia. Uma verificação ao longo do dia. Uma reprevisão só quando o desvio se qualifica. O cliente não configura a detecção. O design apresentado mostra depois, ainda assim, um interruptor por fila.",
     story,
     note: "Os requisitos tratam isto como mitigação. Nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha que a página não finge resolvida: automatizar por fila, ou deixar alguém decidir quando correr.",
     constraints: constraintsPt.slice(0, en.brief.constraints.length).map((text) => ({ summary: text, body: text })),
-    transition: "Essas regras só funcionam se uma verificação puder acontecer sem nada mudar no ecrã.",
   },
   target: {
     label: "Alvo",
     body: "Um alvo, não um resultado. O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original. Nada no material mostra que isso foi medido.",
   },
   system: {
-    heading: "O que o sistema tinha de perceber",
-    message:
-      "O sistema verifica ao longo do dia, na ordem dos 30 minutos, se os valores reais recentes se afastaram da previsão. Uma reprevisão é um acontecimento separado. Não corre porque correu uma verificação. Corre quando as condições documentadas se cumprem. Várias dessas condições não têm número publicado.",
     back: "Anterior",
     next: "Seguinte",
-    algorithm: "O designer não desenhou o algoritmo. Desenhou quais destes estados um planeador pode ver.",
-    lowVolume: "As filas de baixo volume ficam de fora. O mínimo não foi definido.",
-    transition: "A partir do momento em que uma verificação pode mudar o plano sem ninguém pedir, seguem-se três perguntas.",
     steps: [
-      { id: 1, clock: "Verificação das 09:30", stateName: "Em observação", sentence: "Uma verificação. Nenhuma reprevisão." },
+      { id: 1, clock: "Verificação das 09:30", stateName: "Em observação", },
       {
         id: 2,
         clock: "Verificação das 10:30",
         stateName: "Desvio",
-        sentence: "O desvio começou. Ainda não se manteve durante vários períodos. Continua sem reprevisão.",
       },
       {
         id: 3,
         clock: "Verificação das 11:00",
         stateName: "Desvio qualificado",
-        sentence:
-          "Vários períodos estão agora acima da previsão. Os requisitos também exigem um limiar e volume suficiente, e excluem as filas de baixo volume. Esses números não foram definidos. Esta ilustração continua como se o desvio se qualificasse.",
       },
       {
         id: 4,
         clock: "Reprevisão em curso",
         stateName: "Reprevisão em curso",
-        sentence:
-          "Até a execução terminar, esta demonstração mantém a linha anterior. O momento exacto em que os números são trocados não foi documentado.",
       },
       {
         id: 5,
         clock: "Previsão actualizada",
         stateName: "Previsão actualizada",
-        sentence:
-          "A nova linha é a previsão a partir das 11:00. Está 20 contactos acima em cada quarto de hora, mais ou menos o volume extra do período afectado. É uma escolha de desenho. Não é o método de previsão.",
       },
     ],
     columns: { time: "Hora", forecast: "Previsão", actual: "Real" },
   },
   decisionOne: {
-    heading: "Permitir a mudança sem configurar o modelo",
     message:
       "O design apresentado acrescenta \"Activar reprevisão\" à fila, e nenhuma configuração de detecção. Os requisitos diziam que o cliente não teria configuração no lançamento. Esta página não diz que o interruptor foi lançado.",
     conflict:
       "Os requisitos diziam que o cliente não teria configuração no lançamento. Uma flag ligaria a funcionalidade para clientes seleccionados. O self-service viria depois. O design apresentado mostra, ainda assim, um interruptor por fila.",
     control: "Activar reprevisão",
-    helper: "Se estiver activo, o sistema faz a reprevisão desta fila.",
+    helper: "Quando o dia se afasta do previsto, o sistema substitui a previsão desta fila.",
     existingNote: "Estas já existiam na fila. Não fazem parte da decisão.",
     existingValue: "Configuração existente",
     fields: ["Nível de serviço", "Paciência", "Indisponibilidade"],
     queueLabel: "Fila",
     disclosure: "Configurações existentes da fila",
-    transition: "Com o interruptor ligado, o planeador pode estar noutro sítio quando a previsão muda.",
   },
   decisionTwo: {
-    heading: "Fazer a mudança chegar ao planeador",
-    message:
-      "O estado é um só. A explicação está em Previsão, Horário da equipa e Indicadores, e no centro de notificações. Uma verificação periódica não acrescenta nada a esses sítios.",
     states: [
       { id: "watching", label: "Em observação", status: "Em observação. Sem anúncio." },
       { id: "inProgress", label: "Em curso", status: "Reprevisão em curso." },
@@ -266,8 +232,8 @@ export const intradayPt: IntradayContent = {
       { id: "teamSchedule", label: "Horário da equipa" },
       { id: "insights", label: "Indicadores" },
     ],
-    start: "Anomalia detectada. Reprevisão em curso nas filas afectadas.",
-    completed: "Reprevisão concluída. Verifique os dados actualizados para resolver possíveis problemas.",
+    start: "A actualizar a previsão de Suporte. Entre as 10:00 e as 11:00, os contactos ficaram cerca de 30% acima do previsto.",
+    completed: "Suporte tem uma nova previsão a partir das 11:00. Confirme se há gente suficiente.",
     nothingToReport: "Nenhuma reprevisão a assinalar.",
     earlier: "Aviso anterior",
     applyFilter: "Aplicar filtro",
@@ -277,6 +243,8 @@ export const intradayPt: IntradayContent = {
     preview: "Pré-visualizar",
     previewReason: "O que a pré-visualização mostrava não está documentado.",
     checkInsights: "Ver indicadores",
+    viewIssues: "Ver problemas de previsão",
+    unread: "Notificações, 1 por ler",
     notifications: "Notificações",
     panelHeading: "Notificações",
     close: "Fechar notificações",
@@ -284,17 +252,12 @@ export const intradayPt: IntradayContent = {
       "Os Indicadores recebiam a previsão actualizada com os restantes números da conta. Os gráficos dessa página não estão especificados.",
     present: "No período das 10:00 às 11:00",
     absent: "Fora do período das 10:00 às 11:00",
-    transition: "O banner diz que a previsão mudou. Não mostra qual era a linha anterior, nem que hora reforçar.",
   },
   decisionThree: {
-    heading: "Tornar a mudança verificável",
-    message:
-      "Anterior contra actual, depois um problema, depois o mesmo período das 10:00 às 11:00 na previsão e no horário. O dimensionamento fica com o planeador. A simulação de escalas não é mostrada.",
-    baseline: "A comparação existe porque a referência é guardada.",
     showPrevious: "Mostrar previsão anterior",
     previousHidden: "Previsão anterior escondida",
     delta: "A partir das 11:00, a previsão ilustrada está 20 contactos acima da linha anterior em cada quarto de hora.",
-    issue: "Suporte. 10:00 a 11:00. O volume de contactos está cerca de 30% acima da previsão nestes períodos consecutivos.",
+    issue: "Suporte, das 10:00 às 11:00. Contactos cerca de 30% acima do previsto. Veja quem está no turno.",
     severity:
       "Ilustrativo. O protótipo mostrava também uma palavra de gravidade: Crítico, Maior, Menor. Como era escolhida não está documentado, por isso não é mostrada.",
     showForecast: "Mostrar este período na previsão",
@@ -302,10 +265,9 @@ export const intradayPt: IntradayContent = {
     periodPrefix: "Período afectado",
     periodLabel: "Período afectado, 10:00 a 11:00",
     scheduleNote:
-      "O período no horário. Quem já estava no turno é ilustrativo. O que a simulação de escalas mudou não está documentado.",
-    chartRegion: "Gráfico da previsão",
+      "O período no horário. Quem já estava no turno é ilustrativo. O que a simulação de horários mudou não está documentado.",
+    chartRegion: "Previsão de Suporte",
     columns: { time: "Hora", previous: "Anterior", current: "Actual", actual: "Real" },
-    transition: "Esse caminho foi desenhado num protótipo. O que aconteceu quando as pessoas o viram tem um registo mais fino.",
   },
   validation: {
     heading: "Validação",
@@ -314,7 +276,6 @@ export const intradayPt: IntradayContent = {
       "O designer disse que a equipa trabalhou directamente com empresas clientes para obter esse feedback depressa. Uma nota posterior fala em três. As conversas não estão no material. Nem número de sessões, nem citações, nem lista do que mudou.",
       "O que foi mostrado às pessoas foi o fluxo desta página: um controlo na fila, um anúncio, uma comparação, um problema, um período. O que não ficou estabelecido: se os planeadores sabiam dizer porque começou uma execução, se o banner era notado, se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação, e se a precisão se aproximou do alvo.",
     ],
-    transition: "O que se pode dizer do resultado é o próprio caminho.",
   },
   outcome: {
     kicker: "Resultado",
@@ -332,10 +293,9 @@ export const intradayPt: IntradayContent = {
     unknowns: [
       "Se e quando foi lançado.",
       "A precisão medida face ao alvo do brief.",
-      "O que a simulação de escalas mudou nos turnos.",
+      "O que a simulação de horários mudou nos turnos.",
       "Que feedback dos clientes mudou o design.",
     ],
-    transition: "O limite do trabalho é o período, não os turnos, e não o modelo.",
   },
   reflection: {
     heading: "Onde o trabalho pára",
@@ -348,11 +308,12 @@ export const intradayPt: IntradayContent = {
     current: "Previsão actual",
     newForecast: "Nova previsão",
     contacts: "Contactos",
-    empty: "Fora desta ilustração",
-    planSummary: "Contactos previstos por hora para Suporte, a 6 de junho de 2023. Não são mostrados valores reais.",
+    pending: "Ainda sem valor",
+    empty: "Sem dados neste exemplo.",
+    planSummary: "Contactos previstos por hora para Suporte, a 6 de Junho de 2023. Não são mostrados valores reais.",
     compareSummary:
-      "A partir das 11:00, a previsão actual é a linha de trabalho. Os valores reais só aparecem das 10:00 às 11:00.",
-    scenarioSummary: "Contactos previstos, com valores reais apenas quando o volume está seleccionado.",
+      "Previsão anterior, nova previsão e contactos reais até às 11:00, por quarto de hora.",
+    scenarioSummary: "Previsão e contactos reais até às 11:00, por quarto de hora.",
   },
   ui: {
     places: {
@@ -364,7 +325,7 @@ export const intradayPt: IntradayContent = {
     },
     queue: "Suporte",
     contrastQueue: "Encomendas",
-    dateLabel: "Terça-feira, 6 de junho de 2023",
+    dateLabel: "Terça-feira, 6 de Junho de 2023",
     to: "a",
     locale: "pt-PT",
     today: "Hoje",
@@ -411,8 +372,8 @@ export const intradayPt: IntradayContent = {
     explore: "Como explorar",
     region: "Produto reconstruído",
     product: "Gestão de força de trabalho",
-    reconstruction: "Interface reconstruída",
+    reconstruction: "Interface reconstruída, textos revistos",
     sentence:
-      "Reconstrução. A interacção segue o protótipo. A interface não é uma captura de ecrã histórica, e os dados são ilustrativos.",
+      "Reconstrução. A interacção segue o protótipo, com textos revistos. A interface não é uma captura de ecrã histórica, e os dados são ilustrativos.",
   },
 };

@@ -7,9 +7,9 @@ import {
   inUse,
   perPage,
   REGION_LIST,
+  REGIONS,
   SITE_LIST,
   SITES,
-  type Region,
   type Site,
 } from "@/content/gallery/scale";
 import type { GalleryContent } from "@/content/gallery/types";
@@ -19,35 +19,18 @@ type Content = GalleryContent["problem"];
 
 const percent = (part: number, whole: number) => Math.round((part / whole) * 100);
 
-/** Every country with a site of its own, region by region. */
-export function Reach({
-  content: c,
-  countries,
-}: {
-  content: Content["reach"];
-  /** Names in the language of the page. */
-  countries: Record<Region, readonly string[]>;
-}) {
-  const [region, setRegion] = useState<Region | "all">("all");
-  const shown = region === "all" ? REGION_LIST : [region];
+/** How many countries have a site of their own, by region. */
+export function Reach({ content: c }: { content: Content["reach"] }) {
   return (
     <div className="gg-panelled">
       <h3 className="type-h3">{c.title}</h3>
-      <Choice
-        legend={c.label}
-        options={(["all", ...REGION_LIST] as const).map((value) => ({
-          value,
-          label: `${c.regions[value]} ${
-            value === "all"
-              ? REGION_LIST.reduce((sum, key) => sum + countries[key].length, 0)
-              : countries[value].length
-          }`,
-        }))}
-        value={region}
-        onChange={setRegion}
-      />
-      <ul className="gg-countries" aria-live="polite">
-        {shown.flatMap((key) => countries[key].map((name) => <li key={name}>{name}</li>))}
+      <ul className="gg-scale__figures gg-scale__figures--regions">
+        {REGION_LIST.map((region) => (
+          <li key={region}>
+            <span className="case-figure">{REGIONS[region]}</span>
+            {c.regions[region]}
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -1,33 +1,30 @@
 import Link from "next/link";
+import ByLanguage from "@/components/ByLanguage";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
-import { HOME_PATH } from "@/lib/i18n";
+import { HOME_PATH, OTHER_LANG, type Lang } from "@/lib/i18n";
 
-// not-found.js receives no props, so this page stacks both languages.
-export default function NotFound() {
-  const pt = getDict("pt");
-  const en = getDict("en");
-
+function Missing({ lang }: { lang: Lang }) {
+  const dict = getDict(lang);
   return (
     <PublicShell
-      lang="pt"
-      header={pt.header}
-      skipLink={pt.skipLink}
-      theme={pt.theme}
-      langHref={HOME_PATH.en}
+      lang={lang}
+      header={dict.header}
+      skipLink={dict.skipLink}
+      theme={dict.theme}
+      langHref={HOME_PATH[OTHER_LANG[lang]]}
+      untranslated
     >
       <div className="site-container hero-block">
-        <h1 className="type-display">{pt.notFound.heading}</h1>
-        <Link href={HOME_PATH.pt} className="text-link type-corpo">
-          {pt.notFound.action}
+        <h1 className="type-display">{dict.notFound.heading}</h1>
+        <Link href={HOME_PATH[lang]} className="text-link type-corpo">
+          {dict.notFound.action}
         </Link>
-        <p className="type-nota text-secondary" lang="en">
-          {en.notFound.heading}{" "}
-          <Link href={HOME_PATH.en} className="text-link">
-            {en.notFound.action}
-          </Link>
-        </p>
       </div>
     </PublicShell>
   );
+}
+
+export default function NotFound() {
+  return <ByLanguage pt={<Missing lang="pt" />} en={<Missing lang="en" />} />;
 }

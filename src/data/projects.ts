@@ -12,9 +12,6 @@ export type Project = {
     year: string;
     sector: { pt: string; en: string };
     role: { pt: string; en: string };
-    context: { pt: string; en: string };
-    problem: { pt: string; en: string };
-    nature: { pt: string; en: string };
   };
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
@@ -32,25 +29,13 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "UI e design system · Um único componente para todos os mercados",
-      en: "UI and design system · A single component for every market",
+      pt: "UI e design system · Uma galeria, desenhada para 79 países",
+      en: "UI and design system · One gallery, designed for 79 countries",
     },
     facts: {
       year: "2025",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "UI design, design system", en: "UI design, design system" },
-      context: {
-        pt: "Sites públicos de um fabricante automóvel, em mercados de todo o mundo.",
-        en: "A car manufacturer's public websites, in markets around the world.",
-      },
-      problem: {
-        pt: "Cada mercado usava uma galeria diferente para mostrar fotografia e vídeo.",
-        en: "Each market used a different gallery to show photography and video.",
-      },
-      nature: {
-        pt: "UI design e design system: tile, composições e comportamento de um componente em Figma.",
-        en: "UI design and design system: the tile, compositions and behaviour of a Figma component.",
-      },
+      role: { pt: "UI design, Design system", en: "UI design, Design system" },
     },
     href: GALLERY_PATH,
   },
@@ -59,25 +44,13 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Carpool", en: "Carpool" },
     meta: {
-      pt: "UX research · Um problema de reservas que era um problema de capacidade do serviço",
-      en: "UX research · A booking problem that turned out to be a service-capacity problem",
+      pt: "UX research · Carros da empresa: o problema era a disponibilidade, antes da interface",
+      en: "UX research · Company cars: the problem was availability, before the interface",
     },
     facts: {
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
       role: { pt: "UX research, Design de serviço", en: "UX research, Service design" },
-      context: {
-        pt: "Serviço interno de reserva de carros da empresa, para lazer e trabalho.",
-        en: "An internal company-car booking service, for leisure and for work.",
-      },
-      problem: {
-        pt: "Encontrar um carro utilizável era difícil. A causa principal era a disponibilidade e a preparação da frota, não só a interface.",
-        en: "Finding a usable car was hard. The main cause was fleet availability and preparation, not only the interface.",
-      },
-      nature: {
-        pt: "UX research e design de serviço: inquérito contextual, 5 entrevistas, avaliação heurística, personas.",
-        en: "UX research and service design: contextual inquiry, 5 interviews, expert review, personas.",
-      },
     },
     href: CARPOOL_PATH,
   },
@@ -93,18 +66,6 @@ const PROJECTS: readonly Project[] = [
       year: "2023",
       sector: { pt: "Software de contact centre", en: "Contact centre software" },
       role: { pt: "Product design", en: "Product design" },
-      context: {
-        pt: "Gestão de força de trabalho para contact centres.",
-        en: "Workforce management for contact centres.",
-      },
-      problem: {
-        pt: "A previsão do dia podia ser substituída sem o planeador pedir. Tinha de ser permitida, visível e verificável.",
-        en: "The day's forecast could be replaced without the planner asking. It had to be allowed, visible and inspectable.",
-      },
-      nature: {
-        pt: "Product design: fluxo, estados do sistema e protótipo de alta fidelidade.",
-        en: "Product design: flow, system states and a high-fidelity prototype.",
-      },
     },
     href: INTRADAY_PATH,
   },

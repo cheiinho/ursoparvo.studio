@@ -413,6 +413,7 @@ export default function GalleryBuilder({
           items={media.map((item) => ({ id: item, text: shown(item), focus: focus[item] }))}
           ui={translations[language].ui}
           language={language}
+          name={`${media.length} tiles`}
           line={line}
           layout={layout}
           animated={!dragged}

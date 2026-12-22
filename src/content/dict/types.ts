@@ -21,6 +21,7 @@ export type ThemeDict = {
 
 export type ContactDict = {
   title: string;
+  metaDescription: string;
   intro: string;
   fields: {
     about: string;
@@ -29,13 +30,22 @@ export type ContactDict = {
     name: string;
     email: string;
   };
+  /** Follows the label of a field that can be left empty. */
+  optional: string;
+  /** Said beside the long fields. */
+  limit: string;
+  errors: { about: string; name: string; emailEmpty: string; emailInvalid: string };
+  privacyLink: string;
   submit: string;
   sending: string;
   subjectPrefix: string;
+  /** Uses {email}, the address the person gave. */
   sentConfirmation: string;
+  /** Uses {email}, the studio's. */
   sendError: string;
   openEmail: string;
   copy: string;
+  copyFailed: string;
   copied: string;
   sentNote: string;
 };
@@ -43,8 +53,10 @@ export type ContactDict = {
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
+  footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
+    intro: string;
     ctaLabel: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
@@ -57,9 +69,10 @@ export type Dict = {
     essay: readonly string[];
     questions: readonly string[];
     closing: readonly string[];
+    /** From brands to the digital products in the case studies. */
+    bridge: string;
     note: string;
     invite: {
-      title: string;
       cta: string;
     };
     metaTitle: string;

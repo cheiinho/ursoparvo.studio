@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
       "/work/:slug",
       "/about",
       "/legal",
-      "/privacy",
       "/terms",
       "/cookies",
     ];
@@ -33,6 +32,7 @@ const nextConfig: NextConfig = {
         destination: "/pt",
         permanent: true,
       })),
+      { source: "/privacy", destination: "/pt/privacidade", permanent: false },
       { source: "/", destination: "/pt", permanent: true },
       // Section pages folded into the home
       { source: "/pt/produto", destination: "/pt", permanent: true },

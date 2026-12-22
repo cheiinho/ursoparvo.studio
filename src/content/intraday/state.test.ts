@@ -63,10 +63,10 @@ describe("intraday interaction state", () => {
     assert.equal(shellShowsNext("watching"), false);
     assert.equal(shellShowsNext("inProgress"), false);
     assert.equal(shellShowsNext("updated"), true);
-    assert.equal(intradayEn.decisionTwo.start, "Anomaly detected. Reforecast in progress in the affected queues.");
+    assert.equal(intradayEn.decisionTwo.start, "Updating the Support forecast. Between 10:00 and 11:00, contacts ran about 30% above forecast.");
     assert.equal(
       intradayEn.decisionTwo.completed,
-      "Reforecast completed. Check updated data to solve possible issues.",
+      "Support has a new forecast from 11:00. Check that you have enough people.",
     );
   });
 
