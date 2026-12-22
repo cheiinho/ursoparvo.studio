@@ -20,7 +20,10 @@ import {
   countText,
   Delivery,
   Home,
+  Knob,
   ProductPage,
+  Switch,
+  Thumbs,
   Title,
   type Ctx,
 } from "./screens";
@@ -171,7 +174,7 @@ function AccessSheet({ c, pageLang, onClose }: { c: Ctx; pageLang: "pt" | "en"; 
                 {t.prefs.items[id].name}
                 <small>{t.prefs.items[id].detail}</small>
               </span>
-              <i>{m.prefs[id] ? <KioskIcon name="check" /> : null}</i>
+              <Switch on={m.prefs[id]} />
             </button>
           </li>
         ))}
@@ -388,17 +391,18 @@ export default function Kiosk() {
                         disabled={count === 0}
                         onClick={() => dispatch({ type: "go", screen: { name: "basket" } })}
                       >
-                        <KioskIcon name="basket" />
                         {count === 0 ? (
-                          <span>{t.emptyTitle}</span>
+                          <>
+                            <KioskIcon name="basket" />
+                            <span>{t.emptyTitle}</span>
+                          </>
                         ) : (
                           <>
-                            <span>{countText(t, count)}</span>
-                            <strong>{c.money(totalOf(config, m.lines))}</strong>
-                            <span className="by-bar__go">
-                              {t.checkout}
-                              <KioskIcon name="next" />
-                            </span>
+                            <Thumbs lines={m.lines} />
+                            <span className="by-bar__count">{countText(t, count)}</span>
+                            <span className="by-bar__go">{t.checkout}</span>
+                            <strong key={count}>{c.money(totalOf(config, m.lines))}</strong>
+                            <Knob icon="next" />
                           </>
                         )}
                       </button>

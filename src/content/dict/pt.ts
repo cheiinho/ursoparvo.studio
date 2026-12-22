@@ -67,7 +67,7 @@ export const pt: Dict = {
 
   contact: {
     title: "Projecto",
-    intro: "O primeiro passo é perceber o projecto.",
+    intro: "Conte o essencial. O resto descobre-se em conversa.",
     fields: {
       about: "Em que está a trabalhar?",
       change: "O que gostaria que fosse diferente?",
@@ -78,14 +78,14 @@ export const pt: Dict = {
     submit: "Enviar projecto",
     sending: "A enviar…",
     subjectPrefix: "Projecto",
-    sentConfirmation: "Mensagem enviada. A resposta segue para o contacto indicado.",
+    sentConfirmation: "Mensagem enviada. A resposta chega ao contacto que indicou.",
     sendError:
-      "Não foi possível enviar a partir do site. Pode abrir a mensagem no seu email ou copiá-la.",
+      "A mensagem não saiu daqui, mas não se perdeu. Pode abri-la no seu email ou copiá-la.",
     openEmail: "Abrir no email",
     copy: "Copiar mensagem",
     copied: "Mensagem copiada.",
     sentNote:
-      "O seu cliente de email deve ter aberto. Se não abriu, escreva directamente:",
+      "O seu programa de email deve ter aberto. Se não abriu, escreva directamente para:",
   },
 
   theme: {
@@ -94,7 +94,7 @@ export const pt: Dict = {
   },
 
   notFound: {
-    heading: "Esta página não existe.",
+    heading: "Esta página não existe, ou mudou de sítio.",
     action: "Voltar ao início",
   },
 };

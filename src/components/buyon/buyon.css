@@ -1159,3 +1159,35 @@
   background: #ffffff;
   color: #000000;
 }
+
+/* The same switch as on the big screen */
+.by-phone__switch {
+  display: inline-flex;
+  flex: none !important;
+  align-items: center;
+  border-radius: 22px;
+  background: var(--field);
+}
+
+.by-phone__items .by-phone__switch button {
+  border: 0;
+  border-radius: 50%;
+}
+
+.by-phone__switch[data-on] {
+  background: #123fc2;
+  color: #ffffff;
+}
+
+.by-phone[data-contrast] .by-phone__switch {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.by-phone[data-contrast] .by-phone__switch[data-on] {
+  background: #ffe600;
+  color: #000000;
+}
+
+.by-phone :is(.by-phone__main, .by-phone__second) {
+  border-radius: 26px;
+}

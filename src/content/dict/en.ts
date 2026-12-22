@@ -66,7 +66,7 @@ export const en: Dict = {
 
   contact: {
     title: "Project",
-    intro: "The first step is simply to understand the project.",
+    intro: "Share the essentials. The rest comes out in conversation.",
     fields: {
       about: "What are you working on?",
       change: "What would you like to be different?",
@@ -77,14 +77,14 @@ export const en: Dict = {
     submit: "Send a project",
     sending: "Sending…",
     subjectPrefix: "Project",
-    sentConfirmation: "Message sent. A reply will go to the address you gave.",
+    sentConfirmation: "Message sent. The reply will go to the address you gave.",
     sendError:
-      "The message could not be sent from the site. You can open it in your email or copy it.",
+      "The message didn’t go through, but it isn’t lost. Open it in your email or copy it.",
     openEmail: "Open in email",
     copy: "Copy message",
     copied: "Message copied.",
     sentNote:
-      "Your email client should have opened. If it did not, write directly:",
+      "Your email app should have opened. If it didn’t, write directly to:",
   },
 
   theme: {
@@ -93,7 +93,7 @@ export const en: Dict = {
   },
 
   notFound: {
-    heading: "This page does not exist.",
+    heading: "This page doesn’t exist, or it has moved.",
     action: "Back to the start",
   },
 };

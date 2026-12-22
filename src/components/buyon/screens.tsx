@@ -49,13 +49,83 @@ function Photo({ id }: { id: ProductId }) {
   return <img className="by-photo" data-cover={PRODUCTS[id].cover || undefined} src={`/images/buyon/${PRODUCTS[id].image}.webp`} alt="" draggable={false} />;
 }
 
-function Price({ c, id, label }: { c: Ctx; id: ProductId; label?: string }) {
+function Price({ c, id }: { c: Ctx; id: ProductId }) {
   const sold = c.m.config.products[id];
   return (
-    <span className="by-price" id={label}>
+    <span className="by-price">
       {c.money(priceOf(c.m.config, id))}
       {sold.offer ? <s>{c.money(sold.price)}</s> : null}
     </span>
+  );
+}
+
+/** The round end of a pill: where it is going, or what it does. */
+export function Knob({ icon }: { icon: KioskIconName }) {
+  return (
+    <span className="by-knob">
+      <KioskIcon name={icon} />
+    </span>
+  );
+}
+
+export function Switch({ on }: { on: boolean }) {
+  return <i className="by-switch">{on ? <KioskIcon name="check" /> : null}</i>;
+}
+
+/** What is in the basket, seen and not read. */
+export function Thumbs({ lines, max = 4 }: { lines: readonly Line[]; max?: number }) {
+  return (
+    <span className="by-thumbs" aria-hidden="true">
+      {lines.slice(-max).map((line) => (
+        <span key={line.key}>
+          <Photo id={line.id} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * The price is the button. One touch switches it on, and it becomes the counter,
+ * so changing your mind never takes a trip to the basket.
+ */
+function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
+  const { m, t, money, dispatch } = c;
+  const { name } = t.products[id];
+  const lines = m.lines.filter((l) => l.id === id);
+  const count = unitsOf(lines);
+  const last = lines.at(-1);
+  const amount = money(priceOf(m.config, id));
+  return (
+    <div className="by-buy" data-on={count > 0 || undefined} role="group" aria-label={name}>
+      {last ? (
+        <button
+          key="less"
+          type="button"
+          aria-label={fill(t.removeOne, { product: name })}
+          onClick={({ currentTarget }) => {
+            // This button leaves with the last one, so whoever is on it moves to the next
+            if (count === 1) currentTarget.parentElement?.querySelector<HTMLElement>(".by-buy__add")?.focus();
+            dispatch({ type: "quantity", key: last.key, by: -1 });
+          }}
+        >
+          <KioskIcon name="minus" />
+        </button>
+      ) : null}
+      {last ? <b key={count}>{count}</b> : <span id={price}>{amount}</span>}
+      <button
+        key="more"
+        type="button"
+        className="by-buy__add"
+        aria-label={last ? fill(t.addOne, { product: name }) : `${fill(t.add, { product: name })}, ${amount}`}
+        disabled={available(m, id) < 1}
+        onClick={() =>
+          dispatch(last ? { type: "quantity", key: last.key, by: 1 } : { type: "add", id })
+        }
+      >
+        <KioskIcon name="plus" />
+      </button>
+    </div>
   );
 }
 
@@ -63,10 +133,11 @@ function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }
   const { name } = c.t.products[id];
   const price = useId();
   const left = c.m.stock[id];
+  const chosen = c.m.lines.some((l) => l.id === id);
   const badge =
-    left === 0
+    left === 0 || wide
       ? null
-      : left < LOW_STOCK && !wide
+      : left < LOW_STOCK
         ? fill(c.t.lastOnes, { n: left })
         : c.m.config.products[id].offer
           ? c.t.offer
@@ -83,25 +154,23 @@ function Tile({ c, id, wide = false }: { c: Ctx; id: ProductId; wide?: boolean }
         >
           {name}
         </button>
+        {/* This line keeps its place, so nothing moves under the finger */}
+        <small id={chosen ? price : undefined}>
+          {left === 0 ? null : chosen ? (
+            c.money(priceOf(c.m.config, id))
+          ) : c.m.config.products[id].offer ? (
+            <s>{c.money(c.m.config.products[id].price)}</s>
+          ) : null}
+        </small>
         {left > 0 ? (
-          <Price c={c} id={id} label={price} />
+          <Buy c={c} id={id} price={price} />
         ) : (
-          <span className="by-price" id={price}>
+          <span className="by-buy by-buy--out" id={price}>
             {c.t.soldOut}
           </span>
         )}
       </div>
       {badge ? <span className="by-badge">{badge}</span> : null}
-      <button
-        type="button"
-        className="by-round by-tile__add"
-        aria-label={fill(c.t.add, { product: name })}
-        disabled={available(c.m, id) < 1}
-        hidden={left === 0}
-        onClick={() => c.dispatch({ type: "add", id })}
-      >
-        <KioskIcon name="plus" />
-      </button>
     </li>
   );
 }
@@ -115,7 +184,7 @@ function Categories({ c }: { c: Ctx }) {
             type="button"
             onClick={() => c.dispatch({ type: "go", screen: { name: "category", id } })}
           >
-            <KioskIcon name={id} />
+            <Photo id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
             {c.t.categories[id]}
           </button>
         </li>
@@ -316,7 +385,7 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
             <img src="/images/buyon/cream.webp" alt="" />
             <span>{c.t.cream}</span>
             <span>+ {c.money(CREAM_PRICE)}</span>
-            <span className="by-tick">{extras.cream ? <KioskIcon name="check" /> : <KioskIcon name="plus" />}</span>
+            <Switch on={extras.cream} />
           </button>
         </div>
       ) : null}
@@ -333,7 +402,8 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
             c.dispatch({ type: "go", screen: { name: "basket" } });
           }}
         >
-          {c.t.buyNow}
+          <span>{c.t.buyNow}</span>
+          <Knob icon="next" />
         </button>
       </div>
       {c.m.prefs.simple ? null : <section>
@@ -389,7 +459,8 @@ export function Basket({ c }: { c: Ctx }) {
           className="by-button"
           onClick={() => dispatch({ type: "go", screen: { name: "home" } })}
         >
-          {t.browse}
+          <span>{t.browse}</span>
+          <Knob icon="next" />
         </button>
       </div>
     );
@@ -453,9 +524,7 @@ export function Basket({ c }: { c: Ctx }) {
               {t.table.ask}
               <small>{t.table.detail}</small>
             </span>
-            <span className="by-tick">
-              <KioskIcon name={m.meal.table ? "check" : "plus"} />
-            </span>
+            <Switch on={m.meal.table} />
           </button>
         ) : null}
         {m.prefs.simple ? null : (
@@ -491,13 +560,22 @@ export function Basket({ c }: { c: Ctx }) {
         </dl>
         {due === 0 ? (
           <button type="button" className="by-button" onClick={() => dispatch({ type: "payWithCredit" })}>
-            {t.payWithCredit}
+            <span>{t.payWithCredit}</span>
+            <Knob icon="next" />
           </button>
         ) : (
           <>
+            {/* The reader is already listening: the card needs no button, but whoever wants one has it */}
+            <button type="button" className="by-tap" onClick={() => dispatch({ type: "pay", method: "card" })}>
+              <Knob icon="contactless" />
+              <span>
+                {t.tap.title}
+                <small>{t.tap.detail}</small>
+              </span>
+            </button>
             <h4 className="by-pay__title">{t.payWith}</h4>
             <ul className="by-methods">
-              {VENUE[m.venue].methods.map((method) => (
+              {VENUE[m.venue].methods.filter((method) => method !== "card").map((method) => (
                 <li key={method}>
                   <button type="button" onClick={() => dispatch({ type: "pay", method })}>
                     <MethodName c={c} method={method} />
@@ -548,6 +626,7 @@ export function BasketRail({ c }: { c: Ctx }) {
       >
         <span>{t.checkout}</span>
         <strong>{money(totalOf(m.config, m.lines))}</strong>
+        <Knob icon="next" />
       </button>
     </aside>
   );
@@ -575,10 +654,17 @@ export function Delivery({ c }: { c: Ctx }) {
       : t.food.preparing;
   return (
     <div className="by-delivery">
-      <Title>{title}</Title>
-      <p className="by-lead" data-lead data-read>
-        {lead}
-      </p>
+      <div className="by-ticket" data-done={done || undefined}>
+        <span className="by-ticket__sign" aria-hidden="true">
+          {food ? m.order : <KioskIcon name="below" />}
+        </span>
+        <div>
+          <Title>{title}</Title>
+          <p className="by-lead" data-lead data-read>
+            {lead}
+          </p>
+        </div>
+      </div>
       {m.unpaid ? (
         <p className="by-alert" data-read>
           <KioskIcon name="counter" />
@@ -621,7 +707,8 @@ export function Delivery({ c }: { c: Ctx }) {
             {t.another}
           </button>
           <button type="button" className="by-button" onClick={() => dispatch({ type: "leave" })}>
-            {t.finish}
+            <span>{t.finish}</span>
+            <Knob icon="check" />
           </button>
         </div>
       ) : null}
@@ -649,18 +736,18 @@ export function Attract({ c }: { c: Ctx }) {
         {m.venue === "restaurant" ? (
           <div className="by-attract__choice">
             <button type="button" className="by-button" onClick={() => start(false)}>
-              <KioskIcon name="meals" />
-              {t.eatIn}
+              <span>{t.eatIn}</span>
+              <Knob icon="meals" />
             </button>
             <button type="button" className="by-button" onClick={() => start(true)}>
-              <KioskIcon name="basket" />
-              {t.takeAway}
+              <span>{t.takeAway}</span>
+              <Knob icon="basket" />
             </button>
           </div>
         ) : (
           <button type="button" className="by-button" onClick={() => start()}>
-            <KioskIcon name="touch" />
-            {t.start}
+            <span>{t.start}</span>
+            <Knob icon="next" />
           </button>
         )}
         <Categories c={c} />

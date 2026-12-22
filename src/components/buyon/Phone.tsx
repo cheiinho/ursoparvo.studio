@@ -61,6 +61,7 @@ function Shop({
           {name}
           <small>{money(priceOf(m.config, id))}</small>
         </span>
+        <span className="by-phone__switch" data-on={line ? true : undefined}>
         {line ? (
           <>
             <button
@@ -81,6 +82,7 @@ function Shop({
         >
           <KioskIcon name="plus" />
         </button>
+        </span>
       </li>
     );
   };
