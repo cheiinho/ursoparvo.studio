@@ -287,7 +287,6 @@ export const buyonEn: BuyonContent = {
       next: "Next",
     },
     hardware: "On the equipment",
-    sides: "Panel in view",
     hardwareNote: "Everything that happens off the glass.",
     coins: "Coins",
     insert: "Insert {amount}",
@@ -359,7 +358,7 @@ export const buyonEn: BuyonContent = {
       needs: { picture: "It still needs a picture.", name: "It still needs a name.", both: "It still needs a picture and a name." },
       preview: "On screen",
       guides: "Safe margin",
-      guidesNote: "Pictures are trimmed and centred for you, and nothing touches the edge. The light comes from the colours of the product itself.",
+      guidesNote: "Pictures are trimmed and centred for you. No product touches the edge.",
     },
     ads: {
       list: "Campaigns",

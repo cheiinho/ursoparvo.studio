@@ -181,7 +181,7 @@ export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: Produc
   );
 }
 
-function Categories({ c }: { c: Ctx }) {
+function Categories({ c, pictures = false }: { c: Ctx; pictures?: boolean }) {
   return (
     <ul className="by-categories">
       {VENUE[c.m.venue].categories.map((id) => (
@@ -190,7 +190,9 @@ function Categories({ c }: { c: Ctx }) {
             type="button"
             onClick={() => c.dispatch({ type: "go", screen: { name: "category", id } })}
           >
-            <Lit config={c.m.config} id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
+            {pictures ? (
+              <Lit config={c.m.config} id={productsIn(c.m, id)[0] ?? VENUE[c.m.venue].popular[0]} />
+            ) : null}
             {c.t.categories[id]}
           </button>
         </li>
@@ -251,7 +253,7 @@ export function Home({ c }: { c: Ctx }) {
     <>
       <Title>{c.t.greeting}</Title>
       {prefs.simple ? (
-        <Categories c={c} />
+        <Categories c={c} pictures />
       ) : (
         config.blocks.map(({ id, on }) => {
           const show = on ? block[id] : null;
@@ -285,6 +287,8 @@ function Back({ c, to }: { c: Ctx; to: CategoryId | null }) {
 export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
   const [filters, setFilters] = useState<Filter[]>([]);
   const found = productsIn(c.m, id, filters);
+  // Two by two, an odd one out would leave a hole, so the first takes the whole row
+  const alone = c.m.format === "portrait" && found.length % 2 === 1;
   return (
     <>
       <div className="by-head">
@@ -311,8 +315,8 @@ export function Category({ c, id }: { c: Ctx; id: CategoryId }) {
       </div>
       {found.length > 0 ? (
         <ul className="by-row by-row--main by-grid">
-          {found.map((product) => (
-            <Tile key={product} c={c} id={product} />
+          {found.map((product, index) => (
+            <Tile key={product} c={c} id={product} lead={index === 0 && alone} />
           ))}
         </ul>
       ) : (
@@ -342,7 +346,7 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
         <p className="by-crumb">{c.t.categories[category]}</p>
       </div>
       <div className="by-product">
-        <div className="by-product__photo" style={litBy(c.m.config, id)}>
+        <div className="by-product__photo">
           <Lit config={c.m.config} id={id} />
           {c.m.config.products[id].offer ? <span className="by-badge">{offerText(c, id)}</span> : null}
         </div>
@@ -640,7 +644,6 @@ export function Delivery({ c }: { c: Ctx }) {
   const food = m.venue === "restaurant";
   const refund = m.units.reduce((sum, u) => sum + (u.status === "stuck" ? u.refund : 0), 0);
   const seated = !m.meal.away && m.meal.table;
-  const last = (m.units.findLast((u) => u.status === "out") ?? m.units[0])?.id;
   const title = food ? fill(t.order, { n: m.order }) : done ? t.done : t.delivering;
   const lead = !food
     ? done
@@ -651,8 +654,7 @@ export function Delivery({ c }: { c: Ctx }) {
       : t.food.preparing;
   return (
     <div className="by-delivery">
-      <div className="by-ticket" data-done={done || undefined} style={last ? litBy(m.config, last) : undefined}>
-        {last ? <Photo key={last} config={m.config} id={last} className="by-ticket__photo" /> : null}
+      <div className="by-ticket" data-done={done || undefined}>
         <span className="by-ticket__sign" aria-hidden="true">
           {food ? m.order : <KioskIcon name="below" />}
         </span>

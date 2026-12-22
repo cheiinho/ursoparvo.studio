@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Cards, CaseStudy, Checklist, Limits, More, Section, Steps } from "@/components/case/blocks";
+import { Cards, CaseStudy, Checklist, Limits, Section, Steps } from "@/components/case/blocks";
 import MockGuide from "@/components/case/MockGuide";
 import type { BuyonContent, BuyonTag } from "@/content/buyon/types";
 import type { Lang } from "@/lib/i18n";
@@ -23,11 +23,10 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
       cover={c.cover}
       contents={c.contents}
       hero={
-        <figure className="by-hero by-room case-wide">
+        <figure className="by-hero case-wide">
           <div>
             <Image
-              src={`/images/buyon/lit-vending-${lang}.webp`}
-              className="by-hero__tall"
+              src={`/images/buyon/kiosk-vending-${lang}.webp`}
               alt={c.hero.vending}
               width={810}
               height={1440}
@@ -35,7 +34,7 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
               priority
             />
             <Image
-              src={`/images/buyon/lit-restaurant-${lang}.webp`}
+              src={`/images/buyon/kiosk-restaurant-${lang}.webp`}
               alt={c.hero.restaurant}
               width={1600}
               height={900}
@@ -76,10 +75,7 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
           <Cards items={c.access.places} icons={["device", "expand", "people", "person"]} />
         </div>
         <div className="case-group">
-          <h3 className="type-h4">{c.access.beyondTitle}</h3>
-          <Cards items={c.access.beyond} icons={["target", "path", "eye", "speech", "lines", "shield"]} />
-        </div>
-        <More title={c.access.normsTitle}>
+          <h3 className="type-h4">{c.access.normsTitle}</h3>
           <table className="by-norms">
             <thead>
               <tr>
@@ -100,7 +96,11 @@ export default function BuyonCaseStudy({ content: c, lang }: { content: BuyonCon
               ))}
             </tbody>
           </table>
-        </More>
+        </div>
+        <div className="case-group">
+          <h3 className="type-h4">{c.access.beyondTitle}</h3>
+          <Cards items={c.access.beyond} icons={["target", "path", "eye", "speech", "lines", "shield"]} />
+        </div>
       </Section>
 
       <Buyon t={c.ui} lang={lang}>

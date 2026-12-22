@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
 import { AD_COLOURS, type Campaign, type Spot } from "@/content/buyon/campaigns";
 import type { KioskText } from "@/content/buyon/kiosk";
-import { lightOf } from "@/content/buyon/light";
-import { INITIAL_CONFIG, PRODUCTS } from "@/content/buyon/machine";
+import { PRODUCTS } from "@/content/buyon/machine";
 
 /** A campaign, or the brand when there is none. Text never sits over a photograph. */
 export default function Ad({
@@ -26,7 +24,7 @@ export default function Ad({
   return (
     <div
       className={`by-ad by-ad--${spot}`}
-      style={{ "--paper": paper, "--light": lightOf(INITIAL_CONFIG, c.pictures[0]), color: ink } as CSSProperties}
+      style={{ background: paper, color: ink }}
       data-motion={c.motion}
       data-cover={PRODUCTS[c.pictures[0]].cover || undefined}
     >

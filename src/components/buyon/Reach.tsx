@@ -62,7 +62,7 @@ export default function Reach({
         )}
         <rect className="by-reach__glass" x={tallX - 35} y={y(32)} width="84" height="18" rx="2" />
         <image
-          href={`/images/buyon/lit-vending-${lang}.webp`}
+          href={`/images/buyon/kiosk-vending-${lang}.webp`}
           x={tallX + 8}
           y={y(tall.base + tall.height)}
           width={tall.width}
@@ -75,7 +75,7 @@ export default function Reach({
         <path className="by-reach__feet" d={`M${wideX + 31} ${y(86)}v7M${wideX + 16} ${y(79.5)}h30`} />
         <rect className="by-reach__machine" x={wideX - 2} y={y(wide.base + wide.height + 2)} width={wide.width + 4} height={wide.height + 4} rx="2" />
         <image
-          href={`/images/buyon/lit-restaurant-${lang}.webp`}
+          href={`/images/buyon/kiosk-restaurant-${lang}.webp`}
           x={wideX}
           y={y(wide.base + wide.height)}
           width={wide.width}

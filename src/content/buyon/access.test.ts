@@ -24,7 +24,6 @@ describe("buyon accessibility", () => {
     for (const [name, t] of Object.entries(themes)) {
       const pairs: [string, string][] = [
         ["on-blue", "blue"],
-        ["on-blue", "blue-top"],
         ["tint-ink", "tint"],
         ["good", "good-bg"],
         ["warn", "warn-bg"],

@@ -25,7 +25,7 @@ import {
 } from "@/content/buyon/machine";
 import { Choice, PublishBar, Toggle } from "./Controls";
 import KioskIcon from "./KioskIcon";
-import Photo, { litBy } from "./Photo";
+import Photo from "./Photo";
 import { readPicture, type Reading } from "./picture";
 import { Tile, type Ctx } from "./screens";
 import { useStore } from "./store";
@@ -75,7 +75,6 @@ function Drop({ id, sold, onPicture }: { id: ProductId; sold: Sold; onPicture: (
     <div className="by-drop">
       <div
         className="by-drop__zone"
-        style={litBy(draft, id)}
         data-over={over || undefined}
         data-refused={refused || undefined}
         onDragOver={(event) => {

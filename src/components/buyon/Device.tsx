@@ -4,7 +4,7 @@ import { fill } from "@/components/case/fill";
 import { KIOSK_TEXT, textOf } from "@/content/buyon/kiosk";
 import { PRODUCT_IDS, PRODUCTS } from "@/content/buyon/machine";
 import Kiosk from "./Kiosk";
-import Photo, { litBy } from "./Photo";
+import Photo from "./Photo";
 import { useStore } from "./store";
 
 const SHELVED = PRODUCT_IDS.filter((id) => PRODUCTS[id].slot).sort((a, b) =>
@@ -17,7 +17,7 @@ function Glass() {
   return (
     <ul className="by-glass" aria-hidden="true">
       {SHELVED.filter((id) => machine.config.products[id].on).map((id) => (
-        <li key={id} style={litBy(machine.config, id)}>
+        <li key={id}>
           {Array.from({ length: Math.min(3, machine.stock[id]) }, (_, i) => (
             <Photo key={i} config={machine.config} id={id} className="" />
           ))}

@@ -287,7 +287,6 @@ export const buyonPt: BuyonContent = {
       next: "Seguinte",
     },
     hardware: "No equipamento",
-    sides: "Painel à vista",
     hardwareNote: "Tudo o que acontece fora do vidro.",
     coins: "Moedas",
     insert: "Inserir {amount}",
@@ -359,7 +358,7 @@ export const buyonPt: BuyonContent = {
       needs: { picture: "Falta a imagem.", name: "Falta o nome.", both: "Faltam a imagem e o nome." },
       preview: "No ecrã",
       guides: "Margem de segurança",
-      guidesNote: "A imagem é recortada e centrada sozinha, e nada toca nas margens. A luz sai das cores do próprio produto.",
+      guidesNote: "A imagem é recortada e centrada sozinha. Nenhum produto toca nas margens.",
     },
     ads: {
       list: "Campanhas",
