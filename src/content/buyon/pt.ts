@@ -28,7 +28,7 @@ export const buyonPt: BuyonContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "A versão original foi testada, mostrada na Vendibérica e está em uso em máquinas de operadores com contrato com a Spotside.",
+      "A versão original foi testada e está em uso em máquinas de operadores com contrato com a Spotside.",
     disclosure:
       "O que experimenta nesta página é uma versão nova, feita em código. Não é o software instalado nas máquinas.",
   },
@@ -62,7 +62,7 @@ export const buyonPt: BuyonContent = {
       { title: "Contar com toda a gente", detail: "Ver mal, estar sentado ou precisar de tempo não pode impedir uma compra." },
     ],
     origin:
-      "O Buyon nasceu para o vending português e foi mostrado na Vendibérica, a feira internacional do sector, com os olhos postos no resto da Europa. Mas o problema aparece onde quer que alguém escolha e pague num ecrã.",
+      "O Buyon nasceu para o vending português, com os olhos postos no resto da Europa. Mas o problema aparece onde quer que alguém escolha e pague num ecrã.",
   },
   process: {
     kicker: "Processo",

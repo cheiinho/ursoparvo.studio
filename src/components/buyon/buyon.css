@@ -1716,3 +1716,8 @@
     font-size: 13px;
   }
 }
+
+/* On the narrowest screens a long name wraps instead of widening the page */
+.by .tags__item {
+  white-space: normal;
+}

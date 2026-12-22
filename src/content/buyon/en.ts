@@ -28,7 +28,7 @@ export const buyonEn: BuyonContent = {
     ],
     resultLabel: "Outcome",
     result:
-      "The original version was tested, shown at Vendibérica and is in use on machines run by operators under contract with Spotside.",
+      "The original version was tested and is in use on machines run by operators under contract with Spotside.",
     disclosure:
       "What you can try on this page is a new version, built in code. It is not the software installed on the machines.",
   },
@@ -62,7 +62,7 @@ export const buyonEn: BuyonContent = {
       { title: "Count everyone in", detail: "Low vision, a wheelchair or needing more time should never stop a purchase." },
     ],
     origin:
-      "Buyon started in Portuguese vending and was shown at Vendibérica, the industry’s international fair, with the rest of Europe in its sights. But the problem turns up wherever people choose and pay on a screen.",
+      "Buyon started in Portuguese vending, with the rest of Europe in its sights. But the problem turns up wherever people choose and pay on a screen.",
   },
   process: {
     kicker: "Process",
