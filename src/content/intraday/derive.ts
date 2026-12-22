@@ -1,3 +1,4 @@
+import type { Quarter } from "./types";
 import { dataset } from "./dataset";
 import type { Person } from "./types";
 
@@ -56,4 +57,11 @@ export function periodSpan(start: string, end: string, to = "to"): string {
 
 export function affectedPeriodLabel(prefix: string, start: string, end: string, to = "to"): string {
   return `${prefix}, ${periodSpan(start, end, to)}`;
+}
+
+/** The new forecast takes over here. Before it, the plan is the morning one. */
+const SWITCH_TIME = "11:00";
+
+export function currentOf(quarter: Quarter): number {
+  return quarter.time < SWITCH_TIME ? quarter.previous : (quarter.next ?? quarter.previous);
 }

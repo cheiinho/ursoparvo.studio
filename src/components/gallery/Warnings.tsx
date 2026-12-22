@@ -19,7 +19,7 @@ type WarningsProps = {
 export default function Warnings({ warnings, title, none, onGo }: WarningsProps) {
   return (
     <div className="gg-warnings">
-      <p className="gg-label" role="status">
+      <p className="case-label" role="status">
         {warnings.length ? `${title}: ${warnings.length}` : none}
       </p>
       {warnings.length ? (

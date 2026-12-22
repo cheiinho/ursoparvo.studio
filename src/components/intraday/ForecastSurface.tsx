@@ -2,19 +2,13 @@
 
 import { Button } from "@/components/mock/ui/button";
 import { dataset } from "@/content/intraday/dataset";
-import { affectedPeriodLabel, periodSpan } from "@/content/intraday/derive";
+import { affectedPeriodLabel, currentOf, periodSpan } from "@/content/intraday/derive";
 import type { IntradayContent } from "@/content/intraday/types";
 import DataTable from "./DataTable";
 import ForecastChart, { type ChartSeries } from "./ForecastChart";
 import { Glyph } from "./icons";
 import { useAnnounce } from "./Announcer";
 import { useExperience } from "./store";
-
-const SWITCH_TIME = "11:00";
-
-function currentOf(quarter: (typeof dataset.quarters)[number]): number {
-  return quarter.time < SWITCH_TIME ? quarter.previous : (quarter.next ?? quarter.previous);
-}
 
 function textValue(value: number | null, empty: string): string {
   return value === null ? empty : String(value);
@@ -106,7 +100,7 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
           <p className="peyebrow">
             {ui.queue}. {ui.dateLabel}. {dataset.timeZone}
           </p>
-          <h4>{content.decisionTwo.surfaces[0].label}</h4>
+          <h3>{content.decisionTwo.surfaces[0].label}</h3>
         </div>
         <div className="psurface__scope">
           <div className="pseg" aria-hidden="true">
@@ -129,9 +123,9 @@ export default function ForecastSurface({ content }: { content: IntradayContent 
         <div className="pfocus">
           <div>
             <p className="peyebrow">{ui.queue}</p>
-            <h4 id={periodId("forecast")} tabIndex={-1} className="pfocus__title">
+            <h3 id={periodId("forecast")} tabIndex={-1} className="pfocus__title">
               {affectedPeriodLabel(content.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end, ui.to)}
-            </h4>
+            </h3>
           </div>
           <Button type="button" variant="ghost" onClick={() => setPlace("issues")}>
             <Glyph name="back" />

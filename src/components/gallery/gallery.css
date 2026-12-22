@@ -7,104 +7,129 @@
   --gg-square: var(--tone-sand);
   --gg-landscape: var(--tone-slate);
   --gg-portrait: var(--tone-clay);
-
-  display: flex;
-  flex-direction: column;
 }
 
-.gg :where(p, h1, h2, h3, ul, ol, figure, fieldset) {
+.gg :where(fieldset) {
   margin: 0;
 }
 
-.gg :where(ul, ol) {
-  padding: 0;
-  list-style: none;
-}
+/* ——— Source formats and the two trios ——— */
 
-.gg-measure {
-  max-width: var(--measure-lede);
-}
-
-.gg-label {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  color: var(--text-secondary);
-}
-
-/* ——— Cover and sections ——— */
-
-.gg-cover {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding-block: var(--space-8) var(--space-16);
-}
-
-.gg-cover__subtitle {
-  max-width: 24ch;
-  color: var(--text-secondary);
-}
-
-.gg-result {
+.gg-sources {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
-  max-width: 46rem;
 }
 
-.gg-contents ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-6);
-}
-
-.gg-contents a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.gg-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-block: var(--space-16);
-  scroll-margin-top: var(--space-8);
-}
-
-.gg-section > h2 {
-  max-width: 22ch;
-  margin-top: calc(var(--space-4) * -1);
-}
-
-.gg-section__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.gg-group {
+.gg-sources li {
   display: grid;
   gap: var(--space-4);
-  /* Lets a wide table scroll inside instead of stretching the page */
-  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
 }
 
-.gg-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-8);
+.gg-crop {
+  display: block;
+  width: 72px;
+  height: 72px;
 }
 
-.gg-columns li {
+.gg-crop__source {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.gg-trios {
   display: grid;
-  align-content: start;
   gap: var(--space-2);
 }
 
-.gg-limits {
+.gg-trio {
   display: grid;
-  gap: var(--space-3);
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-trio--chosen {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+
+.gg-trio__name {
+  font-weight: var(--fw-medium);
+}
+
+.gg-trio__formats {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.gg-trio__formats li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  font-size: var(--t-body-sm);
+}
+
+.gg-trio__formats .gg-crop {
+  width: 48px;
+  height: 48px;
+}
+
+.gg-trio__counts {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-trio__counts ol {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.gg-trio__counts ol li {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--text-secondary);
+  border-radius: var(--radius-ui);
+  color: var(--text-secondary);
+  font-size: var(--t-body-sm);
+}
+
+.gg-trio__counts ol li[data-fits] {
+  border: 0;
+  background: var(--text);
+  color: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .gg-sources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-sources li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .gg-trios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gg-trio {
+    padding: var(--space-6);
+  }
 }
 
 /* ——— Drawings ——— */
@@ -117,21 +142,9 @@
   fill: var(--gg-square);
 }
 
-.gg-shape--2x3 {
-  fill: var(--gg-portrait);
-}
-
-/* Source formats that never become a tile are drawn in outline */
-.gg-shape--4x3,
-.gg-shape--16x9,
+.gg-shape--2x3,
 .gg-shape--9x16 {
-  fill: none;
-  stroke: var(--text-secondary);
-  stroke-width: 1.5;
-}
-
-.gg-format {
-  overflow: visible;
+  fill: var(--gg-portrait);
 }
 
 .gg-map {
@@ -214,12 +227,6 @@
   white-space: nowrap;
 }
 
-.gg-table__format {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
 /* ——— Compositions, all at once ——— */
 
 .gg-sets {
@@ -257,6 +264,29 @@
     --across: 6;
 
     column-gap: var(--space-6);
+  }
+}
+
+/* On a phone the six go side by side, with the next one in sight */
+@media (max-width: 767px) {
+  .gg-sets__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--container-gutter);
+    margin-inline: calc(var(--container-gutter) * -1);
+    padding-inline: var(--container-gutter);
+  }
+
+  .gg-sets__list--phone {
+    grid-auto-columns: 36%;
+  }
+
+  .gg-sets__list > li {
+    scroll-snap-align: start;
   }
 }
 
@@ -450,6 +480,17 @@
   }
 }
 
+/* On a phone, only the step in view explains itself */
+@media (max-width: 767px) {
+  .gg-build__steps li button {
+    padding-block: var(--space-2);
+  }
+
+  .gg-build__steps li button:not([aria-current]) .gg-build__detail {
+    display: none;
+  }
+}
+
 /* ——— Builder ——— */
 
 .gg-builder {
@@ -459,8 +500,18 @@
 }
 
 .gg-panel {
+  --control: var(--surface);
+
   display: grid;
   gap: var(--space-8);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.gg-panel .gg-button,
+.gg-panel .field :is(input, select, textarea) {
+  background: var(--control);
 }
 
 .gg-panel__layout,
@@ -515,7 +566,7 @@
   min-height: 44px;
   padding-inline: var(--space-3);
   border-radius: var(--radius-ui);
-  background: var(--field);
+  background: var(--control, var(--field));
   font-variant-numeric: tabular-nums;
 }
 
@@ -555,7 +606,7 @@
   width: 100%;
   height: 100%;
   border-radius: 2px;
-  background: var(--field);
+  background: var(--control);
 }
 
 .gg-picker button:hover span {
@@ -593,6 +644,7 @@
   .gg-panel {
     grid-template-columns: 22rem minmax(0, 1fr);
     gap: var(--space-12);
+    padding: var(--space-6);
   }
 }
 
@@ -756,8 +808,6 @@
 
 /* On large screens the gallery runs past the reading column */
 .gg-preview {
-  --full: min(100vw - 2 * var(--container-gutter) - 1rem, 82rem);
-
   container-type: inline-size;
   width: min(var(--asked, 100vw), var(--full));
 }
@@ -821,16 +871,64 @@
 
 .gg-languages {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
+.gg-languages__card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
 /* The longest note sets the height, so the gallery stays put from one language to the next */
-.gg-languages__note {
-  min-height: 4lh;
+.gg-languages__card > p {
+  min-height: 3lh;
+}
+
+.gg-languages dl {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.gg-languages dl > div {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+
+.gg-languages dl .case-icon {
+  grid-row: span 2;
+}
+
+.gg-languages dt {
+  color: var(--text-secondary);
+  font-size: var(--t-body-sm);
+}
+
+.gg-languages dd {
+  margin: 0;
 }
 
 @media (min-width: 768px) {
-  .gg-languages__note {
+  .gg-languages__card {
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .gg-languages__card > p {
+    min-height: 1lh;
+  }
+
+  .gg-languages dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .gg-languages dd {
     min-height: 2lh;
   }
 }

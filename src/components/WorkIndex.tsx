@@ -4,7 +4,7 @@ import { projectLink, projectsByKind } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 const COLUMNS: Record<Lang, { case: string; sector: string; role: string; year: string }> = {
-  pt: { case: "Caso", sector: "Setor", role: "Papel", year: "Ano" },
+  pt: { case: "Caso", sector: "Sector", role: "Papel", year: "Ano" },
   en: { case: "Case", sector: "Sector", role: "Role", year: "Year" },
 };
 

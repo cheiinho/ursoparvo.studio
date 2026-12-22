@@ -1,11 +1,14 @@
-import type { IntradayContent, Solution } from "@/content/intraday/types";
+import { Section } from "@/components/case/blocks";
+import { fill } from "@/components/case/fill";
 import MockGuide from "@/components/case/MockGuide";
+import type { IntradayContent, Solution } from "@/content/intraday/types";
 import WfmApp from "./WfmApp";
 import { ExperienceProvider } from "./store";
 
 type Props = {
   content: IntradayContent;
   solution: Solution;
+  index: number;
 };
 
 /**
@@ -13,33 +16,29 @@ type Props = {
  * its own product state, so the page reads by scrolling and nothing has to be
  * operated to get to the end.
  */
-export default function Scene({ content, solution }: Props) {
-  const headingId = `solution-${solution.id}`;
+export default function Scene({ content, solution, index }: Props) {
+  const { position, solutions } = content.experience;
 
   return (
-    <section id={solution.id} className="ix-scene" aria-labelledby={headingId}>
-      <div className="ix-scene__inner">
-        <div className="ix-scene__head">
-          <div className="ix-scene__copy">
-            <h3 id={headingId} className="ix-scene__label">
-              {solution.label}
-            </h3>
-            <p className="ix-scene__statement">{solution.statement}</p>
-            <p className="ix-scene__line">{solution.line}</p>
-          </div>
-        </div>
+    <Section
+      id={solution.id}
+      kicker={fill(position, { n: index + 1, total: solutions.length })}
+      title={solution.label}
+      tag={{ kind: "reconstruction", label: content.labels.reconstruction }}
+    >
+      <div className="case-group">
+        <p className="type-lede">{solution.statement}</p>
+        <p className="text-secondary case-measure">{solution.line}</p>
+      </div>
 
-        <p className="ix-scene__look">
-          <span aria-hidden="true">↓</span>
-          {solution.look}
-        </p>
+      <MockGuide title={content.frame.explore} steps={solution.explore} />
 
-        <MockGuide title={content.frame.explore} steps={solution.explore} />
-
+      <figure className="case-wide ix-screen">
         <ExperienceProvider view={solution.view}>
           <WfmApp content={content} />
         </ExperienceProvider>
-      </div>
-    </section>
+        <figcaption className="type-nota text-secondary">{solution.look}</figcaption>
+      </figure>
+    </Section>
   );
 }

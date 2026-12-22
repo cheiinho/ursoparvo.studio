@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "vitest";
 import { intradayEn } from "./en";
+import { intradayPt } from "./pt";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -34,8 +35,14 @@ describe("the solutions are the spine of the page", () => {
   });
 
   it("puts every solution in the contents list at its own anchor", () => {
+    for (const content of [intradayEn, intradayPt]) {
+      const listed = content.contents.items.map((item) => item.id);
+      for (const solution of content.experience.solutions) {
+        assert.ok(listed.includes(solution.id), `${solution.id} is not in the navigation`);
+      }
+    }
     const page = read("../../components/intraday/IntradayCaseStudy.tsx");
-    assert.match(page, /href=\{`#\$\{solution\.id\}`\}/);
+    assert.match(page, /contents=\{content\.contents\}/);
     const scene = read("../../components/intraday/Scene.tsx");
     assert.match(scene, /id=\{solution\.id\}/);
   });

@@ -27,7 +27,7 @@ export type Finding = {
   evidence: readonly string[];
   quote?: { text: string; lang?: string; note?: string };
   implication: string;
-  recommendation: string;
+  recommendation: readonly string[];
   scene: FindingScene;
   captionFound: string;
   captionExplored: string;
@@ -45,8 +45,8 @@ export type Participant = {
 };
 
 export type CarpoolContent = {
-  /** Editorial photographs between sections: alt text and credit line. */
-  photos: { credit: string; parking: string; road: string; trails: string };
+  /** The photograph under the cover: alt text and credit line. */
+  photos: { credit: string; parking: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   cover: {
@@ -55,6 +55,8 @@ export type CarpoolContent = {
     subtitle: string;
     lead: string;
     facts: readonly { term: string; detail: string; tags?: boolean }[];
+    /** Only figures from the research. */
+    numbers: readonly { value: string; label: string }[];
     resultLabel: string;
     result: string;
     disclosure: string;
@@ -64,9 +66,7 @@ export type CarpoolContent = {
     kicker: string;
     statement: string;
     body: string;
-    chainLabel: string;
     chain: readonly string[];
-    turn: string;
   };
   research: {
     kicker: string;
@@ -74,7 +74,6 @@ export type CarpoolContent = {
     intro: string;
     activities: readonly { title: string; detail: string }[];
     participantsTitle: string;
-    participantsIntro: string;
     headers: {
       participant: string;
       bookings: string;
@@ -83,24 +82,15 @@ export type CarpoolContent = {
     };
     participantPrefix: string;
     participants: readonly Participant[];
-    participantsSummary: string;
     caveat: string;
-  };
-  turning: {
-    kicker: string;
-    statement: string;
-    quote: string;
-    /** Set when the quote is not in the page language. */
-    quoteLang?: string;
-    quoteSource: string;
-    body: string;
   };
   findings: {
     kicker: string;
     headline: string;
     intro: string;
+    /** "Finding {n} of {total}" */
+    position: string;
     evidenceLabel: string;
-    implicationLabel: string;
     recommendationLabel: string;
     viewLabel: string;
     viewFound: string;
@@ -112,7 +102,16 @@ export type CarpoolContent = {
     kicker: string;
     headline: string;
     intro: string;
-    themes: readonly { title: string; examples: readonly string[] }[];
+    themes: readonly { title: string; points: readonly string[] }[];
+  };
+  turning: {
+    kicker: string;
+    statement: string;
+    quote: string;
+    /** Set when the quote is not in the page language. */
+    quoteLang?: string;
+    quoteSource: string;
+    body: string;
   };
   service: {
     kicker: string;
@@ -122,17 +121,14 @@ export type CarpoolContent = {
     screenIndex: number;
     screenLabel: string;
     note: string;
-  };
-  scope: {
-    kicker: string;
-    headline: string;
     could: { title: string; items: readonly string[] };
     couldNot: { title: string; items: readonly string[] };
   };
   investment: {
     kicker: string;
     statement: string;
-    chain: readonly string[];
+    body: string;
+    chain: readonly { title: string; marked?: boolean }[];
     note: string;
   };
   outcome: {
@@ -143,15 +139,8 @@ export type CarpoolContent = {
     afterLabel: string;
     after: string;
     body: string;
-    deliveredTitle: string;
-    delivered: readonly string[];
-    nextTitle: string;
-    next: readonly string[];
-    nextNote: string;
-  };
-  reflection: {
-    kicker: string;
-    paragraphs: readonly string[];
+    delivered: { title: string; items: readonly string[] };
+    next: { title: string; items: readonly string[] };
     limitsTitle: string;
     limits: readonly string[];
   };

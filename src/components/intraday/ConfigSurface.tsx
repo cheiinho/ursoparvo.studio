@@ -16,7 +16,7 @@ export default function ConfigSurface({ content }: { content: IntradayContent })
       <header className="psurface__head">
         <div className="psurface__title">
           <p className="peyebrow">{ui.places.configurations}. {one.queueLabel}</p>
-          <h4>{ui.queue}</h4>
+          <h3>{ui.queue}</h3>
         </div>
         <Badge variant="secondary">{reforecastOn ? ui.reforecastOn : ui.reforecastOff}</Badge>
       </header>

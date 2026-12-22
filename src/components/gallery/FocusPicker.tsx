@@ -48,7 +48,7 @@ export default function FocusPicker({ id, tile, focus, onChange, ui }: FocusPick
 
   return (
     <div className="gg-focus" role="group" aria-label={ui.label}>
-      <p className="gg-label" aria-hidden="true">
+      <p className="case-label" aria-hidden="true">
         {ui.label}
       </p>
       {/* A tap or a click places the point. A finger only drags from the point, so the page still scrolls. */}

@@ -34,7 +34,7 @@ import {
   type TilePart,
 } from "@/content/gallery/types";
 import Choice from "./Choice";
-import { fill } from "./fill";
+import { fill } from "@/components/case/fill";
 import FocusPicker from "./FocusPicker";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
 import { DEVICE_WIDTH, DEVICES } from "./layout-style";
@@ -44,6 +44,10 @@ import Warnings, { type Warning } from "./Warnings";
 const MAX_LENGTH: Record<TilePart, number> = { overline: 60, headline: 80, description: 280 };
 
 type Translations = Record<Language, { ui: GalleryUi; library: Record<MediaId, MediaText> }>;
+/** A tile is edited one side at a time, so the form stays short. */
+const PANES = ["media", "text"] as const;
+type Pane = (typeof PANES)[number];
+
 type Texts = Record<Language, Record<MediaId, MediaText>>;
 
 /** The page builder's side: number of tiles, then the content of each one. */
@@ -54,7 +58,7 @@ export default function GalleryBuilder({
   ui: DemoContent;
   translations: Translations;
 }) {
-  const [count, setCount] = useState<Count>(8);
+  const [count, setCount] = useState<Count>(5);
   const [picks, setPicks] = useState(STARTING_MEDIA);
   const [language, setLanguage] = useState(ui.language);
   const [texts, setTexts] = useState(
@@ -69,6 +73,7 @@ export default function GalleryBuilder({
   /** Parts taken off a tile. The text is kept, in case the part comes back. */
   const [off, setOff] = useState<ReadonlySet<string>>(new Set());
   const [selected, setSelected] = useState(0);
+  const [pane, setPane] = useState<Pane>("media");
   /** Width asked for, in px. The page may have less to give. */
   const [asked, setAsked] = useState(DEVICE_WIDTH.desktop);
   /** While the width is dragged the tiles reflow at once, as in a browser window. */
@@ -195,7 +200,10 @@ export default function GalleryBuilder({
   });
 
   const goToField = (warning: Warning) => {
-    flushSync(() => setSelected(warning.tile));
+    flushSync(() => {
+      setSelected(warning.tile);
+      setPane(warning.field === `${field}-media` ? "media" : "text");
+    });
     document.getElementById(warning.field)?.focus();
   };
 
@@ -214,7 +222,7 @@ export default function GalleryBuilder({
             }}
           />
           <div className="gg-picker" role="group" aria-label={ui.chooseTile}>
-            <p className="gg-label" aria-hidden="true">
+            <p className="case-label" aria-hidden="true">
               {ui.chooseTile}
             </p>
             <div
@@ -249,77 +257,90 @@ export default function GalleryBuilder({
         </div>
 
         <div className="gg-panel__content">
-          <div className="field">
-            <label htmlFor={`${field}-media`}>{`${ui.tile} ${selected + 1} · ${ui.media}`}</label>
-            <select
-              id={`${field}-media`}
-              value={id}
-              onChange={(event) => pick(event.target.value as MediaId)}
-              aria-describedby={`${field}-fit`}
-            >
-              {MEDIA_IDS.map((option) => (
-                <option key={option} value={option}>
-                  {`${ui.library[option].headline} · ${ui[MEDIA[option].kind]} ${MEDIA[option].format}`}
-                </option>
-              ))}
-            </select>
-            <p id={`${field}-fit`} className="type-nota text-secondary" aria-live="polite">
-              {fill(ui.fit, {
-                source: MEDIA[id].format,
-                tile: slot.format,
-                kept: Math.round(kept(MEDIA[id].format, slot.format) * 100),
-              })}
-            </p>
-          </div>
-          <FocusPicker
-            id={id}
-            tile={slot.format}
-            focus={focus[id] ?? MEDIA[id].focus}
-            onChange={(next) => setFocus((all) => ({ ...all, [id]: next }))}
-            ui={ui.focus}
+          <Choice
+            legend={`${ui.tile} ${selected + 1}`}
+            options={PANES.map((value) => ({ value, label: ui.panes[value] }))}
+            value={pane}
+            onChange={setPane}
           />
-          <fieldset className="gg-parts">
-            <legend className="gg-label">{ui.partsLegend}</legend>
-            {TILE_PARTS.map((part) => {
-              const on = !off.has(`${id}.${part}`);
-              const props = {
-                id: `${field}-${part}`,
-                "aria-label": ui.parts[part],
-                lang: tag,
-                dir,
-                value: text[part],
-                disabled: !on,
-                maxLength: MAX_LENGTH[part],
-                onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-                  write(part, event.target.value),
-              };
-              return (
-                <div key={part} className="field">
-                  <label className="gg-parts__toggle">
-                    <input type="checkbox" checked={on} onChange={() => toggle(part)} />
-                    {ui.parts[part]}
-                  </label>
-                  {part === "description" ? <textarea rows={3} {...props} /> : <input {...props} />}
-                </div>
-              );
-            })}
-          </fieldset>
-          <div className="field">
-            <label htmlFor={`${field}-alt`}>{ui.alt}</label>
-            <textarea
-              id={`${field}-alt`}
-              rows={2}
-              lang={tag}
-              dir={dir}
-              maxLength={280}
-              value={text.alt}
-              aria-describedby={`${field}-alt-hint`}
-              onChange={(event) => write("alt", event.target.value)}
-            />
-            <p id={`${field}-alt-hint`} className="type-nota text-secondary">
-              {ui.altHint}
-            </p>
-          </div>
+          {pane === "media" ? (
+            <>
+              <div className="field">
+                <label htmlFor={`${field}-media`}>{ui.media}</label>
+                <select
+                  id={`${field}-media`}
+                  value={id}
+                  onChange={(event) => pick(event.target.value as MediaId)}
+                  aria-describedby={`${field}-fit`}
+                >
+                  {MEDIA_IDS.map((option) => (
+                    <option key={option} value={option}>
+                      {`${ui.library[option].headline} · ${ui[MEDIA[option].kind]} ${MEDIA[option].format}`}
+                    </option>
+                  ))}
+                </select>
+                <p id={`${field}-fit`} className="type-nota text-secondary" aria-live="polite">
+                  {fill(ui.fit, {
+                    source: MEDIA[id].format,
+                    tile: slot.format,
+                    kept: Math.round(kept(MEDIA[id].format, slot.format) * 100),
+                  })}
+                </p>
+              </div>
+              <FocusPicker
+                id={id}
+                tile={slot.format}
+                focus={focus[id] ?? MEDIA[id].focus}
+                onChange={(next) => setFocus((all) => ({ ...all, [id]: next }))}
+                ui={ui.focus}
+              />
+            </>
+          ) : (
+            <>
+              <fieldset className="gg-parts">
+                <legend className="case-label">{ui.partsLegend}</legend>
+                {TILE_PARTS.map((part) => {
+                  const on = !off.has(`${id}.${part}`);
+                  const props = {
+                    id: `${field}-${part}`,
+                    "aria-label": ui.parts[part],
+                    lang: tag,
+                    dir,
+                    value: text[part],
+                    disabled: !on,
+                    maxLength: MAX_LENGTH[part],
+                    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+                      write(part, event.target.value),
+                  };
+                  return (
+                    <div key={part} className="field">
+                      <label className="gg-parts__toggle">
+                        <input type="checkbox" checked={on} onChange={() => toggle(part)} />
+                        {ui.parts[part]}
+                      </label>
+                      {part === "description" ? <textarea rows={3} {...props} /> : <input {...props} />}
+                    </div>
+                  );
+                })}
+              </fieldset>
+              <div className="field">
+                <label htmlFor={`${field}-alt`}>{ui.alt}</label>
+                <textarea
+                  id={`${field}-alt`}
+                  rows={2}
+                  lang={tag}
+                  dir={dir}
+                  maxLength={280}
+                  value={text.alt}
+                  aria-describedby={`${field}-alt-hint`}
+                  onChange={(event) => write("alt", event.target.value)}
+                />
+                <p id={`${field}-alt-hint`} className="type-nota text-secondary">
+                  {ui.altHint}
+                </p>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -349,7 +370,7 @@ export default function GalleryBuilder({
           onChange={(value) => goTo(DEVICE_WIDTH[value])}
         />
         <div className="gg-widths__drag">
-          <label htmlFor={`${field}-width`} className="gg-label">
+          <label htmlFor={`${field}-width`} className="case-label">
             {ui.width}
           </label>
           <div className="gg-widths__row">
