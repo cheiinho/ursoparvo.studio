@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import Icon from "@/components/case/Icon";
 
 type MenuLink = { href: string; label: string; current?: "page" | "true" };
 
@@ -107,6 +108,7 @@ export default function MobileMenu({ openLabel, closeLabel, label, links, action
             aria-current={action.current}
             onClick={() => setOpen(false)}
           >
+            <Icon name="speech" inline />
             {action.label}
           </Link>
         </nav>

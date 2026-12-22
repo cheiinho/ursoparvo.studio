@@ -8,6 +8,7 @@ import type { GalleryContent, MediaText } from "@/content/gallery/types";
 import { focusStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { useAutoplay, useReducedMotion } from "./preferences";
+import Icon from "@/components/case/Icon";
 
 type Box = { x: number; y: number; w: number; h: number; hidden?: boolean };
 
@@ -175,6 +176,7 @@ export default function BuildScene({
           ))}
         </ol>
         <button type="button" className="gg-button" onClick={toggle}>
+          <Icon name={playing ? "hold" : "play"} inline />
           {playing ? c.pause : c.play}
         </button>
       </div>

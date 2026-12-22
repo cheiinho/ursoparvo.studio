@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDict } from "@/content/dict";
 import { nextProduct, projectLink } from "@/data/projects";
 import { HOME_PATH, PROJECT_PATH, type Lang } from "@/lib/i18n";
+import Icon from "@/components/case/Icon";
 
 type CaseStudyNextProps = {
   lang: Lang;
@@ -23,15 +24,18 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
             <span className="type-meta text-secondary">{dict.nextCase}</span>
             <span className="case-next__title type-heading">
               {next.title[lang]}
+              <Icon name="arrow" inline />
             </span>
             <span className="type-nota text-secondary">{next.meta[lang]}</span>
           </Link>
         ) : null}
         <div className="case-next__actions">
           <Link href={PROJECT_PATH[lang]} className="home-cta">
+            <Icon name="speech" inline />
             {dict.ctaLabel}
           </Link>
           <Link href={HOME_PATH[lang]} className="home-close__studio type-corpo">
+            <Icon name="lines" inline />
             {dict.allWork}
           </Link>
         </div>

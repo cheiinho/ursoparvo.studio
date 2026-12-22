@@ -5,6 +5,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from "rea
 import { cropFrame, FORMATS, type Focus, type TileFormat } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
 import type { DemoContent } from "@/content/gallery/types";
+import Icon from "@/components/case/Icon";
 
 const STEP = 2;
 const limit = (value: number) => Math.round(Math.min(100, Math.max(0, value)));
@@ -98,6 +99,7 @@ export default function FocusPicker({ id, tile, focus, onChange, ui }: FocusPick
         {frame.w === 100 && frame.h === 100 ? ui.whole : ui.hint}
       </p>
       <button type="button" className="gg-button" onClick={() => onChange({ x: 50, y: 50 })}>
+        <Icon name="focus" inline />
         {ui.centre}
       </button>
     </div>

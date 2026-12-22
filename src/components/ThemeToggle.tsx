@@ -8,6 +8,7 @@ import {
   storeTheme,
   type ThemeMode,
 } from "@/lib/theme";
+import Icon from "@/components/case/Icon";
 
 type ThemeToggleProps = {
   labels: ThemeDict;
@@ -59,7 +60,12 @@ export default function ThemeToggle({ labels, className = "" }: ThemeToggleProps
       onClick={toggle}
       aria-label={dark ? labels.toLight : labels.toDark}
     >
-      <span className="theme-dot" aria-hidden="true" />
+      <span className="theme-icon theme-icon--moon">
+        <Icon name="moon" />
+      </span>
+      <span className="theme-icon theme-icon--sun">
+        <Icon name="sun" />
+      </span>
     </button>
   );
 }

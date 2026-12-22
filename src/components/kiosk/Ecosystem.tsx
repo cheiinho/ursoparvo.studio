@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { KioskContent, ProductId } from "@/content/kiosk/types";
 import type { Lang } from "@/lib/i18n";
+import Icon from "@/components/case/Icon";
 
 /** Where each product shows on the screen, as a share of its height. */
 const MARK: Record<ProductId, string> = { screen: "2%", management: "28%", ads: "81%" };
@@ -41,7 +42,10 @@ export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosy
                     <li key={part}>{part}</li>
                   ))}
                 </ul>
-                <a href={`#${product.target}`}>{product.link}</a>
+                <a href={`#${product.target}`}>
+                  {product.link}
+                  <Icon name="arrow" inline />
+                </a>
               </div>
             </li>
           ))}

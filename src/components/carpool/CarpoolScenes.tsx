@@ -10,6 +10,7 @@ import type {
   Finding,
   SceneCopy,
 } from "@/content/carpool/types";
+import Icon from "@/components/case/Icon";
 
 type Mode = "found" | "explored";
 
@@ -226,9 +227,11 @@ function Choices({ book, wait }: { book: Choice; wait: Choice }) {
     <>
       <div className="cp-ui__tags">
         <Button type="button" onClick={() => setDone(book.done)}>
+          <Icon name="car" inline />
           {book.label}
         </Button>
         <Button type="button" variant="outline" onClick={() => setDone(wait.done)}>
+          <Icon name="clock" inline />
           {wait.label}
         </Button>
       </div>
@@ -415,6 +418,7 @@ function Cancellation({ ui, mode }: { ui: SceneCopy; mode: Mode }) {
       </ol>
 
       <Button type="button" className="self-start" onClick={() => setStep((s) => (s >= last ? 0 : s + 1))}>
+        <Icon name={step >= last ? "repeat" : "arrow"} inline />
         {step >= last ? t.restart : t.next}
       </Button>
 
@@ -507,7 +511,10 @@ function RulesExplored({ ui }: { ui: SceneCopy }) {
   return (
     <div className="cp-ui">
       <div className="cp-ui__panel">
-        <p id={noticeId} className="cp-msg cp-msg--info">{t.notice}</p>
+        <p id={noticeId} className="cp-msg cp-msg--info cp-msg--icon">
+          <Icon name="clock" inline />
+          {t.notice}
+        </p>
         <Button type="button" className="self-start" aria-disabled="true" aria-describedby={noticeId}>
           {t.reserve}
         </Button>

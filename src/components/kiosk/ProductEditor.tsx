@@ -96,6 +96,7 @@ function Drop({ id, sold, onPicture }: { id: ProductId; sold: Sold; onPicture: (
           <small>{fill(t.rules, { n: MIN_SIDE })}</small>
         </span>
         <button type="button" className="by-key" onClick={() => input.current?.click()}>
+          <KioskIcon name="upload" />
           {t.browse}
         </button>
         <input

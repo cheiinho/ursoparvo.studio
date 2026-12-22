@@ -1,9 +1,11 @@
 import "./evidence-tag.css";
 import "./case.css";
 
+import { Children } from "react";
+import type { CaseContents, CaseItem } from "@/content/case";
 import CaseSpec from "./CaseSpec";
+import CaseTabs from "./CaseTabs";
 import Icon, { type IconName } from "./Icon";
-import SectionNav from "./SectionNav";
 
 /**
  * The parts every case study is made of. The page order lives here too, so the
@@ -25,13 +27,36 @@ type CaseStudyProps = {
     numbers: readonly { value: string; label: string }[];
     facts: readonly { term: string; detail: string; tags?: boolean }[];
   };
-  contents: { label: string; items: readonly { id: string; label: string }[] };
-  /** The picture between the cover and the result. */
+  contents: CaseContents;
+  /** The picture that opens the overview. */
   hero: React.ReactNode;
+  /** One `Part` for each of `contents.parts`, in order. */
   children: React.ReactNode;
 };
 
 export function CaseStudy({ id, className = "", cover, contents, hero, children }: CaseStudyProps) {
+  const overview = (
+    <div id="overview" className="case-overview">
+      {hero}
+
+        <div className="case-summary">
+          <div className="case-result">
+            <p className="type-meta text-secondary">{cover.resultLabel}</p>
+            <p className="type-h3">{cover.result}</p>
+          </div>
+          <ul className="case-numbers">
+            {cover.numbers.map((item) => (
+              <li key={item.label}>
+                <span className="case-figure">{item.value}</span>
+                {item.label}
+              </li>
+            ))}
+          </ul>
+          <CaseSpec rows={cover.facts} />
+        </div>
+    </div>
+  );
+
   return (
     <article
       className={`case-study ${className} site-container site-container--wide`}
@@ -49,29 +74,49 @@ export function CaseStudy({ id, className = "", cover, contents, hero, children 
         </div>
       </header>
 
-      {hero}
+      <noscript>
+        {/* Tailwind hides [hidden] with !important in a layer: only an earlier layer wins */}
+        <style>{"@layer theme{.case-panel[hidden]{display:block!important}}"}</style>
+      </noscript>
 
-      <div className="case-summary">
-        <div className="case-result">
-          <p className="type-meta text-secondary">{cover.resultLabel}</p>
-          <p className="type-h3">{cover.result}</p>
-        </div>
-        <ul className="case-numbers">
-          {cover.numbers.map((item) => (
-            <li key={item.label}>
-              <span className="case-figure">{item.value}</span>
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        <CaseSpec rows={cover.facts} />
-      </div>
-
-      <SectionNav label={contents.label} items={contents.items} />
-
-      {children}
+      <CaseTabs
+        label={contents.label}
+        next={contents.next}
+        items={[{ id: "overview", label: contents.overview, icon: "eye" }, ...contents.parts]}
+        panels={[overview, ...Children.toArray(children)]}
+      />
     </article>
   );
+}
+
+/** What one tab of the case holds: its sections, one after the other, or a `Pick`. */
+export function Part({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+/** Pieces of the same weight, shown one at a time. One child for each item. */
+export function Pick({
+  label,
+  next,
+  items,
+  children,
+}: {
+  label: string;
+  next: string;
+  items: readonly CaseItem[];
+  children: React.ReactNode;
+}) {
+  return (
+    <CaseTabs nested label={label} next={next} items={items} panels={Children.toArray(children)} />
+  );
+}
+
+/** The sections of one part, from its first to the start of the next, for a `Pick`. */
+export function pickSections({ parts, items, next }: CaseContents, id: string) {
+  const at = parts.findIndex((part) => part.id === id);
+  const start = items.findIndex((item) => item.id === id);
+  const end = items.findIndex((item) => item.id === parts[at + 1]?.id);
+  return { label: parts[at].label, next, items: items.slice(start, end < 0 ? undefined : end) };
 }
 
 /** What kind of evidence stands behind a block, in words. */

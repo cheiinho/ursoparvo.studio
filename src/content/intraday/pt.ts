@@ -100,7 +100,14 @@ export const intradayPt: IntradayContent = {
     solutions: en.experience.solutions.map((solution) => ({ ...solution, ...solutionsPt[solution.id] })),
   },
   contents: {
-    label: "Nesta página",
+    label: "Partes do caso",
+    next: "A seguir",
+    overview: "Resumo",
+    parts: [
+      { id: "problem", label: "Problema", icon: "alert" },
+      { id: "allow", label: "Design", icon: "component" },
+      { id: "outcome", label: "Resultado", icon: "flag" },
+    ],
     items: [
       { id: "problem", label: "Problema" },
       { id: "rules", label: "Regras" },

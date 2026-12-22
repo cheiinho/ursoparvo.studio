@@ -3,6 +3,8 @@ import {
   CaseStudy,
   Checklist,
   Limits,
+  Part,
+  Pick,
   Quote,
   Section,
   Steps,
@@ -33,109 +35,121 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
         />
       }
     >
-      <Section id="brief" kicker={c.brief.kicker} title={c.brief.statement} tag={tag("context")}>
-        <p className="type-lede">{c.brief.body}</p>
-        <Steps items={c.brief.chain.map((title) => ({ title }))} across={3} />
-      </Section>
+      <Part>
+        <Section id="brief" kicker={c.brief.kicker} title={c.brief.statement} tag={tag("context")}>
+          <p className="type-lede">{c.brief.body}</p>
+          <Steps items={c.brief.chain.map((title) => ({ title }))} across={3} />
+        </Section>
 
-      <Section
-        id="research"
-        kicker={c.research.kicker}
-        title={c.research.headline}
-        tag={tag("research")}
-      >
-        <p className="type-lede">{c.research.intro}</p>
-        <Cards items={c.research.activities} icons={["car", "speech", "review", "people"]} />
-        <ParticipantTable c={c} />
-      </Section>
+        <Section
+          id="research"
+          kicker={c.research.kicker}
+          title={c.research.headline}
+          tag={tag("research")}
+        >
+          <p className="type-lede">{c.research.intro}</p>
+          <Cards items={c.research.activities} icons={["car", "speech", "review", "people"]} />
+          <ParticipantTable c={c} />
+        </Section>
+      </Part>
 
-      <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
-        <p className="type-lede">{c.findings.intro}</p>
-        <ol className="cp-findings">
-          {c.findings.items.map((finding, index) => (
-            <FindingItem key={finding.id} c={c} finding={finding} index={index} />
-          ))}
-        </ol>
-      </Section>
+      <Part>
+        <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
+          <p className="type-lede">{c.findings.intro}</p>
+          <Pick
+            label={c.findings.kicker}
+            next={c.contents.next}
+            items={c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title }))}
+          >
+            {c.findings.items.map((finding, index) => (
+              <FindingItem key={finding.id} c={c} finding={finding} index={index} />
+            ))}
+          </Pick>
+        </Section>
 
-      <Section
-        id="review"
-        kicker={c.review.kicker}
-        title={c.review.headline}
-        tag={tag("research")}
-      >
-        <p className="type-lede">{c.review.intro}</p>
-        <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
-      </Section>
+        <Section
+          id="review"
+          kicker={c.review.kicker}
+          title={c.review.headline}
+          tag={tag("research")}
+        >
+          <p className="type-lede">{c.review.intro}</p>
+          <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
+        </Section>
+      </Part>
 
-      <Section
-        id="turning"
-        kicker={c.turning.kicker}
-        title={c.turning.statement}
-        tag={tag("research")}
-      >
-        <p className="type-lede">{c.turning.body}</p>
-        <Quote text={c.turning.quote} lang={c.turning.quoteLang} strong>
-          {c.turning.quoteSource}
-        </Quote>
-      </Section>
+      <Part>
+        <Section
+          id="turning"
+          kicker={c.turning.kicker}
+          title={c.turning.statement}
+          tag={tag("research")}
+        >
+          <p className="type-lede">{c.turning.body}</p>
+          <Quote text={c.turning.quote} lang={c.turning.quoteLang} strong>
+            {c.turning.quoteSource}
+          </Quote>
+        </Section>
 
-      <Section
-        id="service"
-        kicker={c.service.kicker}
-        title={c.service.statement}
-        tag={tag("inference")}
-      >
-        <p className="type-lede">{c.service.body}</p>
-        <Steps
-          items={c.service.steps.map((title, index) =>
-            index === c.service.screenIndex
-              ? { title, detail: c.service.screenLabel, marked: true }
-              : { title },
-          )}
-          across={6}
-        />
-        <p className="type-nota text-secondary">{c.service.note}</p>
-        <div className="case-outcome">
-          <Checklist {...c.service.could} icon="check" />
-          <Checklist {...c.service.couldNot} icon="cross" />
-        </div>
-      </Section>
-
-      <Section
-        id="investment"
-        kicker={c.investment.kicker}
-        title={c.investment.statement}
-        tag={tag("context")}
-      >
-        <p className="type-lede">{c.investment.body}</p>
-        <Steps items={c.investment.chain} across={5} />
-        <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
-      </Section>
-
-      <Section
-        id="outcome"
-        kicker={c.outcome.kicker}
-        title={c.outcome.statement}
-        tag={tag("research")}
-      >
-        <p className="type-lede">{c.outcome.body}</p>
-        <dl className="cp-shift">
-          <div>
-            <dt className="type-nota">{c.outcome.beforeLabel}</dt>
-            <dd className="type-h3">{c.outcome.before}</dd>
+        <Section
+          id="service"
+          kicker={c.service.kicker}
+          title={c.service.statement}
+          tag={tag("inference")}
+        >
+          <p className="type-lede">{c.service.body}</p>
+          <Steps
+            items={c.service.steps.map((title, index) =>
+              index === c.service.screenIndex
+                ? { title, detail: c.service.screenLabel, marked: true }
+                : { title },
+            )}
+            across={6}
+          />
+          <p className="type-nota text-secondary">{c.service.note}</p>
+          <div className="case-outcome">
+            <Checklist {...c.service.could} icon="check" />
+            <Checklist {...c.service.couldNot} icon="cross" />
           </div>
-          <div>
-            <dt className="type-nota">{c.outcome.afterLabel}</dt>
-            <dd className="type-h3">{c.outcome.after}</dd>
+        </Section>
+
+        <Section
+          id="investment"
+          kicker={c.investment.kicker}
+          title={c.investment.statement}
+          tag={tag("context")}
+        >
+          <p className="type-lede">{c.investment.body}</p>
+          <Steps items={c.investment.chain} across={5} />
+          <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
+        </Section>
+      </Part>
+
+      <Part>
+        <Section
+          id="outcome"
+          kicker={c.outcome.kicker}
+          title={c.outcome.statement}
+          tag={tag("research")}
+        >
+          <p className="type-lede">{c.outcome.body}</p>
+          <dl className="cp-shift">
+            <div>
+              <dt className="type-nota">{c.outcome.beforeLabel}</dt>
+              <dd className="type-h3">{c.outcome.before}</dd>
+            </div>
+            <div>
+              <dt className="type-nota">{c.outcome.afterLabel}</dt>
+              <dd className="type-h3">{c.outcome.after}</dd>
+            </div>
+          </dl>
+          <div className="case-outcome">
+            <Checklist {...c.outcome.delivered} icon="check" />
+            <Checklist {...c.outcome.next} icon="arrow" />
           </div>
-        </dl>
-        <div className="case-outcome">
-          <Checklist {...c.outcome.delivered} icon="check" />
-          <Checklist {...c.outcome.next} icon="arrow" />
-        </div>
-        <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
-      </Section>
+          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+        </Section>
+      </Part>
     </CaseStudy>
   );
 }
@@ -147,52 +161,50 @@ function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Findin
   const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
 
   return (
-    <li id={`finding-${finding.id}`}>
-      <article className="cp-finding" aria-labelledby={titleId}>
-        <header>
-          <div className="case-section__head">
-            <p className="type-meta text-secondary">
-              {fill(f.position, { n: index + 1, total: f.items.length })}
-            </p>
-            <Tag {...tag("research")} />
-          </div>
-          <h3 id={titleId} className="type-h2">
-            {finding.title}
-          </h3>
-          <p className="type-lede">
-            {finding.implication} <Tag {...tag("inference")} />
+    <article id={`finding-${finding.id}`} className="cp-finding" aria-labelledby={titleId}>
+      <header>
+        <div className="case-section__head">
+          <p className="type-meta text-secondary">
+            {fill(f.position, { n: index + 1, total: f.items.length })}
           </p>
-        </header>
-
-        <div className="case-outcome">
-          <Checklist title={f.evidenceLabel} items={finding.evidence} icon="dot" />
-          <Checklist title={f.recommendationLabel} items={finding.recommendation} icon="arrow" />
+          <Tag {...tag("research")} />
         </div>
+        <h3 id={titleId} className="type-h2">
+          {finding.title}
+        </h3>
+        <p className="type-lede">
+          {finding.implication} <Tag {...tag("inference")} />
+        </p>
+      </header>
 
-        {finding.quote ? (
-          <Quote text={finding.quote.text} lang={finding.quote.lang}>
-            {finding.quote.note}
-          </Quote>
-        ) : null}
+      <div className="case-outcome">
+        <Checklist title={f.evidenceLabel} items={finding.evidence} icon="dot" />
+        <Checklist title={f.recommendationLabel} items={finding.recommendation} icon="arrow" />
+      </div>
 
-        <FindingFigure
-          finding={{
-            scene: finding.scene,
-            captionFound: finding.captionFound,
-            captionExplored: finding.captionExplored,
-            explore: finding.explore,
-          }}
-          ui={c.ui}
-          labels={c.labels}
-          view={{
-            label: `${f.viewLabel}: ${finding.title}`,
-            found: f.viewFound,
-            explored: f.viewExplored,
-            guide: f.exploreTitle,
-          }}
-        />
-      </article>
-    </li>
+      {finding.quote ? (
+        <Quote text={finding.quote.text} lang={finding.quote.lang}>
+          {finding.quote.note}
+        </Quote>
+      ) : null}
+
+      <FindingFigure
+        finding={{
+          scene: finding.scene,
+          captionFound: finding.captionFound,
+          captionExplored: finding.captionExplored,
+          explore: finding.explore,
+        }}
+        ui={c.ui}
+        labels={c.labels}
+        view={{
+          label: `${f.viewLabel}: ${finding.title}`,
+          found: f.viewFound,
+          explored: f.viewExplored,
+          guide: f.exploreTitle,
+        }}
+      />
+    </article>
   );
 }
 

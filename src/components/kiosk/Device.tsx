@@ -6,6 +6,7 @@ import { PRODUCT_IDS, PRODUCTS } from "@/content/kiosk/machine";
 import Kiosk from "./Kiosk";
 import Photo from "./Photo";
 import { useStore } from "./store";
+import KioskIcon from "./KioskIcon";
 
 const SHELVED = PRODUCT_IDS.filter((id) => PRODUCTS[id].slot).sort((a, b) =>
   (PRODUCTS[a].slot ?? "").localeCompare(PRODUCTS[b].slot ?? ""),
@@ -45,6 +46,7 @@ function Out() {
             ))}
           </ul>
           <button type="button" className="by-key" onClick={() => dispatch({ type: "collect" })}>
+            <KioskIcon name="hand" />
             {t.collect}
             <span className="sr-only">: {names}</span>
           </button>

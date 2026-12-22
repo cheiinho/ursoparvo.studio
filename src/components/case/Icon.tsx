@@ -45,13 +45,27 @@ const PATHS = {
   more: "M13 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20c0-4 2.5-6 6-6 1.6 0 3 .4 4 1.2M16 18h5M18.5 15.5v5",
   target: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 12h.01",
   stop: "M4 12h9M9 8l4 4-4 4M18 4v16",
+  alert: "M12 4 21.5 20h-19zM12 10v4.5M12 17.2h.01",
+  play: "M7 4.5v15l12-7.5z",
+  hold: "M8 5v14M16 5v14",
+  back: "M20 12H4M10 6l-6 6 6 6",
+  undo: "M9 6 4 11l5 5M4 11h10a5.5 5.5 0 0 1 0 8H11",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+  send: "M21 3 10.5 13.5M21 3l-6.5 18-4-7.500L3 9.500z",
+  mail: "M3 5.500h18v13H3zM3.500 6.500 12 13l8.500-6.500",
+  external: "M18 13v6H5V6h6M14 4h6v6M20 4l-9 9",
+  sun: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400",
+  moon: "M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z",
+  flag: "M5 21V4M5 4h13l-3 4.500 3 4.500H5",
+  touch: "M9 12V5.500a1.500 1.500 0 0 1 3 0V11l5.500 1.200c1 .2 1.700 1.100 1.500 2.200L18.200 20h-8L5.800 14.800a1.500 1.500 0 0 1 2.200-2zM5.500 6a5 5 0 0 1 10 0",
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
-export default function Icon({ name }: { name: IconName }) {
+/** `inline` is for buttons and links: the icon takes the size of the text beside it. */
+export default function Icon({ name, inline = false }: { name: IconName; inline?: boolean }) {
   return (
-    <svg className="case-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg className={inline ? "ui-icon" : "case-icon"} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d={PATHS[name]} />
     </svg>
   );

@@ -13,6 +13,7 @@ import { morph } from "./morph";
 import OpenGallery from "./OpenGallery";
 import { pieceOffset } from "./pieces";
 import { useAutoplay, useReducedMotion } from "./preferences";
+import Icon from "@/components/case/Icon";
 
 export type GalleryItem = {
   id: MediaId;
@@ -109,6 +110,7 @@ export default function Gallery({
     <section className="gg-gallery" data-line={line} aria-label={name ? `${ui.gallery}: ${name}` : ui.gallery} {...inLanguage(language)}>
       {hasVideo ? (
         <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
+          <Icon name={playing ? "hold" : "play"} inline />
           {playing ? ui.pause : ui.play}
         </button>
       ) : null}

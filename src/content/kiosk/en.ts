@@ -40,7 +40,15 @@ export const kioskEn: KioskContent = {
     caption: "The kiosk in this revision, on a vending machine and on a restaurant kiosk.",
   },
   contents: {
-    label: "On this page",
+    label: "Parts of the case",
+    next: "Next",
+    overview: "Overview",
+    parts: [
+      { id: "ecosystem", label: "Problem", icon: "alert" },
+      { id: "process", label: "Design", icon: "component" },
+      { id: "prototype", label: "Prototype", icon: "touch" },
+      { id: "outcome", label: "Outcome", icon: "flag" },
+    ],
     items: [
       { id: "ecosystem", label: "Ecosystem" },
       { id: "problem", label: "Problem" },

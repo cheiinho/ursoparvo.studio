@@ -1,3 +1,4 @@
+import type { CaseContents } from "@/content/case";
 export type EvidenceKind =
   | "requirement"
   | "context"
@@ -70,7 +71,7 @@ export type IntradayContent = {
     position: string;
     solutions: Solution[];
   };
-  contents: { label: string; items: Array<{ id: string; label: string }> };
+  contents: CaseContents;
   problem: {
     kicker: string;
     title: string;

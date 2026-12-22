@@ -141,6 +141,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                         bellRef.current?.focus();
                       }}
                     >
+                      <Glyph name="forecast" />
                       {ui.viewForecast}
                     </Button>
                   ) : null}
@@ -155,6 +156,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                 bellRef.current?.focus();
               }}
             >
+              <Glyph name="close" />
               {two.close}
             </Button>
           </div>
@@ -215,6 +217,7 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                       {two.applyFilter}
                     </label>
                     <Button type="button" variant="outline" disabled aria-describedby="preview-reason">
+                      <Glyph name="preview" />
                       {two.preview}
                     </Button>
                     <p id="preview-reason" className="phelp">
@@ -222,12 +225,14 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
                     </p>
                     {place === "insights" ? (
                       <Button type="button" variant="outline" onClick={() => go("insights")}>
+                        <Glyph name="insights" />
                         {two.checkInsights}
                       </Button>
                     ) : null}
                   </>
                 ) : place === "issues" ? null : (
                   <Button type="button" onClick={goToIssues}>
+                    <Glyph name="issues" />
                     {two.viewIssues}
                   </Button>
                 )}

@@ -108,10 +108,12 @@ function PaymentSheet({ c, payment }: { c: Ctx; payment: NonNullable<Machine["pa
           data-back
           onClick={cancel}
         >
+          <KioskIcon name={status === "refused" ? "back" : "cross"} />
           {status === "refused" ? t.sheet.otherMethod : t.sheet.cancel}
         </button>
         {due === 0 ? (
           <button type="button" className="by-button" onClick={() => dispatch({ type: "payWithCredit" })}>
+            <KioskIcon name="money" />
             {t.payWithCredit}
           </button>
         ) : null}
@@ -172,9 +174,11 @@ function AccessSheet({ c, pageLang, onClose }: { c: Ctx; pageLang: "pt" | "en"; 
           className="by-button by-button--quiet"
           onClick={() => dispatch({ type: "prefs", prefs: { ...NO_PREFS, lang: m.prefs.lang } })}
         >
+          <KioskIcon name="undo" />
           {t.prefs.reset}
         </button>
         <button type="button" className="by-button" data-back onClick={onClose}>
+          <KioskIcon name="cross" />
           {t.sheet.close}
         </button>
       </div>
@@ -378,9 +382,11 @@ export default function Kiosk() {
                         say(t.help.called);
                       }}
                     >
+                      <KioskIcon name="speech" />
                       {t.help.call}
                     </button>
                     <button type="button" className="by-button" data-back onClick={close}>
+                      <KioskIcon name="cross" />
                       {t.sheet.close}
                     </button>
                   </div>
@@ -407,6 +413,7 @@ export default function Kiosk() {
                     ))}
                   </ul>
                   <button type="button" className="by-button by-button--quiet" data-back onClick={close}>
+                    <KioskIcon name="cross" />
                     {t.sheet.close}
                   </button>
                 </Sheet>
@@ -417,6 +424,7 @@ export default function Kiosk() {
                     {fill(t.idle.body, { n: leaveIn })}
                   </p>
                   <button type="button" className="by-button" data-back onClick={close}>
+                    <KioskIcon name="hand" />
                     {t.idle.stay}
                   </button>
                 </Sheet>

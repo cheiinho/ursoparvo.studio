@@ -49,7 +49,15 @@ export const carpoolPt: CarpoolContent = {
       "Caso anonimizado. As interfaces são reconstruções. Não há capturas de ecrã originais.",
   },
   contents: {
-    label: "Nesta página",
+    label: "Partes do caso",
+    next: "A seguir",
+    overview: "Resumo",
+    parts: [
+      { id: "brief", label: "Problema", icon: "alert" },
+      { id: "findings", label: "Conclusões", icon: "review" },
+      { id: "turning", label: "Serviço", icon: "path" },
+      { id: "outcome", label: "Resultado", icon: "flag" },
+    ],
     items: [
       { id: "brief", label: "Brief" },
       { id: "research", label: "Pesquisa" },

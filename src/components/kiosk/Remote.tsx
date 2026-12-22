@@ -95,6 +95,7 @@ export default function Remote() {
             onChange={(theme) => edit({ theme })}
           />
           <button type="button" className="by-key" onClick={() => dispatch({ type: "restock" })}>
+            <KioskIcon name="repeat" />
             {t.restock}
           </button>
         </div>

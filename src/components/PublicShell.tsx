@@ -9,6 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import MobileMenu from "@/components/MobileMenu";
 import { HOME_PATH, PROJECT_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
+import Icon from "@/components/case/Icon";
 
 type PublicShellProps = {
   lang: Lang;
@@ -85,6 +86,7 @@ export default function PublicShell({
               lang={header.langHrefLang}
               hrefLang={header.langHrefLang}
             >
+              <Icon name="globe" inline />
               {header.langLabel}
             </Link>
             <ThemeToggle labels={theme} />
