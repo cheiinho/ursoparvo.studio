@@ -4,6 +4,8 @@ import { join, relative } from "node:path";
 import { describe, it } from "vitest";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { galleryEn } from "@/content/gallery/en";
+import { galleryPt } from "@/content/gallery/pt";
 import { intradayEn } from "@/content/intraday/en";
 
 /**
@@ -70,7 +72,7 @@ describe("confidentiality", () => {
   });
 
   it("keeps case-study copy free of invented business metrics", () => {
-    const copy = [carpoolEn, carpoolPt, intradayEn].flatMap(stringsOf);
+    const copy = [carpoolEn, carpoolPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
     const found = copy.filter((text) => INVENTED.some((pattern) => pattern.test(text)));
     assert.deepEqual(found, []);
   });
@@ -84,6 +86,14 @@ describe("confidentiality", () => {
         assert.ok(finding.captionFound.length > 0, finding.id);
         assert.ok(finding.captionExplored.length > 0, finding.id);
       }
+    }
+  });
+
+  it("discloses that the gallery is anonymised and rebuilt", () => {
+    for (const content of [galleryEn, galleryPt]) {
+      assert.match(content.cover.disclosure, /anonymi[sz]|anonimiz/i);
+      assert.ok(content.labels.reconstruction.length > 0);
+      assert.ok(content.outcome.limits.length > 0);
     }
   });
 

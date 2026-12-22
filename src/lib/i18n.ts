@@ -36,6 +36,11 @@ export const CARPOOL_PATH: Record<Lang, string> = {
   en: "/en/work/carpool",
 };
 
+export const GALLERY_PATH: Record<Lang, string> = {
+  pt: "/pt/trabalho/galeria-global",
+  en: "/en/work/global-gallery",
+};
+
 export const INTRADAY_PATH: Record<Lang, string> = {
   pt: "/pt/trabalho/intraday-reforecasting",
   en: "/en/work/intraday-reforecasting",

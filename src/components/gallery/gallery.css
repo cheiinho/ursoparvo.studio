@@ -1,0 +1,1138 @@
+/* ——— Global gallery case study ———
+ * Monochrome page. The three tile formats keep one tone each, everywhere
+ * they are drawn, and are always named in text beside the drawing.
+ */
+
+.gg {
+  --gg-square: var(--tone-sand);
+  --gg-landscape: var(--tone-slate);
+  --gg-portrait: var(--tone-clay);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.gg :where(p, h1, h2, h3, ul, ol, figure, fieldset) {
+  margin: 0;
+}
+
+.gg :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.gg-measure {
+  max-width: var(--measure-lede);
+}
+
+.gg-label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+
+/* ——— Cover and sections ——— */
+
+.gg-cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.gg-cover__subtitle {
+  max-width: 24ch;
+  color: var(--text-secondary);
+}
+
+.gg-result {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 46rem;
+}
+
+.gg-contents ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.gg-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.gg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
+  scroll-margin-top: var(--space-8);
+}
+
+.gg-section > h2 {
+  max-width: 22ch;
+  margin-top: calc(var(--space-4) * -1);
+}
+
+.gg-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gg-group {
+  display: grid;
+  gap: var(--space-4);
+  /* Lets a wide table scroll inside instead of stretching the page */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gg-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-8);
+}
+
+.gg-columns li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.gg-limits {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* ——— Drawings ——— */
+
+.gg-shape {
+  fill: var(--gg-landscape);
+}
+
+.gg-shape--1x1 {
+  fill: var(--gg-square);
+}
+
+.gg-shape--2x3 {
+  fill: var(--gg-portrait);
+}
+
+/* Source formats that never become a tile are drawn in outline */
+.gg-shape--4x3,
+.gg-shape--16x9,
+.gg-shape--9x16 {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+}
+
+.gg-format {
+  overflow: visible;
+}
+
+.gg-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gg-shift {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.gg-shift > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.gg-shift__before {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.gg-shift__before li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.gg-shift__before svg {
+  display: block;
+  width: 100%;
+}
+
+.gg-shift__before .gg-shape {
+  fill: var(--line);
+}
+
+@media (min-width: 768px) {
+  .gg-shift {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8) var(--space-16);
+  }
+
+  .gg-shift figcaption {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ——— Tables ——— */
+
+.gg-scroll {
+  overflow-x: auto;
+}
+
+.gg-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.gg-table th,
+.gg-table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: var(--fw-regular);
+  vertical-align: middle;
+}
+
+.gg-table thead th {
+  font-size: var(--t-body-sm);
+  color: var(--text-secondary);
+}
+
+.gg-table tbody th {
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.gg-table__format {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ——— Compositions, all at once ——— */
+
+.gg-sets {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.gg-sets__list {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-12) var(--space-8);
+  margin-top: var(--space-4);
+}
+
+.gg-sets__list--desktop {
+  --across: 1;
+}
+
+.gg-sets__list--tablet,
+.gg-sets__list--phone {
+  --across: 2;
+}
+
+@media (min-width: 768px) {
+  .gg-sets__list--desktop {
+    --across: 2;
+  }
+
+  .gg-sets__list--tablet {
+    --across: 3;
+  }
+
+  .gg-sets__list--phone {
+    --across: 6;
+
+    column-gap: var(--space-6);
+  }
+}
+
+.gg-sets__frame {
+  container-type: inline-size;
+  margin-top: var(--space-3);
+}
+
+.gg-sets .gg-grid {
+  --gap: 5px;
+}
+
+.gg-sets > .gg-button {
+  justify-self: start;
+  align-self: start;
+}
+
+.gg-sets__tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--field);
+}
+
+.gg-sets__tile img {
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+.gg-sets__tile span {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  min-width: 1.5rem;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--surface);
+  font-size: var(--t-caption);
+  font-weight: var(--fw-medium);
+  text-align: center;
+}
+
+/* ——— Construction scene ——— */
+
+.gg-build {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.gg-stage {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-ui);
+}
+
+.gg-stage__columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-standard);
+}
+
+.gg-stage__columns span {
+  margin-inline: 1%;
+  background: var(--field);
+}
+
+.gg-stage--3 .gg-stage__columns,
+.gg-stage--4 .gg-stage__columns {
+  opacity: 1;
+}
+
+/* Phone outline, a little wider than the list inside it */
+.gg-stage__phone {
+  position: absolute;
+  inset: 0 35%;
+  border: 2px solid var(--line);
+  border-top: 0;
+  border-bottom: 0;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-standard);
+}
+
+.gg-stage--5 .gg-stage__phone {
+  opacity: 1;
+}
+
+.gg-stage__tile {
+  position: absolute;
+  padding: 0.9%;
+  transition-property: left, top, width, height, opacity;
+  transition-duration: 900ms;
+  transition-timing-function: var(--ease-out);
+  transition-delay: calc(var(--order) * 45ms);
+}
+
+.gg-stage__face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--field);
+}
+
+.gg-stage__face img {
+  object-position: var(--focus, 50% 50%);
+  object-fit: cover;
+}
+
+.gg-stage__text {
+  color: #ffffff;
+}
+
+.gg-stage__description {
+  font-size: var(--t-body-sm);
+  line-height: 1.4;
+}
+
+.gg-stage__label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  min-width: 1.75rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  text-align: center;
+}
+
+.gg-build__steps {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.gg-build__steps ol {
+  width: 100%;
+}
+
+.gg-build__steps li button {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  width: 100%;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+}
+
+.gg-build__steps li button:hover,
+.gg-build__steps li button[aria-current] {
+  color: var(--text);
+}
+
+.gg-build__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.gg-build__title,
+.gg-build__detail {
+  display: block;
+}
+
+.gg-build__steps li button[aria-current] .gg-build__title {
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.gg-build__detail {
+  margin-top: 2px;
+  font-size: var(--t-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+@media (min-width: 768px) {
+  .gg-build {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-12);
+  }
+}
+
+/* ——— Builder ——— */
+
+.gg-builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.gg-panel {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.gg-panel__layout,
+.gg-panel__content {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.gg-panel__content .field textarea {
+  min-height: 96px;
+}
+
+.gg-choice {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gg-choice legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+
+.gg-choice__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.gg-choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.gg-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gg-choice span {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-ui);
+  background: var(--field);
+  font-variant-numeric: tabular-nums;
+}
+
+.gg-choice input:checked + span {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.gg-choice input:focus-visible + span {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.gg-picker {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-picker__map {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.gg-picker button {
+  position: absolute;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.gg-picker button span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--field);
+}
+
+.gg-picker button:hover span {
+  background: var(--line);
+}
+
+.gg-picker button[aria-pressed="true"] span {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.gg-picker button .gg-picker__mark {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--t-caption);
+  font-weight: var(--fw-medium);
+}
+
+.gg-picker button[aria-pressed="true"] .gg-picker__mark {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.gg-picker button:focus-visible {
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .gg-panel {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.gg-parts {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gg-parts legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.gg-panel .gg-parts__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 24px;
+  color: var(--text);
+}
+
+.gg-panel .gg-parts__toggle input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--text);
+}
+
+.gg-panel .field :disabled {
+  opacity: 0.45;
+}
+
+.gg-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-3) var(--space-6);
+}
+
+.gg-warnings {
+  flex: 1 1 24rem;
+  min-height: 72px;
+}
+
+.gg-warnings li button {
+  min-height: 28px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-body-sm);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.gg-warnings li button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.gg-focus {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.gg-focus__pad {
+  position: relative;
+  width: min(100%, 15rem * var(--ratio));
+  aspect-ratio: var(--ratio);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.gg-focus__image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-ui);
+}
+
+.gg-focus__frame {
+  position: absolute;
+  outline: 1px solid #ffffff;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.6);
+}
+
+/* 44px to grab, 20px to look at */
+.gg-focus__point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gg-focus__point::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
+}
+
+.gg-focus:has(input:focus-visible) .gg-focus__point::before {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.gg-widths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+}
+
+.gg-widths__drag {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gg-widths__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.gg-widths input[type="range"] {
+  width: 18rem;
+  height: 44px;
+  accent-color: var(--text);
+  cursor: ew-resize;
+}
+
+.gg-widths output {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A phone already shows the list, so there is no width to try */
+@media (max-width: 767px) {
+  .gg .mock-guide__steps li:nth-child(3),
+  .gg-widths {
+    display: none;
+  }
+}
+
+/* ——— The component ——— */
+
+/* On large screens the gallery runs past the reading column */
+.gg-preview {
+  --full: min(100vw - 2 * var(--container-gutter) - 1rem, 82rem);
+
+  container-type: inline-size;
+  width: min(var(--asked, 100vw), var(--full));
+}
+
+/* As a list, the preview is a phone's window onto the page */
+@media (min-width: 768px) {
+  .gg-preview--device {
+    max-height: 760px;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .gg-preview--device .gg-gallery > .gg-button {
+    margin-block-start: var(--space-3);
+    margin-inline-start: var(--space-3);
+  }
+}
+
+@media (max-width: 767px) {
+  .gg-preview {
+    width: 100%;
+  }
+}
+
+/*
+ * One set of rules per script. Size and line height come from LANGUAGES. The
+ * typeface is always the device's own: a Chinese or Japanese one weighs megabytes.
+ */
+:is(.gg-gallery, .gg-script):lang(ar) {
+  --font-sans: system-ui, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", sans-serif;
+}
+
+:is(.gg-gallery, .gg-script):lang(ja) {
+  --font-sans: var(--font-inter), "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+
+  /* Breaks between phrases, and never leaves punctuation at the start of a line */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+:is(.gg-gallery, .gg-script):lang(zh) {
+  --font-sans: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  line-break: strict;
+}
+
+/* Tracking made for Latin letters pulls Arabic ones apart and crowds the rest */
+:is(.gg-gallery, .gg-script):is(:lang(ar), :lang(ja), :lang(zh)),
+.gg-gallery:is(:lang(ar), :lang(ja), :lang(zh)) :is(h3, p, span) {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.gg-script {
+  display: block;
+  text-align: start;
+  font-size: calc(var(--t-h4) * var(--script-size));
+  line-height: var(--script-leading);
+}
+
+.gg-languages {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* The longest note sets the height, so the gallery stays put from one language to the next */
+.gg-languages__note {
+  min-height: 4lh;
+}
+
+@media (min-width: 768px) {
+  .gg-languages__note {
+    min-height: 2lh;
+  }
+}
+
+.gg-gallery {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+/*
+ * Three columns, always. Rows are sixths of a column, gutter included, so
+ * every format is a whole number of rows and the columns end level.
+ */
+.gg-grid {
+  --gap: 16px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw + var(--gap)) / 18 - var(--gap));
+  gap: var(--gap);
+  width: 100%;
+}
+
+.gg-tile {
+  grid-area: var(--area);
+  min-width: 0;
+}
+
+/* The list: one column, same order, same formats. */
+.gg-grid[data-layout="list"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+}
+
+.gg-grid[data-layout="list"] .gg-tile {
+  grid-area: auto;
+  aspect-ratio: var(--format);
+}
+
+/* Without a forced layout, the component decides by its own width */
+@container (max-width: 640px) {
+  .gg-grid:not([data-layout]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .gg-grid:not([data-layout]) .gg-tile {
+    grid-area: auto;
+    aspect-ratio: var(--format);
+  }
+}
+
+.gg-tile__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: var(--field);
+  color: #ffffff;
+  font: inherit;
+  text-align: start;
+}
+
+.gg-tile__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/*
+ * The gradient fades only above the text. Behind it there is at least 58% of
+ * black, which keeps white text above 5:1 on any image, a white one included.
+ */
+.gg-tile__text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-12) var(--space-4) var(--space-4);
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.82),
+    rgb(0 0 0 / 0.58) calc(100% - var(--space-12)),
+    transparent
+  );
+  overflow-wrap: anywhere;
+}
+
+.gg-tile__text span:empty {
+  display: none;
+}
+
+/* One line of overline, two of headline. What is cut here is whole in the open gallery */
+.gg-tile__overline,
+.gg-tile__headline {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 4 4;
+}
+
+.gg-tile__overline {
+  -webkit-line-clamp: 1;
+  font-size: calc(var(--t-caption) * var(--script-size, 1));
+  line-height: calc(var(--script-leading, 1.2) + 0.1);
+}
+
+.gg-tile__headline {
+  font-size: calc(var(--t-h4) * var(--script-size, 1));
+  font-weight: var(--fw-medium);
+  line-height: var(--script-leading, 1.2);
+  text-wrap: balance;
+}
+
+/* A narrow tile keeps its image: the description waits in the open gallery */
+.gg-tile__description {
+  display: none;
+  max-width: 34rem;
+  font-size: calc(var(--t-body-sm) * var(--script-size, 1));
+  line-height: calc(var(--script-leading, 1.2) + 0.2);
+  text-wrap: pretty;
+}
+
+.gg-tile__button {
+  container-type: inline-size;
+}
+
+@container (min-width: 300px) {
+  .gg-tile__description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (hover: hover) {
+  .gg-tile__button:hover .gg-tile__headline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.gg-button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+
+.gg-button:hover {
+  background: var(--line);
+}
+
+/* ——— Open gallery ——— */
+
+.gg-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+body:has(.gg-dialog[open]) {
+  overflow: hidden;
+}
+
+.gg-open {
+  display: grid;
+  position: relative;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  height: 100%;
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.gg-open__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--container-gutter);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One piece per screen, side by side. The finger moves them, the snap settles them. */
+.gg-open__track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gg-open__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gg-open__piece {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* The frame is the largest box of the source's proportion that fits the stage */
+.gg-open__stage {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.gg-open__frame {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  background: var(--field) center / 100% 100%;
+}
+
+.gg-open__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gg-open__text {
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  padding-inline: var(--container-gutter);
+}
+
+.gg-open__text > * {
+  max-width: var(--measure-lede);
+}
+
+.gg-open__text h3 {
+  font-size: calc(var(--t-h3) * var(--script-size, 1));
+  font-weight: var(--fw-medium);
+  line-height: var(--script-leading, var(--lh-h3));
+}
+
+.gg-open__overline {
+  color: var(--text-secondary);
+}
+
+.gg-open__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-inline: var(--container-gutter);
+}
+
+@media (min-width: 768px) {
+  .gg-open__stage {
+    margin-inline: var(--container-gutter);
+  }
+
+  .gg-open__text {
+    padding-inline-end: calc(var(--container-gutter) + 16rem);
+  }
+
+  .gg-open__nav {
+    position: absolute;
+    inset-inline-end: var(--container-gutter);
+    bottom: var(--space-6);
+    margin-inline: 0;
+  }
+}
+
+/* A tile grows into its open piece, and shrinks back */
+::view-transition-group(gg-piece) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(gg-piece),
+::view-transition-new(gg-piece) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

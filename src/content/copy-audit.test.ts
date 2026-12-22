@@ -4,6 +4,9 @@ import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { galleryEn } from "@/content/gallery/en";
+import { galleryPt } from "@/content/gallery/pt";
+import { TRANSLATIONS } from "@/content/gallery/translations";
 import { intradayEn } from "@/content/intraday/en";
 
 const EM_DASH = "\u2014";
@@ -68,6 +71,9 @@ describe("user-facing copy", () => {
   const caseStudies = [
     ...stringsOf(carpoolPt, "carpool.pt"),
     ...stringsOf(carpoolEn, "carpool.en"),
+    ...stringsOf(galleryPt, "gallery.pt"),
+    ...stringsOf(galleryEn, "gallery.en"),
+    ...stringsOf(TRANSLATIONS, "gallery.markets"),
     ...stringsOf(intradayEn, "intraday.en"),
   ];
   const corpus = [...live, ...caseStudies];
@@ -85,7 +91,7 @@ describe("user-facing copy", () => {
 
   it("keeps live Portuguese on pre-1990 spelling", () => {
     const portuguese = corpus.filter(
-      ({ path }) => path.startsWith("dict.pt") || path.startsWith("carpool.pt"),
+      ({ path }) => /^(dict|carpool|gallery)\.pt/.test(path),
     );
     const hits = portuguese.filter(({ text }) => POST_AO.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
