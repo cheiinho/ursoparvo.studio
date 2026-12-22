@@ -18,9 +18,11 @@ import {
   TILE_FORMATS,
   type Format,
 } from "./layout";
-import { MEDIA, MEDIA_IDS, placeMedia, STARTING_MEDIA } from "./media";
+import { galleryEn } from "./en";
+import { MEDIA, MEDIA_IDS, placeMedia, STARTING_MEDIA, THEME_MEDIA } from "./media";
+import { galleryPt } from "./pt";
 import { TRANSLATIONS } from "./translations";
-import { LANGUAGE_LIST, TILE_PARTS } from "./types";
+import { LANGUAGE_LIST, LINES, TILE_PARTS } from "./types";
 
 /** Eighteenths of a column: every format in either trio is a whole number of them. */
 const UNIT = 18;
@@ -166,6 +168,19 @@ describe("gallery layout", () => {
       );
     }
     assert.ok(kept("1:1", "3:2") >= LOW_CROP);
+  });
+
+  it("fills every theme with its own media and texts", () => {
+    const slots = COMPOSITIONS[4];
+    for (const line of LINES) {
+      const media = THEME_MEDIA[line];
+      assert.equal(new Set(media).size, slots.length);
+      assert.ok(media.filter((id) => MEDIA[id].kind === "video").length <= 1);
+      media.forEach((id, i) => assert.ok(kept(MEDIA[id].format, slots[i].format) >= LOW_CROP, id));
+      for (const { lines } of [galleryPt, galleryEn]) {
+        assert.equal(lines.themes[line].texts.length, slots.length);
+      }
+    }
   });
 
   it("has every text and control in every language, none left untranslated", () => {

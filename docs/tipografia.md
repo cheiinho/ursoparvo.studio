@@ -20,6 +20,8 @@ A hierarquia vem do tamanho, do peso e do espaçamento. Não há segunda famíli
 
 400 texto · 500 UI, labels e títulos de secção · 600 display e ênfase. Nenhum outro (há teste).
 
+Excepção: os temas de sub-marca da Galeria global, que mostram outra marca e não a do estúdio. Desportiva em 800 itálico, luxo em 200 (título) e 300 (tiles). Só em `[data-line]`, em `gallery.css`.
+
 ## Escala e tokens
 
 Fluida entre 360 e 1440 px (`clamp`), em `src/app/globals.css`.
