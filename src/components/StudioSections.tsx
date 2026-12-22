@@ -1,7 +1,7 @@
 import RevealTitle from "@/components/RevealTitle";
-import { MotionLink, press } from "@/components/ui-motion";
 import type { Dict } from "@/content/dict/types";
 import { PROJECT_PATH, type Lang } from "@/lib/i18n";
+import Link from "next/link";
 
 type StudioSectionsProps = {
   dict: Dict;
@@ -43,13 +43,12 @@ export default function StudioSections({ dict, lang }: StudioSectionsProps) {
           {dict.studio.note}
         </p>
       </div>
-      <MotionLink
+      <Link
         href={PROJECT_PATH[lang]}
         className="form-submit"
-        {...press}
       >
         {dict.studio.invite.cta}
-      </MotionLink>
+      </Link>
     </section>
   );
 }

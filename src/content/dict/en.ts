@@ -12,7 +12,6 @@ export const en: Dict = {
     sectionsLabel: "Main navigation",
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    menuTagline: "Visual identity · Graphic design · Art direction · Product · UX research",
     workNav: "Work",
     contactNav: "Discuss a project",
     langLabel: "PT",
@@ -30,8 +29,8 @@ export const en: Dict = {
   skipLink: "Skip to content",
 
   home: {
-    intro:
-      "Urso-Parvo is João Pedro Leite’s studio, in Coimbra. It designs brands and digital products the same way: the reason to exist first, the form second.",
+    sceneAlt:
+      "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
     ctaLabel: "Discuss a project",
     nextCase: "Next case study",
     allWork: "See the work",

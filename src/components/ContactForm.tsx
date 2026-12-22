@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { fill } from "@/components/case/fill";
@@ -243,14 +242,13 @@ export default function ContactForm({ dict, email, privacyHref }: ContactFormPro
       </p>
 
       {/* aria-disabled, not disabled: a disabled button would drop the keyboard focus */}
-      <motion.button
+      <button
         type="submit"
         className="form-submit"
         aria-disabled={status === "sending" || undefined}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
         {status === "sending" ? dict.sending : dict.submit}
-      </motion.button>
+      </button>
 
       <div className="form-result" aria-live="polite">
         {status === "sent" ? (

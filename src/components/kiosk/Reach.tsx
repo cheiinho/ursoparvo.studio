@@ -1,11 +1,11 @@
 import type { Format } from "@/content/kiosk/machine";
 
 /** Heights above the floor in centimetres. The panels are 32 inches standing and 27 inches lying. */
-export const PANELS: Record<Format, { width: number; height: number; base: number }> = {
+const PANELS: Record<Format, { width: number; height: number; base: number }> = {
   portrait: { width: 39.8, height: 70.8, base: 80 },
   landscape: { width: 59.8, height: 33.6, base: 85 },
 };
-export const REACH = { high: 122, low: 38 };
+const REACH = { high: 122, low: 38 };
 
 const FLOOR = 186;
 const WIDTH = 380;

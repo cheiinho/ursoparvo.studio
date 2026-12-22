@@ -21,6 +21,8 @@ type PublicShellProps = {
   untranslated?: boolean;
   /** The page the visitor is on, marked as current in the navigation. */
   current?: "work" | "studio" | "contact";
+  /** The header sits on the yellow hero of the home page, in both themes. */
+  overHero?: boolean;
   children: React.ReactNode;
 };
 
@@ -32,6 +34,7 @@ export default function PublicShell({
   langHref,
   untranslated = false,
   current,
+  overHero = false,
   children,
 }: PublicShellProps) {
   const links = [
@@ -43,7 +46,7 @@ export default function PublicShell({
     current: current === key ? ("page" as const) : undefined,
   }));
   return (
-    <div className="shell">
+    <div className={overHero ? "shell shell--hero" : "shell"}>
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
@@ -88,9 +91,9 @@ export default function PublicShell({
             <MobileMenu
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
-              tagline={header.menuTagline}
               label={header.sectionsLabel}
-              links={links}
+              links={links.slice(0, -1)}
+              action={links[links.length - 1]}
             />
           </nav>
         </div>
