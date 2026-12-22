@@ -41,6 +41,7 @@ export const galleryPt: GalleryContent = {
       { id: "build", label: "Construção" },
       { id: "formats", label: "Formatos" },
       { id: "compositions", label: "Composições" },
+      { id: "languages", label: "Línguas" },
       { id: "component", label: "Protótipo" },
       { id: "outcome", label: "Resultado" },
     ],
@@ -146,6 +147,85 @@ export const galleryPt: GalleryContent = {
     },
     rule: "Os números mostram a ordem de leitura. É a mesma na grelha, na lista e no teclado. Como o formato também não muda, a mesma imagem serve nos dois ecrãs.",
   },
+  languages: {
+    kicker: "Línguas e mercados",
+    title: "Um componente que muda de língua sem mudar de forma.",
+    body: "Um componente global não se traduz, adapta-se. Escolha uma língua e veja a mesma galeria em cada mercado: a direcção, as quebras de linha, o corpo da letra e os botões acompanham.",
+    choose: "Ver a galeria em",
+    notes: {
+      pt: "A referência. Lê-se da esquerda para a direita e as descrições ocupam até duas linhas.",
+      en: "A língua mais curta das europeias aqui. O texto encolhe e a grelha não se mexe.",
+      de: "Palavras compostas e frases longas. O que não cabe na linha parte com hífen, no sítio certo.",
+      fi: "Palavras muito longas e poucas para distribuir. Os limites contam linhas, por isso continuam a servir.",
+      ar: "Lê-se da direita para a esquerda. A grelha espelha-se, o texto alinha à direita e a galeria aberta avança para a esquerda. As imagens ficam como estão.",
+      ja: "Não há espaços entre palavras. As linhas partem entre expressões e nunca começam com pontuação.",
+      zh: "A língua mais compacta. Sobra espaço no tile, e esse espaço fica para a imagem.",
+    },
+    tableTitle: "A mesma headline, sete línguas",
+    headers: {
+      language: "Língua",
+      headline: "Headline",
+      direction: "Direcção",
+      breaks: "Quebra de linha",
+      type: "Corpo e altura de linha",
+    },
+    direction: {
+      ltr: "Esquerda para a direita",
+      rtl: "Direita para a esquerda",
+    },
+    breaks: {
+      pt: "Entre palavras",
+      en: "Entre palavras",
+      de: "Entre palavras, com hífen nas longas",
+      fi: "Entre palavras, com hífen nas longas",
+      ar: "Entre palavras, nunca com hífen",
+      ja: "Entre expressões",
+      zh: "Entre caracteres, sem pontuação no início",
+    },
+    type: "{size}% · {leading}",
+    changesTitle: "O que muda com a língua",
+    changes: [
+      {
+        title: "A grelha espelha-se",
+        detail: "Em árabe, a primeira peça começa à direita. É a mesma composição vista ao espelho, por isso fecha pelas mesmas contas e mantém a ordem de leitura.",
+      },
+      {
+        title: "O gesto segue a leitura",
+        detail: "Em árabe, a peça seguinte está à esquerda. O deslize, as setas do teclado e os botões trocam de lado com ela.",
+      },
+      {
+        title: "A linha parte onde a língua manda",
+        detail: "O alemão e o finlandês usam hífen nas palavras longas. O japonês parte entre expressões, nos browsers que o permitem. Nenhuma linha começa com uma vírgula chinesa.",
+      },
+      {
+        title: "A letra ganha espaço",
+        detail: "O árabe cresce 10% e recebe mais altura de linha, para os sinais por cima e por baixo das letras. O japonês e o chinês também respiram mais.",
+      },
+      {
+        title: "Os botões falam a língua",
+        detail: "Parar, fechar, seguinte e o contador são traduzidos com o conteúdo. Os leitores de ecrã sabem em que língua ler.",
+      },
+      {
+        title: "O tipo de letra vem do aparelho",
+        detail: "Um tipo de letra japonês ou chinês pode pesar vários megabytes. O componente usa o do sistema, que o leitor já conhece e não precisa de descarregar.",
+      },
+    ],
+    staysTitle: "O que nunca muda",
+    stays: [
+      {
+        title: "A imagem não se espelha",
+        detail: "Espelhar punha o volante do lado errado e os números ao contrário. O ponto de foco fica preso à imagem. Onde se conduz com o volante à direita, troca-se o ficheiro.",
+      },
+      {
+        title: "Três formatos, seis composições",
+        detail: "Nenhuma língua pede um tile próprio. As contas da grelha são as mesmas em todos os mercados.",
+      },
+      {
+        title: "Os limites contam linhas",
+        detail: "Uma de overline, duas de headline, duas de descrição. Contar caracteres favorecia umas línguas e castigava outras.",
+      },
+    ],
+  },
   demo: {
     kicker: "Protótipo",
     title: "Montar uma galeria.",
@@ -155,7 +235,7 @@ export const galleryPt: GalleryContent = {
       "Escolha o número de tiles. Os que ficam mudam de lugar e a composição fecha.",
       "Escolha um tile no mapa. Troque o media e arraste o ponto de foco para escolher o que o corte protege.",
       "Mude de dispositivo, ou arraste a largura, para ver as três colunas passarem a uma lista.",
-      "Passe os textos para alemão ou finlandês. O protótipo avisa quando um texto não cabe, um corte é excessivo ou falta uma descrição.",
+      "Mude a língua e corrija os textos. O protótipo avisa quando um texto não cabe, um corte é excessivo ou falta uma descrição.",
       "Carregue num tile para o abrir em grande. No telemóvel, deslize para mudar de peça.",
     ],
   },
@@ -198,7 +278,8 @@ export const galleryPt: GalleryContent = {
       "A participação no projecto terminou antes do lançamento. Não há dados sobre a adopção nem sobre os mercados que o usam.",
       "O componente original tinha 1:1, 3:2 e 9:16. O 2:3 é uma revisão posterior. As contas e as seis composições foram refeitas para esta página e podem diferir das do ficheiro original.",
       "As regras de comportamento descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
-      "O ponto de foco, o teste de línguas, os avisos, o vídeo mais leve e a galeria aberta com deslize são propostas feitas para esta página. Não faziam parte da entrega.",
+      "O ponto de foco, a adaptação às línguas, os avisos, o vídeo mais leve e a galeria aberta com deslize são propostas feitas para esta página. Não faziam parte da entrega.",
+      "As traduções são exemplos para testar o componente. Ainda não foram revistas por falantes nativos.",
     ],
   },
   ui: {
@@ -246,7 +327,7 @@ export const galleryPt: GalleryContent = {
     close: "Fechar",
     previous: "Anterior",
     next: "Seguinte",
-    of: "de",
+    position: "{n} de {total}",
     credit: "Imagens e vídeos gerados por IA, de um carro fictício. Os textos dos tiles são exemplos escritos para esta página.",
     library: {
       film: {

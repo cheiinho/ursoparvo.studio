@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { FORMATS } from "@/content/gallery/layout";
 import { MEDIA } from "@/content/gallery/media";
-import type { DemoContent } from "@/content/gallery/types";
+import type { GalleryUi } from "@/content/gallery/types";
+import { fill } from "./fill";
 import type { GalleryItem } from "./Gallery";
+import { pieceOffset } from "./pieces";
 import VideoSources from "./VideoSources";
 
 type OpenGalleryProps = {
@@ -18,8 +20,8 @@ type OpenGalleryProps = {
   stills: readonly string[];
   playing: boolean;
   reduced: boolean;
-  textLanguage?: string;
-  ui: DemoContent;
+  dir: "ltr" | "rtl";
+  ui: GalleryUi;
   onMove: (index: number) => void;
   /** Asks to close, so the piece can travel back to its tile. */
   onClose: () => void;
@@ -35,7 +37,7 @@ export default function OpenGallery({
   stills,
   playing,
   reduced,
-  textLanguage,
+  dir,
   ui,
   onMove,
   onClose,
@@ -56,7 +58,7 @@ export default function OpenGallery({
     if (!isOpen || !element) return;
     const observer = new ResizeObserver(() => {
       if (width.current !== element.clientWidth) {
-        element.scrollLeft = (latest.current ?? 0) * element.clientWidth;
+        element.scrollLeft = pieceOffset(element, latest.current ?? 0);
       }
       width.current = element.clientWidth;
     });
@@ -74,7 +76,7 @@ export default function OpenGallery({
     target.current = next;
     onMove(next);
     track.current.scrollTo({
-      left: next * track.current.clientWidth,
+      left: pieceOffset(track.current, next),
       // From the last piece to the first there is nothing to travel through.
       behavior: reduced || Math.abs(next - open) > 1 ? "instant" : "smooth",
     });
@@ -99,15 +101,14 @@ export default function OpenGallery({
         if (event.target instanceof HTMLVideoElement) return;
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.preventDefault();
-        step(event.key === "ArrowRight" ? 1 : -1);
+        // Forward is where the reading goes.
+        step(event.key === (dir === "rtl" ? "ArrowLeft" : "ArrowRight") ? 1 : -1);
       }}
     >
       {open !== null ? (
         <div className="gg-open">
           <div className="gg-open__bar">
-            <p aria-live="polite">
-              {open + 1} {ui.of} {items.length}
-            </p>
+            <p aria-live="polite">{fill(ui.position, { n: open + 1, total: items.length })}</p>
             <button type="button" className="gg-button" onClick={onClose}>
               {ui.close}
             </button>
@@ -120,7 +121,7 @@ export default function OpenGallery({
             onScroll={({ currentTarget: { scrollLeft, clientWidth } }) => {
               // A resize scrolls too; the observer above puts that right.
               if (!clientWidth || clientWidth !== width.current) return;
-              const position = scrollLeft / clientWidth;
+              const position = Math.abs(scrollLeft) / clientWidth;
               if (target.current !== null) {
                 if (Math.abs(position - target.current) < 0.02) release();
                 return;
@@ -136,7 +137,6 @@ export default function OpenGallery({
                 still={stills[index]}
                 distance={Math.abs(index - open)}
                 autoPlay={playing}
-                textLanguage={textLanguage}
               />
             ))}
           </div>
@@ -159,14 +159,12 @@ function OpenPiece({
   still,
   distance,
   autoPlay,
-  textLanguage,
 }: {
   item: GalleryItem;
   still?: string;
   /** How many pieces away from the one on screen. */
   distance: number;
   autoPlay: boolean;
-  textLanguage?: string;
 }) {
   const media = MEDIA[id];
   const [w, h] = FORMATS[media.format];
@@ -184,7 +182,6 @@ function OpenPiece({
         >
           {media.video && distance === 0 ? (
             <video
-              lang={textLanguage}
               aria-label={text.alt}
               // Stopped means nothing is downloaded until the reader presses play.
               preload={autoPlay ? "auto" : "none"}
@@ -198,18 +195,11 @@ function OpenPiece({
             </video>
           ) : null}
           {!media.video && distance <= 1 ? (
-            <Image
-              src={media.image}
-              lang={textLanguage}
-              alt={text.alt}
-              fill
-              sizes="100vw"
-              loading="eager"
-            />
+            <Image src={media.image} alt={text.alt} fill sizes="100vw" loading="eager" />
           ) : null}
         </div>
       </div>
-      <div className="gg-open__text" lang={textLanguage}>
+      <div className="gg-open__text">
         {text.overline ? <p className="gg-open__overline">{text.overline}</p> : null}
         {text.headline ? <h3>{text.headline}</h3> : null}
         {text.description ? <p>{text.description}</p> : null}

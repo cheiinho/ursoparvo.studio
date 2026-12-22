@@ -24,24 +24,27 @@ import {
   type MediaId,
 } from "@/content/gallery/media";
 import {
+  LANGUAGE_LIST,
   LANGUAGES,
   TILE_PARTS,
   type DemoContent,
+  type GalleryUi,
   type Language,
   type MediaText,
   type TilePart,
 } from "@/content/gallery/types";
 import Choice from "./Choice";
+import { fill } from "./fill";
 import FocusPicker from "./FocusPicker";
 import Gallery, { TRAVEL_S, type GalleryLayout } from "./Gallery";
 import { DEVICE_WIDTH, DEVICES } from "./layout-style";
 import { useReducedMotion } from "./preferences";
 import Warnings, { type Warning } from "./Warnings";
 
-const fill = (template: string, values: Record<string, string | number>) =>
-  template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
-
 const MAX_LENGTH: Record<TilePart, number> = { overline: 60, headline: 80, description: 280 };
+
+type Translations = Record<Language, { ui: GalleryUi; library: Record<MediaId, MediaText> }>;
+type Texts = Record<Language, Record<MediaId, MediaText>>;
 
 /** The page builder's side: number of tiles, then the content of each one. */
 export default function GalleryBuilder({
@@ -49,12 +52,17 @@ export default function GalleryBuilder({
   translations,
 }: {
   ui: DemoContent;
-  translations: Record<Language, Record<MediaId, MediaText>>;
+  translations: Translations;
 }) {
   const [count, setCount] = useState<Count>(8);
   const [picks, setPicks] = useState(STARTING_MEDIA);
   const [language, setLanguage] = useState(ui.language);
-  const [texts, setTexts] = useState(translations);
+  const [texts, setTexts] = useState(
+    () =>
+      Object.fromEntries(
+        LANGUAGE_LIST.map((value) => [value, translations[value].library]),
+      ) as Texts,
+  );
   const [focus, setFocus] = useState<Partial<Record<MediaId, Focus>>>({});
   /** Texts longer than their lines at the current width, as "tile.part tile.part". */
   const [cut, setCut] = useState("");
@@ -125,6 +133,7 @@ export default function GalleryBuilder({
   const id = media[selected];
   const slot = slots[selected];
   const text = texts[language][id];
+  const { tag, dir } = LANGUAGES[language];
 
   const pick = (next: MediaId) =>
     setPicks((all) => ({ ...all, [count]: placeMedia(all[count], selected, next) }));
@@ -210,12 +219,13 @@ export default function GalleryBuilder({
             </p>
             <div
               className="gg-picker__map"
+              dir={dir}
               style={{ aspectRatio: `${COLUMNS * SIXTHS} / ${rows}` }}
             >
               {slots.map(({ format, column, top, span }, index) => {
                 const warned = warnings.some(({ tile }) => tile === index);
                 const style: CSSProperties = {
-                  left: `${(column / COLUMNS) * 100}%`,
+                  insetInlineStart: `${(column / COLUMNS) * 100}%`,
                   top: `${(top / rows) * 100}%`,
                   width: `${(span / COLUMNS) * 100}%`,
                   height: `${(heightOf(format, span) / rows) * 100}%`,
@@ -275,7 +285,8 @@ export default function GalleryBuilder({
               const props = {
                 id: `${field}-${part}`,
                 "aria-label": ui.parts[part],
-                lang: language,
+                lang: tag,
+                dir,
                 value: text[part],
                 disabled: !on,
                 maxLength: MAX_LENGTH[part],
@@ -298,7 +309,8 @@ export default function GalleryBuilder({
             <textarea
               id={`${field}-alt`}
               rows={2}
-              lang={language}
+              lang={tag}
+              dir={dir}
               maxLength={280}
               value={text.alt}
               aria-describedby={`${field}-alt-hint`}
@@ -314,9 +326,10 @@ export default function GalleryBuilder({
       <div className="gg-language">
         <Choice
           legend={ui.chooseLanguage}
-          options={(Object.keys(LANGUAGES) as Language[]).map((value) => ({
+          options={LANGUAGE_LIST.map((value) => ({
             value,
-            label: LANGUAGES[value],
+            label: LANGUAGES[value].name,
+            lang: LANGUAGES[value].tag,
           }))}
           value={language}
           onChange={setLanguage}
@@ -368,8 +381,8 @@ export default function GalleryBuilder({
         <Gallery
           slots={slots}
           items={media.map((item) => ({ id: item, text: shown(item), focus: focus[item] }))}
-          ui={ui}
-          textLanguage={language}
+          ui={translations[language].ui}
+          language={language}
           layout={layout}
           animated={!dragged}
         />

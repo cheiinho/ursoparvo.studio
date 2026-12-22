@@ -41,6 +41,7 @@ export const galleryEn: GalleryContent = {
       { id: "build", label: "Construction" },
       { id: "formats", label: "Formats" },
       { id: "compositions", label: "Compositions" },
+      { id: "languages", label: "Languages" },
       { id: "component", label: "Prototype" },
       { id: "outcome", label: "Outcome" },
     ],
@@ -143,6 +144,85 @@ export const galleryEn: GalleryContent = {
     },
     rule: "The numbers show the reading order. It is the same on the grid, in the list and from the keyboard. Since the format does not change either, the same image works on both screens.",
   },
+  languages: {
+    kicker: "Languages and markets",
+    title: "A component that changes language without changing shape.",
+    body: "A global component is not translated, it adapts. Choose a language to see the same gallery in each market: direction, line breaks, type size and buttons all follow.",
+    choose: "See the gallery in",
+    notes: {
+      pt: "The reference. It reads from left to right, and descriptions take up to two lines.",
+      en: "The shortest of the European languages here. The text shrinks and the grid does not move.",
+      de: "Compound words and long sentences. What does not fit on the line breaks with a hyphen, in the right place.",
+      fi: "Very long words, and few of them to spread out. The limits count lines, so they still work.",
+      ar: "It reads from right to left. The grid mirrors, the text aligns right and the open gallery moves forward to the left. The images stay as they are.",
+      ja: "There are no spaces between words. Lines break between phrases and never start with punctuation.",
+      zh: "The most compact language. There is room left on the tile, and it goes to the image.",
+    },
+    tableTitle: "The same headline, seven languages",
+    headers: {
+      language: "Language",
+      headline: "Headline",
+      direction: "Direction",
+      breaks: "Line break",
+      type: "Size and line height",
+    },
+    direction: {
+      ltr: "Left to right",
+      rtl: "Right to left",
+    },
+    breaks: {
+      pt: "Between words",
+      en: "Between words",
+      de: "Between words, long ones hyphenated",
+      fi: "Between words, long ones hyphenated",
+      ar: "Between words, never hyphenated",
+      ja: "Between phrases",
+      zh: "Between characters, no punctuation at the start",
+    },
+    type: "{size}% · {leading}",
+    changesTitle: "What changes with the language",
+    changes: [
+      {
+        title: "The grid mirrors",
+        detail: "In Arabic, the first piece starts on the right. It is the same composition in a mirror, so it closes by the same calculation and keeps its reading order.",
+      },
+      {
+        title: "The gesture follows the reading",
+        detail: "In Arabic, the next piece is on the left. The swipe, the arrow keys and the buttons change sides with it.",
+      },
+      {
+        title: "Lines break where the language says",
+        detail: "German and Finnish hyphenate long words. Japanese breaks between phrases, in browsers that allow it. No line starts with a Chinese comma.",
+      },
+      {
+        title: "The type gets room",
+        detail: "Arabic grows by 10% and gets more line height, for the marks above and below its letters. Japanese and Chinese also get more air.",
+      },
+      {
+        title: "The buttons speak the language",
+        detail: "Stop, close, next and the counter are translated with the content. Screen readers know which language to read in.",
+      },
+      {
+        title: "The typeface comes from the device",
+        detail: "A Japanese or Chinese typeface can weigh several megabytes. The component uses the system's own, which the reader already knows and does not have to download.",
+      },
+    ],
+    staysTitle: "What never changes",
+    stays: [
+      {
+        title: "The image is not mirrored",
+        detail: "Mirroring would put the steering wheel on the wrong side and turn numbers around. The focal point stays fixed to the image. Where the wheel is on the right, the file is replaced.",
+      },
+      {
+        title: "Three formats, six compositions",
+        detail: "No language needs a tile of its own. The grid's calculation is the same in every market.",
+      },
+      {
+        title: "The limits count lines",
+        detail: "One of overline, two of headline, two of description. Counting characters would favour some languages and punish others.",
+      },
+    ],
+  },
   demo: {
     kicker: "Prototype",
     title: "Build a gallery.",
@@ -152,7 +232,7 @@ export const galleryEn: GalleryContent = {
       "Choose the number of tiles. The ones that stay change place and the composition closes.",
       "Choose a tile on the map. Change its media and drag the focal point to choose what the crop protects.",
       "Change device, or drag the width, to watch three columns become a list.",
-      "Switch the texts to German or Finnish. The prototype warns when a text does not fit, a crop is excessive or a description is missing.",
+      "Change the language and edit the texts. The prototype warns when a text does not fit, a crop is excessive or a description is missing.",
       "Select a tile to open it at full size. On a phone, swipe to change piece.",
     ],
   },
@@ -195,7 +275,8 @@ export const galleryEn: GalleryContent = {
       "Involvement in the project ended before launch. There is no data on adoption or on which markets use it.",
       "The original component had 1:1, 3:2 and 9:16. 2:3 is a later revision. The calculations and the six compositions were reworked for this page and may differ from the original file.",
       "The behaviour rules describe the reconstruction, not the version the client developed.",
-      "The focal point, the language test, the warnings, the lighter video and the open gallery with swipe are proposals made for this page. They were not part of the delivery.",
+      "The focal point, the adaptation to each language, the warnings, the lighter video and the open gallery with swipe are proposals made for this page. They were not part of the delivery.",
+      "The translations are examples to test the component. Native speakers have not reviewed them yet.",
     ],
   },
   ui: {
@@ -243,7 +324,7 @@ export const galleryEn: GalleryContent = {
     close: "Close",
     previous: "Previous",
     next: "Next",
-    of: "of",
+    position: "{n} of {total}",
     credit: "AI-generated images and videos of a fictional car. The tile texts are examples written for this page.",
     library: {
       film: {

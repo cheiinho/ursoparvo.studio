@@ -15,14 +15,22 @@ import {
   TILE_FORMATS,
   type Format,
 } from "@/content/gallery/layout";
-import type { GalleryContent, GalleryTag } from "@/content/gallery/types";
+import {
+  LANGUAGE_LIST,
+  LANGUAGES,
+  type GalleryContent,
+  type GalleryTag,
+} from "@/content/gallery/types";
 import { STARTING_MEDIA } from "@/content/gallery/media";
-import { TILE_TEXTS } from "@/content/gallery/translations";
+import { TRANSLATIONS } from "@/content/gallery/translations";
 import BuildScene from "./BuildScene";
 import CompositionMap from "./CompositionMap";
 import CompositionSets from "./CompositionSets";
 import Gallery from "./Gallery";
+import { fill } from "./fill";
 import GalleryBuilder from "./GalleryBuilder";
+import { inLanguage } from "./layout-style";
+import LanguageShowcase from "./LanguageShowcase";
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 
@@ -137,6 +145,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
           slots={COMPOSITIONS[6]}
           items={STARTING_MEDIA[6].map((id) => ({ id, text: c.ui.library[id] }))}
           ui={c.ui}
+          language={c.ui.language}
         />
       </div>
 
@@ -291,6 +300,66 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       </Section>
 
       <Section
+        id="languages"
+        kicker={c.languages.kicker}
+        title={c.languages.title}
+        tag={tag("exploration")}
+      >
+        <p className="type-lede">{c.languages.body}</p>
+        <LanguageShowcase content={c.languages} translations={TRANSLATIONS} />
+        <div className="gg-group">
+          <h3 className="type-h3">{c.languages.tableTitle}</h3>
+          <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
+            <table className="gg-table gg-table--text">
+              <caption className="sr-only">{c.languages.tableTitle}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{c.languages.headers.language}</th>
+                  <th scope="col">{c.languages.headers.headline}</th>
+                  <th scope="col">{c.languages.headers.direction}</th>
+                  <th scope="col">{c.languages.headers.breaks}</th>
+                  <th scope="col">{c.languages.headers.type}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LANGUAGE_LIST.map((language) => {
+                  const { name, tag: code, dir, size, leading } = LANGUAGES[language];
+                  return (
+                    <tr key={language}>
+                      <th scope="row" lang={code}>
+                        {name}
+                      </th>
+                      <td>
+                        <span className="gg-script" {...inLanguage(language)}>
+                          {TRANSLATIONS[language].library.display.headline}
+                        </span>
+                      </td>
+                      <td>{c.languages.direction[dir]}</td>
+                      <td>{c.languages.breaks[language]}</td>
+                      <td>
+                        {fill(c.languages.type, {
+                          size: Math.round(size * 100),
+                          leading: String(leading).replace(".", c.formats.decimal),
+                        })}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="gg-group">
+          <h3 className="type-h3">{c.languages.changesTitle}</h3>
+          <Columns items={c.languages.changes} />
+        </div>
+        <div className="gg-group">
+          <h3 className="type-h3">{c.languages.staysTitle}</h3>
+          <Columns items={c.languages.stays} />
+        </div>
+      </Section>
+
+      <Section
         id="component"
         kicker={c.demo.kicker}
         title={c.demo.title}
@@ -298,7 +367,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       >
         <p className="type-lede">{c.demo.body}</p>
         <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
-        <GalleryBuilder ui={c.ui} translations={TILE_TEXTS} />
+        <GalleryBuilder ui={c.ui} translations={TRANSLATIONS} />
       </Section>
 
       <Section

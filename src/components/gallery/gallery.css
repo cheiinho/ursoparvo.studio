@@ -570,7 +570,7 @@
 .gg-picker button .gg-picker__mark {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -772,13 +772,66 @@
   }
 
   .gg-preview--device .gg-gallery > .gg-button {
-    margin: var(--space-3) 0 0 var(--space-3);
+    margin-block-start: var(--space-3);
+    margin-inline-start: var(--space-3);
   }
 }
 
 @media (max-width: 767px) {
   .gg-preview {
     width: 100%;
+  }
+}
+
+/*
+ * One set of rules per script. Size and line height come from LANGUAGES. The
+ * typeface is always the device's own: a Chinese or Japanese one weighs megabytes.
+ */
+:is(.gg-gallery, .gg-script):lang(ar) {
+  --font-sans: system-ui, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", sans-serif;
+}
+
+:is(.gg-gallery, .gg-script):lang(ja) {
+  --font-sans: var(--font-inter), "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+
+  /* Breaks between phrases, and never leaves punctuation at the start of a line */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+:is(.gg-gallery, .gg-script):lang(zh) {
+  --font-sans: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  line-break: strict;
+}
+
+/* Tracking made for Latin letters pulls Arabic ones apart and crowds the rest */
+:is(.gg-gallery, .gg-script):is(:lang(ar), :lang(ja), :lang(zh)),
+.gg-gallery:is(:lang(ar), :lang(ja), :lang(zh)) :is(h3, p, span) {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.gg-script {
+  display: block;
+  text-align: start;
+  font-size: calc(var(--t-h4) * var(--script-size));
+  line-height: var(--script-leading);
+}
+
+.gg-languages {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* The longest note sets the height, so the gallery stays put from one language to the next */
+.gg-languages__note {
+  min-height: 4lh;
+}
+
+@media (min-width: 768px) {
+  .gg-languages__note {
+    min-height: 2lh;
   }
 }
 
@@ -843,7 +896,7 @@
   background: var(--field);
   color: #ffffff;
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 .gg-tile__media {
@@ -891,22 +944,24 @@
 
 .gg-tile__overline {
   -webkit-line-clamp: 1;
-  font-size: var(--t-caption);
-  line-height: 1.3;
+  font-size: calc(var(--t-caption) * var(--script-size, 1));
+  line-height: calc(var(--script-leading, 1.2) + 0.1);
 }
 
 .gg-tile__headline {
-  font-size: var(--t-h4);
+  font-size: calc(var(--t-h4) * var(--script-size, 1));
   font-weight: var(--fw-medium);
-  line-height: 1.2;
+  line-height: var(--script-leading, 1.2);
+  text-wrap: balance;
 }
 
 /* A narrow tile keeps its image: the description waits in the open gallery */
 .gg-tile__description {
   display: none;
   max-width: 34rem;
-  font-size: var(--t-body-sm);
-  line-height: 1.4;
+  font-size: calc(var(--t-body-sm) * var(--script-size, 1));
+  line-height: calc(var(--script-leading, 1.2) + 0.2);
+  text-wrap: pretty;
 }
 
 .gg-tile__button {
@@ -1036,9 +1091,9 @@ body:has(.gg-dialog[open]) {
 }
 
 .gg-open__text h3 {
-  font-size: var(--t-h3);
+  font-size: calc(var(--t-h3) * var(--script-size, 1));
   font-weight: var(--fw-medium);
-  line-height: var(--lh-h3);
+  line-height: var(--script-leading, var(--lh-h3));
 }
 
 .gg-open__overline {
@@ -1058,12 +1113,12 @@ body:has(.gg-dialog[open]) {
   }
 
   .gg-open__text {
-    padding-right: calc(var(--container-gutter) + 16rem);
+    padding-inline-end: calc(var(--container-gutter) + 16rem);
   }
 
   .gg-open__nav {
     position: absolute;
-    right: var(--container-gutter);
+    inset-inline-end: var(--container-gutter);
     bottom: var(--space-6);
     margin-inline: 0;
   }

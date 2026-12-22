@@ -8,6 +8,7 @@ import {
   type TileFormat,
 } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
+import { LANGUAGES, type Language } from "@/content/gallery/types";
 
 export const DEVICES = ["phone", "tablet", "desktop"] as const;
 export type Device = (typeof DEVICES)[number];
@@ -26,4 +27,11 @@ export const slotStyle = ({ format, column, top, span }: Slot) =>
 export const focusStyle = (id: MediaId, tile: TileFormat, focus: Focus = MEDIA[id].focus) => {
   const { x, y } = cropPosition(MEDIA[id].format, tile, focus);
   return { "--focus": `${x}% ${y}%` } as CSSProperties;
+};
+
+/** Everything an element needs to be set in a language. gallery.css reads the two sizes. */
+export const inLanguage = (language: Language) => {
+  const { tag, dir, size, leading } = LANGUAGES[language];
+  const style = { "--script-size": size, "--script-leading": leading } as CSSProperties;
+  return { lang: tag, dir, style };
 };

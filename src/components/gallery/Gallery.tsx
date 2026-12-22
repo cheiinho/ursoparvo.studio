@@ -6,11 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Focus, Slot } from "@/content/gallery/layout";
 import { MEDIA, type MediaId } from "@/content/gallery/media";
-import type { DemoContent, MediaText } from "@/content/gallery/types";
-import { focusStyle, slotStyle } from "./layout-style";
+import { LANGUAGES, type GalleryUi, type Language, type MediaText } from "@/content/gallery/types";
+import { focusStyle, inLanguage, slotStyle } from "./layout-style";
 import LoopingVideo from "./LoopingVideo";
 import { morph } from "./morph";
 import OpenGallery from "./OpenGallery";
+import { pieceOffset } from "./pieces";
 import { useAutoplay, useReducedMotion } from "./preferences";
 
 export type GalleryItem = {
@@ -28,9 +29,9 @@ export type GalleryLayout = "grid" | "list";
 type GalleryProps = {
   slots: readonly Slot[];
   items: readonly GalleryItem[];
-  ui: DemoContent;
-  /** Language of the tile texts, when it is not the page's. */
-  textLanguage?: string;
+  ui: GalleryUi;
+  /** Language of the texts and controls. It sets the direction of the whole gallery. */
+  language: Language;
   /**
    * Forces a layout, so a change can be animated. Left out, the component
    * chooses by its own width, in CSS.
@@ -45,7 +46,7 @@ export default function Gallery({
   slots,
   items,
   ui,
-  textLanguage,
+  language,
   layout,
   animated = true,
 }: GalleryProps) {
@@ -79,7 +80,7 @@ export default function Gallery({
     morph(tileAt(index), reduced, () => {
       flushSync(() => setOpen(index));
       dialog.current?.showModal();
-      if (track.current) track.current.scrollLeft = index * track.current.clientWidth;
+      if (track.current) track.current.scrollLeft = pieceOffset(track.current, index);
       return pieceAt(index);
     });
   };
@@ -98,7 +99,7 @@ export default function Gallery({
   };
 
   return (
-    <section className="gg-gallery" aria-label={ui.gallery}>
+    <section className="gg-gallery" aria-label={ui.gallery} {...inLanguage(language)}>
       {hasVideo ? (
         <button type="button" className="gg-button" onClick={() => setChoice(!playing)}>
           {playing ? ui.pause : ui.play}
@@ -121,7 +122,7 @@ export default function Gallery({
                   ...focusStyle(id, slots[index].format, focus),
                 }}
                 layout
-                layoutDependency={`${layout} ${items.length} ${index}`}
+                layoutDependency={`${layout} ${items.length} ${index} ${LANGUAGES[language].dir}`}
                 initial={settled ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
               >
@@ -130,7 +131,6 @@ export default function Gallery({
                   <Image
                     className="gg-tile__media"
                     src={media.image}
-                    lang={textLanguage}
                     alt={media.video && text.alt ? `${ui.video}: ${text.alt}` : text.alt}
                     fill
                     sizes="(min-width: 1100px) 860px, 100vw"
@@ -139,7 +139,7 @@ export default function Gallery({
                     <LoopingVideo video={media.video} playing={playing && open === null} />
                   ) : null}
                   {text.overline || text.headline || text.description ? (
-                    <span className="gg-tile__text" lang={textLanguage}>
+                    <span className="gg-tile__text">
                       <span className="gg-tile__overline">{text.overline}</span>
                       <span className="gg-tile__headline">{text.headline}</span>
                       <span className="gg-tile__description">{text.description}</span>
@@ -161,7 +161,7 @@ export default function Gallery({
         stills={stills}
         playing={playing}
         reduced={reduced}
-        textLanguage={textLanguage}
+        dir={LANGUAGES[language].dir}
         ui={ui}
         onMove={setOpen}
         onClose={close}

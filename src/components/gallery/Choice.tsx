@@ -4,7 +4,7 @@ import { useId } from "react";
 
 type ChoiceProps<T extends string | number> = {
   legend: string;
-  options: readonly { value: T; label: string }[];
+  options: readonly { value: T; label: string; lang?: string }[];
   /** Undefined when the current state matches none of the options. */
   value: T | undefined;
   onChange: (value: T) => void;
@@ -30,7 +30,7 @@ export default function Choice<T extends string | number>({
               checked={option.value === value}
               onChange={() => onChange(option.value)}
             />
-            <span>{option.label}</span>
+            <span lang={option.lang}>{option.label}</span>
           </label>
         ))}
       </div>

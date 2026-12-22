@@ -8,11 +8,46 @@ export type TilePart = (typeof TILE_PARTS)[number];
 
 export type MediaText = Record<TilePart, string> & { alt: string };
 
-/** Languages the tile texts can be tried in, each under its own name. */
-export const LANGUAGES = { pt: "Português", en: "English", de: "Deutsch", fi: "Suomi" } as const;
-export type Language = keyof typeof LANGUAGES;
+type LanguageRules = {
+  /** In its own language, as the reader looks for it. */
+  name: string;
+  /** Value for `lang`. It also picks the right shapes for characters Chinese and Japanese share. */
+  tag: string;
+  dir: "ltr" | "rtl";
+  /** Text size against Latin script. */
+  size: number;
+  /** Line height of the headline. */
+  leading: number;
+};
 
-export type DemoContent = {
+/** The languages the component is shown in, and how each one is set. */
+export const LANGUAGES = {
+  pt: { name: "Português", tag: "pt", dir: "ltr", size: 1, leading: 1.2 },
+  en: { name: "English", tag: "en", dir: "ltr", size: 1, leading: 1.2 },
+  de: { name: "Deutsch", tag: "de", dir: "ltr", size: 1, leading: 1.2 },
+  fi: { name: "Suomi", tag: "fi", dir: "ltr", size: 1, leading: 1.2 },
+  ar: { name: "العربية", tag: "ar", dir: "rtl", size: 1.1, leading: 1.5 },
+  ja: { name: "日本語", tag: "ja", dir: "ltr", size: 1, leading: 1.4 },
+  zh: { name: "中文", tag: "zh-Hans", dir: "ltr", size: 1, leading: 1.4 },
+} as const satisfies Record<string, LanguageRules>;
+export type Language = keyof typeof LANGUAGES;
+export const LANGUAGE_LIST = Object.keys(LANGUAGES) as Language[];
+
+/** The words the component itself says. They follow the market, like the content. */
+export type GalleryUi = {
+  gallery: string;
+  pause: string;
+  play: string;
+  open: string;
+  close: string;
+  previous: string;
+  next: string;
+  video: string;
+  /** Uses {n} and {total}. */
+  position: string;
+};
+
+export type DemoContent = GalleryUi & {
   count: string;
   device: string;
   devices: { phone: string; tablet: string; desktop: string };
@@ -25,7 +60,6 @@ export type DemoContent = {
   tile: string;
   media: string;
   photo: string;
-  video: string;
   parts: Record<TilePart, string>;
   /** Short names, for use inside a sentence. */
   partNames: Record<TilePart, string>;
@@ -58,15 +92,7 @@ export type DemoContent = {
     cut: string;
     alt: string;
   };
-  pause: string;
-  play: string;
-  gallery: string;
   preview: string;
-  open: string;
-  close: string;
-  previous: string;
-  next: string;
-  of: string;
   credit: string;
   library: Record<MediaId, MediaText>;
 };
@@ -134,6 +160,30 @@ export type GalleryContent = {
     device: string;
     deviceNotes: DemoContent["devices"];
     rule: string;
+  };
+  languages: {
+    kicker: string;
+    title: string;
+    body: string;
+    choose: string;
+    /** What to look for in each one. */
+    notes: Record<Language, string>;
+    tableTitle: string;
+    headers: {
+      language: string;
+      headline: string;
+      direction: string;
+      breaks: string;
+      type: string;
+    };
+    direction: { ltr: string; rtl: string };
+    breaks: Record<Language, string>;
+    /** Uses {size} and {leading}. */
+    type: string;
+    changesTitle: string;
+    changes: Titled[];
+    staysTitle: string;
+    stays: Titled[];
   };
   demo: { kicker: string; title: string; body: string; steps: string[]; stepsTitle: string };
   behaviour: { kicker: string; title: string; items: Titled[] };

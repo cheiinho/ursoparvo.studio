@@ -19,6 +19,8 @@ import {
   type Format,
 } from "./layout";
 import { MEDIA, MEDIA_IDS, placeMedia, STARTING_MEDIA } from "./media";
+import { TRANSLATIONS } from "./translations";
+import { LANGUAGE_LIST, TILE_PARTS } from "./types";
 
 /** Eighteenths of a column: every format in either trio is a whole number of them. */
 const UNIT = 18;
@@ -164,6 +166,22 @@ describe("gallery layout", () => {
       );
     }
     assert.ok(kept("1:1", "3:2") >= LOW_CROP);
+  });
+
+  it("has every text and control in every language, none left untranslated", () => {
+    for (const language of LANGUAGE_LIST) {
+      const { ui, library } = TRANSLATIONS[language];
+      assert.ok(Object.values(ui).every(Boolean), language);
+      assert.ok(ui.position.includes("{n}") && ui.position.includes("{total}"), language);
+      for (const id of MEDIA_IDS) {
+        for (const part of [...TILE_PARTS, "alt"] as const) {
+          assert.ok(library[id][part].trim(), `${language} ${id} ${part}`);
+        }
+        if (language !== "en") {
+          assert.notEqual(library[id].headline, TRANSLATIONS.en.library[id].headline);
+        }
+      }
+    }
   });
 
   it("counts the closings the case study quotes", () => {
