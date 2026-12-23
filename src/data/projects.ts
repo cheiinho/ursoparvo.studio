@@ -59,8 +59,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Reserva de secretárias", en: "Desk booking" },
     meta: {
-      pt: "Product design · Uma interface reconstruída, analisada e melhorada",
-      en: "Product design · An interface rebuilt, reviewed and improved",
+      pt: "Product design · Do piso ao lugar, um cartão por dia",
+      en: "Product design · From floor to desk, one card for each day",
     },
     facts: {
       year: "2024",

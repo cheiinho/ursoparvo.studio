@@ -1,41 +1,62 @@
 import type { CaseContents } from "@/content/case";
-import type { DayStatus, DeskStatus, Place } from "./rules";
+import type { Day, Place } from "./rules";
 
-export type DesksEvidence =
-  | "context"
-  | "requirement"
-  | "inference"
-  | "reconstruction"
-  | "exploration"
-  | "illustrative";
+export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "illustrative";
 
 type Head = { kicker: string; headline: string; body: string };
 type Titled = { title: string; detail: string };
-type List = { title: string; items: readonly string[] };
+/** A screen of the case: how to try it, and what it is. */
+type Screen = { guide: readonly string[]; caption: string };
 
-/** One screen in two versions: what was wrong, what changes, and the words around it. */
-export type Comparison = {
-  issues: readonly string[];
-  changes: readonly string[];
-  captionFound: string;
-  captionImproved: string;
-  guide: readonly string[];
+export type DayInfo = {
+  name: string;
+  date: string;
+  place: Place;
+  today?: boolean;
+  occupancy?: number;
 };
 
-export type Email = { subject: string; lines: readonly string[]; action?: string; sign: string };
+export type DayWords = {
+  needDesk: string;
+  noDeskNote: string;
+  chooseDesk: string;
+  /** Full for `{n}` per cent, for screen readers. */
+  occupied: string;
+  who: string;
+  confirm: string;
+  withoutDesk: string;
+  cancel: string;
+  booked: string;
+  status: {
+    full: string;
+    closed: string;
+    elsewhere: string;
+    elsewhereWhere: string;
+    bookedDesk: string;
+    bookedOffice: string;
+    bookedOfficeNote: string;
+  };
+};
+
+export type PresenceCard = { value: string; unit: string; processed: string };
+
+export type Tone = "positive" | "alerting" | "negative" | "informative";
+export type EmailKind = "office" | "desk" | "fixed";
+export type Email = {
+  tone: Tone;
+  kind: EmailKind;
+  name: string;
+  title: string;
+  intro: string;
+  details: readonly { label: string; value: string }[];
+  after: readonly string[];
+};
 
 export type DesksContent = {
   locale: string;
   meta: { title: string; description: string };
   labels: Record<DesksEvidence, string>;
-  compare: {
-    view: string;
-    found: string;
-    improved: string;
-    guide: string;
-    issues: string;
-    changes: string;
-  };
+  guide: string;
   cover: {
     kicker: string;
     title: string;
@@ -51,188 +72,185 @@ export type DesksContent = {
   contents: CaseContents;
   brief: Head & { beforeLabel: string; before: string; afterLabel: string; after: string };
   scenarios: Head & { items: readonly Titled[] };
-  review: Head & {
-    themes: readonly { title: string; points: readonly string[] }[];
-    keepTitle: string;
-    keep: readonly string[];
+  process: Head & {
+    steps: readonly Titled[];
+    tone: Titled & { before: string; after: string; message: string };
+    presenceCard: Titled & { versions: readonly string[]; info: PresenceCard; report: string };
+  };
+  flow: Head & {
+    steps: readonly Titled[];
+    crossTitle: string;
+    cross: readonly Titled[];
+    rolesTitle: string;
+    roles: readonly Titled[];
   };
   day: Head &
-    Comparison & {
-      states: {
-        title: string;
-        situation: string;
-        columns: readonly string[];
-        rows: readonly { name: string; counts: readonly number[] }[];
-        none: string;
-        note: string;
-      };
-      found: {
-        title: string;
-        floor: string;
-        days: readonly {
-          name: string;
-          date: string;
-          place: Place;
-          occupancy?: number;
-          people: readonly string[];
-        }[];
-        needDesk: string;
-        noDeskNote: string;
-        chooseDesk: string;
-        confirm: string;
-        withoutDesk: string;
-        cancel: string;
-        who: string;
-        whoTitle: string;
-        booked: string;
-        status: Record<Exclude<DayStatus, "available">, { title: string; detail?: string }>;
-        said: { booked: string; cancelled: string };
-      };
-      improved: {
-        days: string;
+    Screen & {
+      ui: {
+        tabs: { label: string; book: string; mine: string; presence: string };
+        office: { label: string; value: string };
+        floor: { label: string; value: string };
         weeks: readonly string[];
-        /** Two weeks, Monday to Friday. */
-        list: readonly { short: string; name: string; place: Place; taken: readonly string[] }[];
-        free: string;
-        full: string;
-        closed: string;
-        elsewhere: string;
-        plan: string;
-        window: string;
-        /** Colleagues who always sit at the same desk, when the day is open. */
-        people: readonly { name: string; initials: string; desk: string }[];
-        desk: { free: string; taken: string; person: string };
-        legend: { free: string; taken: string; person: string; chosen: string };
-        pickDay: string;
-        pickDesk: string;
-        noneCommon: string;
-        noneFull: string;
-        ready: string;
-        book: string;
-        /** On the button before a desk is chosen. */
-        bookIdle: string;
-        bookOffice: string;
-        yours: string;
-        row: string;
-        rowOffice: string;
-        cancel: string;
+        days: readonly DayInfo[];
+        words: DayWords;
         said: { booked: string; cancelled: string };
-        and: string;
+        mineEmpty: { title: string; text: string; action: string };
+        whoTitle: string;
+        back: string;
+        dayLabel: string;
+        search: string;
+        results: string;
+        nobody: string;
+        yourDay: string;
+        desk: string;
+        fixedDesk: string;
+        /** `days` are the indexes of the days they are in. */
+        people: readonly { name: string; team: string; desk: string; fixed?: boolean; days: readonly number[] }[];
       };
     };
-  presence: Head &
-    Comparison & {
-      found: { whole: string; cents: string; unit: string; text: string; checks: readonly string[]; date: string };
-      improved: {
-        value: string;
-        unit: string;
-        verdict: string;
-        goal: string;
-        scale: string;
-        window: string;
-        checksTitle: string;
-        checks: readonly { value: string; label: string; detail: string; icon: "alert" | "unknown" | "check" }[];
-      };
+  card: Head & {
+    anatomyTitle: string;
+    /** In the order of the marks on the card. */
+    anatomy: readonly Titled[];
+    anatomyCaption: string;
+    colourTitle: string;
+    colours: readonly (Titled & { role: "action" | "booked" | "warning" | "danger" | "off" })[];
+    statesTitle: string;
+    caption: string;
+    /** `variants` counts the card for today and the one for later days. */
+    items: readonly (Titled & { day: Day; variants: number })[];
+  };
+  presence: Head & {
+    caption: string;
+    ui: {
+      period: string;
+      card: PresenceCard;
+      title: string;
+      text: string;
+      accuracy: string;
+      checks: readonly { value: string; label: string; icon: "alert" | "unknown" | "check" }[];
+      fixedDays: string;
+      fixedNote: string;
+      mattersTitle: string;
+      matters: readonly string[];
     };
+  };
   fixed: Head &
-    Comparison & {
+    Screen & {
       rules: readonly Titled[];
-      found: {
+      ui: {
+        situation: string;
+        situations: { can: string; none: string; low: string; removed: string };
         title: string;
         text: string;
-        fields: readonly { label: string; value: string }[];
-        hint: string;
-        action: string;
-        error: string;
-      };
-      improved: {
-        label: string;
-        value: string;
-        toGet: string;
-        toKeep: string;
-        status: Record<DeskStatus, { title: string; detail: string; action: string }>;
-        /** Shown before assigning, to whoever can get the desk but not keep it. */
-        gap: string;
+        office: string;
+        floor: string;
+        floorNote: string;
+        desk: string;
+        choose: string;
+        desks: readonly string[];
+        assign: string;
+        assigned: string;
+        remove: string;
+        dialog: { title: string; text: string; cancel: string; confirm: string };
+        emptied: string;
+        close: string;
+        none: string;
+        low: string;
+        lowText: string;
+        removed: string;
+        removedText: string;
+        home: { label: string; badge: string; title: string; text: string; note: string };
       };
     };
   messages: Head &
-    Comparison & {
-      map: {
-        title: string;
-        subject: string;
-        tones: readonly string[];
-        rows: readonly { name: string; cells: readonly (readonly string[])[] }[];
-        none: string;
-      };
-      found: Email;
-      improved: Email;
+    Screen & {
+      list: string;
+      greeting: string;
+      tones: Record<Tone, string>;
+      kinds: Record<EmailKind, string>;
+      items: readonly Email[];
     };
   guests: Head &
-    Comparison & {
-      found: {
-        title: string;
-        chips: readonly string[];
-        warning: { title: string; text: string };
-        fields: readonly { label: string; placeholder: string; optional?: boolean }[];
-        hint: string;
-        action: string;
-      };
-      improved: {
+    Screen & {
+      restart: string;
+      ui: {
+        /** Bookings already made when the screen opens. */
+        start: number;
         title: string;
         date: string;
         count: string;
+        office: string;
+        floor: string;
+        desk: string;
+        permissions: string;
         find: string;
-        findHint: string;
+        placeholder: string;
+        findNote: string;
+        clear: string;
+        found: string;
         notFound: string;
-      already: string;
         manual: string;
-        backToSearch: string;
-        name: string;
-        company: string;
-        email: string;
         optional: string;
-        create: string;
-        change: string;
-        missingName: string;
-        missingEmail: string;
-        limitTitle: string;
-        limit: string;
-        listTitle: string;
-        cancel: string;
-        cancelName: string;
+        fields: { name: string; company: string; department: string; email: string; contact: string };
+        missing: string;
+        action: string;
         created: string;
-        cancelled: string;
-        /** Bookings already made when the screen opens. */
-        booked: readonly string[];
-        known: readonly { name: string; company: string; email: string }[];
+        limitTitle: string;
+        limitText: string;
+        known: readonly { name: string; company: string; department: string; email: string }[];
       };
     };
-  reports: Head & {
-    points: readonly Titled[];
-    guide: readonly string[];
-    caption: string;
-    ui: {
-      title: string;
-      summary: string;
-      view: string;
-      search: string;
-      all: string;
-      below: string;
-      removedFilter: string;
-      columns: { desk: string; person: string; presence: string; status: string; action: string };
-      state: { ok: string; below: string; removed: string };
-      remove: string;
-      removeLabel: string;
-      ask: string;
-      keep: string;
-      confirm: string;
-      said: string;
-      export: string;
-      exported: string;
-      none: string;
-      clear: string;
-      rows: readonly { desk: string; person: string; presence: number; active: boolean }[];
+  vehicle: Head &
+    Screen & {
+      ui: {
+        title: string;
+        text: string;
+        kind: string;
+        kinds: { car: string; motorcycle: string; bicycle: string };
+        engine: string;
+        engines: { electric: string; combustion: string };
+        plate: string;
+        plateHint: string;
+        privacy: string;
+        consent: string;
+        missing: string;
+        add: string;
+        added: string;
+        remove: string;
+        removed: string;
+      };
     };
+  notices: Head & { items: readonly (Titled & { when: string; tone: "info" | "alert" | "stop" })[] };
+  reports: Head &
+    Screen & {
+      steps: readonly Titled[];
+      ui: {
+        title: string;
+        filters: { office: string; floor: string; presence: string; status: string };
+        all: string;
+        presence: { met: string; below: string };
+        status: { assigned: string; cancelled: string };
+        search: string;
+        export: string;
+        exported: string;
+        columns: { desk: string; person: string; place: string; presence: string; status: string; action: string };
+        unassign: string;
+        unassignLabel: string;
+        dialog: { title: string; text: string; cancel: string; confirm: string };
+        unassigned: string;
+        results: string;
+        emptyTitle: string;
+        empty: string;
+        clear: string;
+        rows: readonly { desk: string; person: string; office: string; floor: string; presence: number; cancelled?: boolean }[];
+      };
+    };
+  standards: Head & { criterion: string; how: string; items: readonly (Titled & { ref: string })[]; note: string };
+  outcome: Head & {
+    delivered: { title: string; items: readonly string[] };
+    learned: { title: string; items: readonly string[] };
+    limitsTitle: string;
+    limits: readonly string[];
   };
-  outcome: Head & { delivered: List; learned: List; limitsTitle: string; limits: readonly string[] };
 };

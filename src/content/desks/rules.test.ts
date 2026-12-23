@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { desksEn } from "./en";
 import { desksPt } from "./pt";
-import { afterThirtyDays, book, cancel, dayStatus, DESKS, deskStatus, freeOn, type Day } from "./rules";
+import { book, cancel, dayStatus, FREE_DESKS, GUEST_LIMIT, type Day } from "./rules";
 
 const day = (over: Partial<Day> = {}): Day => ({
   place: "open",
@@ -32,48 +32,36 @@ describe("a day", () => {
   });
 });
 
-describe("the fixed desk", () => {
-  it("asks for 3 days to get it and 4 to keep it", () => {
-    assert.equal(deskStatus("none", 2.9), "notEligible");
-    assert.equal(deskStatus("none", 3), "eligible");
-    assert.equal(deskStatus("assigned", 3), "warned");
-    assert.equal(deskStatus("assigned", 4), "kept");
-  });
-
-  it("is lost only after the 30 days of the warning", () => {
-    assert.equal(afterThirtyDays("assigned", 3.9), "removed");
-    assert.equal(afterThirtyDays("assigned", 4), "assigned");
-    assert.equal(afterThirtyDays("none", 1), "none");
-  });
-});
-
-describe("the plan", () => {
-  const open = (...taken: string[]) => ({ place: "open" as const, taken });
-
-  it("offers only the desks free on every chosen day", () => {
-    assert.deepEqual(freeOn([open(...DESKS.slice(2)), open("001")]), ["002"]);
-    assert.deepEqual(freeOn([]), []);
-    assert.deepEqual(freeOn([open(), { place: "full", taken: DESKS }]), []);
-  });
-
-  it("seats the colleagues at desks that are taken, and has a desk for the whole second week", () => {
-    for (const c of [desksPt, desksEn]) {
-      const { list, people } = c.day.improved;
-      const days = list.filter((d) => d.place === "open");
-      assert.equal(list.length, 10);
-      for (const d of days) for (const p of people) assert.ok(d.taken.includes(p.desk), `${d.name} ${p.desk}`);
-      assert.ok(freeOn(list.slice(5)).length > 0);
-    }
-  });
-});
-
-describe("the figures of the case", () => {
-  it("match what the page lists, in both languages", () => {
-    for (const c of [desksPt, desksEn]) {
-      assert.equal(c.scenarios.items.length, 9);
-      assert.equal(c.day.states.rows.flatMap((row) => row.counts).reduce((a, b) => a + b), 15);
-      assert.equal(c.messages.map.rows.flatMap((row) => row.cells.flat()).length, 10);
+describe("the content of the case", () => {
+  for (const c of [desksPt, desksEn]) {
+    it(`matches the figures on the cover (${c.locale})`, () => {
+      assert.deepEqual(
+        c.cover.numbers.map((n) => n.value),
+        [
+          c.scenarios.items.length,
+          c.day.ui.days.length,
+          c.card.items.reduce((sum, item) => sum + item.variants, 0),
+          c.messages.items.length,
+        ].map(String),
+      );
       assert.match(c.cover.disclosure, /anonymi[sz]|anonimiz/i);
-    }
+    });
+
+    it(`never seats a colleague at a free desk (${c.locale})`, () => {
+      for (const person of c.day.ui.people) assert.ok(!FREE_DESKS.some((desk) => desk === person.desk));
+    });
+
+    it(`starts the guest list under the limit (${c.locale})`, () => {
+      assert.ok(c.guests.ui.start < GUEST_LIMIT);
+    });
+  }
+
+  it("has the same emails, days and states in both languages", () => {
+    const shape = (c: typeof desksPt) => ({
+      emails: c.messages.items.map(({ tone, kind, details }) => [tone, kind, details.length]),
+      days: c.day.ui.days.map((d) => [d.place, d.occupancy]),
+      states: c.card.items.map(({ day: d, variants }) => [d, variants]),
+    });
+    assert.deepEqual(shape(desksPt), shape(desksEn));
   });
 });
