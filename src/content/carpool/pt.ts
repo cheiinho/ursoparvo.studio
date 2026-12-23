@@ -73,7 +73,7 @@ export const carpoolPt: CarpoolContent = {
   brief: {
     kicker: "O brief",
     statement: "O plano era investir numa nova plataforma",
-    body: "A entrega prevista era de seis a doze meses, e assentava nesta cadeia. A pesquisa testou-a em vez de desenhar à volta dela.",
+    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e assentava nesta cadeia. A pesquisa testou-a em vez de desenhar à volta dela.",
     chain: [
       "A experiência de reserva é o problema",
       "Constrói-se uma nova plataforma",
