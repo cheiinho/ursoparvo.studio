@@ -1,4 +1,4 @@
-import type { CaseContents, WhatIfs } from "@/content/case";
+import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 export type EvidenceKind =
   | "requirement"
   | "context"
@@ -73,6 +73,7 @@ export type IntradayContent = {
   };
   contents: CaseContents;
   whatifs: WhatIfs;
+  estimate: Estimate;
   problem: {
     kicker: string;
     title: string;

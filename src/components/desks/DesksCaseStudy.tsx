@@ -2,6 +2,7 @@ import {
   Cards,
   CaseStudy,
   Checklist,
+  EstimateBox,
   Limits,
   Part,
   piecesOf,
@@ -314,6 +315,7 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
             <Checklist {...c.outcome.delivered} icon="check" />
             <Checklist {...c.outcome.learned} icon="unknown" />
           </div>
+          <EstimateBox content={c.estimate} />
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

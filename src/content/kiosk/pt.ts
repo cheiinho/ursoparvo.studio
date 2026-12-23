@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { KioskContent } from "./types";
 
 export const kioskPt: KioskContent = {
@@ -317,6 +318,7 @@ export const kioskPt: KioskContent = {
       },
     ],
   },
+  estimate: ESTIMATES.kiosk.pt,
   outcome: {
     kicker: "Resultado",
     title: "O essencial resistiu. O resto cresceu.",

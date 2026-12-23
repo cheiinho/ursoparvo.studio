@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
@@ -315,7 +316,7 @@ export const carpoolPt: CarpoolContent = {
       { title: "A mesma frota", marked: true },
       { title: "A mesma falta de disponibilidade", marked: true },
     ],
-    note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Não se calcula aqui nenhum custo ou poupança.",
+    note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. O projecto não calculou custos. A estimativa no fim da página foi feita para este site.",
   },
   whatifs: {
     kicker: "Imprevistos",
@@ -347,6 +348,7 @@ export const carpoolPt: CarpoolContent = {
       },
     ],
   },
+  estimate: ESTIMATES.carpool.pt,
   outcome: {
     kicker: "Resultado",
     statement: "O melhor resultado foi não construir",

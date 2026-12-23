@@ -1,4 +1,4 @@
-import type { CaseContents, WhatIfs } from "@/content/case";
+import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 import type { MediaId } from "./media";
 import type { GalleryComponent, Region, Site } from "./scale";
 
@@ -125,6 +125,7 @@ export type GalleryContent = {
   };
   contents: CaseContents;
   whatifs: WhatIfs;
+  estimate: Estimate;
   problem: {
     kicker: string;
     title: string;

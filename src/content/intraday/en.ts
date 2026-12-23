@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { IntradayContent } from "./types";
 
 export const intradayEn: IntradayContent = {
@@ -339,6 +340,7 @@ export const intradayEn: IntradayContent = {
       },
     ],
   },
+  estimate: ESTIMATES.intraday.en,
   outcome: {
     kicker: "Outcome",
     title: "One path, from the check to the period",

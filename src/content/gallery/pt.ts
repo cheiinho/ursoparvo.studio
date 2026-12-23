@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { GalleryContent } from "./types";
 
 export const galleryPt: GalleryContent = {
@@ -330,6 +331,7 @@ export const galleryPt: GalleryContent = {
       },
     ],
   },
+  estimate: ESTIMATES.gallery.pt,
   outcome: {
     kicker: "Resultado",
     title: "O componente foi validado e programado",

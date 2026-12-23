@@ -1,4 +1,4 @@
-import type { CaseContents, WhatIfs } from "@/content/case";
+import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 import type { Day, Place } from "./rules";
 
 export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "illustrative" | "exploration";
@@ -252,6 +252,7 @@ export type DesksContent = {
     };
   standards: Head & { criterion: string; how: string; items: readonly (Titled & { ref: string })[]; note: string };
   whatifs: WhatIfs;
+  estimate: Estimate;
   outcome: Head & {
     delivered: { title: string; items: readonly string[] };
     learned: { title: string; items: readonly string[] };

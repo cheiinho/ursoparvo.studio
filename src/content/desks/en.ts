@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { DesksContent } from "./types";
 
 const PLACE = { label: "Place", value: "North Office, floor 5" };
@@ -624,7 +625,7 @@ export const desksEn: DesksContent = {
   whatifs: {
     kicker: "What ifs",
     title: "What if it goes wrong?",
-    lede: "Four situations the project files leave unsolved. The answers are proposals made for this page, and have not been tested.",
+    lede: "Five situations the project files leave unsolved. The answers are proposals made for this page, and have not been tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -652,8 +653,15 @@ export const desksEn: DesksContent = {
         answer: "Recorded absence stays out of the average, and the 30 days to recover only start on their return. The email says which days were left out.",
         look: { label: "See the email about presence", target: "messages" },
       },
+      {
+        title: "What if someone with a fixed desk never books?",
+        risk: "With no booking to compare, nobody knows if they meet the 4 days a week, and the desk may be taken away by mistake.",
+        answer: "To keep the desk, only entries to the building count: a day with an entry is a day of presence. Anyone who came in and was not recorded asks for a correction before the 30 days end.",
+        look: { label: "See the fixed desk rules", target: "fixed" },
+      },
     ],
   },
+  estimate: ESTIMATES.desks.en,
   outcome: {
     kicker: "Outcome",
     headline: "A card that answers, even when the answer is no",

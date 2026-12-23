@@ -28,15 +28,18 @@ O caso apresenta os desenhos do autor. Os ecrãs foram reconstruídos em código
 | Relatórios: colunas e dados | Interpretação | Dito na legenda |
 | Em uso diário, por milhares de pessoas | Autor | Dito pelo autor. O ficheiro não tem dados de uso, e o número exacto não é conhecido |
 | Ajustes com feedback | Autor | Dito pelo autor. O ficheiro documenta dois ajustes |
-
 | Requisitos reunidos numa secção | Visto | As regras já mostradas nos ecrãs do caso, sem acrescentar nenhuma. O autor confirmou que são requisitos do projecto e que podem ser públicas |
 | Pesquisa e testes de usabilidade | Autor | Dito pelo autor. O ficheiro não tem os registos |
-| Quatro imprevistos e respostas | Proposta | Feitos para este caso, e ditos como tal na página. Não fazem parte do projecto |
+| Cinco imprevistos e respostas, incluindo como se contam os 4 dias de quem tem lugar fixo | Proposta | Feitos para este caso, e ditos como tal na página. Não fazem parte do projecto |
 
 ## Normas
 
 Os ecrãs reconstruídos foram verificados com as WCAG 2.2, nível AA: auditoria automática com axe nos vários estados, em `/pt` e `/en`, nos temas claro e escuro, a 320, 390 e 1440 píxeis, e cálculo do contraste dos contornos. As cores, os nomes acessíveis e os textos usam os valores que cumprem as normas. Não é uma certificação do produto.
 
-## Por confirmar com o autor
+## Fechado sem mais dados
 
-- As colunas reais dos relatórios.
+Em 23 de Dezembro de 2026 o autor disse que não tem mais informação. Fica assim:
+
+- **Colunas dos relatórios:** são exemplos, e a legenda diz isso.
+- **Testes de usabilidade:** o caso diz que existiram e que não há registos. Não se inventam participantes nem conclusões.
+- **Lugares vazios num piso cheio:** estimativa, com as hipóteses à vista.

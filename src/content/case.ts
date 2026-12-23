@@ -21,6 +21,17 @@ export type WhatIfs = {
   }[];
 };
 
+/** A sum for something the project never measured. Always shown with its label and assumptions. */
+export type Estimate = {
+  tag: string;
+  title: string;
+  note: string;
+  assumptionsLabel: string;
+  assumptions: readonly { label: string; value: string }[];
+  value: string;
+  result: string;
+};
+
 /** How a case is divided. Shared by every case, so they open and read alike. */
 export type CaseContents = {
   /** Accessible name of the index. */

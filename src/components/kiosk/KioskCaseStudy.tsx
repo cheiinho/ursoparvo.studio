@@ -3,6 +3,7 @@ import {
   Cards,
   CaseStudy,
   Checklist,
+  EstimateBox,
   Limits,
   Part,
   piecesOf,
@@ -180,6 +181,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
             <Checklist {...c.outcome.delivered} icon="check" />
             <Checklist {...c.outcome.added} icon="plus" />
           </div>
+          <EstimateBox content={c.estimate} />
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

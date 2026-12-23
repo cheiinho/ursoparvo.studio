@@ -2,7 +2,7 @@ import "./evidence-tag.css";
 import "./case.css";
 
 import { ViewTransition } from "react";
-import type { CaseContents, CaseItem, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseItem, Estimate, WhatIfs } from "@/content/case";
 import { caseTitle } from "@/lib/motion";
 import CaseIndex from "./CaseIndex";
 import CaseSpec from "./CaseSpec";
@@ -304,6 +304,35 @@ export function WhatIfList({ content: c }: { content: WhatIfs }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A sum the project never made: what it assumes, then what it comes to. */
+export function EstimateBox({ content: c }: { content: Estimate }) {
+  return (
+    <div className="case-group">
+      <div className="case-section__head">
+        <h3 className="type-h4">{c.title}</h3>
+        <Tag kind="estimate" label={c.tag} />
+      </div>
+      <div className="case-estimate">
+        <div>
+          <p className="type-nota text-secondary">{c.assumptionsLabel}</p>
+          <dl>
+            {c.assumptions.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p>
+          <span className="case-figure">{c.value}</span> {c.result}
+        </p>
+      </div>
+      <p className="type-nota text-secondary">{c.note}</p>
+    </div>
   );
 }
 

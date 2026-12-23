@@ -439,6 +439,13 @@
   gap: 4px;
 }
 
+/* Every pixel goes to the day, so it stays 24px wide */
+@media (max-width: 359px) {
+  .cp-cal__grid {
+    gap: 2px;
+  }
+}
+
 .cp-cal__wd {
   text-align: center;
   color: var(--text-secondary);
