@@ -52,6 +52,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Interface reconstruída, textos revistos | Reconstructed interface, revised text |
 | Exploração de design | Design exploration |
 | Ilustrativo | Illustrative |
+| Estimativa | Estimate |
 
 ## Regras de interface
 
@@ -86,6 +87,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - Citações de participantes e requisitos citados. Pode melhorar-se a tradução ao lado.
 - Os ecrãs «Como estava» do Carpool. São evidência, com os defeitos que tinham.
 - Os números e os limites de cada caso. Não se arredondam nem se extrapolam. «Desenhada para» não é «usada em».
+- Uma estimativa nunca passa por resultado: tem a etiqueta, mostra as hipóteses e fica fora da capa. As contas estão em `src/content/estimates.ts`.
 
 ## Confidencialidade
 

@@ -2,6 +2,7 @@ import {
   Cards,
   CaseStudy,
   Checklist,
+  EstimateBox,
   Limits,
   Part,
   Quote,
@@ -155,6 +156,7 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
             <Checklist {...c.outcome.delivered} icon="check" />
             <Checklist {...c.outcome.next} icon="arrow" />
           </div>
+          <EstimateBox content={c.estimate} />
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

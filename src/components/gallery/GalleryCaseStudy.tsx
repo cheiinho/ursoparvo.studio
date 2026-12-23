@@ -2,6 +2,7 @@ import {
   Cards,
   CaseStudy,
   Checklist,
+  EstimateBox,
   Limits,
   More,
   Part,
@@ -340,6 +341,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             <Checklist {...c.outcome.delivered} icon="check" />
             <Checklist {...c.outcome.added} icon="plus" />
           </div>
+          <EstimateBox content={c.estimate} />
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

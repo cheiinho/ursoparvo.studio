@@ -38,7 +38,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Evidence label",
             detail:
-              "Says where each part of a case comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration or illustrative.",
+              "Says where each part of a case comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration, illustrative or estimate.",
           },
           {
             term: "As found and Exploration",
@@ -63,7 +63,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Known failures",
             detail:
-              "In the interfaces rebuilt for the cases, some controls are small for a finger, and one button loses contrast when the pointer is over it.",
+              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read.",
           },
         ],
       },

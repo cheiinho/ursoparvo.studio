@@ -2,6 +2,7 @@ import {
   Cards,
   CaseStudy,
   Checklist,
+  EstimateBox,
   More,
   Part,
   piecesOf,
@@ -81,6 +82,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
             ]}
             icons={["target", "speech", "stop"]}
           />
+          <EstimateBox content={content.estimate} />
           <div>
             <More title={caseUi.sessionsMore}>
               {validation.paragraphs.map((paragraph) => (

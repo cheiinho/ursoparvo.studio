@@ -7,7 +7,7 @@
  * fictional interfaces built from documented behaviour.
  */
 import type { CarId, CarStatus, ChargeState } from "./board";
-import type { CaseContents, WhatIfs } from "@/content/case";
+import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 export type EvidenceKind =
   | "research"
   | "context"
@@ -65,6 +65,7 @@ export type CarpoolContent = {
   };
   contents: CaseContents;
   whatifs: WhatIfs;
+  estimate: Estimate;
   brief: {
     kicker: string;
     statement: string;

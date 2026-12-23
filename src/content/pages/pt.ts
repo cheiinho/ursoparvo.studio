@@ -39,7 +39,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Etiqueta de evidência",
             detail:
-              "Diz de onde vem cada parte de um caso: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design ou ilustrativo.",
+              "Diz de onde vem cada parte de um caso: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design, ilustrativo ou estimativa.",
           },
           {
             term: "Como estava e Exploração",
@@ -66,7 +66,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "Nas interfaces reconstruídas dos casos, alguns controlos são pequenos para o dedo, e um botão perde contraste quando o rato passa por cima.",
+              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
           },
         ],
       },

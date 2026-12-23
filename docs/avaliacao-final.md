@@ -325,3 +325,19 @@ Critérios:
 - Pentagram, Wolff Olins e Nielsen Norman Group foram pedidos como referência.
 - Só usei fontes do Nielsen Norman Group (URLs acima). Não as reabri nesta sessão.
 - Não atribuo princípios à Pentagram nem à Wolff Olins, porque não os verifiquei nas fontes.
+
+---
+
+## K. Fecho, 23 de Dezembro de 2026
+
+O autor disse que não tem mais dados. O que estava aberto fica assim:
+
+| Ponto | Como fica |
+|---|---|
+| Resultados que os projectos não mediram | Uma estimativa por caso, com etiqueta e hipóteses à vista (`src/content/estimates.ts`). Não substitui a lista do que não se sabe |
+| Testes com utilizadores | Continuam por fazer ou sem registo. Não se inventam participantes nem conclusões |
+| Secção Gráfico | Saiu do site. Volta quando houver projectos reais |
+| Galeria a 320 px | Corrigido: os campos do protótipo tinham perdido o estilo com a saída do formulário de contacto, e a lista de imagens alargava a página |
+| Contraste dos botões com o rato por cima | Corrigido nos ecrãs reconstruídos |
+| Alvos pequenos | Corrigidos no Carpool, na Galeria e no Intraday. No simulador do Quiosque, a área de toque passa o contorno do botão no telemóvel. A letra continua pequena, porque o ecrã está à escala |
+| Leitores de ecrã, Safari e Firefox | Por testar, e dito em «Este site» |

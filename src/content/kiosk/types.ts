@@ -1,4 +1,4 @@
-import type { CaseContents, WhatIfs } from "@/content/case";
+import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { BlockNames } from "./kiosk";
@@ -145,6 +145,7 @@ export type KioskContent = {
   hero: { vending: string; restaurant: string; caption: string };
   contents: CaseContents;
   whatifs: WhatIfs;
+  estimate: Estimate;
   ecosystem: {
     kicker: string;
     title: string;

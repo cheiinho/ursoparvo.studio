@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import { intradayEn } from "./en";
 import type { IntradayContent, Solution } from "./types";
 
@@ -316,6 +317,7 @@ export const intradayPt: IntradayContent = {
       },
     ],
   },
+  estimate: ESTIMATES.intraday.pt,
   outcome: {
     kicker: "Resultado",
     title: "Um caminho, da verificação ao período",

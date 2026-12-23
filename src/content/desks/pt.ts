@@ -1,3 +1,4 @@
+import { ESTIMATES } from "@/content/estimates";
 import type { DesksContent } from "./types";
 
 const PLACE = { label: "Local", value: "Escritório Norte, piso 5" };
@@ -624,7 +625,7 @@ export const desksPt: DesksContent = {
   whatifs: {
     kicker: "Imprevistos",
     title: "E se correr mal?",
-    lede: "Quatro situações que os ficheiros do projecto não resolvem. As respostas são propostas feitas para esta página e não foram testadas.",
+    lede: "Cinco situações que os ficheiros do projecto não resolvem. As respostas são propostas feitas para esta página e não foram testadas.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -652,8 +653,15 @@ export const desksPt: DesksContent = {
         answer: "Os dias de ausência registada não entram na média, e os 30 dias para recuperar só contam a partir do regresso. O email diz que dias ficaram de fora.",
         look: { label: "Ver o email de presença", target: "messages" },
       },
+      {
+        title: "E se quem tem lugar fixo nunca reservar?",
+        risk: "Sem reserva para comparar, não se sabe se cumpre os 4 dias por semana, e o lugar pode ser retirado por engano.",
+        answer: "Para manter o lugar contam só as entradas no edifício: um dia com entrada é um dia de presença. Quem entrou e não ficou registado pede a correcção antes do fim dos 30 dias.",
+        look: { label: "Ver as regras do lugar fixo", target: "fixed" },
+      },
     ],
   },
+  estimate: ESTIMATES.desks.pt,
   outcome: {
     kicker: "Resultado",
     headline: "Um cartão que responde, mesmo quando a resposta é não",
