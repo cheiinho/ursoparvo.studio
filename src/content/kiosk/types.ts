@@ -1,4 +1,4 @@
-import type { CaseContents } from "@/content/case";
+import type { CaseContents, WhatIfs } from "@/content/case";
 import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { BlockNames } from "./kiosk";
@@ -37,6 +37,7 @@ export type SimulatorText = {
   collect: string;
   faults: string;
   refuse: string;
+  offline: string;
   jam: string;
   remote: string;
   remoteNote: string;
@@ -143,6 +144,7 @@ export type KioskContent = {
   };
   hero: { vending: string; restaurant: string; caption: string };
   contents: CaseContents;
+  whatifs: WhatIfs;
   ecosystem: {
     kicker: string;
     title: string;

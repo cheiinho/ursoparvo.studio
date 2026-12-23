@@ -5,6 +5,7 @@ import { fill } from "@/components/case/fill";
 import { euros, KIOSK_TEXT, textOf } from "@/content/kiosk/kiosk";
 import {
   available,
+  isPending,
   priceOf,
   productsIn,
   totalOf,
@@ -131,7 +132,7 @@ function Shop({
     );
   }
 
-  const paying = m.payment?.status === "checking";
+  const paying = isPending(m.payment);
   return (
     <>
       <div className="by-phone__view">

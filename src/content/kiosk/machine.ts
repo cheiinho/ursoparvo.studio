@@ -229,7 +229,7 @@ export type Machine = {
   credit: number;
   lines: Line[];
   screen: Screen;
-  payment: { method: Method; status: "waiting" | "checking" | "refused" } | null;
+  payment: { method: Method; status: "waiting" | "checking" | "unknown" | "refused" } | null;
   units: Unit[];
   /** Products lying in the hatch or on the counter. */
   hatch: ProductId[];
@@ -238,8 +238,12 @@ export type Machine = {
   order: number;
   unpaid: boolean;
   /** Faults the visitor asked for. Each one happens once. */
-  faults: { refuse: boolean; jam: boolean };
+  faults: { refuse: boolean; offline: boolean; jam: boolean };
 };
+
+/** The bank has been asked and has not answered yet. */
+export const isPending = (payment: Machine["payment"]) =>
+  payment?.status === "checking" || payment?.status === "unknown";
 
 const fullStock = () =>
   Object.fromEntries(PRODUCT_IDS.map((id) => [id, PRODUCTS[id].stock])) as Machine["stock"];
@@ -263,7 +267,7 @@ export function initialMachine(venue: Venue = "vending", config: Config = INITIA
     meal: { away: false, table: false },
     order: 26,
     unpaid: false,
-    faults: { refuse: false, jam: false },
+    faults: { refuse: false, offline: false, jam: false },
   };
 }
 
@@ -407,7 +411,7 @@ function startDelivery(m: Machine, unpaid = false): Machine {
 }
 
 function step(m: Machine, action: Action): Machine {
-  const busy = m.screen.name === "dispense" || m.payment?.status === "checking";
+  const busy = m.screen.name === "dispense" || isPending(m.payment);
   switch (action.type) {
     case "go":
       return busy ? m : { ...m, screen: action.screen, payment: null };
@@ -449,7 +453,15 @@ function step(m: Machine, action: Action): Machine {
       if (!m.payment || busy || m.payment.method === "money" || m.payment.method === "voucher") return m;
       return { ...m, payment: { ...m.payment, status: "checking" } };
     case "settle":
-      if (m.payment?.status !== "checking") return m;
+      if (!m.payment || !isPending(m.payment)) return m;
+      // Without an answer nobody can say whether the money left, so nothing else can be paid
+      if (m.faults.offline) {
+        return {
+          ...m,
+          payment: { ...m.payment, status: "unknown" },
+          faults: { ...m.faults, offline: false },
+        };
+      }
       if (m.faults.refuse) {
         return {
           ...m,

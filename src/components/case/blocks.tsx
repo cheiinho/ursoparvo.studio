@@ -1,7 +1,7 @@
 import "./evidence-tag.css";
 import "./case.css";
 
-import type { CaseContents, CaseItem } from "@/content/case";
+import type { CaseContents, CaseItem, WhatIfs } from "@/content/case";
 import CaseIndex from "./CaseIndex";
 import CaseSpec from "./CaseSpec";
 import Icon, { type IconName } from "./Icon";
@@ -269,6 +269,34 @@ export function More({ title, children }: { title: string; children: React.React
       </summary>
       <div>{children}</div>
     </details>
+  );
+}
+
+/** Questions the project left open: what would go wrong, and what the design would do. */
+export function WhatIfList({ content: c }: { content: WhatIfs }) {
+  return (
+    <ul className="case-whatifs">
+      {c.items.map((item) => (
+        <li key={item.title}>
+          <h3 className="type-h4">{item.title}</h3>
+          <dl>
+            <div>
+              <dt className="type-nota">{c.riskLabel}</dt>
+              <dd>{item.risk}</dd>
+            </div>
+            <div>
+              <dt className="type-nota">{c.answerLabel}</dt>
+              <dd>{item.answer}</dd>
+            </div>
+          </dl>
+          {item.look ? (
+            <a href={`#${item.look.target}`}>
+              {item.look.label} <Icon name="arrow" inline />
+            </a>
+          ) : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 

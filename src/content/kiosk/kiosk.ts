@@ -71,6 +71,8 @@ export type KioskText = {
     checking: string;
     refused: string;
     refusedBody: string;
+    unknown: string;
+    unknownBody: string;
     missing: string;
     enough: string;
     cancel: string;
@@ -172,6 +174,8 @@ const pt: KioskText = {
     checking: "Só um momento…",
     refused: "O pagamento não passou",
     refusedBody: "Não lhe cobrámos nada e o cesto continua aqui.",
+    unknown: "A ligação caiu",
+    unknownBody: "Ainda não sabemos se o pagamento passou. Não pague outra vez. O cesto está guardado.",
     missing: "Faltam {amount}",
     enough: "O seu saldo chega",
     cancel: "Cancelar",
@@ -313,6 +317,8 @@ const en: KioskText = {
     checking: "Just a moment…",
     refused: "That payment didn’t go through",
     refusedBody: "You haven’t been charged, and your basket is still here.",
+    unknown: "The connection dropped",
+    unknownBody: "We don’t know yet whether your payment went through. Please don’t pay again. Your basket is safe.",
     missing: "{amount} to go",
     enough: "Your credit covers it",
     cancel: "Cancel",
@@ -454,6 +460,8 @@ const es: KioskText = {
     checking: "Un momento…",
     refused: "El pago no ha pasado",
     refusedBody: "No le hemos cobrado nada y su cesta sigue aquí.",
+    unknown: "Se ha perdido la conexión",
+    unknownBody: "Aún no sabemos si el pago ha pasado. No pague otra vez. Su cesta está guardada.",
     missing: "Faltan {amount}",
     enough: "Su saldo es suficiente",
     cancel: "Cancelar",
@@ -595,6 +603,8 @@ const de: KioskText = {
     checking: "Einen Moment…",
     refused: "Die Zahlung hat nicht geklappt",
     refusedBody: "Es wurde nichts abgebucht, Ihr Warenkorb ist noch da.",
+    unknown: "Die Verbindung ist unterbrochen",
+    unknownBody: "Wir wissen noch nicht, ob die Zahlung geklappt hat. Bitte nicht noch einmal zahlen. Ihr Warenkorb ist gespeichert.",
     missing: "Noch {amount}",
     enough: "Ihr Guthaben reicht",
     cancel: "Abbrechen",

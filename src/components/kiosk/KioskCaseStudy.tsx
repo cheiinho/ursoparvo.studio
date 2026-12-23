@@ -8,6 +8,7 @@ import {
   piecesOf,
   Section,
   Steps,
+  WhatIfList,
 } from "@/components/case/blocks";
 import MockGuide from "@/components/case/MockGuide";
 import type { KioskContent, KioskTag } from "@/content/kiosk/types";
@@ -162,6 +163,13 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
             </div>
           </Section>
         </KioskProvider>
+      </Part>
+
+      <Part>
+        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.whatifs.lede}</p>
+          <WhatIfList content={c.whatifs} />
+        </Section>
       </Part>
 
       <Part>

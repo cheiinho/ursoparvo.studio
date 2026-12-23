@@ -94,7 +94,7 @@ export const intradayEn: IntradayContent = {
     parts: [
       { id: "problem", label: "Problem", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
-      { id: "sheet", label: "Exploration", icon: "lines" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -105,51 +105,9 @@ export const intradayEn: IntradayContent = {
       { id: "replace", label: "Replace" },
       { id: "compare", label: "Compare" },
       { id: "locate", label: "Locate" },
-      { id: "sheet", label: "Exploration" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
-  },
-  sheet: {
-    kicker: "An alternative",
-    title: "The day on one sheet",
-    lede: "What if the five decisions fitted in one drawing? Contacts, plan and people share the same timeline.",
-    line: "This sheet was not in the prototype. It is an exploration made for this page, with the same illustrative data.",
-    explore: [
-      "Select Watch the morning, or drag the time. At 11:00 the afternoon is redrawn.",
-      "Choose an hour below the drawing to read its numbers and see who is on shift.",
-      "Switch off Turn on reforecast. The day still leaves the plan, but the forecast does not change.",
-    ],
-    caption: "Dots above the line are extra contacts. The band ties that hour to the people on shift.",
-    states: {
-      steady: { title: "The day is on plan.", detail: "Last check at {check}. Nothing to do." },
-      leaving: {
-        title: "The day is leaving the plan.",
-        detail: "Last check at {check}. The gap has not lasted long enough to change the forecast.",
-      },
-      held: {
-        title: "The day has left the plan.",
-        detail: "Reforecasting is off for this queue. The morning forecast stays.",
-      },
-      updating: { title: "Redrawing the afternoon.", detail: "The gap held between 10:00 and 11:00." },
-      updated: {
-        title: "The afternoon has a new forecast.",
-        detail: "From 11:00, 20 more contacts in every quarter hour. Check there are enough people.",
-      },
-    },
-    play: "Watch the morning",
-    pause: "Stop",
-    now: "The time is",
-    checks: "Each mark is a check.",
-    hourLabel: "Hour to read",
-    team: "Team and shifts",
-    keyLabel: "Key",
-    dot: "About 4 contacts",
-    over: "Above the plan",
-    plan: "Morning plan",
-    onShift: "On shift",
-    unfinished: "Hour not over",
-    ofTeam: "of {n} people",
-    before: "was {n}",
   },
   problem: {
     kicker: "The problem",
@@ -189,12 +147,12 @@ export const intradayEn: IntradayContent = {
     subtitle: "When the forecast changes and nobody asked.",
     lead: "In a contact centre, the day's forecast could be replaced on its own. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     disclosure:
-      "The company is not named. The decision screens are reconstructions with revised text, the day sheet is an exploration and the numbers are illustrative. Launch and accuracy are not documented.",
+      "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. The feature went live, but its accuracy is not documented.",
     heroCaption:
       "Between 10:00 and 11:00 the day pulled away from the plan. At 11:00 a new forecast took the place of the previous one. Illustrative data.",
     resultLabel: "Outcome",
     result:
-      "A specified and prototyped path, from a silent model check to the affected period on the team's schedule.",
+      "The feature went live. The design set the path, from a silent model check to the affected period on the team’s schedule.",
     numbers: [
       { value: "30 min", label: "at most, between checks" },
       { value: "1", label: "switch per queue" },
@@ -350,10 +308,41 @@ export const intradayEn: IntradayContent = {
       "What was put in front of people was the flow in this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than hunting, what the schedule did after the simulation, and whether accuracy moved toward the target.",
     ],
   },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "Four questions the project material does not answer. The answers are proposals made for this page, and have not been tested with planners.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if the live data fails?",
+        risk: "Zero contacts looks like a quiet day. The system would lower the forecast and leave the afternoon short of people.",
+        answer: "Missing data is not missing contacts. The checks stop, the forecast stays as it was, and the notice says when the last data arrived.",
+      },
+      {
+        title: "What if the peak ends straight after?",
+        risk: "The afternoon is staffed for a volume that is no longer there.",
+        answer: "The checks go on. If the day returns to normal and stays there, it is reforecast again, and the notice says which one it replaces. The morning forecast is always kept for reference.",
+        look: { label: "See the previous forecast", target: "compare" },
+      },
+      {
+        title: "What if the planner has already moved shifts?",
+        risk: "The new forecast arrives after the decision, and nobody knows whether it still holds.",
+        answer: "A reforecast does not change shifts. The notice leads to the hours changed since the previous forecast, and the planner confirms or corrects them.",
+        look: { label: "See the period in the schedule", target: "locate" },
+      },
+      {
+        title: "What if the planner disagrees?",
+        risk: "They stop trusting the numbers and switch the whole queue off.",
+        answer: "One action goes back to the previous forecast, for that day. The queue stays on, and who changed it and when is recorded.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Outcome",
     title: "One path, from the check to the period",
-    lede: "The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
+    lede: "The feature went live. The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
     delivered: {
       title: "What was delivered",
       items: [
@@ -364,7 +353,7 @@ export const intradayEn: IntradayContent = {
       ],
     },
     unknowns: [
-      "Whether and when it went live.",
+      "When it went live, and what changed between this design and the final version.",
       "Accuracy measured against the target set in the brief.",
       "What the scheduling simulation changed in the roster.",
       "Which customer feedback changed the design.",

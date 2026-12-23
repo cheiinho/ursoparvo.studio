@@ -5,12 +5,14 @@ import { Button } from "@/components/mock/ui/button";
 import Icon from "@/components/case/Icon";
 import type { SceneCopy } from "@/content/carpool/types";
 import {
-  CHARGE,
   DAYS,
   FIRST_DAY,
   FLEET,
   LAST_START,
+  LATE_BY,
+  NEXT_TRIP,
   TRIP_DAYS,
+  afternoon,
   carStatus,
   chargeState,
   clock,
@@ -318,15 +320,19 @@ export function IntentExplored({ ui }: { ui: SceneCopy }) {
 export function ReadinessExplored({ ui }: { ui: SceneCopy }) {
   const t = ui.readiness.explored;
   const id = useId();
-  const [now, setNow] = useState<number>(CHARGE.returned);
-  const state = chargeState(now);
+  const [late, setLate] = useState(false);
+  const [done, setDone] = useState("");
+  const day = afternoon(late ? LATE_BY : 0);
+  const [now, setNow] = useState<number>(day.returned);
+  const state = chargeState(now, day);
   const copy = t.states[state];
   const detail = fill(copy.detail, {
-    ready: clock(CHARGE.ready),
-    left: duration(CHARGE.ready - now),
+    ready: clock(day.ready),
+    left: duration(day.ready - now),
   });
   const ready = state === "ready";
-  const share = (time: number) => (time - CHARGE.returned) / (CHARGE.end - CHARGE.returned);
+  const share = (time: number) => (time - day.returned) / (day.end - day.returned);
+  const next = { next: clock(NEXT_TRIP), ready: clock(day.ready), car: ui.vehicles.compact1 };
 
   return (
     <div className="cp-ui kb">
@@ -350,8 +356,8 @@ export function ReadinessExplored({ ui }: { ui: SceneCopy }) {
         style={
           {
             "--now": share(now),
-            "--plug": share(CHARGE.plugged),
-            "--full": share(CHARGE.ready),
+            "--plug": share(day.plugged),
+            "--full": share(day.ready),
           } as Vars
         }
       >
@@ -364,8 +370,8 @@ export function ReadinessExplored({ ui }: { ui: SceneCopy }) {
           <input
             id={`${id}-time`}
             type="range"
-            min={CHARGE.returned}
-            max={CHARGE.end}
+            min={day.returned}
+            max={day.end}
             step={10}
             value={now}
             aria-valuetext={`${clock(now)}, ${copy.name}. ${detail}`}
@@ -373,14 +379,46 @@ export function ReadinessExplored({ ui }: { ui: SceneCopy }) {
           />
         </div>
         <ol className="kb-charge__marks">
-          {t.marks.map((mark) => (
-            <li key={mark.time}>
-              <strong>{mark.time}</strong> {mark.label}
+          {(["returned", "plugged", "ready"] as const).map((mark) => (
+            <li key={mark}>
+              <strong>{clock(day[mark])}</strong> {t.marks[mark]}
             </li>
           ))}
         </ol>
       </div>
-      <p className="kb-answer__main">{t.readyAt}</p>
+      <p className="kb-answer__main">{fill(t.readyAt, next)}</p>
+
+      <div className="kb-answer kb-next">
+        <label className="kb-check">
+          <input
+            type="checkbox"
+            checked={late}
+            onChange={(event) => {
+              // The afternoon moves whole, so the point in it stays the same
+              setNow(now + (event.target.checked ? LATE_BY : -LATE_BY));
+              setLate(event.target.checked);
+              setDone("");
+            }}
+          />
+          {t.late}
+        </label>
+        <p aria-live="polite">{fill(late ? t.next.late : t.next.onTime, next)}</p>
+        {late ? (
+          <div className="cp-ui__tags">
+            <Button type="button" onClick={() => setDone(fill(t.next.swapped, next))}>
+              <Icon name="car" inline />
+              {fill(t.next.swap, next)}
+            </Button>
+            <Button type="button" variant="outline" onClick={() => setDone(fill(t.next.waiting, next))}>
+              <Icon name="clock" inline />
+              {fill(t.next.wait, next)}
+            </Button>
+          </div>
+        ) : null}
+        <p className="kb-done" role="status">
+          {done}
+        </p>
+      </div>
     </div>
   );
 }

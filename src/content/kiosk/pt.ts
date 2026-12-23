@@ -28,7 +28,7 @@ export const kioskPt: KioskContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "O quiosque original foi testado e está em uso em máquinas de alguns operadores.",
+      "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores.",
     disclosure:
       "Todos os ecrãs desta página foram desenhados de novo, em código. Não são imagens da empresa nem o software instalado nas máquinas. A empresa não é identificada e os produtos à venda são inventados.",
   },
@@ -46,6 +46,7 @@ export const kioskPt: KioskContent = {
       { id: "ecosystem", label: "Problema", icon: "alert" },
       { id: "process", label: "Design", icon: "component" },
       { id: "prototype", label: "Protótipo", icon: "touch" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -57,6 +58,7 @@ export const kioskPt: KioskContent = {
       { id: "backoffice", label: "Back-office" },
       { id: "ads", label: "Publicidade" },
       { id: "anywhere", label: "Em qualquer lugar" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
@@ -284,10 +286,41 @@ export const kioskPt: KioskContent = {
       { title: "Levantar", detail: "Os produtos só saem quando a pessoa está em frente à máquina." },
     ],
   },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Uma máquina não tem ninguém ao lado para explicar. Estas falhas têm de se resolver no ecrã. As respostas fazem parte desta revisão e não foram testadas em máquinas.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se a ligação cair a meio do pagamento?",
+        risk: "Ninguém sabe se o dinheiro saiu. A pessoa tenta outra vez e arrisca pagar duas vezes.",
+        answer: "O ecrã diz o que sabe e o que não sabe, guarda o cesto e não aceita um segundo pagamento até ter resposta. Se o banco não confirmar, o pagamento é anulado.",
+        look: { label: "Cortar a ligação no simulador", target: "prototype" },
+      },
+      {
+        title: "E se um produto ficar preso?",
+        risk: "A pessoa pagou e ficou sem nada, sem ninguém a quem se queixar.",
+        answer: "O valor desse produto volta logo ao saldo, com o desconto já contado, e o resto da compra continua a sair.",
+        look: { label: "Encravar um produto no simulador", target: "prototype" },
+      },
+      {
+        title: "E se faltar a luz durante a entrega?",
+        risk: "A máquina volta a ligar como se nada fosse, e a compra perde-se.",
+        answer: "Cada produto fica registado quando sai. Ao voltar, a máquina entrega o que falta ou devolve o valor ao cartão.",
+      },
+      {
+        title: "E se o último produto for vendido pelo telemóvel?",
+        risk: "Duas pessoas pagam a mesma garrafa, uma no ecrã e outra na aplicação.",
+        answer: "O pagamento só avança depois de a máquina reservar o produto. Quem chega depois é avisado antes de pagar e mantém o resto do cesto.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Resultado",
     title: "O essencial resistiu. O resto cresceu.",
-    body: "O quiosque original foi testado e continua em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
+    body: "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
     delivered: {
       title: "Do projecto original",
       items: [
@@ -368,6 +401,7 @@ export const kioskPt: KioskContent = {
     collect: "Retirar",
     faults: "Simular uma falha",
     refuse: "Recusar o próximo pagamento",
+    offline: "Cortar a ligação no próximo pagamento",
     jam: "Encravar o próximo produto",
     remote: "Ecrã à distância",
     remoteNote: "O que o operador controla, sem sair do escritório.",

@@ -33,7 +33,7 @@ export const galleryPt: GalleryContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "Um só padrão. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição já está resolvida.",
+      "O componente foi validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição já está resolvida.",
     disclosure: "Caso anonimizado e reconstruído em código, com um carro fictício. As imagens e os vídeos são gerados por IA. Não é o ficheiro nem o código do cliente.",
   },
   contents: {
@@ -44,6 +44,7 @@ export const galleryPt: GalleryContent = {
       { id: "build", label: "Design", icon: "component" },
       { id: "languages", label: "Adaptação", icon: "globe" },
       { id: "component", label: "Protótipo", icon: "touch" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -56,6 +57,7 @@ export const galleryPt: GalleryContent = {
       { id: "lines", label: "Sub-marcas" },
       { id: "component", label: "Protótipo" },
       { id: "behaviour", label: "Regras" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
@@ -298,13 +300,43 @@ export const galleryPt: GalleryContent = {
       { title: "Funciona com teclado", detail: "Tab percorre, setas mudam de tile, Escape fecha." },
     ],
   },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Um componente usado em muitos mercados encontra ficheiros, textos e ligações que ninguém previu. As respostas são da reconstrução, não da versão do cliente.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se a imagem não carregar?",
+        risk: "Fica um buraco na página, com texto branco sobre um fundo claro.",
+        answer: "O tile guarda o lugar e escurece o fundo. O título lê-se na mesma e a composição não se mexe.",
+      },
+      {
+        title: "E se a ligação for lenta?",
+        risk: "O vídeo atrasa a página inteira, para mostrar um tile vazio.",
+        answer: "A fotografia aparece primeiro e o vídeo só começa a descarregar quando está à vista. Para quem pede poupança de dados, fica parado.",
+      },
+      {
+        title: "E se a tradução não couber?",
+        risk: "O título é cortado, e ninguém no mercado repara antes de publicar.",
+        answer: "Quem monta a página é avisado do texto que não cabe. Em grande, lê-se sempre inteiro.",
+        look: { label: "Experimentar no protótipo", target: "component" },
+      },
+      {
+        title: "E se um mercado só tiver duas imagens?",
+        risk: "Repete uma fotografia para encher, ou deixa um espaço vazio.",
+        answer: "A galeria começa em três. Com menos, o CMS sugere uma imagem simples em vez de abrir uma excepção na grelha.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Resultado",
-    title: "O componente ficou feito e seguiu para desenvolvimento",
-    body: "O componente responde ao que antes se decidia em cada mercado.",
+    title: "O componente foi validado e programado",
+    body: "Foi feito dentro da equipa de Design System, que o validou e programou. Responde ao que antes se decidia em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
-      "A participação terminou antes do lançamento. Não há dados de adopção nem dos mercados que o usam.",
+      "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
       "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     ],
     delivered: {
