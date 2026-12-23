@@ -46,6 +46,7 @@ export const kioskEn: KioskContent = {
       { id: "ecosystem", label: "Problem", icon: "alert" },
       { id: "process", label: "Design", icon: "component" },
       { id: "prototype", label: "Prototype", icon: "touch" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -57,6 +58,7 @@ export const kioskEn: KioskContent = {
       { id: "backoffice", label: "Back office" },
       { id: "ads", label: "Ads" },
       { id: "anywhere", label: "Anywhere" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
   },
@@ -284,6 +286,37 @@ export const kioskEn: KioskContent = {
       { title: "Collect", detail: "Products come out only when the person is at the machine." },
     ],
   },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "A machine has nobody beside it to explain. These faults have to be solved on the screen. The answers belong to this revision, and have not been tested on machines.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if the connection drops during payment?",
+        risk: "Nobody knows whether the money has left. The person tries again and may pay twice.",
+        answer: "The screen says what it knows and what it does not, keeps the basket and takes no second payment until it has an answer. If the bank does not confirm, the payment is reversed.",
+        look: { label: "Cut the connection in the simulator", target: "prototype" },
+      },
+      {
+        title: "What if a product gets stuck?",
+        risk: "The person has paid and has nothing, with nobody to complain to.",
+        answer: "The price of that product goes straight back to the credit, with the discount already counted, and the rest of the purchase keeps coming out.",
+        look: { label: "Jam a product in the simulator", target: "prototype" },
+      },
+      {
+        title: "What if the power fails during delivery?",
+        risk: "The machine starts again as if nothing had happened, and the purchase is lost.",
+        answer: "Each product is recorded as it comes out. When the power is back, the machine delivers what is missing or refunds the card.",
+      },
+      {
+        title: "What if the last one is sold through the phone?",
+        risk: "Two people pay for the same bottle, one on the screen and one in the app.",
+        answer: "Payment only goes ahead once the machine has reserved the product. Whoever comes second is told before paying, and keeps the rest of the basket.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Outcome",
     title: "The essentials held. The rest grew.",
@@ -368,6 +401,7 @@ export const kioskEn: KioskContent = {
     collect: "Collect",
     faults: "Simulate a fault",
     refuse: "Refuse the next payment",
+    offline: "Cut the connection on the next payment",
     jam: "Jam the next product",
     remote: "Remote screen",
     remoteNote: "What the operator controls without visiting the machine.",

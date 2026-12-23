@@ -69,7 +69,7 @@ function PaymentSheet({ c, payment }: { c: Ctx; payment: NonNullable<Machine["pa
   const wait =
     method === "card" || method === "money" || method === "voucher" ? t.sheet[method] : t.sheet.phone;
   const icon =
-    status === "refused"
+    status === "refused" || status === "unknown"
       ? "alert"
       : method === "money" || method === "voucher"
         ? method
@@ -85,26 +85,30 @@ function PaymentSheet({ c, payment }: { c: Ctx; payment: NonNullable<Machine["pa
       <SheetTitle live>
         {status === "checking"
           ? t.sheet.checking
-          : status === "refused"
-            ? t.sheet.refused
-            : due === 0
-              ? t.sheet.enough
-              : wait}
+          : status === "unknown"
+            ? t.sheet.unknown
+            : status === "refused"
+              ? t.sheet.refused
+              : due === 0
+                ? t.sheet.enough
+                : wait}
       </SheetTitle>
       <p className="by-sheet__amount" aria-live="polite" data-lead data-read>
         {status === "refused"
           ? t.sheet.refusedBody
-          : coins
-            ? due > 0
-              ? fill(t.sheet.missing, { amount: money(due) })
-              : money(totalOf(m.config, m.lines))
-            : money(due)}
+          : status === "unknown"
+            ? t.sheet.unknownBody
+            : coins
+              ? due > 0
+                ? fill(t.sheet.missing, { amount: money(due) })
+                : money(totalOf(m.config, m.lines))
+              : money(due)}
       </p>
       <div className="by-actions">
         <button
           type="button"
           className="by-button by-button--quiet"
-          disabled={status === "checking"}
+          disabled={status === "checking" || status === "unknown"}
           data-back
           onClick={cancel}
         >

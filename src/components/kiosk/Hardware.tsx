@@ -2,7 +2,7 @@
 
 import { fill } from "@/components/case/fill";
 import { euros } from "@/content/kiosk/kiosk";
-import { COINS, dueOf, VOUCHER_VALUE } from "@/content/kiosk/machine";
+import { COINS, dueOf, isPending, VOUCHER_VALUE } from "@/content/kiosk/machine";
 import KioskIcon from "./KioskIcon";
 import { useStore } from "./store";
 
@@ -12,9 +12,9 @@ export default function Hardware() {
   const vending = m.venue === "vending";
   const due = dueOf(m);
   const { payment } = m;
-  const waiting = payment && payment.status !== "checking" ? payment.method : null;
+  const waiting = payment && !isPending(payment) ? payment.method : null;
   const canTap =
-    m.config.service && m.lines.length > 0 && due > 0 && payment?.status !== "checking";
+    m.config.service && m.lines.length > 0 && due > 0 && !isPending(payment);
   const tap = (method: "card" | "phone") => {
     dispatch({ type: "go", screen: { name: "basket" } });
     dispatch({ type: "pay", method });
@@ -96,7 +96,7 @@ export default function Hardware() {
       </div>
       <fieldset className="by-faults">
         <legend className="case-label">{t.faults}</legend>
-        {(vending ? (["refuse", "jam"] as const) : (["refuse"] as const)).map((fault) => (
+        {(vending ? (["refuse", "offline", "jam"] as const) : (["refuse", "offline"] as const)).map((fault) => (
           <label key={fault}>
             <input
               type="checkbox"

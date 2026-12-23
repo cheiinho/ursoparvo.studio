@@ -7,6 +7,7 @@ import {
   Part,
   piecesOf,
   Section,
+  WhatIfList,
 } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
 import "./gallery.css";
@@ -321,6 +322,13 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             items={c.behaviour.items}
             icons={["columns", "focus", "pause", "text", "expand", "keyboard"]}
           />
+        </Section>
+      </Part>
+
+      <Part>
+        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.whatifs.lede}</p>
+          <WhatIfList content={c.whatifs} />
         </Section>
       </Part>
 

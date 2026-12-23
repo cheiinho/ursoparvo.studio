@@ -141,6 +141,20 @@ describe("kiosk machine", () => {
     assert.equal(run([{ type: "present" }, { type: "settle" }], m).screen.name, "dispense");
   });
 
+  it("takes no second payment while the first has no answer", () => {
+    const m = run([
+      { type: "fault", fault: "offline", on: true },
+      { type: "add", id: "cola" },
+      { type: "pay", method: "card" },
+      { type: "present" },
+      { type: "settle" },
+    ]);
+    assert.equal(m.payment?.status, "unknown");
+    const retried = run([{ type: "cancelPayment" }, { type: "pay", method: "phone" }, { type: "leave" }], m);
+    assert.deepEqual(retried, m);
+    assert.equal(run([{ type: "settle" }], m).screen.name, "dispense");
+  });
+
   it("gives back what was really paid for a stuck product", () => {
     const m = deliver(
       run([

@@ -49,11 +49,22 @@ export function nearestStart(start: number): number {
 
 /** One afternoon of Car 07, in minutes after midnight. */
 export const CHARGE = { returned: 960, plugged: 980, ready: 1110, end: 1140 } as const;
+/** The next person booked Car 07 from 19:00. */
+export const NEXT_TRIP = 1140;
+export const LATE_BY = 60;
+
+/** The same afternoon when the car comes back `late` minutes after it should. */
+export const afternoon = (late = 0) => ({
+  returned: CHARGE.returned + late,
+  plugged: CHARGE.plugged + late,
+  ready: CHARGE.ready + late,
+  end: CHARGE.end + late,
+});
 
 export type ChargeState = "returned" | "charging" | "ready";
 
-export const chargeState = (now: number): ChargeState =>
-  now < CHARGE.plugged ? "returned" : now < CHARGE.ready ? "charging" : "ready";
+export const chargeState = (now: number, day = afternoon()): ChargeState =>
+  now < day.plugged ? "returned" : now < day.ready ? "charging" : "ready";
 
 export const clock = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;

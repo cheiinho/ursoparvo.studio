@@ -1,6 +1,4 @@
-import type { CaseContents } from "@/content/case";
-import type { SheetState } from "./sheet";
-
+import type { CaseContents, WhatIfs } from "@/content/case";
 export type EvidenceKind =
   | "requirement"
   | "context"
@@ -74,31 +72,7 @@ export type IntradayContent = {
     solutions: Solution[];
   };
   contents: CaseContents;
-  /** The exploration that puts the five decisions on one sheet. */
-  sheet: {
-    kicker: string;
-    title: string;
-    lede: string;
-    line: string;
-    explore: readonly string[];
-    caption: string;
-    states: Record<SheetState, { title: string; detail: string }>;
-    play: string;
-    pause: string;
-    now: string;
-    checks: string;
-    hourLabel: string;
-    team: string;
-    keyLabel: string;
-    dot: string;
-    over: string;
-    plan: string;
-    onShift: string;
-    /** The hour has begun but has no total yet. */
-    unfinished: string;
-    ofTeam: string;
-    before: string;
-  };
+  whatifs: WhatIfs;
   problem: {
     kicker: string;
     title: string;

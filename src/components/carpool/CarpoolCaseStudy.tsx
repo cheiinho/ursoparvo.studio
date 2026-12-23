@@ -8,6 +8,7 @@ import {
   Section,
   Steps,
   Tag,
+  WhatIfList,
 } from "@/components/case/blocks";
 import CasePhoto from "@/components/case/CasePhoto";
 import { fill } from "@/components/case/fill";
@@ -121,6 +122,13 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
           <p className="type-lede">{c.investment.body}</p>
           <Steps items={c.investment.chain} across={5} />
           <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
+        </Section>
+      </Part>
+
+      <Part>
+        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.whatifs.lede}</p>
+          <WhatIfList content={c.whatifs} />
         </Section>
       </Part>
 

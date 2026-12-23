@@ -105,7 +105,7 @@ export const intradayPt: IntradayContent = {
     parts: [
       { id: "problem", label: "Problema", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
-      { id: "sheet", label: "Exploração", icon: "lines" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -116,52 +116,9 @@ export const intradayPt: IntradayContent = {
       { id: "replace", label: "Substituir" },
       { id: "compare", label: "Comparar" },
       { id: "locate", label: "Localizar" },
-      { id: "sheet", label: "Exploração" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
-  },
-  sheet: {
-    kicker: "Uma alternativa",
-    title: "O dia numa só folha",
-    lede: "E se as cinco decisões coubessem num só desenho? Os contactos, o plano e as pessoas partilham a mesma linha do tempo.",
-    line: "Esta folha não existia no protótipo. É uma exploração feita para esta página, com os mesmos dados ilustrativos.",
-    explore: [
-      "Seleccione Ver a manhã passar, ou arraste a hora. Às 11:00, a tarde é redesenhada.",
-      "Escolha uma hora por baixo do desenho para ler os números e ver quem está no turno.",
-      "Desligue Activar reprevisão. O dia sai do plano na mesma, mas a previsão não muda.",
-    ],
-    caption: "Os pontos acima da linha são contactos a mais. A faixa liga essa hora às pessoas que estão no turno.",
-    states: {
-      steady: { title: "O dia segue o plano.", detail: "Última verificação às {check}. Nada a fazer." },
-      leaving: {
-        title: "O dia está a sair do plano.",
-        detail: "Última verificação às {check}. O desvio ainda não durou o suficiente para mudar a previsão.",
-      },
-      held: {
-        title: "O dia saiu do plano.",
-        detail: "A reprevisão está desligada nesta fila. A previsão da manhã mantém-se.",
-      },
-      updating: { title: "A refazer a tarde.", detail: "O desvio manteve-se entre as 10:00 e as 11:00." },
-      updated: {
-        title: "A tarde tem uma nova previsão.",
-        detail:
-          "A partir das 11:00, mais 20 contactos em cada quarto de hora. Confirme se há gente suficiente.",
-      },
-    },
-    play: "Ver a manhã passar",
-    pause: "Parar",
-    now: "Agora são",
-    checks: "Cada marca é uma verificação.",
-    hourLabel: "Hora a ler",
-    team: "Equipa e turnos",
-    keyLabel: "Legenda",
-    dot: "Cerca de 4 contactos",
-    over: "Acima do plano",
-    plan: "Plano da manhã",
-    onShift: "No turno",
-    unfinished: "Hora por terminar",
-    ofTeam: "de {n} pessoas",
-    before: "antes {n}",
   },
   problem: {
     kicker: "O problema",
@@ -200,7 +157,7 @@ export const intradayPt: IntradayContent = {
     subtitle: "Quando a previsão muda sem ninguém pedir.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs das decisões são reconstruções com textos revistos, a folha do dia é uma exploração e os números são ilustrativos. Lançamento e precisão não estão documentados.",
+      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. Lançamento e precisão não estão documentados.",
     heroCaption:
       "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
     resultLabel: "Resultado",
@@ -326,6 +283,37 @@ export const intradayPt: IntradayContent = {
     paragraphs: [
       "O designer disse que a equipa trabalhou directamente com empresas clientes para obter esse feedback depressa. Uma nota posterior fala em três. As conversas não estão no material. Nem número de sessões, nem citações, nem lista do que mudou.",
       "O que foi mostrado às pessoas foi o fluxo desta página: um controlo na fila, um anúncio, uma comparação, um problema, um período. O que não ficou estabelecido: se os planeadores sabiam dizer porque começou uma execução, se o banner era notado, se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação, e se a precisão se aproximou do alvo.",
+    ],
+  },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Quatro perguntas a que o material do projecto não responde. As respostas são propostas feitas para esta página e não foram testadas com planeadores.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se os dados em directo falharem?",
+        risk: "Zero contactos parece um dia calmo. O sistema baixava a previsão e deixava a tarde sem gente.",
+        answer: "Falta de dados não é falta de contactos. As verificações param, a previsão fica como estava e o aviso diz a que horas chegaram os últimos dados.",
+      },
+      {
+        title: "E se o pico acabar logo a seguir?",
+        risk: "A tarde fica dimensionada para um volume que já não existe.",
+        answer: "As verificações continuam. Se o dia voltar ao normal e aí se mantiver, há nova reprevisão, e o aviso diz qual substitui. A previsão da manhã fica sempre como referência.",
+        look: { label: "Ver a previsão anterior", target: "compare" },
+      },
+      {
+        title: "E se o planeador já tiver mexido nos turnos?",
+        risk: "A nova previsão chega depois da decisão, e ninguém sabe se ela ainda serve.",
+        answer: "A reprevisão não altera os turnos. O aviso leva às horas mudadas desde a previsão anterior, e o planeador confirma ou corrige.",
+        look: { label: "Ver o período no horário", target: "locate" },
+      },
+      {
+        title: "E se o planeador não concordar?",
+        risk: "Deixa de confiar nos números e desliga a fila inteira.",
+        answer: "Volta à previsão anterior com uma só acção, para aquele dia. A fila continua activa e fica registado quem mudou e quando.",
+      },
     ],
   },
   outcome: {

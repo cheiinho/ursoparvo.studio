@@ -44,6 +44,7 @@ export const galleryEn: GalleryContent = {
       { id: "build", label: "Design", icon: "component" },
       { id: "languages", label: "Adaptation", icon: "globe" },
       { id: "component", label: "Prototype", icon: "touch" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -56,6 +57,7 @@ export const galleryEn: GalleryContent = {
       { id: "lines", label: "Sub-brands" },
       { id: "component", label: "Prototype" },
       { id: "behaviour", label: "Rules" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
   },
@@ -296,6 +298,36 @@ export const galleryEn: GalleryContent = {
       { title: "Text gives way to the image", detail: "On a narrow tile, the description goes. At full size, it is all there." },
       { title: "Open, nothing is cropped", detail: "Each file is shown in its own proportion." },
       { title: "It works from the keyboard", detail: "Tab moves through, arrows change tile, Escape closes." },
+    ],
+  },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "A component used in many markets meets files, texts and connections nobody planned for. The answers belong to the reconstruction, not to the client’s version.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if the image does not load?",
+        risk: "The page has a hole in it, with white text on a pale ground.",
+        answer: "The tile keeps its place and darkens its ground. The headline can still be read, and the composition does not move.",
+      },
+      {
+        title: "What if the connection is slow?",
+        risk: "The video holds up the whole page, only to show an empty tile.",
+        answer: "The photograph comes first, and the video only starts to download when it is in view. For anyone who asks to save data, it stays still.",
+      },
+      {
+        title: "What if the translation does not fit?",
+        risk: "The headline is cut, and nobody in the market notices before publishing.",
+        answer: "Whoever builds the page is warned about text that does not fit. Opened, it can always be read in full.",
+        look: { label: "Try it in the prototype", target: "component" },
+      },
+      {
+        title: "What if a market has only two images?",
+        risk: "It repeats a photograph to fill the grid, or leaves a gap.",
+        answer: "The gallery starts at three. With fewer, the CMS suggests a single image instead of making an exception in the grid.",
+      },
     ],
   },
   outcome: {

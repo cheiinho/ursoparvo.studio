@@ -55,6 +55,7 @@ export const carpoolEn: CarpoolContent = {
       { id: "brief", label: "Problem", icon: "alert" },
       { id: "findings", label: "Findings", icon: "review" },
       { id: "turning", label: "Service", icon: "path" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -65,6 +66,7 @@ export const carpoolEn: CarpoolContent = {
       { id: "turning", label: "Turning point" },
       { id: "service", label: "Service" },
       { id: "investment", label: "Investment" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
   },
@@ -176,6 +178,7 @@ export const carpoolEn: CarpoolContent = {
         explore: [
           "As found is a still: the calendar shows a free slot.",
           "In Exploration, move the Time slider. The key is only released when the car is ready.",
+          "Tick The car comes back 1 hour late and read the notice the next person gets.",
         ],
         captionFound: "Reconstruction: the calendar shows a free slot.",
         captionExplored: "Exploration: the car shows when it will actually be ready. Times are illustrative.",
@@ -310,6 +313,36 @@ export const carpoolEn: CarpoolContent = {
     ],
     note: "The 6 to 12 month estimate is project context, not a research figure. No cost or saving is calculated here.",
   },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "Four situations the project left unsolved. The answers are proposals made for this page, and have not been tested.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if the car comes back late?",
+        risk: "The next person gets to the car park and there is no car. One person’s delay becomes another’s problem.",
+        answer: "The time the car will be ready is worked out again as soon as the delay is known. The next person hears before leaving home, and chooses: another car, or wait.",
+        look: { label: "Delay the return on the screen", target: "finding-ready" },
+      },
+      {
+        title: "What if nobody turns up?",
+        risk: "The car stands still while people wait for a slot.",
+        answer: "After a grace period the booking ends, and the car is offered to the waiting list. How many minutes that is belongs to the fleet team.",
+      },
+      {
+        title: "What if two people want the last car?",
+        risk: "Both see it free, and one only finds out at the end that it has gone.",
+        answer: "It goes to whoever confirms first. The other person does not start again: the dates stay, with the nearest free ones and the waiting list.",
+      },
+      {
+        title: "What if the car comes back damaged or flat?",
+        risk: "The next person finds the problem, and may be blamed for it.",
+        answer: "Condition and charge are recorded at drop-off and at pick-up. The car only shows as free again after the inspection.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Outcome",
     statement: "Deciding what to solve first",
@@ -418,12 +451,17 @@ export const carpoolEn: CarpoolContent = {
           charging: { name: "Charging", detail: "Ready at {ready}, in {left}." },
           ready: { name: "Ready", detail: "Inspected and charged." },
         },
-        marks: [
-          { time: "16:00", label: "Returned" },
-          { time: "16:20", label: "Plugged in" },
-          { time: "18:30", label: "Ready" },
-        ],
-        readyAt: "Book from 18:30",
+        marks: { returned: "Returned", plugged: "Plugged in", ready: "Ready" },
+        readyAt: "Book from {ready}",
+        late: "The car comes back 1 hour late",
+        next: {
+          onTime: "The next booking starts at {next}. The car is ready in time.",
+          late: "Your booking starts at {next}, but Car 07 came back late and will only be ready at {ready}. {car} is free at the same time.",
+          swap: "Change to {car}",
+          swapped: "Booking changed: {car}, at {next}.",
+          wait: "Wait until {ready}",
+          waiting: "Booking changed: Car 07, at {ready}.",
+        },
       },
     },
     cancellation: {
