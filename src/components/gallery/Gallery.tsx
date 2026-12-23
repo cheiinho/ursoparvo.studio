@@ -44,6 +44,8 @@ type GalleryProps = {
   layout?: GalleryLayout;
   /** Whether tiles travel to their new place or reflow at once. */
   animated?: boolean;
+  /** Place of the tile whose text is being written, which stays in view. */
+  editing?: number;
 };
 
 /** The component itself: three closed columns or one list, and the open gallery behind it. */
@@ -56,6 +58,7 @@ export default function Gallery({
   line = "core",
   layout,
   animated = true,
+  editing,
 }: GalleryProps) {
   const uid = useId();
   const reduced = useReducedMotion();
@@ -128,6 +131,7 @@ export default function Gallery({
               <motion.li
                 key={id}
                 className="gg-tile"
+                data-editing={index === editing || undefined}
                 data-failed={failed.includes(id) || undefined}
                 style={{
                   ...slotStyle(slots[index]),

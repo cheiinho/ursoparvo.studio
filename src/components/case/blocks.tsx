@@ -1,7 +1,9 @@
 import "./evidence-tag.css";
 import "./case.css";
 
+import { ViewTransition } from "react";
 import type { CaseContents, CaseItem, WhatIfs } from "@/content/case";
+import { caseTitle } from "@/lib/motion";
 import CaseIndex from "./CaseIndex";
 import CaseSpec from "./CaseSpec";
 import Icon, { type IconName } from "./Icon";
@@ -13,6 +15,8 @@ import Icon, { type IconName } from "./Icon";
 
 type CaseStudyProps = {
   id: string;
+  /** Slug of the project, which ties the title to its entry in the list of cases. */
+  slug: string;
   className?: string;
   cover: {
     kicker: string;
@@ -37,6 +41,7 @@ type CaseStudyProps = {
 
 export function CaseStudy({
   id,
+  slug,
   className = "",
   cover,
   contents,
@@ -74,7 +79,9 @@ export function CaseStudy({
       <header className="case-cover">
         <p className="type-meta text-secondary">{cover.kicker}</p>
         <h1 id={`${id}-title`} className="type-display">
-          {cover.title}
+          <ViewTransition name={caseTitle(slug)} share="case-title" default="none">
+            <span className="case-name">{cover.title}</span>
+          </ViewTransition>
         </h1>
         <p className="case-cover__subtitle type-h2">{cover.subtitle}</p>
         <div className="case-cover__lead">

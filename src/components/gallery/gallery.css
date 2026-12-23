@@ -1037,11 +1037,43 @@
   }
 }
 
-@media (hover: hover) {
-  .gg-tile__button:hover .gg-tile__headline {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
+/*
+ * With a mouse, three columns show pictures only: the text comes up on hover and
+ * on keyboard focus. Touch screens and the list have no hover to count on, so
+ * their text is always there. So is the text of a tile being edited, and of one
+ * whose image failed.
+ */
+@media (hover: hover) and (pointer: fine) {
+  @container (min-width: 641px) {
+    .gg-gallery .gg-tile {
+      --text-rest: 0;
+    }
+  }
+
+  .gg-gallery [data-layout="list"] .gg-tile,
+  .gg-gallery .gg-tile:is([data-editing], [data-failed]) {
+    --text-rest: 1;
+  }
+
+  .gg-gallery .gg-tile__text {
+    opacity: var(--text-rest, 1);
+    transform: translateY(calc((1 - var(--text-rest, 1)) * 12px));
+    transition:
+      opacity 240ms var(--ease-standard),
+      transform 420ms var(--ease-out);
+  }
+
+  .gg-gallery .gg-tile__button:is(:hover, :focus-visible) .gg-tile__text {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gg-gallery .gg-tile__media {
+    transition: scale 900ms var(--ease-out);
+  }
+
+  .gg-gallery .gg-tile__button:hover .gg-tile__media {
+    scale: 1.03;
   }
 }
 

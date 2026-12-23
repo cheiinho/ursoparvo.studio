@@ -295,7 +295,7 @@ export const galleryEn: GalleryContent = {
       { title: "Three columns or one", detail: "The component's width decides, not the screen's." },
       { title: "The crop has a focus", detail: "The chosen point is never left out." },
       { title: "Video can stop", detail: "No sound, only while visible, and stopped for anyone who asks for less motion." },
-      { title: "Text gives way to the image", detail: "On a narrow tile, the description goes. At full size, it is all there." },
+      { title: "Text gives way to the image", detail: "With a mouse, it appears only on hover. On a phone, it is always in view." },
       { title: "Open, nothing is cropped", detail: "Each file is shown in its own proportion." },
       { title: "It works from the keyboard", detail: "Tab moves through, arrows change tile, Escape closes." },
     ],

@@ -32,6 +32,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
   return (
     <CaseStudy
       id="by"
+      slug="kiosk"
       className="by"
       cover={c.cover}
       contents={c.contents}

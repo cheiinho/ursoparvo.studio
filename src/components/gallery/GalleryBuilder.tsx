@@ -417,6 +417,7 @@ export default function GalleryBuilder({
           line={line}
           layout={layout}
           animated={!dragged}
+          editing={pane === "text" ? selected : undefined}
         />
       </div>
       <p className="type-meta text-secondary">{ui.credit}</p>

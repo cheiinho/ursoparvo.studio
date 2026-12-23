@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { Fragment, type CSSProperties } from "react";
 import Icon from "@/components/case/Icon";
 import HeroScene from "@/components/HeroScene";
 import PublicShell from "@/components/PublicShell";
@@ -50,7 +51,14 @@ export default async function HomePage({ params }: PageParams) {
     >
       <HeroScene alt={dict.home.sceneAlt} />
       <h1 className="site-container site-container--full home-statement type-h2">
-        {dict.home.statement}
+        {dict.home.statement.split(" ").map((word, index) => (
+          <Fragment key={index}>
+            {index ? " " : null}
+            <span className="home-statement__word" style={{ "--word": index } as CSSProperties}>
+              {word}
+            </span>
+          </Fragment>
+        ))}
       </h1>
       <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
         <h2 id="cases" className="sr-only">
