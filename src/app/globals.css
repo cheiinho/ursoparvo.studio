@@ -576,37 +576,20 @@ button.site-footer__item:hover {
   min-width: 44px;
 }
 
-/* Moon in light mode, sun in dark: what the button turns on */
-.theme-icon {
-  display: inline-flex;
+/* Crescent moon in light mode; a plain yellow ball plays the sun in dark mode */
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  box-shadow: inset 6px -6px 0 0 var(--text);
+  transition:
+    box-shadow var(--dur-theme) var(--ease-standard),
+    background-color var(--dur-theme) var(--ease-standard);
 }
 
-.theme-icon svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-icon--moon svg {
-  fill: var(--text);
-}
-
-.theme-icon--sun,
-.dark .theme-icon--moon {
-  display: none;
-}
-
-.dark .theme-icon--sun {
-  display: inline-flex;
-}
-
-.dark .theme-icon--sun svg {
-  fill: var(--accent);
-  stroke: var(--accent);
+.dark .theme-dot {
+  box-shadow: inset 18px -18px 0 0 #ffff50;
+  background: #ffff50; /* the yellow of the hero, 19:1 on the black */
 }
 
 /* Icon beside the words of a button or a link: it follows their size */
@@ -669,6 +652,7 @@ button.site-footer__item:hover {
     color: HighlightText !important;
   }
 
+  .theme-dot,
   .menu-glyph::before,
   .menu-glyph::after {
     forced-color-adjust: none;
@@ -842,7 +826,8 @@ button.site-footer__item:hover {
 }
 
 /*
- * Home hero: the bear fishing, on the yellow of the video, in both themes. The
+ * Home hero: by day the bear fishes, on the yellow of the video. By night the
+ * sky is the page's own black and the bear sleeps under the stars. The
  * header sits on the empty top of the frame: the drawing starts at 16% of the
  * wide one and 43% of the tall one. Short screens get extra room above it.
  */
@@ -852,11 +837,14 @@ button.site-footer__item:hover {
 }
 
 .shell--hero .site-header {
+  background: transparent;
+}
+
+:root:not(.dark) .shell--hero .site-header {
   --text: #0a0a0a; /* 18.9:1 on the yellow */
   --text-secondary: #4a4a4a; /* 8.4:1 */
   --accent: #0a0a0a;
   --focus-ring: #0a0a0a;
-  background: transparent;
 }
 
 .home-hero {
@@ -865,7 +853,14 @@ button.site-footer__item:hover {
 
   margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
   padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  position: relative;
+  overflow: hidden;
   background: var(--hero-yellow);
+  transition: background-color 400ms var(--ease-standard);
+}
+
+.dark .home-hero {
+  background: var(--surface);
 }
 
 /* Behind a query: an unknown unit inside a custom property has no fallback, and
@@ -884,7 +879,6 @@ button.site-footer__item:hover {
     --frame-h: min(56.25vw, 0.6 * var(--view-h));
 
     margin-bottom: calc(-1 * var(--space-16));
-    overflow: hidden;
   }
 
   .home-hero__frame {
@@ -906,7 +900,7 @@ button.site-footer__item:hover {
   height: var(--frame-h);
 }
 
-.home-hero__frame :is(img, video) {
+.home-hero__day :is(img, video) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -915,9 +909,108 @@ button.site-footer__item:hover {
 }
 
 /* The tall animated image holds only the rows with drawing: 528 to 968 of 1280 */
-.home-hero__frame .home-hero__animation--mobile {
+.home-hero__day .home-hero__animation--mobile {
   inset: 41.25% 0 auto;
   height: 34.375%;
+}
+
+/*
+ * Night. The box has the shape of the wide video (1440 by 810) and the drawings
+ * sit in it by percentage. On the tall frame the same box is placed where the
+ * tall video draws its bear, so one set of drawings serves both.
+ */
+.home-hero__night {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--frame-h) * 16 / 9);
+  height: var(--frame-h);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__night {
+    top: calc(0.3503 * var(--frame-h));
+    left: calc(50% - 0.5256 * var(--frame-h));
+    width: calc(0.8145 * var(--frame-h));
+    height: calc(0.4582 * var(--frame-h));
+    translate: none;
+  }
+}
+
+.home-hero__night :is(img, canvas) {
+  position: absolute;
+  top: 20.988%;
+  left: 14.236%;
+  width: 83.333%;
+  height: 66.049%;
+}
+
+.home-hero__water {
+  position: absolute;
+  top: 77.16%;
+  left: 0;
+  width: 100%;
+  height: 9.877%;
+  background: #0a0a0a;
+  mask: url("/hero/dormir-water.webp") 0 0 / 100% 100% no-repeat;
+  transition: background-color 400ms var(--ease-standard);
+}
+
+.dark .home-hero__water {
+  background: var(--hero-yellow);
+}
+
+/* One scene at a time. While the bear lies down or gets up, HeroScene.tsx sets
+   data-moving and the canvas stands in for both. */
+.home-hero:not([data-moving]) canvas,
+.home-hero[data-moving] :is(.home-hero__day, .home-hero__night img),
+.dark .home-hero__day,
+:root:not(.dark) .home-hero:not([data-moving]) .home-hero__night {
+  display: none;
+}
+
+.home-hero__stars {
+  position: absolute;
+  inset: 0;
+  color: var(--hero-yellow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-standard);
+}
+
+.dark .home-hero__stars {
+  opacity: 1;
+  transition: opacity 900ms var(--ease-standard) 300ms;
+}
+
+.home-hero__star {
+  position: absolute;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark .home-hero__star {
+    animation: star-twinkle 3.6s var(--ease-standard) infinite alternate;
+    animation-delay: var(--star-delay);
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0.5;
+    scale: 0.8;
+  }
 }
 
 /* The cases: one table in one card, rows separated by a single hairline */

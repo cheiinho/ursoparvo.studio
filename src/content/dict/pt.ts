@@ -34,6 +34,8 @@ export const pt: Dict = {
     statement: "Marcas e produtos digitais, desenhados por João Pedro Leite, em Coimbra.",
     sceneAlt:
       "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
+    sceneNightAlt:
+      "Desenho a traço de um urso a dormir à noite junto ao rio, com a cabeça sobre a pata e a cana pousada na água, debaixo das estrelas.",
     nextCase: "Próximo caso de estudo",
     allWork: "Ver os casos",
     metaTitle: "Urso-Parvo Studio · Marcas e produtos digitais",

@@ -34,6 +34,8 @@ export const en: Dict = {
     statement: "Brands and digital products, designed by João Pedro Leite in Coimbra, Portugal.",
     sceneAlt:
       "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
+    sceneNightAlt:
+      "Line drawing of a bear asleep by the river at night, its head on its paw and its rod lying on the water, under the stars.",
     nextCase: "Next case study",
     allWork: "See the work",
     metaTitle: "Urso-Parvo Studio · Brands and digital products",
