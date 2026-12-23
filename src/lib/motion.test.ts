@@ -8,8 +8,7 @@ const css = flat(readFileSync("src/app/motion.css", "utf8"));
 describe("motion", () => {
   it("only holds pieces that have a motion to come in with", () => {
     for (const selector of MOVES.split(/, (?=\.)(?![^(]*\))/)) {
-      const own = selector === ".home-statement" ? ".home-statement__word" : selector;
-      expect(css, selector).toContain(flat(own));
+      expect(css, selector).toContain(flat(selector));
     }
   });
 

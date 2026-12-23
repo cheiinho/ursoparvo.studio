@@ -2,8 +2,6 @@ export type HeaderDict = {
   studioLabel: string;
   /** Main navigation. */
   sectionsLabel: string;
-  menuOpen: string;
-  menuClose: string;
   workNav: string;
   contactNav: string;
   /** Subject of the email the invitation opens. */
@@ -26,6 +24,7 @@ export type Dict = {
   skipLink: string;
   home: {
     /** What the studio does, between the bear and the cases. */
+    /** Page heading for screen readers and search engines; not on screen. */
     statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;

@@ -66,23 +66,13 @@
     animation: motion-tile 900ms var(--ease-out) var(--motion-delay, 0ms) backwards;
   }
 
-  /* The sentence of the home page: words light up at reading pace */
-  .home-statement__word {
-    animation: motion-light 480ms var(--ease-standard) calc(200ms + var(--word) * 60ms) backwards;
-  }
-
   [data-hold="wait"] {
     opacity: 0;
   }
 
   [data-hold="wait"],
-  [data-hold="wait"] :is(.home-statement__word, .pchart__enter) {
+  [data-hold="wait"] .pchart__enter {
     animation: none;
-  }
-
-  /* A sentence that waits is dim, not gone */
-  .home-statement[data-hold="wait"] {
-    opacity: 0.25;
   }
 }
 
@@ -131,12 +121,6 @@
 
   to {
     clip-path: inset(0 round var(--radius-ui));
-  }
-}
-
-@keyframes motion-light {
-  from {
-    opacity: 0.25;
   }
 }
 

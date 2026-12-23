@@ -11,8 +11,6 @@ export const pt: Dict = {
   header: {
     studioLabel: "Estúdio",
     sectionsLabel: "Navegação principal",
-    menuOpen: "Abrir menu",
-    menuClose: "Fechar menu",
     workNav: "Casos",
     contactNav: "Falar sobre um projecto",
     contactSubject: "Projecto",

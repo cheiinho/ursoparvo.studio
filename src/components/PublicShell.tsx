@@ -9,7 +9,6 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import Motion from "@/components/Motion";
 import ThemeColor from "@/components/ThemeColor";
-import MobileMenu from "@/components/MobileMenu";
 import { HOME_PATH, LANGS, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
@@ -106,13 +105,6 @@ export default function PublicShell({
               )}
             </div>
             <ThemeToggle labels={theme} />
-            <MobileMenu
-              openLabel={header.menuOpen}
-              closeLabel={header.menuClose}
-              label={header.sectionsLabel}
-              links={links}
-              action={contact}
-            />
           </nav>
         </div>
       </SiteHeader>

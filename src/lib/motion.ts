@@ -7,7 +7,6 @@ const SCENE =
 
 /** What moves when the reader gets to it. The same groups have their motion in motion.css. */
 export const MOVES = [
-  ".home-statement",
   ".home-studio h2",
   ".work-table__row",
   ".case-section > h2",

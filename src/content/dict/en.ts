@@ -11,8 +11,6 @@ export const en: Dict = {
   header: {
     studioLabel: "Studio",
     sectionsLabel: "Main navigation",
-    menuOpen: "Open menu",
-    menuClose: "Close menu",
     workNav: "Work",
     contactNav: "Discuss a project",
     contactSubject: "Project",
