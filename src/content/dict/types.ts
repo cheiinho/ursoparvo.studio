@@ -30,6 +30,7 @@ export type Dict = {
     statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
+    sceneNightAlt: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;

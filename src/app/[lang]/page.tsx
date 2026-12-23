@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageParams) {
       current="work"
       overHero
     >
-      <HeroScene alt={dict.home.sceneAlt} />
+      <HeroScene alt={dict.home.sceneAlt} nightAlt={dict.home.sceneNightAlt} />
       <h1 className="site-container site-container--full home-statement type-h2">
         {dict.home.statement.split(" ").map((word, index) => (
           <Fragment key={index}>
