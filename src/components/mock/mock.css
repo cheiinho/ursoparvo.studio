@@ -36,6 +36,12 @@
   --primary-soft: #f1ebff;
 }
 
+.mock--desks {
+  --primary: #006ebf;
+  --primary-soft: #ecf3ff;
+  --input: #858b94;
+}
+
 /* Dark mode: the mockups follow the site onto black. */
 .dark .mock {
   --background: #0a0a0a;
@@ -64,6 +70,13 @@
   --primary: #b49cff;
   --primary-foreground: #0a0a0a;
   --primary-soft: #241a3d;
+}
+
+.dark .mock--desks {
+  --primary: #7cc0ff;
+  --primary-foreground: #0a0a0a;
+  --primary-soft: #11263a;
+  --input: #757575;
 }
 
 /* Every element inside a mockup is Inter, whatever page styles it

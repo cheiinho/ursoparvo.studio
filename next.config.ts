@@ -39,10 +39,19 @@ const nextConfig: NextConfig = {
       { source: "/pt/grafico", destination: "/pt", permanent: true },
       { source: "/en/product", destination: "/en", permanent: true },
       { source: "/en/graphic", destination: "/en", permanent: true },
-      { source: "/pt/studio", destination: "/pt/estudio", permanent: true },
-      { source: "/en/estudio", destination: "/en/studio", permanent: true },
-      { source: "/pt/project", destination: "/pt/projecto", permanent: true },
-      { source: "/en/projecto", destination: "/en/project", permanent: true },
+      // The studio page became a part of the home
+      ...["pt", "en"].flatMap((lang) =>
+        ["estudio", "studio"].map((page) => ({
+          source: `/${lang}/${page}`,
+          destination: `/${lang}#studio`,
+          permanent: true,
+        })),
+      ),
+      { source: "/pt/project", destination: "/pt", permanent: true },
+      { source: "/en/projecto", destination: "/en", permanent: true },
+      // The enquiry form gave way to an email link
+      { source: "/pt/projecto", destination: "/pt", permanent: true },
+      { source: "/en/project", destination: "/en", permanent: true },
       {
         source: "/pt/work/carpool",
         destination: "/pt/trabalho/carpool",

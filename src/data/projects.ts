@@ -1,4 +1,4 @@
-import { KIOSK_PATH, CARPOOL_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { KIOSK_PATH, CARPOOL_PATH, DESKS_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -53,6 +53,21 @@ const PROJECTS: readonly Project[] = [
       role: { pt: "UX research, Design de serviço", en: "UX research, Service design" },
     },
     href: CARPOOL_PATH,
+  },
+  {
+    slug: "desk-booking",
+    kind: "product",
+    title: { pt: "Reserva de secretárias", en: "Desk booking" },
+    meta: {
+      pt: "Product design · Do piso ao lugar, um cartão por dia",
+      en: "Product design · From floor to desk, one card for each day",
+    },
+    facts: {
+      year: "2024",
+      sector: { pt: "Indústria automóvel", en: "Automotive" },
+      role: { pt: "Product design", en: "Product design" },
+    },
+    href: DESKS_PATH,
   },
   {
     slug: "intraday-reforecasting",

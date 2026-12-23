@@ -11,9 +11,9 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 ## Structure
 
 - `src/app/[lang]/…` routes, in Portuguese (`/pt`, default) and English (`/en`).
-- `src/content/dict` interface copy; `src/content/carpool`, `src/content/intraday`, `src/content/gallery` and `src/content/kiosk` case-study copy and data.
+- `src/content/dict` interface copy; `src/content/carpool`, `src/content/desks`, `src/content/intraday`, `src/content/gallery` and `src/content/kiosk` case-study copy and data.
 - `src/content/pages` copy for "This site" and the privacy notice.
-- `src/components/carpool`, `src/components/intraday`, `src/components/gallery` and `src/components/kiosk` the case studies, each with its own stylesheet.
+- `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery` and `src/components/kiosk` the case studies, each with its own stylesheet.
 - `docs/` evidence audits and research notes behind the case studies.
 
 ## Commands
@@ -29,7 +29,7 @@ npm run build
 
 Voices, glossary and interface rules: `docs/content-guide.md`.
 
-- Client names, internal team names and codenames never appear in the repository. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
+- Client names, internal team names and codenames never appear in the repository, with one exception decided by the author: the career text in `src/content/dict/studio.ts`. It never says which case belongs to whom. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
 - Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
 - Case-study claims are labelled by evidence type. No metric is published unless the source documents it.
-- The `/api/contacto` route sends mail through Resend. It needs `RESEND_API_KEY`; `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` are optional.
+- Contact is an email link (`contactHref` in `src/content/site.ts`). The site has no form and sends no mail.

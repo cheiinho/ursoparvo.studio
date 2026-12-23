@@ -6,6 +6,8 @@ import { kioskEn } from "@/content/kiosk/en";
 import { kioskPt } from "@/content/kiosk/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { desksEn } from "@/content/desks/en";
+import { desksPt } from "@/content/desks/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
 import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
@@ -23,6 +25,8 @@ const INVENTED = [/\bROI\b/, /\bsaved\s+€/i, /\bconversion\s+(rate|increase)/i
 
 const ROOT = join(__dirname, "..", "..");
 const SCANNED_DIRS = ["src", "docs"];
+/** The studio text names past employers and clients, by the author's decision. Nothing else may. */
+const NAMES_ALLOWED = join("src", "content", "dict", "studio.ts");
 const SCANNED_EXT = /\.(ts|tsx|css|md|mdx|json)$/;
 
 function walk(dir: string): string[] {
@@ -47,13 +51,14 @@ const hits = (text: string): number[] =>
 describe("confidentiality", () => {
   it.skipIf(!HAS_BLOCKLIST)("keeps client and internal names out of source and docs", () => {
     const found = SCANNED_DIRS.flatMap((dir) => walk(join(ROOT, dir)))
+      .filter((file) => relative(ROOT, file) !== NAMES_ALLOWED)
       .map((file) => ({ file: relative(ROOT, file), hits: hits(readFileSync(file, "utf8")) }))
       .filter((entry) => entry.hits.length > 0);
     assert.deepEqual(found, []);
   });
 
   it("keeps case-study copy free of invented business metrics", () => {
-    const copy = [kioskEn, kioskPt, carpoolEn, carpoolPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
+    const copy = [kioskEn, kioskPt, carpoolEn, carpoolPt, desksEn, desksPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
     const found = copy.filter((text) => INVENTED.some((pattern) => pattern.test(text)));
     assert.deepEqual(found, []);
   });

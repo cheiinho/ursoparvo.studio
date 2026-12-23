@@ -21,7 +21,7 @@ export type WhatIfs = {
   }[];
 };
 
-/** How a case is divided. Shared by the four cases, so they open and read alike. */
+/** How a case is divided. Shared by every case, so they open and read alike. */
 export type CaseContents = {
   /** Accessible name of the index. */
   label: string;

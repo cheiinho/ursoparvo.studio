@@ -21,14 +21,12 @@ export const HOME_PATH: Record<Lang, string> = {
   en: "/en",
 };
 
-export const STUDIO_PATH: Record<Lang, string> = {
-  pt: "/pt/estudio",
-  en: "/en/studio",
-};
+/** The studio is a part of the home page. The id is the same in both languages. */
+export const STUDIO_ID = "studio";
 
-export const PROJECT_PATH: Record<Lang, string> = {
-  pt: "/pt/projecto",
-  en: "/en/project",
+export const STUDIO_PATH: Record<Lang, string> = {
+  pt: `/pt#${STUDIO_ID}`,
+  en: `/en#${STUDIO_ID}`,
 };
 
 export const SITE_PATH: Record<Lang, string> = {
@@ -44,6 +42,11 @@ export const PRIVACY_PATH: Record<Lang, string> = {
 export const CARPOOL_PATH: Record<Lang, string> = {
   pt: "/pt/trabalho/carpool",
   en: "/en/work/carpool",
+};
+
+export const DESKS_PATH: Record<Lang, string> = {
+  pt: "/pt/trabalho/reserva-de-secretarias",
+  en: "/en/work/desk-booking",
 };
 
 export const GALLERY_PATH: Record<Lang, string> = {

@@ -12,8 +12,8 @@ type Props = {
   closeLabel: string;
   label: string;
   links: MenuLink[];
-  /** Set apart from the sections, as a button at the foot of the menu. */
-  action: MenuLink;
+  /** Opens an email. Set apart from the sections, as a button at the foot of the menu. */
+  action: { href: string; label: string };
 };
 
 /**
@@ -102,15 +102,10 @@ export default function MobileMenu({ openLabel, closeLabel, label, links, action
               </li>
             ))}
           </ul>
-          <Link
-            href={action.href}
-            className="home-cta mobile-menu__cta"
-            aria-current={action.current}
-            onClick={() => setOpen(false)}
-          >
-            <Icon name="speech" inline />
+          <a href={action.href} className="home-cta mobile-menu__cta" onClick={() => setOpen(false)}>
+            <Icon name="mail" inline />
             {action.label}
-          </Link>
+          </a>
         </nav>
       </div>
     </div>

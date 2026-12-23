@@ -362,10 +362,6 @@ time {
   max-width: 48rem;
 }
 
-.project-inquiry {
-  max-width: 40rem;
-}
-
 /* Desktop: pages sit in the centre and read across, with the title on the left
    and the text on the right, on the same two columns everywhere. */
 @media (min-width: 1024px) {
@@ -656,12 +652,6 @@ button.site-footer__item:hover {
   height: 0.75em;
 }
 
-.field__error {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
 /* High contrast mode drops backgrounds and shadows: say what is chosen with the system's own colours */
 @media (forced-colors: active) {
   :is([aria-pressed="true"], .case-index [aria-current], input:checked + span) {
@@ -683,59 +673,40 @@ button.site-footer__item:hover {
 
 /* Plus control — same hit area and weight as the theme icon */
 
-.studio-open {
-  padding-top: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  padding-bottom: var(--space-16);
+/* Between the bear and the cases: what the studio does, in one sentence */
+.home-statement {
+  margin-block: 0 calc(-1 * var(--space-6));
+  text-wrap: balance;
 }
 
-.studio-open h1 {
-  margin: 0;
-}
-
-.studio-essay {
-  display: flex;
-  flex-direction: column;
+/* After the cases: who is behind them */
+.home-studio {
+  display: grid;
   gap: var(--space-6);
-  min-width: 0;
+  padding-bottom: var(--space-16);
+  scroll-margin-top: var(--space-8);
 }
 
-.studio-essay p {
+.home-studio h2,
+.home-studio p {
   margin: 0;
-  line-height: 1.65;
+}
+
+.home-studio > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.home-studio .home-cta {
+  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
-  .studio-open {
-    display: grid;
+  .home-studio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
   }
-
-  .studio-open > :not(h1) {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-
-.studio-questions {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2em;
-}
-
-.studio-questions li {
-  margin: 0;
-  line-height: 1.65;
-}
-
-.studio-note {
-  margin-top: var(--space-2);
 }
 
 .home-close__studio {
@@ -789,32 +760,6 @@ button.site-footer__item:hover {
   @keyframes cta-in {
     to {
       opacity: 1;
-    }
-  }
-}
-
-/* Masked line reveal for display titles. Extra room so accents survive the clip. */
-.reveal-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.12em;
-  margin-block: -0.12em;
-}
-
-.reveal-line {
-  display: block;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-line {
-    transform: translateY(130%);
-    animation: reveal-line-up var(--dur-reveal) var(--ease-out) forwards;
-    animation-delay: calc(90ms + var(--line-index, 0) * 110ms);
-  }
-
-  @keyframes reveal-line-up {
-    to {
-      transform: translateY(0);
     }
   }
 }
@@ -1040,7 +985,7 @@ button.site-footer__item:hover {
   outline: none;
 }
 
-/* Desktop: the names lead. Same row height, so the four cases fit under the bear */
+/* Desktop: the names lead. Same row height, so the list stays short under the bear */
 @media (min-width: 1200px) {
   .work-table__case {
     font-size: var(--t-h2);
@@ -1138,143 +1083,9 @@ button.site-footer__item:hover {
   text-decoration-color: var(--accent);
 }
 
-.project-inquiry {
-  padding-top: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-bottom: var(--space-16);
-}
-
-.project-inquiry h1 {
-  margin: 0;
-}
-
-@media (min-width: 1024px) {
-  .project-inquiry {
-    display: grid;
-    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-  }
-
-  .project-inquiry > :nth-child(3) {
-    grid-area: 1 / 2 / -1 / -1;
-  }
-}
-
-.project-inquiry__intro {
-  margin: 0;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  max-width: 40rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.field label {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-label);
-  letter-spacing: var(--track-nota);
-  color: var(--text-secondary);
-}
-
-.field label .text-secondary {
-  font-weight: var(--fw-regular);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: var(--space-3) var(--space-4);
-  border: 0;
-  border-radius: var(--radius-ui);
-  background: var(--field);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--fs-corpo);
-  line-height: 1.5;
-  transition: background-color var(--dur-theme) var(--ease-standard);
-}
-
-.field textarea {
-  min-height: 144px;
-  resize: vertical;
-}
-
-.field p {
-  margin: 0;
-}
-
-.field__error {
-  color: var(--text);
-  font-weight: var(--fw-medium);
-}
-
-.field [aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px var(--text);
-}
-
-.field fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.field legend {
-  padding: 0;
-  margin-bottom: var(--space-2);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-label);
-  letter-spacing: var(--track-nota);
-  color: var(--text-secondary);
-}
-
-.form-result {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 .form-submit:disabled,
 .form-submit[aria-disabled="true"] {
   opacity: 0.6;
-}
-
-.form-inline-action {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.form-inline-action:hover {
-  text-decoration-color: var(--accent);
-}
-
-.hp-field {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
 }
 
 .form-submit {
@@ -1304,34 +1115,6 @@ a.form-submit {
   text-decoration: none;
 }
 
-.option {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  width: 100%;
-  min-height: 56px;
-  margin: 0;
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
-  cursor: pointer;
-  font: inherit;
-  color: inherit;
-}
-
-.option input {
-  width: 24px;
-  height: 24px;
-  min-height: 0;
-  margin: 0.3em 0 0;
-  padding: 0;
-  flex: 0 0 auto;
-  accent-color: var(--text);
-}
-
-.form-note {
-  margin: 0;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1342,25 +1125,6 @@ a.form-submit {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    opacity: 0;
-    animation: rise var(--dur-reveal) var(--ease-out) both;
-    animation-delay: calc(var(--stagger, 0) * 90ms);
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

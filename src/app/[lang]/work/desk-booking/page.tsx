@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import DesksCaseStudy from "@/components/desks/DesksCaseStudy";
+import CaseStudyNext from "@/components/CaseStudyNext";
 import PublicShell from "@/components/PublicShell";
-import StudioSections from "@/components/StudioSections";
+import { getDesksContent } from "@/content/desks";
 import { getDict } from "@/content/dict";
-import { STUDIO_PATH } from "@/lib/i18n";
+import { DESKS_PATH } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -17,20 +19,22 @@ export async function generateMetadata({
 }: PageParams): Promise<Metadata> {
   const { lang } = await params;
   if (lang !== "en") return {};
-  const dict = getDict("en");
+  const content = getDesksContent("en");
 
   return pageMetadata({
     lang: "en",
-    path: STUDIO_PATH,
-    title: dict.studio.metaTitle,
-    description: dict.studio.metaDescription,
+    path: DESKS_PATH,
+    title: content.meta.title,
+    description: content.meta.description,
+    type: "article",
   });
 }
 
-export default async function StudioPage({ params }: PageParams) {
+export default async function DesksWorkPage({ params }: PageParams) {
   const { lang } = await params;
   if (lang !== "en") notFound();
   const dict = getDict("en");
+  const content = getDesksContent("en");
 
   return (
     <PublicShell
@@ -38,10 +42,10 @@ export default async function StudioPage({ params }: PageParams) {
       header={dict.header}
       skipLink={dict.skipLink}
       theme={dict.theme}
-      langHref={STUDIO_PATH.pt}
-      current="studio"
+      langHref={DESKS_PATH.pt}
     >
-      <StudioSections dict={dict} lang="en" />
+      <DesksCaseStudy content={content} />
+      <CaseStudyNext lang="en" current="desk-booking" />
     </PublicShell>
   );
 }

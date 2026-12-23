@@ -6,6 +6,8 @@ export type HeaderDict = {
   menuClose: string;
   workNav: string;
   contactNav: string;
+  /** Subject of the email the invitation opens. */
+  contactSubject: string;
   langLabel: string;
   langAria: string;
   /** Used when the page has no translation and the toggle goes to the other home. */
@@ -18,67 +20,24 @@ export type ThemeDict = {
   toDark: string;
 };
 
-export type ContactDict = {
-  title: string;
-  metaDescription: string;
-  intro: string;
-  fields: {
-    about: string;
-    change: string;
-    timing: string;
-    name: string;
-    email: string;
-  };
-  /** Follows the label of a field that can be left empty. */
-  optional: string;
-  /** Said beside the long fields. */
-  limit: string;
-  errors: { about: string; name: string; emailEmpty: string; emailInvalid: string };
-  privacyLink: string;
-  submit: string;
-  sending: string;
-  subjectPrefix: string;
-  /** Uses {email}, the address the person gave. */
-  sentConfirmation: string;
-  /** Uses {email}, the studio's. */
-  sendError: string;
-  openEmail: string;
-  copy: string;
-  copyFailed: string;
-  copied: string;
-  sentNote: string;
-};
-
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
+    /** What the studio does, between the bear and the cases. */
+    statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
-    ctaLabel: string;
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;
     metaTitle: string;
     metaDescription: string;
   };
-  studio: {
-    title: string;
-    essay: readonly string[];
-    questions: readonly string[];
-    closing: readonly string[];
-    /** From brands to the digital products in the case studies. */
-    bridge: string;
-    note: string;
-    invite: {
-      cta: string;
-    };
-    metaTitle: string;
-    metaDescription: string;
-  };
-  contact: ContactDict;
+  /** Who is behind the work, after the cases. */
+  studio: { title: string; about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };

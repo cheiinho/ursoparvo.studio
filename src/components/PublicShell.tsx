@@ -1,14 +1,14 @@
 import PublicFooter from "@/components/PublicFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkipLink from "@/components/SkipLink";
-import { SITE } from "@/content/site";
+import { contactHref, SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
 import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import MobileMenu from "@/components/MobileMenu";
-import { HOME_PATH, PROJECT_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
+import { HOME_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 import Icon from "@/components/case/Icon";
 
 type PublicShellProps = {
@@ -21,7 +21,7 @@ type PublicShellProps = {
   /** When true, the page has no translation and the toggle goes to the other home. */
   untranslated?: boolean;
   /** The page the visitor is on, marked as current in the navigation. */
-  current?: "work" | "studio" | "contact";
+  current?: "work";
   /** The header sits on the yellow hero of the home page, in both themes. */
   overHero?: boolean;
   children: React.ReactNode;
@@ -41,11 +41,11 @@ export default function PublicShell({
   const links = [
     { key: "work", href: HOME_PATH[lang], label: header.workNav },
     { key: "studio", href: STUDIO_PATH[lang], label: header.studioLabel },
-    { key: "contact", href: PROJECT_PATH[lang], label: header.contactNav },
   ].map(({ key, ...link }) => ({
     ...link,
     current: current === key ? ("page" as const) : undefined,
   }));
+  const contact = { href: contactHref(header.contactSubject), label: header.contactNav };
   return (
     <div className={overHero ? "shell shell--hero" : "shell"}>
       <SkipLink label={skipLink} />
@@ -78,6 +78,9 @@ export default function PublicShell({
                   {link.label}
                 </Link>
               ))}
+              <a href={contact.href} className="site-header__section">
+                {contact.label}
+              </a>
             </div>
             <Link
               href={langHref}
@@ -94,8 +97,8 @@ export default function PublicShell({
               openLabel={header.menuOpen}
               closeLabel={header.menuClose}
               label={header.sectionsLabel}
-              links={links.slice(0, -1)}
-              action={links[links.length - 1]}
+              links={links}
+              action={contact}
             />
           </nav>
         </div>

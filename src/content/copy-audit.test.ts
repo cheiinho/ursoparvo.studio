@@ -8,6 +8,8 @@ import { KIOSK_TEXT } from "@/content/kiosk/kiosk";
 import { kioskPt } from "@/content/kiosk/pt";
 import { carpoolEn } from "@/content/carpool/en";
 import { carpoolPt } from "@/content/carpool/pt";
+import { desksEn } from "@/content/desks/en";
+import { desksPt } from "@/content/desks/pt";
 import { galleryEn } from "@/content/gallery/en";
 import { galleryPt } from "@/content/gallery/pt";
 import { TRANSLATIONS } from "@/content/gallery/translations";
@@ -15,6 +17,7 @@ import { intradayEn } from "@/content/intraday/en";
 import { intradayPt } from "@/content/intraday/pt";
 import { pagesEn } from "@/content/pages/en";
 import { pagesPt } from "@/content/pages/pt";
+import { contactHref, SITE } from "@/content/site";
 
 const EM_DASH = "\u2014";
 
@@ -78,6 +81,8 @@ describe("user-facing copy", () => {
     ...stringsOf(KIOSK_TEXT, "kiosk"),
     ...stringsOf(carpoolPt, "carpool.pt"),
     ...stringsOf(carpoolEn, "carpool.en"),
+    ...stringsOf(desksPt, "desks.pt"),
+    ...stringsOf(desksEn, "desks.en"),
     ...stringsOf(galleryPt, "gallery.pt"),
     ...stringsOf(galleryEn, "gallery.en"),
     ...stringsOf(TRANSLATIONS, "gallery.markets"),
@@ -105,8 +110,8 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
-  it.skipIf(!HAS_BLOCKLIST)("does not use client names as credentials", () => {
-    const hits = live.filter(({ text }) => BLOCKLIST.some((pattern) => pattern.test(text)));
+  it.skipIf(!HAS_BLOCKLIST)("names clients only in the career text of the studio", () => {
+    const hits = live.filter(({ path, text }) => !/^dict\.(pt|en)\.studio\.about\[/.test(path) && BLOCKLIST.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
@@ -121,24 +126,15 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
-  it("keeps the approved studio essay", () => {
-    assert.match(dictPt.studio.essay[0], /^Uma identidade não é uma tendência\./);
-    assert.match(dictPt.studio.closing.at(-1) ?? "", /O resto pode crescer\.$/);
-    assert.match(dictEn.studio.essay[0], /^An identity is not a trend\./);
-    assert.match(dictEn.studio.closing.at(-1) ?? "", /Everything else can grow\.$/);
-    assert.ok(dictPt.studio.essay.length <= 5);
-    assert.ok(dictPt.studio.closing.length <= 2);
+  it("keeps the studio to a short text", () => {
+    for (const { studio } of [dictPt, dictEn]) {
+      assert.ok(studio.about.join(" ").split(/\s+/).length <= 100);
+    }
   });
 
-  it("keeps the project form to the first conversation", () => {
-    assert.deepEqual(Object.keys(dictPt.contact.fields), [
-      "about",
-      "change",
-      "timing",
-      "name",
-      "email",
-    ]);
-    assert.equal(dictPt.contact.submit, "Enviar mensagem");
-    assert.equal(dictEn.contact.submit, "Send message");
+  it("opens an email to discuss a project, with the subject written", () => {
+    for (const { header } of [dictPt, dictEn]) {
+      assert.equal(contactHref(header.contactSubject), `mailto:${SITE.email}?subject=${header.contactSubject}`);
+    }
   });
 });

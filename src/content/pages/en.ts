@@ -13,7 +13,7 @@ export const pagesEn: InfoPages = {
         items: [
           {
             term: "One destination, one name",
-            detail: "The contact page had four names. One is left: Discuss a project.",
+            detail: "The invitation to talk had four names. One is left: Discuss a project.",
           },
           {
             term: "What changed comes first",
@@ -30,11 +30,6 @@ export const pagesEn: InfoPages = {
       {
         title: "Components",
         items: [
-          {
-            term: "Form",
-            detail:
-              "Takes the first message. States: empty, with an error, sending, sent, not sent, open in the email app.",
-          },
           {
             term: "Gallery",
             detail:
@@ -86,28 +81,21 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 22 December 2026.",
+    reviewed: "Page reviewed on 23 December 2026.",
   },
   privacy: {
     title: "Privacy",
     metaDescription:
-      "What data the Urso-Parvo Studio form receives, where it goes and what the site keeps in your browser.",
-    intro: "The site receives data in one place only: the contact form.",
+      "What data Urso-Parvo Studio receives when you write, and what the site keeps in your browser.",
+    intro: "The site has no forms. Contact is by email.",
     sections: [
       {
-        title: "The form",
+        title: "If you write an email",
         items: [
-          { term: "Who receives the data", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra, Portugal." },
-          { term: "What data", detail: "Your name, your email address and what you write in the message." },
-          {
-            term: "What the site does with it",
-            detail: "It sends the message to the studio’s email. The site keeps no copy.",
-          },
-          {
-            term: "Where it goes",
-            detail:
-              "The message is sent through Resend, which stores data in the United States. The site is hosted on Vercel.",
-          },
+          { term: "Who receives it", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra, Portugal." },
+          { term: "What data", detail: "Your address and what you write in the message." },
+          { term: "What for", detail: "To reply. The message does not pass through the site." },
+          { term: "Where the site is", detail: "Hosted on Vercel." },
         ],
       },
       {
@@ -124,6 +112,6 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "For any request, write to",
-    reviewed: "Page reviewed on 22 December 2026.",
+    reviewed: "Page reviewed on 23 December 2026.",
   },
 };

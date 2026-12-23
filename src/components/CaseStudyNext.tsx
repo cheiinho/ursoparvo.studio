@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getDict } from "@/content/dict";
+import { contactHref } from "@/content/site";
 import { nextProduct, projectLink } from "@/data/projects";
-import { HOME_PATH, PROJECT_PATH, type Lang } from "@/lib/i18n";
+import { HOME_PATH, type Lang } from "@/lib/i18n";
 import Icon from "@/components/case/Icon";
 
 type CaseStudyNextProps = {
@@ -12,7 +13,7 @@ type CaseStudyNextProps = {
 
 /** Way out of a case study: the next one, a contact link and the index. */
 export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
-  const dict = getDict(lang).home;
+  const { home: dict, header } = getDict(lang);
   const next = nextProduct(current);
   const link = next ? projectLink(next, lang) : undefined;
 
@@ -30,10 +31,10 @@ export default function CaseStudyNext({ lang, current }: CaseStudyNextProps) {
           </Link>
         ) : null}
         <div className="case-next__actions">
-          <Link href={PROJECT_PATH[lang]} className="home-cta">
-            <Icon name="speech" inline />
-            {dict.ctaLabel}
-          </Link>
+          <a href={contactHref(header.contactSubject)} className="home-cta">
+            <Icon name="mail" inline />
+            {header.contactNav}
+          </a>
           <Link href={HOME_PATH[lang]} className="home-close__studio type-corpo">
             <Icon name="lines" inline />
             {dict.allWork}

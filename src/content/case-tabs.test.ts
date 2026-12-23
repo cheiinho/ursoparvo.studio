@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "vitest";
 import { carpoolEn } from "./carpool/en";
 import { carpoolPt } from "./carpool/pt";
+import { desksEn } from "./desks/en";
+import { desksPt } from "./desks/pt";
 import { galleryEn } from "./gallery/en";
 import { galleryPt } from "./gallery/pt";
 import { intradayEn } from "./intraday/en";
@@ -13,6 +15,7 @@ import { kioskPt } from "./kiosk/pt";
 const CASES = [
   { page: "gallery/GalleryCaseStudy.tsx", contents: [galleryPt, galleryEn] },
   { page: "carpool/CarpoolCaseStudy.tsx", contents: [carpoolPt, carpoolEn] },
+  { page: "desks/DesksCaseStudy.tsx", contents: [desksPt, desksEn] },
   { page: "intraday/IntradayCaseStudy.tsx", contents: [intradayPt, intradayEn] },
   { page: "kiosk/KioskCaseStudy.tsx", contents: [kioskPt, kioskEn] },
 ];
