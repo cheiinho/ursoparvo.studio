@@ -113,7 +113,7 @@
 
 .dk-hero__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   max-width: 60rem;
   margin-inline: auto;
@@ -137,6 +137,12 @@
 .dk-tone-shift > div {
   display: grid;
   gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .dk-hero__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 768px) {
@@ -300,6 +306,26 @@
   color: inherit;
   /* Under 16px the phone zooms the page in */
   font-size: 16px;
+}
+
+.dk-field select {
+  padding-right: 32px;
+  appearance: none;
+  /* A chevron in the colour of the text, at the same distance in every browser */
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position:
+    right 17px center,
+    right 12px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+@media (forced-colors: active) {
+  .dk-field select {
+    appearance: auto;
+  }
 }
 
 .dk-field input::placeholder {
@@ -626,6 +652,7 @@
 
 .dk-day__status > p:first-of-type {
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .dk-day__status .dk-tag {
@@ -995,7 +1022,7 @@
   margin-top: var(--space-2);
 }
 
-@media (min-width: 480px) {
+@media (min-width: 640px) {
   .dk-states {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1018,6 +1045,150 @@
 
   .dk-states li:nth-child(n + 5) .dk-title {
     margin-top: var(--space-6);
+  }
+}
+
+/* ——— The card on a phone: the same parts in the same order, laid out for one column ——— */
+
+@media (max-width: 639px) {
+  .dk-ui {
+    padding-inline: var(--space-2);
+  }
+
+  .dk-tabs {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .dk-tabs button {
+    min-width: min-content;
+    padding-inline: 0;
+    line-height: 1.25;
+  }
+
+  .dk-tabs .ui-icon {
+    display: none;
+  }
+
+  .dk-bar {
+    grid-template-columns: repeat(auto-fit, minmax(max(7.25rem, 34%), 1fr));
+  }
+
+  .dk-bar > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dk-day__top {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 12px;
+  }
+
+  .dk-day__name span {
+    line-height: 1.3;
+  }
+
+  .dk-day__body {
+    min-height: 0;
+    padding: 0 12px 12px;
+  }
+
+  .dk-day[data-status^="booked"] .dk-day__body {
+    padding-top: 12px;
+  }
+
+  /* Label on the left, control on the right edge */
+  .dk-day__body .dk-day__need {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    min-height: 28px;
+  }
+
+  .dk-day__body .dk-field {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .dk-day__status {
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-1) var(--space-2);
+    text-align: start;
+  }
+
+  .dk-day__status > p {
+    grid-column: 2;
+  }
+
+  /* The drawing has air around it: this lines it up with the text above */
+  .dk-day__status > .ui-icon {
+    margin-left: -2px;
+  }
+
+  .dk-day__status .dk-tag {
+    width: auto;
+  }
+
+  .dk-day__actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* The first button keeps its width from card to card; without room, each takes a line */
+  .dk-day__actions > div {
+    flex: 1 0 6.25rem;
+  }
+
+  .dk-day__actions > div:last-child {
+    flex: 999 0 auto;
+  }
+
+  .dk .dk-day .dk-day__actions button[data-slot="button"] {
+    min-height: 44px;
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+
+  .dk-who__people li {
+    column-gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .dk-anatomy .dk-stage {
+    padding-inline: 0;
+  }
+
+  .dk-anatomy .dk-day {
+    width: calc(100% - 36px);
+  }
+
+  .dk-anatomy .dk-day .dk-mark {
+    left: -30px;
+  }
+
+  .dk-anatomy .dk-day :is(.dk-day__badge, .dk-day__actions > div:last-child) .dk-mark {
+    right: -30px;
+    left: auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .dk-tabs button {
+    font-size: 13px;
+  }
+
+  .dk-day__actions > div {
+    flex-basis: 5.5rem;
+  }
+
+  .dk .dk-day .dk-day__actions button[data-slot="button"] {
+    padding-inline: 3px;
   }
 }
 
