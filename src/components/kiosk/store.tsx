@@ -15,6 +15,7 @@ import { passes } from "@/content/kiosk/campaigns";
 import type { KioskLang } from "@/content/kiosk/kiosk";
 import {
   initialMachine,
+  isPending,
   reduce,
   type Action,
   type Config,
@@ -24,19 +25,21 @@ import {
 import type { SimulatorText } from "@/content/kiosk/types";
 
 const CHECK_MS = 1200;
+const RECONNECT_MS = 5000;
 const DROP_MS = 1100;
 
 /** A machine that also takes its time: payments are confirmed and products come out one by one. */
 export function useMachine(venue: Venue, held = false, config?: Config): [Machine, Dispatch<Action>] {
   const [machine, dispatch] = useReducer(reduce, venue, (at) => initialMachine(at, config));
-  const checking = machine.payment?.status === "checking";
+  const pending = isPending(machine.payment);
+  const lost = machine.payment?.status === "unknown";
   const delivering = machine.screen.name === "dispense" && !held;
 
   useEffect(() => {
-    if (!checking) return;
-    const timer = setTimeout(() => dispatch({ type: "settle" }), CHECK_MS);
+    if (!pending) return;
+    const timer = setTimeout(() => dispatch({ type: "settle" }), lost ? RECONNECT_MS : CHECK_MS);
     return () => clearTimeout(timer);
-  }, [checking]);
+  }, [pending, lost]);
 
   useEffect(() => {
     if (!delivering) return;

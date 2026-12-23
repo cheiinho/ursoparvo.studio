@@ -44,7 +44,7 @@ export const carpoolPt: CarpoolContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "A pesquisa mudou a pergunta antes de meses de trabalho: de como fazer uma plataforma melhor, para porque é que as pessoas não conseguiam usar o serviço.",
+      "A nova plataforma não avançou. A pesquisa mostrou que não era preciso gastar tempo e dinheiro numa interface nova, com uma entrega prevista de 6 a 12 meses.",
     disclosure:
       "Caso anonimizado. As interfaces são reconstruções. Não há capturas de ecrã originais.",
   },
@@ -55,6 +55,7 @@ export const carpoolPt: CarpoolContent = {
       { id: "brief", label: "Problema", icon: "alert" },
       { id: "findings", label: "Conclusões", icon: "review" },
       { id: "turning", label: "Serviço", icon: "path" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -65,13 +66,14 @@ export const carpoolPt: CarpoolContent = {
       { id: "turning", label: "Viragem" },
       { id: "service", label: "Serviço" },
       { id: "investment", label: "Investimento" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   brief: {
     kicker: "O brief",
     statement: "O plano era investir numa nova plataforma",
-    body: "A entrega prevista era de seis a doze meses, e assentava nesta cadeia. A pesquisa testou-a em vez de desenhar à volta dela.",
+    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e assentava nesta cadeia. A pesquisa testou-a em vez de desenhar à volta dela.",
     chain: [
       "A experiência de reserva é o problema",
       "Constrói-se uma nova plataforma",
@@ -180,6 +182,7 @@ export const carpoolPt: CarpoolContent = {
         explore: [
           "Como estava é uma imagem fixa: o calendário mostra um intervalo livre.",
           "Em Exploração, mova o controlo de hora. A chave só se solta quando o carro está pronto.",
+          "Marque O carro volta 1 hora mais tarde e veja o aviso que a pessoa seguinte recebe.",
         ],
         captionFound: "Reconstrução: o calendário mostra uma vaga livre.",
         captionExplored: "Exploração: o carro mostra quando estará realmente pronto. Horas ilustrativas.",
@@ -314,14 +317,44 @@ export const carpoolPt: CarpoolContent = {
     ],
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Não se calcula aqui nenhum custo ou poupança.",
   },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Quatro situações que ficaram por resolver no projecto. As respostas são propostas feitas para esta página e não foram testadas.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se o carro voltar tarde?",
+        risk: "A pessoa seguinte chega ao parque e não há carro. O atraso de um passa a ser o problema de outro.",
+        answer: "A hora a que o carro fica pronto é recalculada quando se sabe do atraso. A pessoa seguinte é avisada antes de sair de casa e escolhe: outro carro, ou esperar.",
+        look: { label: "Atrasar a devolução no ecrã", target: "finding-ready" },
+      },
+      {
+        title: "E se a pessoa não aparecer?",
+        risk: "O carro fica parado, com gente à espera de uma vaga.",
+        answer: "Passado o tempo de tolerância, a reserva termina e o carro é oferecido a quem está na lista de espera. Quantos minutos são é uma decisão da equipa da frota.",
+      },
+      {
+        title: "E se duas pessoas quiserem o último carro?",
+        risk: "As duas vêem o carro livre, e uma só descobre no fim que o perdeu.",
+        answer: "Fica com ele quem confirmar primeiro. A outra pessoa não recomeça: as datas mantêm-se, com as vagas mais próximas e a lista de espera.",
+      },
+      {
+        title: "E se o carro voltar com danos ou sem carga?",
+        risk: "A pessoa seguinte encontra o problema, e pode ser responsabilizada por ele.",
+        answer: "O estado e a carga registam-se na entrega e no levantamento. O carro só volta a aparecer livre depois da inspecção.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Resultado",
-    statement: "Decidir o que resolver primeiro",
+    statement: "O melhor resultado foi não construir",
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",
     afterLabel: "A pergunta depois",
     after: "Porque é que as pessoas não conseguem usar o serviço?",
-    body: "A pesquisa pôs em causa a decisão de reconstruir a plataforma. A equipa ficou com evidência de que a principal restrição estava noutro sítio, e com uma lista de correcções que não precisavam de uma plataforma nova.",
+    body: "A recomendação foi seguida e a nova plataforma não avançou. A principal restrição estava na falta de carros, não no ecrã. Em vez de uma interface nova, o projecto deixou uma decisão: poupar o tempo e o dinheiro de uma entrega longa, e uma lista de correcções que não precisavam dela.",
     delivered: {
       title: "O que foi entregue",
       items: [
@@ -342,7 +375,8 @@ export const carpoolPt: CarpoolContent = {
     },
     limitsTitle: "O que não se sabe",
     limits: [
-      "Se os próximos passos foram dados. Não fazem parte deste caso.",
+      "Quanto se poupou. Não há um valor documentado.",
+      "Que correcções e próximos passos foram feitos depois da decisão.",
       "Como corre a reserva para trabalho: as cinco entrevistas foram a utilizadores de lazer.",
       "Se as recomendações funcionam: não houve testes de usabilidade.",
     ],
@@ -422,12 +456,17 @@ export const carpoolPt: CarpoolContent = {
           charging: { name: "A carregar", detail: "Pronto às {ready}, daqui a {left}." },
           ready: { name: "Pronto", detail: "Inspeccionado e carregado." },
         },
-        marks: [
-          { time: "16:00", label: "Devolvido" },
-          { time: "16:20", label: "Ligado à carga" },
-          { time: "18:30", label: "Pronto" },
-        ],
-        readyAt: "Pode reservar a partir das 18:30",
+        marks: { returned: "Devolvido", plugged: "Ligado à carga", ready: "Pronto" },
+        readyAt: "Pode reservar a partir das {ready}",
+        late: "O carro volta 1 hora mais tarde",
+        next: {
+          onTime: "A reserva seguinte começa às {next}. O carro está pronto a tempo.",
+          late: "A sua reserva começa às {next}, mas o Carro 07 voltou tarde e só está pronto às {ready}. O {car} está livre à mesma hora.",
+          swap: "Mudar para o {car}",
+          swapped: "Reserva mudada: {car}, às {next}.",
+          wait: "Esperar até às {ready}",
+          waiting: "Reserva mudada: Carro 07, às {ready}.",
+        },
       },
     },
     cancellation: {

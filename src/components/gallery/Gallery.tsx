@@ -64,6 +64,7 @@ export default function Gallery({
   const [open, setOpen] = useState<number | null>(null);
   // Tiles fade in when they join a gallery that is already on the page, not on load.
   const [settled, setSettled] = useState(false);
+  const [failed, setFailed] = useState<readonly MediaId[]>([]);
   const [stills, setStills] = useState<string[]>([]);
   const grid = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -127,6 +128,7 @@ export default function Gallery({
               <motion.li
                 key={id}
                 className="gg-tile"
+                data-failed={failed.includes(id) || undefined}
                 style={{
                   ...slotStyle(slots[index]),
                   ...focusStyle(id, slots[index].format, focus),
@@ -151,6 +153,7 @@ export default function Gallery({
                     alt={media.video && text.alt ? `${ui.video}: ${text.alt}` : text.alt}
                     fill
                     sizes="(min-width: 1100px) 860px, 100vw"
+                    onError={() => setFailed((ids) => [...ids, id])}
                   />
                   {media.video ? (
                     <LoopingVideo video={media.video} playing={playing && open === null} />

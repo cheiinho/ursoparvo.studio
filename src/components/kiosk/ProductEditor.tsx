@@ -172,9 +172,11 @@ function Proof({ id }: { id: ProductId }) {
       <h3 className="type-h4">{page.products.preview}</h3>
       <div className="by-screen by-proof__screen" data-theme={draft.theme} data-guides={guides || undefined} aria-hidden="true" inert>
         <div className="by-stage">
-          <ul className="by-row">
-            <Tile c={c} id={id} />
-          </ul>
+          <div className="by-frame" data-venue={m.venue}>
+            <ul className={m.venue === "vending" ? "by-row by-row--main" : "by-row"}>
+              <Tile c={c} id={id} />
+            </ul>
+          </div>
         </div>
       </div>
       <Toggle label={page.products.guides} on={guides} onChange={setGuides} />

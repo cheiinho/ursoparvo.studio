@@ -190,6 +190,8 @@ function OpenPiece({
           {media.video && distance === 0 ? (
             <video
               aria-label={text.alt}
+              // Some browsers paint a stopped video grey, over the still behind it.
+              poster={still}
               // Stopped means nothing is downloaded until the reader presses play.
               preload={autoPlay ? "auto" : "none"}
               autoPlay={autoPlay}

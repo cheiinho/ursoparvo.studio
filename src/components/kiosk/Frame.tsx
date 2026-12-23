@@ -35,7 +35,7 @@ export default function Frame({
   const wide = m.format === "landscape";
   const choosing = screen.name === "home" || screen.name === "category" || screen.name === "product";
   return (
-    <div className="by-frame" data-screen={screen.name} inert={covered}>
+    <div className="by-frame" data-screen={screen.name} data-venue={m.venue} inert={covered}>
       {screen.name === "attract" ? (
         <Attract c={c} />
       ) : (

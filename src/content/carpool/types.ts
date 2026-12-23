@@ -7,7 +7,7 @@
  * fictional interfaces built from documented behaviour.
  */
 import type { CarId, CarStatus, ChargeState } from "./board";
-import type { CaseContents } from "@/content/case";
+import type { CaseContents, WhatIfs } from "@/content/case";
 export type EvidenceKind =
   | "research"
   | "context"
@@ -64,6 +64,7 @@ export type CarpoolContent = {
     disclosure: string;
   };
   contents: CaseContents;
+  whatifs: WhatIfs;
   brief: {
     kicker: string;
     statement: string;
@@ -213,8 +214,10 @@ export type SceneCopy = {
     explored: {
       time: string;
       states: Record<ChargeState, { name: string; detail: string }>;
-      marks: readonly { time: string; label: string }[];
+      marks: Record<"returned" | "plugged" | "ready", string>;
       readyAt: string;
+      late: string;
+      next: { onTime: string; late: string; swap: string; swapped: string; wait: string; waiting: string };
     };
   };
   cancellation: {

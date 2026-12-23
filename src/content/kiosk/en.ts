@@ -28,7 +28,7 @@ export const kioskEn: KioskContent = {
     ],
     resultLabel: "Outcome",
     result:
-      "The original kiosk was tested and is in use on machines run by some operators.",
+      "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators.",
     disclosure:
       "Every screen on this page was designed again, in code. None is a company image or the software installed on the machines. The company is not named and the products on sale are invented.",
   },
@@ -46,6 +46,7 @@ export const kioskEn: KioskContent = {
       { id: "ecosystem", label: "Problem", icon: "alert" },
       { id: "process", label: "Design", icon: "component" },
       { id: "prototype", label: "Prototype", icon: "touch" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -57,6 +58,7 @@ export const kioskEn: KioskContent = {
       { id: "backoffice", label: "Back office" },
       { id: "ads", label: "Ads" },
       { id: "anywhere", label: "Anywhere" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
   },
@@ -134,10 +136,10 @@ export const kioskEn: KioskContent = {
     body: "It all hangs on a line 1.22 m from the floor, as far as a seated person can reach. Above it, things to look at. Below it, the buttons that matter. Drag to take the colour away: if the structure can’t stand on its own, colour won’t save it.",
     steps: [
       { title: "Start", detail: "One button, impossible to miss. The ad sits above the line." },
-      { title: "Choose", detail: "Touch the price to add. The same button becomes the counter." },
+      { title: "Choose", detail: "The screen is the window: shelves, codes and how many are left. Touch the price to add." },
       { title: "Look", detail: "Photo, allergens and price, enough to decide with confidence." },
       { title: "Pay", detail: "The reader is ready the moment the basket opens. Just tap." },
-      { title: "Collect", detail: "A number or an arrow: what to do next, at a glance." },
+      { title: "Collect", detail: "Each product is seen leaving its place. In a restaurant, a number to collect." },
     ],
     format: "Screen",
     structure: "Structure",
@@ -284,10 +286,41 @@ export const kioskEn: KioskContent = {
       { title: "Collect", detail: "Products come out only when the person is at the machine." },
     ],
   },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "A machine has nobody beside it to explain. These faults have to be solved on the screen. The answers belong to this revision, and have not been tested on machines.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if the connection drops during payment?",
+        risk: "Nobody knows whether the money has left. The person tries again and may pay twice.",
+        answer: "The screen says what it knows and what it does not, keeps the basket and takes no second payment until it has an answer. If the bank does not confirm, the payment is reversed.",
+        look: { label: "Cut the connection in the simulator", target: "prototype" },
+      },
+      {
+        title: "What if a product gets stuck?",
+        risk: "The person has paid and has nothing, with nobody to complain to.",
+        answer: "The price of that product goes straight back to the credit, with the discount already counted, and the rest of the purchase keeps coming out.",
+        look: { label: "Jam a product in the simulator", target: "prototype" },
+      },
+      {
+        title: "What if the power fails during delivery?",
+        risk: "The machine starts again as if nothing had happened, and the purchase is lost.",
+        answer: "Each product is recorded as it comes out. When the power is back, the machine delivers what is missing or refunds the card.",
+      },
+      {
+        title: "What if the last one is sold through the phone?",
+        risk: "Two people pay for the same bottle, one on the screen and one in the app.",
+        answer: "Payment only goes ahead once the machine has reserved the product. Whoever comes second is told before paying, and keeps the rest of the basket.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Outcome",
     title: "The essentials held. The rest grew.",
-    body: "The original kiosk was tested and is still on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
+    body: "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
     delivered: {
       title: "From the original project",
       items: [
@@ -368,6 +401,7 @@ export const kioskEn: KioskContent = {
     collect: "Collect",
     faults: "Simulate a fault",
     refuse: "Refuse the next payment",
+    offline: "Cut the connection on the next payment",
     jam: "Jam the next product",
     remote: "Remote screen",
     remoteNote: "What the operator controls without visiting the machine.",
@@ -424,7 +458,7 @@ export const kioskEn: KioskContent = {
       needs: { picture: "It still needs a picture.", name: "It still needs a name.", both: "It still needs a picture and a name." },
       preview: "On screen",
       guides: "Safe margin",
-      guidesNote: "Pictures are trimmed and centred for you. No product touches the edge.",
+      guidesNote: "Pictures are trimmed and aligned for you. No product touches the edge.",
     },
     ads: {
       list: "Campaigns",

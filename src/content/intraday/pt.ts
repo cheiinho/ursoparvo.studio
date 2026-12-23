@@ -105,6 +105,7 @@ export const intradayPt: IntradayContent = {
     parts: [
       { id: "problem", label: "Problema", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
@@ -115,6 +116,7 @@ export const intradayPt: IntradayContent = {
       { id: "replace", label: "Substituir" },
       { id: "compare", label: "Comparar" },
       { id: "locate", label: "Localizar" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
@@ -155,12 +157,12 @@ export const intradayPt: IntradayContent = {
     subtitle: "Quando a previsão muda sem ninguém pedir.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. Lançamento e precisão não estão documentados.",
+      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. A funcionalidade foi lançada, mas a precisão não está documentada.",
     heroCaption:
       "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
     resultLabel: "Resultado",
     result:
-      "Um caminho especificado e prototipado, da verificação silenciosa do modelo até ao período afectado no horário da equipa.",
+      "A funcionalidade foi lançada. O design definiu o caminho, da verificação silenciosa do modelo até ao período afectado no horário da equipa.",
     numbers: [
       { value: "30 min", label: "no máximo, entre verificações" },
       { value: "1", label: "interruptor por fila" },
@@ -283,10 +285,41 @@ export const intradayPt: IntradayContent = {
       "O que foi mostrado às pessoas foi o fluxo desta página: um controlo na fila, um anúncio, uma comparação, um problema, um período. O que não ficou estabelecido: se os planeadores sabiam dizer porque começou uma execução, se o banner era notado, se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação, e se a precisão se aproximou do alvo.",
     ],
   },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Quatro perguntas a que o material do projecto não responde. As respostas são propostas feitas para esta página e não foram testadas com planeadores.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se os dados em directo falharem?",
+        risk: "Zero contactos parece um dia calmo. O sistema baixava a previsão e deixava a tarde sem gente.",
+        answer: "Falta de dados não é falta de contactos. As verificações param, a previsão fica como estava e o aviso diz a que horas chegaram os últimos dados.",
+      },
+      {
+        title: "E se o pico acabar logo a seguir?",
+        risk: "A tarde fica dimensionada para um volume que já não existe.",
+        answer: "As verificações continuam. Se o dia voltar ao normal e aí se mantiver, há nova reprevisão, e o aviso diz qual substitui. A previsão da manhã fica sempre como referência.",
+        look: { label: "Ver a previsão anterior", target: "compare" },
+      },
+      {
+        title: "E se o planeador já tiver mexido nos turnos?",
+        risk: "A nova previsão chega depois da decisão, e ninguém sabe se ela ainda serve.",
+        answer: "A reprevisão não altera os turnos. O aviso leva às horas mudadas desde a previsão anterior, e o planeador confirma ou corrige.",
+        look: { label: "Ver o período no horário", target: "locate" },
+      },
+      {
+        title: "E se o planeador não concordar?",
+        risk: "Deixa de confiar nos números e desliga a fila inteira.",
+        answer: "Volta à previsão anterior com uma só acção, para aquele dia. A fila continua activa e fica registado quem mudou e quando.",
+      },
+    ],
+  },
   outcome: {
     kicker: "Resultado",
     title: "Um caminho, da verificação ao período",
-    lede: "O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
+    lede: "A funcionalidade foi lançada. O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
     delivered: {
       title: "O que foi entregue",
       items: [
@@ -297,7 +330,7 @@ export const intradayPt: IntradayContent = {
       ],
     },
     unknowns: [
-      "Se e quando foi lançado.",
+      "Quando foi lançada, e o que mudou entre este design e a versão final.",
       "A precisão medida face ao alvo do brief.",
       "O que a simulação de horários mudou nos turnos.",
       "Que feedback dos clientes mudou o design.",

@@ -9,6 +9,7 @@ import {
   Section,
   Steps,
   Tag,
+  WhatIfList,
 } from "@/components/case/blocks";
 import DayChart from "@/components/intraday/DayChart";
 import Scene from "@/components/intraday/Scene";
@@ -55,6 +56,13 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
         {content.experience.solutions.map((solution, index) => (
           <Scene key={solution.id} content={content} solution={solution} index={index} />
         ))}
+      </Part>
+
+      <Part>
+        <Section id="whatifs" kicker={content.whatifs.kicker} title={content.whatifs.title} tag={tag("exploration")}>
+          <p className="type-lede">{content.whatifs.lede}</p>
+          <WhatIfList content={content.whatifs} />
+        </Section>
       </Part>
 
       <Part>

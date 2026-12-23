@@ -1,0 +1,420 @@
+/* ——— Behind the glass ———
+ * In a vending machine the screen is the window: shelves run from edge to edge,
+ * each place has its code, and what stands behind the first one is the stock.
+ * Restaurant screens keep their plates.
+ */
+
+.by-screen {
+  --k-ledge: #c2cadb;
+  --k-ledge-lip: #a7b1c7;
+}
+
+.by-screen[data-theme="dark"] {
+  --k-ledge: #3a4358;
+  --k-ledge-lip: #56617b;
+}
+
+.by-screen[data-theme="contrast"] {
+  --k-ledge: #000000;
+  --k-ledge-lip: #ffffff;
+}
+
+.by-screen[data-theme="wire"] {
+  --k-ledge: #ffffff;
+  --k-ledge-lip: #8b909c;
+}
+
+.by-ledge {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  padding-inline: var(--edge);
+  border-top: 6px solid var(--k-ledge-lip);
+  background: var(--k-ledge);
+}
+
+.by-screen:is([data-theme="contrast"], [data-theme="wire"]) .by-ledge {
+  border-bottom: 3px solid var(--k-ledge-lip);
+}
+
+.by-ledge b {
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 38px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The shelf ignores the margins of the screen */
+.by-frame[data-venue="vending"] .by-row--main {
+  gap: 0;
+  margin: 0 calc(var(--edge) * -1) -28px;
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile {
+  gap: 0;
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-lit,
+.by-frame[data-venue="vending"] .by-product__photo .by-lit {
+  border-radius: 0;
+  background: var(--k-well);
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile__text {
+  padding: 20px var(--edge) 28px;
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile__open::after {
+  border-radius: 0;
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile__open:is(:focus-visible, [data-cursor])::after {
+  outline-offset: -8px;
+}
+
+/* The lead has its words on the wall of the cabinet, above the same shelf */
+.by-frame[data-venue="vending"] .by-row--main .by-tile--lead {
+  grid-template-rows: minmax(0, 1fr) auto;
+  border-radius: 0;
+  background: var(--k-well) !important;
+}
+
+.by-frame[data-venue="vending"] .by-tile--lead .by-ledge {
+  order: 2;
+  grid-column: 1 / -1;
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile--lead .by-tile__text {
+  padding-block: 40px;
+}
+
+/* Everything stands on the shelf instead of floating in a tile */
+.by-frame[data-venue="vending"] :is(.by-row--main, .by-product__photo) .by-lit > .by-photo:not([data-cover]) {
+  inset: auto 0 0;
+  width: 56%;
+  height: 84%;
+  margin: 0 auto;
+  object-position: bottom;
+  transform-origin: bottom;
+}
+
+.by-frame[data-venue="vending"] .by-lit > .by-photo--behind-1:not([data-cover]) {
+  filter: brightness(0.82);
+  transform: translate(11%, -3%) scale(0.93);
+}
+
+.by-frame[data-venue="vending"] .by-lit > .by-photo--behind-2:not([data-cover]) {
+  filter: brightness(0.66);
+  transform: translate(21%, -6%) scale(0.87);
+}
+
+.by-lit > .by-photo[class*="behind"][data-cover],
+.by-screen[data-theme="wire"] .by-photo[class*="behind"] {
+  display: none;
+}
+
+/* A cup is not as tall as a can */
+.by-frame[data-venue="vending"] :is(.by-row--main, .by-product__photo) .by-lit:has(+ .by-ledge:empty) > .by-photo:not([data-cover]) {
+  height: 58%;
+}
+
+.by-frame[data-venue="vending"] .by-product__photo {
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin-inline: calc(var(--edge) * -1);
+}
+
+.by-frame[data-venue="vending"] .by-product__photo > .by-badge {
+  left: var(--edge);
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-badge {
+  left: var(--edge);
+}
+
+.by-frame[data-venue="vending"] .by-row--main .by-tile--lead > .by-badge {
+  right: var(--edge);
+  left: auto;
+}
+
+/* ——— Delivery: from its place to the hatch ——— */
+
+.by-ticket[data-cabinet] {
+  overflow: hidden;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 28px;
+  min-height: 0 !important;
+  padding: 44px 0 0;
+}
+
+.by-ticket[data-cabinet] > .by-ticket__sign {
+  margin-left: 40px;
+}
+
+.by-ticket[data-cabinet] > .by-ticket__sign .by-icon {
+  width: 132px;
+  height: 132px;
+  margin: 0;
+}
+
+.by-ticket[data-cabinet] > div:not(.by-cabinet) {
+  padding-right: 44px;
+}
+
+.by-cabinet {
+  --place: 262px;
+
+  position: relative;
+  grid-column: 1 / -1;
+  background: var(--k-well);
+  color: var(--k-ink);
+}
+
+.by-cabinet__shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.by-cabinet__place {
+  position: relative;
+  display: block;
+  height: var(--place);
+}
+
+.by-cabinet .by-photo {
+  position: absolute;
+  inset: auto 0 0;
+  width: 70%;
+  height: 84%;
+  margin: 0 auto;
+  object-position: bottom;
+}
+
+.by-cabinet .by-ledge {
+  justify-content: center;
+  height: 50px;
+  padding: 0;
+}
+
+/* What is not yours steps back. Yours has its code lit. */
+.by-cabinet li:not([data-mine]) .by-photo {
+  opacity: 0.28;
+}
+
+.by-cabinet li[data-mine] .by-ledge b {
+  background: var(--k-blue);
+  color: var(--k-on-blue);
+}
+
+.by-cabinet li[data-next] .by-photo {
+  animation: by-push 1100ms ease-in both;
+}
+
+.by-cabinet li[data-stuck] .by-photo {
+  rotate: 14deg;
+}
+
+.by-cabinet li[data-stuck] .by-ledge b {
+  background: var(--k-warn-bg);
+  color: var(--k-warn);
+}
+
+.by-cabinet__hatch {
+  position: relative;
+  height: var(--place);
+  background: #0e1220;
+}
+
+.by-cabinet__hatch > span {
+  position: absolute;
+  bottom: 18px;
+  left: calc((var(--column) * 100% / 3) + var(--nth) * 96px);
+  width: calc(100% / 3);
+  height: calc(var(--place) - 30px);
+  animation: by-fall 420ms cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+
+.by-cabinet__hatch > span[data-poured] {
+  height: calc(var(--place) * 0.62);
+  animation-name: by-pour;
+}
+
+@keyframes by-push {
+  to {
+    translate: 0 10px;
+    scale: 1.08;
+  }
+}
+
+@keyframes by-fall {
+  from {
+    translate: 0 -420px;
+  }
+}
+
+@keyframes by-pour {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Under the picture, the words stay short */
+.by-ticket[data-cabinet] ~ .by-units {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+.by-ticket[data-cabinet] ~ .by-units li {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.by-ticket[data-cabinet] ~ .by-units .by-lit {
+  height: 116px;
+  margin: 0;
+  border-radius: 28px;
+}
+
+.by-ticket[data-cabinet] ~ .by-units .by-units__mark {
+  position: static;
+}
+
+.by-screen[data-format="landscape"] .by-ticket[data-cabinet] {
+  align-content: start;
+}
+
+.by-screen[data-format="landscape"] .by-cabinet {
+  --place: 176px;
+}
+
+.by-screen[data-format="landscape"] .by-ticket[data-cabinet] > .by-ticket__sign .by-icon {
+  width: 100px;
+  height: 100px;
+}
+
+/* ——— Lying down: one shelf, all at the same height ——— */
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-row--main .by-tile--lead {
+  display: flex;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-tile--lead > :is(.by-lit, .by-ledge) {
+  order: 0;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-tile--lead .by-tile__text {
+  order: 1;
+  --fill: var(--k-well);
+
+  background: var(--k-bg);
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-row--main .by-tile__text {
+  padding: 16px 28px 28px var(--edge);
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-tile__detail {
+  display: none;
+}
+
+/* A long name never moves its shelf */
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-popular .by-tile__open {
+  min-height: 2.4em;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-popular .by-tile .by-tile__open {
+  font-size: 34px !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-popular .by-tile .by-buy {
+  min-height: 88px;
+  font-size: 34px;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-grid .by-tile > .by-lit {
+  flex-basis: 330px;
+}
+
+.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-product__photo {
+  margin-right: 0;
+}
+
+.by-screen[data-format="landscape"] .by-delivery:has(.by-cabinet) {
+  grid-template-columns: 1080px minmax(0, 1fr);
+}
+
+.by-screen[data-format="landscape"] .by-ticket[data-cabinet] ~ .by-units {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.by-screen[data-format="landscape"] .by-delivery:has(.by-cabinet) .by-actions {
+  grid-auto-flow: row;
+}
+
+/* ——— Low or large: the prices come before the shelf ——— */
+
+.by-stage:is([data-low], [data-large]) .by-frame[data-venue="vending"] .by-popular .by-ledge {
+  height: 14px;
+}
+
+.by-stage:is([data-low], [data-large]) .by-frame[data-venue="vending"] .by-popular .by-ledge b {
+  display: none;
+}
+
+.by-stage:is([data-low], [data-large]) .by-frame[data-venue="vending"] .by-popular .by-tile:not(.by-tile--lead) .by-tile__text {
+  padding-block: 12px 28px;
+}
+
+.by-stage[data-low] .by-frame[data-venue="vending"] .by-popular > .by-row {
+  row-gap: 0;
+}
+
+.by-screen[data-theme="contrast"] .by-cabinet__hatch {
+  background: #000000;
+}
+
+/* Larger words need the width more than the margin does */
+.by-stage[data-large] .by-frame[data-venue="vending"] .by-popular .by-tile:not(.by-tile--lead) .by-tile__text {
+  padding-right: 16px;
+}
+
+.by-stage[data-large] .by-frame[data-venue="vending"] .by-popular .by-tile--lead .by-tile__text {
+  padding-block: 24px;
+}
+
+.by-screen[data-format="landscape"] .by-ticket[data-cabinet] {
+  align-self: start;
+}
+
+/* The structure shows places, never pictures */
+.by-screen[data-theme="wire"] img {
+  object-position: -9999px 0 !important;
+}
+
+/* With money to give back, that message needs the room */
+.by-delivery:has(.by-alert) .by-cabinet {
+  --place: 196px;
+}
+
+/* The operator sees the product on its shelf, with the same safe area */
+.by-proof__screen[data-guides] [data-venue="vending"] .by-lit:has(+ .by-ledge)::before {
+  inset: 16% 22% 0;
+}
+
+.by-proof__screen [data-venue="vending"] .by-row--main {
+  grid-template-columns: minmax(0, 1fr) !important;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
