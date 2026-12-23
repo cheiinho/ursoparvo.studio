@@ -8,7 +8,6 @@ export type HeaderDict = {
   contactNav: string;
   /** Subject of the email the invitation opens. */
   contactSubject: string;
-  langLabel: string;
   langAria: string;
   /** Used when the page has no translation and the toggle goes to the other home. */
   langAriaHome: string;

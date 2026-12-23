@@ -97,7 +97,6 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-micro: 160ms;
   --dur-reveal: 560ms;
-  --dur-theme: 200ms;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -191,7 +190,6 @@ body {
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--dur-theme) var(--ease-standard);
 }
 
 a,
@@ -444,7 +442,7 @@ time {
   text-decoration-thickness: 2px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .site-header__sections {
     order: 0;
     flex: 0 1 auto;
@@ -458,9 +456,17 @@ time {
   height: 40px;
 }
 
+/* PT and EN side by side: the page's own language in full ink, the other one is the link */
+.site-header__langs {
+  display: flex;
+  align-items: center;
+}
+
 .site-header__lang {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 36px;
   min-height: 44px;
   font-size: var(--t-body-sm);
   font-weight: var(--fw-medium);
@@ -468,7 +474,7 @@ time {
   text-decoration: none;
 }
 
-.site-header__lang:hover {
+.site-header__lang:is(:hover, [aria-current]) {
   color: var(--text);
 }
 
@@ -582,9 +588,6 @@ button.site-footer__item:hover {
   height: 18px;
   border-radius: 999px;
   box-shadow: inset 6px -6px 0 0 var(--text);
-  transition:
-    box-shadow var(--dur-theme) var(--ease-standard),
-    background-color var(--dur-theme) var(--ease-standard);
 }
 
 .dark .theme-dot {
@@ -606,7 +609,7 @@ button.site-footer__item:hover {
   stroke-linejoin: round;
 }
 
-:is(.home-cta, .form-submit, .site-header__lang, .site-footer__item, .home-close__studio) {
+:is(.home-cta, .form-submit, .site-footer__item, .home-close__studio) {
   gap: var(--space-2);
 }
 
@@ -653,8 +656,7 @@ button.site-footer__item:hover {
   }
 
   .theme-dot,
-  .menu-glyph::before,
-  .menu-glyph::after {
+  .menu-glyph > span {
     forced-color-adjust: none;
     background: ButtonText;
   }
@@ -836,8 +838,22 @@ button.site-footer__item:hover {
   --header-h: calc(92px + env(safe-area-inset-top, 0px));
 }
 
+/* Over the hero, whatever its own height, so no strip of page shows above the yellow */
 .shell--hero .site-header {
+  position: absolute;
+  inset: 0 0 auto;
   background: transparent;
+}
+
+/* Safari paints its bars with the colour of the body: by day it continues the
+   yellow, and the page under the hero keeps its own surface. */
+:root:not(.dark) body:has(.shell--hero) {
+  background-color: #ffff50;
+}
+
+.shell--hero {
+  position: relative;
+  background: var(--surface);
 }
 
 :root:not(.dark) .shell--hero .site-header {
@@ -851,12 +867,11 @@ button.site-footer__item:hover {
   --view-h: 100vh;
   --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
 
-  margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
+  margin-top: calc(-1 * var(--header-offset));
   padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
   position: relative;
   overflow: hidden;
   background: var(--hero-yellow);
-  transition: background-color 400ms var(--ease-standard);
 }
 
 .dark .home-hero {
@@ -889,8 +904,12 @@ button.site-footer__item:hover {
 /* Same query as HeroScene.tsx */
 @media (max-aspect-ratio: 1/1) {
   .home-hero {
-    --frame-h: min(177.78vw, var(--view-h));
+    /* As wide as the screen, so the drawing reaches both edges. The empty yellow
+       under the river is trimmed, and the opening sentence shows below it. */
+    --frame-h: min(177.78vw, var(--view-h) / 0.8);
 
+    height: calc(0.8 * var(--frame-h));
+    margin-bottom: calc(-1 * var(--space-12));
     padding-top: 0;
   }
 }
@@ -912,6 +931,7 @@ button.site-footer__item:hover {
 .home-hero__day .home-hero__animation--mobile {
   inset: 41.25% 0 auto;
   height: 34.375%;
+  filter: brightness(1.015); /* its yellow is a shade darker than the page */
 }
 
 /*
@@ -955,7 +975,6 @@ button.site-footer__item:hover {
   height: 9.877%;
   background: #0a0a0a;
   mask: url("/hero/dormir-water.webp") 0 0 / 100% 100% no-repeat;
-  transition: background-color 400ms var(--ease-standard);
 }
 
 .dark .home-hero__water {
@@ -977,7 +996,14 @@ button.site-footer__item:hover {
   color: var(--hero-yellow);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 400ms var(--ease-standard);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* The sky between the header and the bear */
+  .home-hero__stars {
+    inset: var(--header-h) 0 auto;
+    height: calc((0.42 * var(--frame-h) - var(--header-h)) / 0.64);
+  }
 }
 
 .dark .home-hero__stars {
@@ -1431,9 +1457,8 @@ a.form-submit {
   height: 14px;
 }
 
-.menu-glyph::before,
-.menu-glyph::after {
-  content: "";
+/* Real elements: Safari kept the old colour on pseudo-elements after a change of theme */
+.menu-glyph > span {
   position: absolute;
   left: 0;
   width: 100%;
@@ -1443,20 +1468,20 @@ a.form-submit {
   transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), top 0.4s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-.menu-glyph::before {
+.menu-glyph > :first-child {
   top: 2px;
 }
 
-.menu-glyph::after {
+.menu-glyph > :last-child {
   top: 10px;
 }
 
-.mobile-menu.is-open .menu-glyph::before {
+.mobile-menu.is-open .menu-glyph > :first-child {
   top: 6px;
   transform: rotate(45deg);
 }
 
-.mobile-menu.is-open .menu-glyph::after {
+.mobile-menu.is-open .menu-glyph > :last-child {
   top: 6px;
   transform: rotate(-45deg);
 }
@@ -1470,13 +1495,16 @@ a.form-submit {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
 
+@media (max-width: 899.98px) {
   .site-header__sections {
     display: none;
   }
 }
 
-@media (min-width: 768px) {
+/* Same width as MobileMenu.tsx */
+@media (min-width: 900px) {
   .mobile-menu {
     display: none;
   }

@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment, type CSSProperties } from "react";
 import Icon from "@/components/case/Icon";
@@ -15,9 +15,6 @@ type PageParams = { params: Promise<{ lang: string }> };
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
-
-/** The browser bar continues the yellow of the hero. */
-export const viewport: Viewport = { themeColor: "#ffff50" };
 
 export async function generateMetadata({
   params,

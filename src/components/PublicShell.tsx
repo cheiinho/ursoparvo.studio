@@ -8,9 +8,9 @@ import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import Motion from "@/components/Motion";
+import ThemeColor from "@/components/ThemeColor";
 import MobileMenu from "@/components/MobileMenu";
-import { HOME_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
-import Icon from "@/components/case/Icon";
+import { HOME_PATH, LANGS, STUDIO_PATH, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
   lang: Lang;
@@ -50,6 +50,7 @@ export default function PublicShell({
   return (
     <div className={overHero ? "shell shell--hero" : "shell"}>
       <Motion />
+      <ThemeColor light={overHero ? "#ffff50" : "#ffffff"} />
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
@@ -84,16 +85,26 @@ export default function PublicShell({
                 {contact.label}
               </a>
             </div>
-            <Link
-              href={langHref}
-              className="site-header__lang"
-              aria-label={untranslated ? header.langAriaHome : header.langAria}
-              lang={header.langHrefLang}
-              hrefLang={header.langHrefLang}
-            >
-              <Icon name="globe" inline />
-              {header.langLabel}
-            </Link>
+            <div className="site-header__langs">
+              {LANGS.map((code) =>
+                code === lang ? (
+                  <span key={code} className="site-header__lang" aria-current="true">
+                    {code.toUpperCase()}
+                  </span>
+                ) : (
+                  <Link
+                    key={code}
+                    href={langHref}
+                    className="site-header__lang"
+                    aria-label={untranslated ? header.langAriaHome : header.langAria}
+                    lang={header.langHrefLang}
+                    hrefLang={header.langHrefLang}
+                  >
+                    {code.toUpperCase()}
+                  </Link>
+                ),
+              )}
+            </div>
             <ThemeToggle labels={theme} />
             <MobileMenu
               openLabel={header.menuOpen}

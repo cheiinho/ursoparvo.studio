@@ -62,7 +62,14 @@ export default function MobileMenu({ openLabel, closeLabel, label, links, action
       }
     }
     document.addEventListener("keydown", onKey);
+    // Turned sideways, the menu gives way to the links: close it, or the page stays locked.
+    const wide = window.matchMedia("(min-width: 900px)");
+    const onWide = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onWide);
     return () => {
+      wide.removeEventListener("change", onWide);
       root.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
@@ -79,7 +86,10 @@ export default function MobileMenu({ openLabel, closeLabel, label, links, action
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="menu-glyph" aria-hidden="true" />
+        <span className="menu-glyph" aria-hidden="true">
+          <span />
+          <span />
+        </span>
       </button>
       <div
         ref={panelRef}

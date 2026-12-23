@@ -16,7 +16,6 @@ export const en: Dict = {
     workNav: "Work",
     contactNav: "Discuss a project",
     contactSubject: "Project",
-    langLabel: "PT",
     langAria: "PT, ver esta página em português",
     langAriaHome: "PT, página inicial em português",
     langHrefLang: "pt-PT",
