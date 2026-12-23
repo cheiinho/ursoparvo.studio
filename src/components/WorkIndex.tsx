@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import Tags from "@/components/case/Tags";
 import { projectLink, projectsByKind } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
+import { caseTitle } from "@/lib/motion";
 import Icon from "@/components/case/Icon";
 
 const COLUMNS: Record<Lang, { case: string; sector: string; role: string; year: string }> = {
@@ -35,7 +37,9 @@ export function ProductCards({ lang }: { lang: Lang }) {
               <th role="rowheader" scope="row" className="work-table__case">
                 {link ? (
                   <Link href={link.href} hrefLang={link.hrefLang} className="work-table__link">
-                    {project.title[lang]}
+                    <ViewTransition name={caseTitle(project.slug)} share="case-title" default="none">
+                      <span className="case-name">{project.title[lang]}</span>
+                    </ViewTransition>
                     <Icon name="arrow" inline />
                   </Link>
                 ) : (

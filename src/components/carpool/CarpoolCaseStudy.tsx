@@ -23,6 +23,7 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
   return (
     <CaseStudy
       id="cp"
+      slug="carpool"
       className="cp"
       cover={c.cover}
       contents={c.contents}

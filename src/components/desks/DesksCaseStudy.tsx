@@ -33,6 +33,7 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
   return (
     <CaseStudy
       id="dk"
+      slug="desk-booking"
       className="dk"
       cover={c.cover}
       contents={c.contents}

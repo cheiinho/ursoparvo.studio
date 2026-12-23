@@ -295,7 +295,7 @@ export const galleryPt: GalleryContent = {
       { title: "Três colunas ou uma", detail: "Decide a largura do componente, não a do ecrã." },
       { title: "O corte tem um foco", detail: "O ponto escolhido nunca fica de fora." },
       { title: "O vídeo pode parar", detail: "Sem som, só quando visível, e parado para quem pede menos movimento." },
-      { title: "O texto cede à imagem", detail: "Num tile estreito, a descrição sai. Em grande, aparece inteira." },
+      { title: "O texto cede à imagem", detail: "Com rato, só aparece ao passar por cima. No telemóvel, está sempre à vista." },
       { title: "Aberta, não corta", detail: "Cada ficheiro aparece na sua proporção." },
       { title: "Funciona com teclado", detail: "Tab percorre, setas mudam de tile, Escape fecha." },
     ],

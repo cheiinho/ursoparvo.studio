@@ -23,6 +23,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
   return (
     <CaseStudy
       id="ix"
+      slug="intraday-reforecasting"
       className="intraday"
       cover={content.cover}
       contents={content.contents}

@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
+import Motion from "@/components/Motion";
 import MobileMenu from "@/components/MobileMenu";
 import { HOME_PATH, STUDIO_PATH, type Lang } from "@/lib/i18n";
 import Icon from "@/components/case/Icon";
@@ -48,6 +49,7 @@ export default function PublicShell({
   const contact = { href: contactHref(header.contactSubject), label: header.contactNav };
   return (
     <div className={overHero ? "shell shell--hero" : "shell"}>
+      <Motion />
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">

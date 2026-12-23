@@ -633,6 +633,14 @@ button.site-footer__item:hover {
   margin-inline-start: 0.35em;
   vertical-align: -0.05em;
   color: var(--text-secondary);
+  transition: translate 420ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .work-table__row:hover .ui-icon,
+  .case-next__link:hover .ui-icon {
+    translate: 0.35em 0;
+  }
 }
 
 /* Small rows: the arrow keeps the corner, so a long name never pushes it to a line of its own */
@@ -647,6 +655,7 @@ button.site-footer__item:hover {
 }
 
 .case-next__title .ui-icon {
+  transition: translate 420ms var(--ease-out);
   align-self: center;
   width: 0.75em;
   height: 0.75em;
@@ -959,6 +968,11 @@ button.site-footer__item:hover {
 .work-table__link {
   color: inherit;
   text-decoration: none;
+}
+
+/* One box, so the name can travel to the page of the case */
+.case-name {
+  display: inline-block;
 }
 
 /* The case name is the link; its hit area covers the row */

@@ -1,0 +1,171 @@
+/* ——— Motion ———
+ * One idea: things arrive in the order they are read. Titles uncover, lists come
+ * one by one, pictures open, and the name of a case travels to its own page.
+ * The opening text of a page or section never moves. Each motion plays once and leaves no style behind.
+ * `Motion.tsx` holds the pieces below the screen; their list is in lib/motion.ts.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Titles: uncovered from the first line down */
+  :is(.home-studio h2, .case-section > h2) {
+    animation: motion-uncover 720ms var(--ease-out) var(--motion-delay, 0ms) backwards;
+  }
+
+  /* Lists: one after the other. The delay on load follows the place in the list */
+  :is(
+      .work-table__row,
+      .case-numbers > li,
+      .case-cards > li,
+      .case-steps > li,
+      .case-whatifs > li,
+      .case-checklist li
+    ) {
+    animation: motion-arrive 560ms var(--ease-out) var(--motion-delay, var(--motion-place, 0ms))
+      backwards;
+  }
+
+  :is(.work-table__row, .case-numbers > li):nth-child(2) {
+    --motion-place: 70ms;
+  }
+
+  :is(.work-table__row, .case-numbers > li):nth-child(3) {
+    --motion-place: 140ms;
+  }
+
+  :is(.work-table__row, .case-numbers > li):nth-child(4) {
+    --motion-place: 210ms;
+  }
+
+  .work-table__row:nth-child(5) {
+    --motion-place: 280ms;
+  }
+
+  /* Pictures and scenes: they open */
+  .case-overview > .case-wide,
+  .case-section
+    > :not(
+      p,
+      h2,
+      h3,
+      h4,
+      dl,
+      details,
+      .case-section__head,
+      .case-cards,
+      .case-steps,
+      .case-whatifs,
+      .case-outcome,
+      .case-group,
+      .case-measure
+    ) {
+    animation: motion-open 800ms var(--ease-out) var(--motion-delay, 0ms) backwards;
+  }
+
+  /* The gallery that opens its case: tile by tile */
+  .gg-overture .gg-tile__button {
+    animation: motion-tile 900ms var(--ease-out) var(--motion-delay, 0ms) backwards;
+  }
+
+  /* The sentence of the home page: words light up at reading pace */
+  .home-statement__word {
+    animation: motion-light 480ms var(--ease-standard) calc(200ms + var(--word) * 60ms) backwards;
+  }
+
+  [data-hold="wait"] {
+    opacity: 0;
+  }
+
+  [data-hold="wait"],
+  [data-hold="wait"] :is(.home-statement__word, .pchart__enter) {
+    animation: none;
+  }
+
+  /* A sentence that waits is dim, not gone */
+  .home-statement[data-hold="wait"] {
+    opacity: 0.25;
+  }
+}
+
+@media print {
+  [data-hold="wait"] {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-uncover {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.4em);
+  }
+
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+    transform: none;
+  }
+}
+
+@keyframes motion-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes motion-open {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 14%);
+    transform: translateY(28px);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes motion-tile {
+  from {
+    clip-path: inset(100% 0 0 round var(--radius-ui));
+  }
+
+  to {
+    clip-path: inset(0 round var(--radius-ui));
+  }
+}
+
+@keyframes motion-light {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* ——— From one page to the next ——— */
+
+::view-transition-group(.case-title) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* The same words in two sizes: the old ones leave at once, so they never show double */
+::view-transition-old(.case-title),
+::view-transition-new(.case-title) {
+  width: 100%;
+  height: 100%;
+}
+
+::view-transition-old(.case-title) {
+  animation-duration: 90ms;
+}
+
+::view-transition-new(.case-title) {
+  animation-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

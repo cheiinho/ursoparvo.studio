@@ -124,12 +124,13 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
   return (
     <CaseStudy
       id="gg"
+      slug="global-gallery"
       className="gg"
       cover={c.cover}
       contents={c.contents}
       pieces={piecesOf(c.contents, "build", "languages")}
       hero={
-        <div className="gg-preview">
+        <div className="gg-preview gg-overture">
           <Gallery
             slots={COMPOSITIONS[6]}
             items={STARTING_MEDIA[6].map((id) => ({ id, text: c.ui.library[id] }))}
