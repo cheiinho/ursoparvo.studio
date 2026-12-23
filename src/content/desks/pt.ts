@@ -5,6 +5,14 @@ const OFFICE = "Escritório Norte";
 const FLOOR = "Piso 5";
 const open = { place: "open", needsDesk: true, desk: "021", booked: null } as const;
 
+/** Said twice on the page: with the other rules, and beside the screen. */
+const FIXED_RULES = [
+  { title: "Pedir", detail: "Média de 3 ou mais dias por semana, nos últimos 30 dias." },
+  { title: "Manter", detail: "Pelo menos 4 dias por semana." },
+  { title: "Aviso", detail: "Abaixo disso, um email dá 30 dias para recuperar." },
+  { title: "Retirada", detail: "Se não recuperar, perde o lugar e espera 3 meses para pedir outro." },
+];
+
 export const desksPt: DesksContent = {
   locale: "pt-PT",
   meta: {
@@ -18,6 +26,7 @@ export const desksPt: DesksContent = {
     inference: "Interpretação",
     reconstruction: "Interface reconstruída, textos revistos",
     illustrative: "Ilustrativo",
+    exploration: "Exploração de design",
   },
   guide: "Como explorar",
   cover: {
@@ -39,7 +48,7 @@ export const desksPt: DesksContent = {
     facts: [
       { term: "Sector", detail: "Indústria automóvel · produto interno" },
       { term: "Ano", detail: "2024" },
-      { term: "Papel", detail: "Product design", tags: true },
+      { term: "Papel", detail: "UX research, Product design", tags: true },
       { term: "Âmbito", detail: "Reservas, presença, definições, convidados, relatórios e emails" },
       { term: "Entrega", detail: "Cenários, fluxos, ecrãs de computador e telemóvel, estados e mensagens" },
       { term: "Utilizadores", detail: "Quem vai ao escritório, quem recebe convidados e quem gere o espaço" },
@@ -60,11 +69,13 @@ export const desksPt: DesksContent = {
       { id: "messages", label: "Mensagens", icon: "mail" },
       { id: "guests", label: "Gestão", icon: "people" },
       { id: "standards", label: "Normas", icon: "shield" },
+      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
       { id: "outcome", label: "Resultado", icon: "flag" },
     ],
     items: [
       { id: "brief", label: "Do piso à secretária" },
       { id: "scenarios", label: "Cenários" },
+      { id: "requirements", label: "Requisitos" },
       { id: "process", label: "Como foi desenhado" },
       { id: "flow", label: "Como funciona" },
       { id: "day", label: "Reservar um dia" },
@@ -77,6 +88,7 @@ export const desksPt: DesksContent = {
       { id: "guests", label: "Convidados" },
       { id: "reports", label: "Relatórios" },
       { id: "standards", label: "Normas" },
+      { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
@@ -105,10 +117,80 @@ export const desksPt: DesksContent = {
       { title: "Viajar com lugar fixo", detail: "Tem secretária num escritório e vai a outro." },
     ],
   },
+  requirements: {
+    kicker: "Regras",
+    headline: "As regras do produto, num só sítio",
+    body: "São os requisitos que os ecrãs tinham de cumprir. Cada grupo leva à parte do caso onde se vêem a funcionar.",
+    groups: [
+      {
+        title: "Reservar",
+        target: "day",
+        link: "Reservar um dia",
+        items: [
+          { title: "Dias", detail: "Duas semanas, de segunda a sexta." },
+          { title: "Secretária", detail: "Pedida por omissão. Quem não precisa de uma reserva só a entrada." },
+          { title: "Piso cheio", detail: "Pode entrar, sem lugar marcado." },
+          { title: "Piso indisponível", detail: "Não aceita reservas." },
+          { title: "Um escritório por dia", detail: "Quem já reservou noutro não faz uma segunda reserva." },
+        ],
+      },
+      {
+        title: "Presença",
+        target: "presence",
+        link: "Ver a presença",
+        items: [
+          { title: "Mínimo", detail: "Média de 3 dias por semana." },
+          { title: "Período", detail: "Os últimos 6 meses." },
+          { title: "O que se compara", detail: "Reservas e entradas, para mostrar quando não batem certo." },
+          { title: "Excepção", detail: "Os dias com secretária fixa não entram nessa comparação." },
+        ],
+      },
+      {
+        title: "Secretária fixa",
+        target: "fixed",
+        link: "Fixar uma secretária",
+        items: [
+          ...FIXED_RULES,
+          { title: "Piso", detail: "Só no piso da unidade da pessoa." },
+          { title: "Reservas", detail: "Com lugar fixo, não é preciso reservar." },
+        ],
+      },
+      {
+        title: "Veículo",
+        target: "vehicle",
+        link: "Registar um veículo",
+        items: [
+          { title: "Dados", detail: "Tipo, motor e matrícula." },
+          { title: "Autorização", detail: "Sem ela, o veículo não é registado." },
+        ],
+      },
+      {
+        title: "Convidados",
+        target: "guests",
+        link: "Reservar para um convidado",
+        items: [
+          { title: "Limite", detail: "10 reservas de cada vez. Para criar outra, cancela-se uma." },
+          { title: "Pisos", detail: "Só aqueles a que a pessoa tem acesso." },
+          { title: "Obrigatório", detail: "Nome, empresa e email." },
+          { title: "Opcional", detail: "Departamento e telefone." },
+        ],
+      },
+      {
+        title: "Gestão",
+        target: "reports",
+        link: "Abrir o relatório",
+        items: [
+          { title: "Retirar um lugar", detail: "Pede confirmação, e a pessoa recebe um email." },
+          { title: "Histórico", detail: "As secretárias canceladas continuam na lista." },
+          { title: "Resumo", detail: "Quem gere recebe um email com as retiradas e os motivos." },
+        ],
+      },
+    ],
+  },
   process: {
     kicker: "Processo",
     headline: "Da situação ao ecrã, e do ecrã ao ajuste",
-    body: "Cada cenário foi desenhado do princípio ao fim, incluindo o email que chega depois. O desenho foi sendo ajustado com o feedback recebido. Dois desses ajustes ficaram documentados.",
+    body: "Cada cenário foi desenhado do princípio ao fim, incluindo o email que chega depois. O trabalho incluiu pesquisa e testes de usabilidade, e o desenho foi sendo ajustado com o feedback recebido. Dois desses ajustes ficaram documentados.",
     steps: [
       { title: "Cenários", detail: "Quem é a pessoa, o que precisa e o que pode correr mal." },
       { title: "Fluxos", detail: "O caminho de cada cenário, ecrã a ecrã, até à confirmação." },
@@ -289,12 +371,7 @@ export const desksPt: DesksContent = {
       "Mude a situação para ver as outras respostas do ecrã.",
     ],
     caption: "Reconstrução das definições de secretária fixa e do que muda no ecrã principal.",
-    rules: [
-      { title: "Pedir", detail: "Média de 3 ou mais dias por semana, nos últimos 30 dias." },
-      { title: "Manter", detail: "Pelo menos 4 dias por semana." },
-      { title: "Aviso", detail: "Abaixo disso, um email dá 30 dias para recuperar." },
-      { title: "Retirada", detail: "Se não recuperar, perde o lugar e espera 3 meses para pedir outro." },
-    ],
+    rules: FIXED_RULES,
     ui: {
       situation: "Situação",
       situations: { can: "Pode pedir", none: "Sem lugares", low: "Presença baixa", removed: "Retirada" },
@@ -544,6 +621,39 @@ export const desksPt: DesksContent = {
     ],
     note: "É uma verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto.",
   },
+  whatifs: {
+    kicker: "Imprevistos",
+    title: "E se correr mal?",
+    lede: "Quatro situações que os ficheiros do projecto não resolvem. As respostas são propostas feitas para esta página e não foram testadas.",
+    riskLabel: "O que pode acontecer",
+    answerLabel: "Resposta",
+    items: [
+      {
+        title: "E se a pessoa reservar e não aparecer?",
+        risk: "O lugar fica vazio o dia inteiro, e o piso aparece cheio a quem precisava dele.",
+        answer: "A meio da manhã, sem entrada registada, a pessoa recebe uma pergunta: ainda vem? Sem resposta, o lugar volta a ficar livre e quem encontrou o piso cheio é avisado.",
+        look: { label: "Ver o aviso de lugares livres", target: "notices" },
+      },
+      {
+        title: "E se duas pessoas escolherem a mesma secretária?",
+        risk: "As duas vêem a 021 livre e confirmam quase ao mesmo tempo. Uma delas chega e encontra o lugar ocupado.",
+        answer: "Fica com o lugar quem confirmou primeiro. A outra recebe a resposta no próprio cartão, com o motivo e outra secretária livre já escolhida.",
+        look: { label: "Ver as partes do cartão", target: "card" },
+      },
+      {
+        title: "E se cancelar sem querer?",
+        risk: "Um toque a mais, e o lugar pode passar logo para outra pessoa.",
+        answer: "O cartão volta ao que era, com a mesma secretária escolhida, e um toque repõe a reserva. Falta guardar o lugar durante um minuto, para o engano não ter custo.",
+        look: { label: "Reservar, cancelar e repor", target: "day" },
+      },
+      {
+        title: "E se a pessoa estiver de férias ou de baixa?",
+        risk: "A média desce sem que tenha faltado. Recebe o aviso, e pode perder a secretária fixa enquanto está fora.",
+        answer: "Os dias de ausência registada não entram na média, e os 30 dias para recuperar só contam a partir do regresso. O email diz que dias ficaram de fora.",
+        look: { label: "Ver o email de presença", target: "messages" },
+      },
+    ],
+  },
   outcome: {
     kicker: "Resultado",
     headline: "Um cartão que responde, mesmo quando a resposta é não",
@@ -569,6 +679,7 @@ export const desksPt: DesksContent = {
     limitsTitle: "O que não se sabe",
     limits: [
       "Quantas pessoas o usam ao certo, e que efeito teve no uso do escritório. Os ficheiros de design não têm esses dados.",
+      "O que cada teste de usabilidade revelou. Os registos não estão nos ficheiros de design.",
       "Que partes foram construídas tal como estão desenhadas.",
       "Que mudanças o produto teve depois destes desenhos.",
     ],

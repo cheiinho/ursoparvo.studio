@@ -65,7 +65,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "Product design", en: "Product design" },
+      role: { pt: "UX research, Product design", en: "UX research, Product design" },
     },
     href: DESKS_PATH,
   },

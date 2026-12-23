@@ -56,10 +56,20 @@ describe("the content of the case", () => {
     });
   }
 
+  it("links the rules and the what ifs to sections of the page", () => {
+    for (const c of [desksPt, desksEn]) {
+      const ids = c.contents.items.map((item) => item.id);
+      for (const { target } of c.requirements.groups) assert.ok(ids.includes(target), target);
+      for (const { look } of c.whatifs.items) assert.ok(look && ids.includes(look.target), look?.target);
+    }
+  });
+
   it("has the same emails, days and states in both languages", () => {
     const shape = (c: typeof desksPt) => ({
       emails: c.messages.items.map(({ tone, kind, details }) => [tone, kind, details.length]),
       days: c.day.ui.days.map((d) => [d.place, d.occupancy]),
+      rules: c.requirements.groups.map((g) => [g.target, g.items.length]),
+      whatifs: c.whatifs.items.map((item) => item.look?.target),
       states: c.card.items.map(({ day: d, variants }) => [d, variants]),
     });
     assert.deepEqual(shape(desksPt), shape(desksEn));

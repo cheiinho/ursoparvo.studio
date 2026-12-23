@@ -5,6 +5,14 @@ const OFFICE = "North Office";
 const FLOOR = "Floor 5";
 const open = { place: "open", needsDesk: true, desk: "021", booked: null } as const;
 
+/** Said twice on the page: with the other rules, and beside the screen. */
+const FIXED_RULES = [
+  { title: "Request", detail: "An average of 3 or more days a week, over the last 30 days." },
+  { title: "Keep", detail: "At least 4 days a week." },
+  { title: "Notice", detail: "Below that, an email gives 30 days to recover." },
+  { title: "Removal", detail: "Without recovery, the desk is lost and it takes 3 months to request another." },
+];
+
 export const desksEn: DesksContent = {
   locale: "en-GB",
   meta: {
@@ -18,6 +26,7 @@ export const desksEn: DesksContent = {
     inference: "Interpretation",
     reconstruction: "Reconstructed interface, revised text",
     illustrative: "Illustrative",
+    exploration: "Design exploration",
   },
   guide: "How to explore",
   cover: {
@@ -39,7 +48,7 @@ export const desksEn: DesksContent = {
     facts: [
       { term: "Sector", detail: "Automotive · internal product" },
       { term: "Year", detail: "2024" },
-      { term: "Role", detail: "Product design", tags: true },
+      { term: "Role", detail: "UX research, Product design", tags: true },
       { term: "Scope", detail: "Bookings, presence, settings, guests, reports and emails" },
       { term: "Deliverables", detail: "Scenarios, flows, desktop and mobile screens, states and messages" },
       { term: "Users", detail: "People who go to the office, people who host guests and people who run the space" },
@@ -60,11 +69,13 @@ export const desksEn: DesksContent = {
       { id: "messages", label: "Messages", icon: "mail" },
       { id: "guests", label: "Management", icon: "people" },
       { id: "standards", label: "Standards", icon: "shield" },
+      { id: "whatifs", label: "What ifs", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
       { id: "brief", label: "From floor to desk" },
       { id: "scenarios", label: "Scenarios" },
+      { id: "requirements", label: "Requirements" },
       { id: "process", label: "How it was designed" },
       { id: "flow", label: "How it works" },
       { id: "day", label: "Booking a day" },
@@ -77,6 +88,7 @@ export const desksEn: DesksContent = {
       { id: "guests", label: "Guests" },
       { id: "reports", label: "Reports" },
       { id: "standards", label: "Standards" },
+      { id: "whatifs", label: "What ifs" },
       { id: "outcome", label: "Outcome" },
     ],
   },
@@ -105,10 +117,80 @@ export const desksEn: DesksContent = {
       { title: "Travel with a fixed desk", detail: "Has a desk in one office and is going to another." },
     ],
   },
+  requirements: {
+    kicker: "Rules",
+    headline: "The rules of the product, in one place",
+    body: "These are the requirements the screens had to meet. Each group leads to the part of the case where they can be seen at work.",
+    groups: [
+      {
+        title: "Booking",
+        target: "day",
+        link: "Book a day",
+        items: [
+          { title: "Days", detail: "Two weeks, Monday to Friday." },
+          { title: "Desk", detail: "Asked for by default. Without the need for one, only access is booked." },
+          { title: "Full floor", detail: "People can come in, without a desk." },
+          { title: "Floor unavailable", detail: "Takes no bookings." },
+          { title: "One office a day", detail: "A booking in one office rules out a second one elsewhere." },
+        ],
+      },
+      {
+        title: "Presence",
+        target: "presence",
+        link: "See presence",
+        items: [
+          { title: "Minimum", detail: "An average of 3 days a week." },
+          { title: "Period", detail: "The last 6 months." },
+          { title: "What is compared", detail: "Bookings and check-ins, to show when they do not match." },
+          { title: "Exception", detail: "Days with a fixed desk are left out of that comparison." },
+        ],
+      },
+      {
+        title: "Fixed desk",
+        target: "fixed",
+        link: "Fix a desk",
+        items: [
+          ...FIXED_RULES,
+          { title: "Floor", detail: "Only on the floor of the person’s unit." },
+          { title: "Bookings", detail: "With a fixed desk, there is no need to book." },
+        ],
+      },
+      {
+        title: "Vehicle",
+        target: "vehicle",
+        link: "Register a vehicle",
+        items: [
+          { title: "Details", detail: "Type, engine and number plate." },
+          { title: "Consent", detail: "Without it, the vehicle is not registered." },
+        ],
+      },
+      {
+        title: "Guests",
+        target: "guests",
+        link: "Book for a guest",
+        items: [
+          { title: "Limit", detail: "10 bookings at a time. To make another, one has to be cancelled." },
+          { title: "Floors", detail: "Only those the host has access to." },
+          { title: "Required", detail: "Name, company and email." },
+          { title: "Optional", detail: "Department and phone." },
+        ],
+      },
+      {
+        title: "Management",
+        target: "reports",
+        link: "Open the report",
+        items: [
+          { title: "Removing a desk", detail: "Asks for confirmation, and the person gets an email." },
+          { title: "History", detail: "Cancelled desks stay on the list." },
+          { title: "Summary", detail: "Whoever runs the space gets an email with the removals and the reasons." },
+        ],
+      },
+    ],
+  },
   process: {
     kicker: "Process",
     headline: "From situation to screen, and from screen to adjustment",
-    body: "Each scenario was designed from start to finish, including the email that arrives afterwards. The design was adjusted along the way with the feedback received. Two of those adjustments were documented.",
+    body: "Each scenario was designed from start to finish, including the email that arrives afterwards. The work included research and usability testing, and the design was adjusted along the way with the feedback received. Two of those adjustments were documented.",
     steps: [
       { title: "Scenarios", detail: "Who the person is, what they need and what can go wrong." },
       { title: "Flows", detail: "The path of each scenario, screen by screen, to the confirmation." },
@@ -289,12 +371,7 @@ export const desksEn: DesksContent = {
       "Change the situation to see the screen’s other answers.",
     ],
     caption: "Reconstruction of the fixed desk settings and of what changes on the main screen.",
-    rules: [
-      { title: "Request", detail: "An average of 3 or more days a week, over the last 30 days." },
-      { title: "Keep", detail: "At least 4 days a week." },
-      { title: "Notice", detail: "Below that, an email gives 30 days to recover." },
-      { title: "Removal", detail: "Without recovery, the desk is lost and it takes 3 months to request another." },
-    ],
+    rules: FIXED_RULES,
     ui: {
       situation: "Situation",
       situations: { can: "Can request", none: "No desks", low: "Low presence", removed: "Removed" },
@@ -544,6 +621,39 @@ export const desksEn: DesksContent = {
     ],
     note: "This is a check of the rebuilt screens, made for this case. It is not a certification of the product.",
   },
+  whatifs: {
+    kicker: "What ifs",
+    title: "What if it goes wrong?",
+    lede: "Four situations the project files leave unsolved. The answers are proposals made for this page, and have not been tested.",
+    riskLabel: "What could happen",
+    answerLabel: "Answer",
+    items: [
+      {
+        title: "What if someone books and does not turn up?",
+        risk: "The desk stays empty all day, and the floor looks full to anyone who needed it.",
+        answer: "By mid-morning, with no check-in, the person is asked whether they are still coming. Without a reply, the desk is free again, and people who found the floor full are told.",
+        look: { label: "See the notice about free desks", target: "notices" },
+      },
+      {
+        title: "What if two people pick the same desk?",
+        risk: "Both see 021 as free and confirm at almost the same moment. One of them arrives to find it taken.",
+        answer: "Whoever confirmed first keeps it. The other gets the answer on the card itself, with the reason and another free desk already selected.",
+        look: { label: "See the parts of the card", target: "card" },
+      },
+      {
+        title: "What if someone cancels by mistake?",
+        risk: "One tap too many, and the desk could go straight to somebody else.",
+        answer: "The card goes back to how it was, with the same desk selected, and one tap restores the booking. What is missing is holding the desk for a minute, so that a slip costs nothing.",
+        look: { label: "Book, cancel and restore", target: "day" },
+      },
+      {
+        title: "What if someone is on holiday or off sick?",
+        risk: "Their average falls although they missed nothing. They get the warning, and could lose their fixed desk while away.",
+        answer: "Recorded absence stays out of the average, and the 30 days to recover only start on their return. The email says which days were left out.",
+        look: { label: "See the email about presence", target: "messages" },
+      },
+    ],
+  },
   outcome: {
     kicker: "Outcome",
     headline: "A card that answers, even when the answer is no",
@@ -569,6 +679,7 @@ export const desksEn: DesksContent = {
     limitsTitle: "What is not known",
     limits: [
       "Exactly how many people use it, and what effect it had on the use of the office. The design files hold no such data.",
+      "What each usability test revealed. The records are not in the design files.",
       "Which parts were built as designed.",
       "What changed in the product after these designs.",
     ],

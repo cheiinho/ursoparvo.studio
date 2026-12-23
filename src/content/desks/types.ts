@@ -1,7 +1,7 @@
-import type { CaseContents } from "@/content/case";
+import type { CaseContents, WhatIfs } from "@/content/case";
 import type { Day, Place } from "./rules";
 
-export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "illustrative";
+export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "illustrative" | "exploration";
 
 type Head = { kicker: string; headline: string; body: string };
 type Titled = { title: string; detail: string };
@@ -72,6 +72,10 @@ export type DesksContent = {
   contents: CaseContents;
   brief: Head & { beforeLabel: string; before: string; afterLabel: string; after: string };
   scenarios: Head & { items: readonly Titled[] };
+  /** The rules of the product, by subject. `target` is the section where they can be seen. */
+  requirements: Head & {
+    groups: readonly { title: string; target: string; link: string; items: readonly Titled[] }[];
+  };
   process: Head & {
     steps: readonly Titled[];
     tone: Titled & { before: string; after: string; message: string };
@@ -247,6 +251,7 @@ export type DesksContent = {
       };
     };
   standards: Head & { criterion: string; how: string; items: readonly (Titled & { ref: string })[]; note: string };
+  whatifs: WhatIfs;
   outcome: Head & {
     delivered: { title: string; items: readonly string[] };
     learned: { title: string; items: readonly string[] };
