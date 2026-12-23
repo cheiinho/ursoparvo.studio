@@ -30,6 +30,7 @@ export const en: Dict = {
   skipLink: "Skip to content",
 
   home: {
+    statement: "Brands and digital products, designed by João Pedro Leite in Coimbra, Portugal.",
     sceneAlt:
       "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
     nextCase: "Next case study",
@@ -40,30 +41,12 @@ export const en: Dict = {
   },
 
   studio: {
-    title: "The studio.",
-    essay: [
-      "An identity is not a trend. Trends pass. Fashions change. Time asks for different things.",
-      "An identity can belong to its time without becoming defined by it. It can change shape, explore new languages and adapt to different moments without losing what makes it recognisable.",
-      "Because a brand is not complete the day it is presented. It is more like a seed. It has roots, but it also has room to grow. It needs to be tended, used, tested and exposed to the world. It needs time to reveal what it can become.",
-      "Putting a seed in the ground and waiting for the rain to do the rest is not cultivation. The same is true of identity. A symbol, a colour palette and a set of guidelines do not make a brand exist. They are the beginning of a system that gains meaning through the people, choices and experiences that give it life.",
-      "So the question is not simply whether an identity is beautiful or ugly. Beauty is too relative to be a useful measure. The questions are different.",
+    title: "The studio",
+    about: [
+      "João Pedro Leite has been designing products for nine years. A degree in Communication Design came first, then five years at an agency: websites, apps and a few augmented reality projects, mostly from the first brief to launch.",
+      "Bigger tools followed: contact centre software, two car makers and Portugal’s Social Security, redesigning the claim to the Wage Guarantee Fund so that fewer people would give up halfway.",
+      "These days there is also Elo, a booking platform for small businesses, made from the design to the code.",
     ],
-    questions: [
-      "What does it need to say?",
-      "What does it need to make people feel?",
-      "What kind of character should it have?",
-      "How does it want to be recognised?",
-      "And how can it continue to answer those questions as the world around it changes?",
-    ],
-    closing: [
-      "A strong identity does not need to look current forever. It needs a reason to continue existing.",
-      "That reason lives in the roots. Everything else can grow.",
-    ],
-    bridge:
-      "The same holds for a digital product: before the screen there is a reason for it to exist, and that is where the cases on this site begin.",
-    note: "João Pedro Leite, working from Coimbra.",
-    metaTitle: "Studio · Urso-Parvo Studio",
-    metaDescription: "João Pedro Leite’s studio, in Coimbra. Brands and digital products that start from the reason to exist.",
   },
 
   theme: {

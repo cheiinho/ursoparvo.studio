@@ -126,13 +126,10 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
-  it("keeps the approved studio essay", () => {
-    assert.match(dictPt.studio.essay[0], /^Uma identidade não é uma tendência\./);
-    assert.match(dictPt.studio.closing.at(-1) ?? "", /O resto pode crescer\.$/);
-    assert.match(dictEn.studio.essay[0], /^An identity is not a trend\./);
-    assert.match(dictEn.studio.closing.at(-1) ?? "", /Everything else can grow\.$/);
-    assert.ok(dictPt.studio.essay.length <= 5);
-    assert.ok(dictPt.studio.closing.length <= 2);
+  it("keeps the studio to a short text", () => {
+    for (const { studio } of [dictPt, dictEn]) {
+      assert.ok(studio.about.join(" ").split(/\s+/).length <= 100);
+    }
   });
 
   it("opens an email to discuss a project, with the subject written", () => {

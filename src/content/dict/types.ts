@@ -26,6 +26,8 @@ export type Dict = {
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
+    /** What the studio does, between the bear and the cases. */
+    statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
     /** Closing links at the end of a case study. */
@@ -34,17 +36,8 @@ export type Dict = {
     metaTitle: string;
     metaDescription: string;
   };
-  studio: {
-    title: string;
-    essay: readonly string[];
-    questions: readonly string[];
-    closing: readonly string[];
-    /** From brands to the digital products in the case studies. */
-    bridge: string;
-    note: string;
-    metaTitle: string;
-    metaDescription: string;
-  };
+  /** Who is behind the work, after the cases. */
+  studio: { title: string; about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };

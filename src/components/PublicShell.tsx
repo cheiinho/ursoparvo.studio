@@ -21,7 +21,7 @@ type PublicShellProps = {
   /** When true, the page has no translation and the toggle goes to the other home. */
   untranslated?: boolean;
   /** The page the visitor is on, marked as current in the navigation. */
-  current?: "work" | "studio";
+  current?: "work";
   /** The header sits on the yellow hero of the home page, in both themes. */
   overHero?: boolean;
   children: React.ReactNode;

@@ -30,6 +30,7 @@ export const pt: Dict = {
   skipLink: "Saltar para o conteúdo",
 
   home: {
+    statement: "Marcas e produtos digitais, desenhados por João Pedro Leite, em Coimbra.",
     sceneAlt:
       "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
     nextCase: "Próximo caso de estudo",
@@ -40,31 +41,12 @@ export const pt: Dict = {
   },
 
   studio: {
-    title: "O estúdio.",
-    essay: [
-      "Uma identidade não é uma tendência. As tendências passam. As modas mudam. O tempo pede outras coisas.",
-      "Uma identidade pode acompanhar o seu tempo sem ficar presa a ele. Pode mudar de forma, experimentar novas linguagens e adaptar-se a diferentes momentos sem perder aquilo que a torna reconhecível.",
-      "Porque uma marca não nasce inteira no dia em que é apresentada. É mais parecida com uma semente. Tem uma raiz, mas também tem espaço para crescer. Precisa de ser cuidada, usada, testada e exposta ao mundo. Precisa de tempo para revelar aquilo que pode ser.",
-      "Atirar uma semente à terra e esperar que a chuva faça o resto não é cultivar. O mesmo acontece com uma identidade. Um símbolo, uma paleta ou um conjunto de regras não fazem uma marca existir. São o início de um sistema que ganha significado através das pessoas, das escolhas e das experiências que lhe dão vida.",
-      "Por isso, a questão não é simplesmente saber se uma identidade é bonita ou feia. A beleza é demasiado relativa para ser um critério. A questão é outra.",
+    title: "O estúdio",
+    about: [
+      "João Pedro Leite faz design de produto há nove anos. Estudou Design de Comunicação e passou cinco anos numa agência, com sites, aplicações e alguns projectos de realidade aumentada, quase sempre do primeiro pedido ao lançamento.",
+      "Depois vieram ferramentas maiores: software para contact centres, duas marcas da indústria automóvel e a Segurança Social, onde redesenhou o pedido ao Fundo de Garantia Salarial, para que menos pessoas desistissem a meio.",
+      "Hoje também faz o Elo, uma plataforma de reservas para pequenos negócios, do desenho ao código.",
     ],
-    questions: [
-      "O que precisa de dizer?",
-      "O que precisa de fazer sentir?",
-      "Que personalidade deve ter?",
-      "Como quer ser reconhecida?",
-      "E como pode continuar a responder a tudo isto quando o mundo à sua volta mudar?",
-    ],
-    closing: [
-      "Uma identidade forte não precisa de parecer actual para sempre. Precisa de ter uma razão para continuar a existir.",
-      "E essa razão está na raiz. O resto pode crescer.",
-    ],
-    bridge:
-      "O mesmo vale para um produto digital: antes do ecrã, há uma razão para ele existir, e é por aí que começam os casos deste site.",
-    note: "João Pedro Leite, a partir de Coimbra.",
-    metaTitle: "Estúdio · Urso-Parvo Studio",
-    metaDescription:
-      "O estúdio de João Pedro Leite, em Coimbra. Marcas e produtos digitais que começam pela razão de existir.",
   },
 
   theme: {

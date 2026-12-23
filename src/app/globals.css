@@ -673,59 +673,40 @@ button.site-footer__item:hover {
 
 /* Plus control — same hit area and weight as the theme icon */
 
-.studio-open {
-  padding-top: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  padding-bottom: var(--space-16);
+/* Between the bear and the cases: what the studio does, in one sentence */
+.home-statement {
+  margin-block: 0 calc(-1 * var(--space-6));
+  text-wrap: balance;
 }
 
-.studio-open h1 {
-  margin: 0;
-}
-
-.studio-essay {
-  display: flex;
-  flex-direction: column;
+/* After the cases: who is behind them */
+.home-studio {
+  display: grid;
   gap: var(--space-6);
-  min-width: 0;
+  padding-bottom: var(--space-16);
+  scroll-margin-top: var(--space-8);
 }
 
-.studio-essay p {
+.home-studio h2,
+.home-studio p {
   margin: 0;
-  line-height: 1.65;
+}
+
+.home-studio > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.home-studio .home-cta {
+  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
-  .studio-open {
-    display: grid;
+  .home-studio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
   }
-
-  .studio-open > :not(h1) {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-
-.studio-questions {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2em;
-}
-
-.studio-questions li {
-  margin: 0;
-  line-height: 1.65;
-}
-
-.studio-note {
-  margin-top: var(--space-2);
 }
 
 .home-close__studio {
@@ -779,32 +760,6 @@ button.site-footer__item:hover {
   @keyframes cta-in {
     to {
       opacity: 1;
-    }
-  }
-}
-
-/* Masked line reveal for display titles. Extra room so accents survive the clip. */
-.reveal-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.12em;
-  margin-block: -0.12em;
-}
-
-.reveal-line {
-  display: block;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-line {
-    transform: translateY(130%);
-    animation: reveal-line-up var(--dur-reveal) var(--ease-out) forwards;
-    animation-delay: calc(90ms + var(--line-index, 0) * 110ms);
-  }
-
-  @keyframes reveal-line-up {
-    to {
-      transform: translateY(0);
     }
   }
 }
@@ -1170,25 +1125,6 @@ a.form-submit {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    opacity: 0;
-    animation: rise var(--dur-reveal) var(--ease-out) both;
-    animation-delay: calc(var(--stagger, 0) * 90ms);
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
