@@ -7,6 +7,7 @@ import {
   piecesOf,
   Section,
   Steps,
+  WhatIfList,
 } from "@/components/case/blocks";
 import Icon from "@/components/case/Icon";
 import { mockClass } from "@/components/mock/frame";
@@ -77,6 +78,33 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
             items={c.scenarios.items}
             icons={["day", "undo", "people", "path", "lines", "alert", "cross", "target", "away"]}
           />
+        </Section>
+
+        <Section
+          id="requirements"
+          kicker={c.requirements.kicker}
+          title={c.requirements.headline}
+          tag={tag("requirement")}
+        >
+          <p className="type-lede">{c.requirements.body}</p>
+          <div className="dk-rules">
+            {c.requirements.groups.map((group) => (
+              <section key={group.target} aria-labelledby={`rules-${group.target}`}>
+                <h3 id={`rules-${group.target}`} className="type-h4">{group.title}</h3>
+                <dl>
+                  {group.items.map((item) => (
+                    <div key={item.title}>
+                      <dt>{item.title}</dt>
+                      <dd>{item.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <a href={`#${group.target}`}>
+                  {group.link} <Icon name="arrow" inline />
+                </a>
+              </section>
+            ))}
+          </div>
         </Section>
       </Part>
 
@@ -269,6 +297,13 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
             </tbody>
           </table>
           <p className="type-nota text-secondary">{c.standards.note}</p>
+        </Section>
+      </Part>
+
+      <Part>
+        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
+          <p className="type-lede">{c.whatifs.lede}</p>
+          <WhatIfList content={c.whatifs} />
         </Section>
       </Part>
 
