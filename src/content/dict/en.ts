@@ -14,6 +14,7 @@ export const en: Dict = {
     menuClose: "Close menu",
     workNav: "Work",
     contactNav: "Discuss a project",
+    contactSubject: "Project",
     langLabel: "PT",
     langAria: "PT, ver esta página em português",
     langAriaHome: "PT, página inicial em português",
@@ -31,7 +32,6 @@ export const en: Dict = {
   home: {
     sceneAlt:
       "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
-    ctaLabel: "Discuss a project",
     nextCase: "Next case study",
     allWork: "See the work",
     metaTitle: "Urso-Parvo Studio · Brands and digital products",
@@ -62,46 +62,8 @@ export const en: Dict = {
     bridge:
       "The same holds for a digital product: before the screen there is a reason for it to exist, and that is where the cases on this site begin.",
     note: "João Pedro Leite, working from Coimbra.",
-    invite: {
-      cta: "Discuss a project",
-    },
     metaTitle: "Studio · Urso-Parvo Studio",
     metaDescription: "João Pedro Leite’s studio, in Coimbra. Brands and digital products that start from the reason to exist.",
-  },
-
-
-  contact: {
-    title: "Discuss a project",
-    metaDescription: "Talk to João Pedro Leite about a brand or a digital product.",
-    intro: "Share the essentials. The reply comes by email.",
-    fields: {
-      about: "What are you working on?",
-      change: "What would you like to be different?",
-      timing: "When are you thinking of starting?",
-      name: "Name",
-      email: "Email",
-    },
-    optional: "(optional)",
-    limit: "Up to 2,000 characters.",
-    errors: {
-      about: "Say what you are working on, even in a few words.",
-      name: "Enter your name.",
-      emailEmpty: "Enter the email address where you want the reply.",
-      emailInvalid: "This email address looks incomplete. Example: name@domain.com",
-    },
-    privacyLink: "Read the privacy notice",
-    submit: "Send message",
-    sending: "Sending…",
-    subjectPrefix: "Project",
-    sentConfirmation: "Message sent. The reply will go to {email}.",
-    sendError:
-      "Your message was not sent. Your text is still here. Try again or write to {email}.",
-    openEmail: "Open in email",
-    copy: "Copy message",
-    copyFailed: "The message was not copied. Select the text in the form.",
-    copied: "Message copied.",
-    sentNote:
-      "Your message has not been sent yet. It is open in your email app: send it from there. If nothing opened, write to:",
   },
 
   theme: {

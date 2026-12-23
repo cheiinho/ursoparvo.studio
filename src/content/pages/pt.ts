@@ -14,7 +14,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Um destino, um nome",
             detail:
-              "A página de contacto tinha quatro nomes. Ficou um: Falar sobre um projecto.",
+              "O convite ao contacto tinha quatro nomes. Ficou um: Falar sobre um projecto.",
           },
           {
             term: "Primeiro o que mudou",
@@ -31,11 +31,6 @@ export const pagesPt: InfoPages = {
       {
         title: "Componentes",
         items: [
-          {
-            term: "Formulário",
-            detail:
-              "Recebe a primeira mensagem. Estados: por preencher, com erro, a enviar, enviada, não enviada, aberta no programa de email.",
-          },
           {
             term: "Galeria",
             detail:
@@ -89,28 +84,21 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 22 de Dezembro de 2026.",
+    reviewed: "Página revista em 23 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",
     metaDescription:
-      "Que dados recebe o formulário do Urso-Parvo Studio, por onde passam e o que o site guarda no browser.",
-    intro: "O site recebe dados num só sítio: o formulário de contacto.",
+      "Que dados recebe o Urso-Parvo Studio quando lhe escreve e o que o site guarda no browser.",
+    intro: "O site não tem formulários. O contacto faz-se por email.",
     sections: [
       {
-        title: "O formulário",
+        title: "Se escrever um email",
         items: [
-          { term: "Quem recebe os dados", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra." },
-          { term: "Que dados", detail: "O nome, o email e o que escrever na mensagem." },
-          {
-            term: "O que o site faz com eles",
-            detail: "Envia a mensagem para o email do estúdio. O site não guarda cópia.",
-          },
-          {
-            term: "Por onde passam",
-            detail:
-              "A mensagem é enviada pela Resend, que guarda dados nos Estados Unidos. O site está alojado na Vercel.",
-          },
+          { term: "Quem recebe", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra." },
+          { term: "Que dados", detail: "O seu endereço e o que escrever na mensagem." },
+          { term: "Para quê", detail: "Para responder. A mensagem não passa pelo site." },
+          { term: "Onde está o site", detail: "Alojado na Vercel." },
         ],
       },
       {
@@ -127,6 +115,6 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Para qualquer pedido, escreva para",
-    reviewed: "Página revista em 22 de Dezembro de 2026.",
+    reviewed: "Página revista em 23 de Dezembro de 2026.",
   },
 };

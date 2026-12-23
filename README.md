@@ -32,4 +32,4 @@ Voices, glossary and interface rules: `docs/content-guide.md`.
 - Client names, internal team names and codenames never appear in the repository. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
 - Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
 - Case-study claims are labelled by evidence type. No metric is published unless the source documents it.
-- The `/api/contacto` route sends mail through Resend. It needs `RESEND_API_KEY`; `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` are optional.
+- Contact is an email link (`contactHref` in `src/content/site.ts`). The site has no form and sends no mail.

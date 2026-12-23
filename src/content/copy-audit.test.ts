@@ -17,6 +17,7 @@ import { intradayEn } from "@/content/intraday/en";
 import { intradayPt } from "@/content/intraday/pt";
 import { pagesEn } from "@/content/pages/en";
 import { pagesPt } from "@/content/pages/pt";
+import { contactHref, SITE } from "@/content/site";
 
 const EM_DASH = "\u2014";
 
@@ -134,15 +135,9 @@ describe("user-facing copy", () => {
     assert.ok(dictPt.studio.closing.length <= 2);
   });
 
-  it("keeps the project form to the first conversation", () => {
-    assert.deepEqual(Object.keys(dictPt.contact.fields), [
-      "about",
-      "change",
-      "timing",
-      "name",
-      "email",
-    ]);
-    assert.equal(dictPt.contact.submit, "Enviar mensagem");
-    assert.equal(dictEn.contact.submit, "Send message");
+  it("opens an email to discuss a project, with the subject written", () => {
+    for (const { header } of [dictPt, dictEn]) {
+      assert.equal(contactHref(header.contactSubject), `mailto:${SITE.email}?subject=${header.contactSubject}`);
+    }
   });
 });

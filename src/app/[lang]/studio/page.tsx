@@ -41,7 +41,7 @@ export default async function StudioPage({ params }: PageParams) {
       langHref={STUDIO_PATH.pt}
       current="studio"
     >
-      <StudioSections dict={dict} lang="en" />
+      <StudioSections dict={dict} />
     </PublicShell>
   );
 }

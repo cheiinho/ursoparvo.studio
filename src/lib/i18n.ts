@@ -26,11 +26,6 @@ export const STUDIO_PATH: Record<Lang, string> = {
   en: "/en/studio",
 };
 
-export const PROJECT_PATH: Record<Lang, string> = {
-  pt: "/pt/projecto",
-  en: "/en/project",
-};
-
 export const SITE_PATH: Record<Lang, string> = {
   pt: "/pt/este-site",
   en: "/en/this-site",

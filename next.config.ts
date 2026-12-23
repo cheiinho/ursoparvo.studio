@@ -41,8 +41,11 @@ const nextConfig: NextConfig = {
       { source: "/en/graphic", destination: "/en", permanent: true },
       { source: "/pt/studio", destination: "/pt/estudio", permanent: true },
       { source: "/en/estudio", destination: "/en/studio", permanent: true },
-      { source: "/pt/project", destination: "/pt/projecto", permanent: true },
-      { source: "/en/projecto", destination: "/en/project", permanent: true },
+      { source: "/pt/project", destination: "/pt", permanent: true },
+      { source: "/en/projecto", destination: "/en", permanent: true },
+      // The enquiry form gave way to an email link
+      { source: "/pt/projecto", destination: "/pt", permanent: true },
+      { source: "/en/project", destination: "/en", permanent: true },
       {
         source: "/pt/work/carpool",
         destination: "/pt/trabalho/carpool",

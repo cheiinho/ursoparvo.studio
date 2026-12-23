@@ -14,6 +14,7 @@ export const pt: Dict = {
     menuClose: "Fechar menu",
     workNav: "Casos",
     contactNav: "Falar sobre um projecto",
+    contactSubject: "Projecto",
     langLabel: "EN",
     langAria: "EN, view this page in English",
     langAriaHome: "EN, home page in English",
@@ -31,7 +32,6 @@ export const pt: Dict = {
   home: {
     sceneAlt:
       "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
-    ctaLabel: "Falar sobre um projecto",
     nextCase: "Próximo caso de estudo",
     allWork: "Ver os casos",
     metaTitle: "Urso-Parvo Studio · Marcas e produtos digitais",
@@ -62,47 +62,9 @@ export const pt: Dict = {
     bridge:
       "O mesmo vale para um produto digital: antes do ecrã, há uma razão para ele existir, e é por aí que começam os casos deste site.",
     note: "João Pedro Leite, a partir de Coimbra.",
-    invite: {
-      cta: "Falar sobre um projecto",
-    },
     metaTitle: "Estúdio · Urso-Parvo Studio",
     metaDescription:
       "O estúdio de João Pedro Leite, em Coimbra. Marcas e produtos digitais que começam pela razão de existir.",
-  },
-
-
-  contact: {
-    title: "Falar sobre um projecto",
-    metaDescription: "Fale com João Pedro Leite sobre uma marca ou um produto digital.",
-    intro: "Conte o essencial. A resposta chega por email.",
-    fields: {
-      about: "Em que está a trabalhar?",
-      change: "O que gostaria que fosse diferente?",
-      timing: "Quando pensa começar?",
-      name: "Nome",
-      email: "Email",
-    },
-    optional: "(opcional)",
-    limit: "Até 2000 caracteres.",
-    errors: {
-      about: "Escreva em que está a trabalhar, mesmo em poucas palavras.",
-      name: "Escreva o nome.",
-      emailEmpty: "Escreva o email onde quer receber a resposta.",
-      emailInvalid: "O email parece incompleto. Exemplo: nome@dominio.pt",
-    },
-    privacyLink: "Ler a informação de privacidade",
-    submit: "Enviar mensagem",
-    sending: "A enviar…",
-    subjectPrefix: "Projecto",
-    sentConfirmation: "Mensagem enviada. A resposta segue para {email}.",
-    sendError:
-      "A mensagem não foi enviada. O texto continua aqui. Tente de novo ou escreva para {email}.",
-    openEmail: "Abrir no email",
-    copy: "Copiar mensagem",
-    copyFailed: "A mensagem não foi copiada. Seleccione o texto no formulário.",
-    copied: "Mensagem copiada.",
-    sentNote:
-      "A mensagem ainda não foi enviada. Abriu-se no seu programa de email: envie-a a partir daí. Se nada abriu, escreva para:",
   },
 
   theme: {

@@ -1,15 +1,13 @@
 import RevealTitle from "@/components/RevealTitle";
 import type { Dict } from "@/content/dict/types";
-import { PROJECT_PATH, type Lang } from "@/lib/i18n";
-import Link from "next/link";
+import { contactHref } from "@/content/site";
 import Icon from "@/components/case/Icon";
 
 type StudioSectionsProps = {
   dict: Dict;
-  lang: Lang;
 };
 
-export default function StudioSections({ dict, lang }: StudioSectionsProps) {
+export default function StudioSections({ dict }: StudioSectionsProps) {
   return (
     <section
       className="site-container site-container--wide studio-open rise"
@@ -44,13 +42,10 @@ export default function StudioSections({ dict, lang }: StudioSectionsProps) {
           {dict.studio.note}
         </p>
       </div>
-      <Link
-        href={PROJECT_PATH[lang]}
-        className="form-submit"
-      >
-        <Icon name="speech" inline />
-        {dict.studio.invite.cta}
-      </Link>
+      <a href={contactHref(dict.header.contactSubject)} className="form-submit">
+        <Icon name="mail" inline />
+        {dict.header.contactNav}
+      </a>
     </section>
   );
 }
