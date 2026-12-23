@@ -272,7 +272,7 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
       </Part>
 
       <Part>
-        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.headline} tag={tag("inference")}>
+        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.headline} tag={tag("context")}>
           <p className="type-lede">{c.outcome.body}</p>
           <div className="case-outcome">
             <Checklist {...c.outcome.delivered} icon="check" />

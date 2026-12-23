@@ -29,7 +29,7 @@ export const desksEn: DesksContent = {
       "Anonymised case. The screens were rebuilt from the design files, with text translated and revised for this case. Names, places and data are fictional.",
     resultLabel: "Outcome",
     result:
-      "Each day is a card that says what can be done: book a desk, come in without one, cancel, or find out why it is not possible.",
+      "It is live, and thousands of people use it every day. Each day is a card that says what can be done: book a desk, come in without one, cancel, or find out why it is not possible.",
     numbers: [
       { value: "9", label: "use scenarios behind the MVP" },
       { value: "10", label: "days in view, over two weeks" },
@@ -547,7 +547,7 @@ export const desksEn: DesksContent = {
   outcome: {
     kicker: "Outcome",
     headline: "A card that answers, even when the answer is no",
-    body: "What holds the design together is consistency: the same piece, the same order and the same vocabulary, from the booking to the email. It is not the only way to solve the problem. It is the one these situations called for.",
+    body: "The product is live, and thousands of people use it every day. What holds the design together is consistency: the same piece, the same order and the same vocabulary, from the booking to the email. It is not the only way to solve the problem. It is the one these situations called for.",
     delivered: {
       title: "What was designed",
       items: [
@@ -568,7 +568,7 @@ export const desksEn: DesksContent = {
     },
     limitsTitle: "What is not known",
     limits: [
-      "What effect it had on the use of the office: the design files hold no usage data.",
+      "Exactly how many people use it, and what effect it had on the use of the office. The design files hold no such data.",
       "Which parts were built as designed.",
       "What changed in the product after these designs.",
     ],

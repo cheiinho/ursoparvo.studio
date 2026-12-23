@@ -26,6 +26,7 @@ O caso apresenta os desenhos do autor. Os ecrãs foram reconstruídos em código
 | Limite de 10 reservas de convidados, e formulário bloqueado no limite | Visto | Formulário de convidados |
 | Relatórios: quatro filtros, pesquisa, tabela, retirada, exportação e lista vazia | Estrutura | Camadas da página e textos das mensagens |
 | Relatórios: colunas e dados | Interpretação | Dito na legenda |
+| Em uso diário, por milhares de pessoas | Autor | Dito pelo autor. O ficheiro não tem dados de uso, e o número exacto não é conhecido |
 | Ajustes com feedback | Autor | Dito pelo autor. O ficheiro documenta dois ajustes |
 
 ## Normas

@@ -29,7 +29,7 @@ export const desksPt: DesksContent = {
       "Caso anonimizado. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos para este caso. Nomes, locais e dados são fictícios.",
     resultLabel: "Resultado",
     result:
-      "Cada dia é um cartão que diz o que se pode fazer: reservar uma secretária, entrar sem lugar marcado, cancelar ou saber porque não dá.",
+      "Está a funcionar e é usado todos os dias por milhares de pessoas. Cada dia é um cartão que diz o que se pode fazer: reservar uma secretária, entrar sem lugar marcado, cancelar ou saber porque não dá.",
     numbers: [
       { value: "9", label: "cenários de uso na origem do MVP" },
       { value: "10", label: "dias à vista, em duas semanas" },
@@ -547,7 +547,7 @@ export const desksPt: DesksContent = {
   outcome: {
     kicker: "Resultado",
     headline: "Um cartão que responde, mesmo quando a resposta é não",
-    body: "O que segura o desenho é a consistência: a mesma peça, a mesma ordem e o mesmo vocabulário, da reserva ao email. Não é a única forma de resolver o problema. É a que estas situações pediram.",
+    body: "O produto está a funcionar e é usado todos os dias por milhares de pessoas. O que segura o desenho é a consistência: a mesma peça, a mesma ordem e o mesmo vocabulário, da reserva ao email. Não é a única forma de resolver o problema. É a que estas situações pediram.",
     delivered: {
       title: "O que foi desenhado",
       items: [
@@ -568,7 +568,7 @@ export const desksPt: DesksContent = {
     },
     limitsTitle: "O que não se sabe",
     limits: [
-      "Que efeito teve no uso do escritório: os ficheiros de design não têm dados de uso.",
+      "Quantas pessoas o usam ao certo, e que efeito teve no uso do escritório. Os ficheiros de design não têm esses dados.",
       "Que partes foram construídas tal como estão desenhadas.",
       "Que mudanças o produto teve depois destes desenhos.",
     ],
