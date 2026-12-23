@@ -63,7 +63,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Known failures",
             detail:
-              "In the Kiosk case, the screen of the machine is scaled down to fit the page. Some buttons are small for a finger, above all on a phone.",
+              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read.",
           },
         ],
       },

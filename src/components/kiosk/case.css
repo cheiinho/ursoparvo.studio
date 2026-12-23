@@ -1840,3 +1840,23 @@
 .by .tags__item {
   white-space: normal;
 }
+
+/* The screen is scaled down on a phone, so what is pressed reaches past its outline.
+   In pixels of the panel: 24px for a finger on a 390px page, close to it at 320px. */
+@media (max-width: 767px) {
+  .by-device :is(.by-categories, .by-tools) button,
+  .by-device .by-buy[data-on] button {
+    position: relative;
+  }
+
+  .by-device :is(.by-categories, .by-tools) button::after,
+  .by-device .by-stage .by-buy button::after {
+    content: "";
+    position: absolute;
+    inset: -30px;
+  }
+
+  .by-device :is(.by-categories, .by-tools) button::after {
+    inset-inline: 0;
+  }
+}

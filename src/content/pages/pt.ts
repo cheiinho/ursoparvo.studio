@@ -66,7 +66,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. Alguns botões ficam pequenos para o dedo, sobretudo no telemóvel.",
+              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
           },
         ],
       },

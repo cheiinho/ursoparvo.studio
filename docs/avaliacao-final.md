@@ -339,5 +339,5 @@ O autor disse que não tem mais dados. O que estava aberto fica assim:
 | Secção Gráfico | Saiu do site. Volta quando houver projectos reais |
 | Galeria a 320 px | Corrigido: os campos do protótipo tinham perdido o estilo com a saída do formulário de contacto, e a lista de imagens alargava a página |
 | Contraste dos botões com o rato por cima | Corrigido nos ecrãs reconstruídos |
-| Alvos pequenos | Corrigidos no Carpool, na Galeria e no Intraday. No Quiosque ficam, porque o ecrã está à escala |
+| Alvos pequenos | Corrigidos no Carpool, na Galeria e no Intraday. No simulador do Quiosque, a área de toque passa o contorno do botão no telemóvel. A letra continua pequena, porque o ecrã está à escala |
 | Leitores de ecrã, Safari e Firefox | Por testar, e dito em «Este site» |
