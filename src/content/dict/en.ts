@@ -1,3 +1,4 @@
+import { studioEn } from "./studio";
 import type { Dict } from "./types";
 
 export const en: Dict = {
@@ -40,14 +41,7 @@ export const en: Dict = {
       "João Pedro Leite’s studio, in Coimbra. Visual identity, product design and UX research. Case studies that state what is known and what is not.",
   },
 
-  studio: {
-    title: "The studio",
-    about: [
-      "João Pedro Leite has been designing products for nine years. A degree in Communication Design came first, then five years at an agency: websites, apps and a few augmented reality projects, mostly from the first brief to launch.",
-      "Bigger tools followed: contact centre software, two car makers and Portugal’s Social Security, redesigning the claim to the Wage Guarantee Fund so that fewer people would give up halfway.",
-      "These days there is also Elo, a booking platform for small businesses, made from the design to the code.",
-    ],
-  },
+  studio: studioEn,
 
   theme: {
     toLight: "Switch to the light theme",

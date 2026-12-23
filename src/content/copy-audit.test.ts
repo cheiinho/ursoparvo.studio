@@ -110,8 +110,8 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
-  it.skipIf(!HAS_BLOCKLIST)("does not use client names as credentials", () => {
-    const hits = live.filter(({ text }) => BLOCKLIST.some((pattern) => pattern.test(text)));
+  it.skipIf(!HAS_BLOCKLIST)("names clients only in the career text of the studio", () => {
+    const hits = live.filter(({ path, text }) => !/^dict\.(pt|en)\.studio\.about\[/.test(path) && BLOCKLIST.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 

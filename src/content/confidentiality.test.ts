@@ -25,6 +25,8 @@ const INVENTED = [/\bROI\b/, /\bsaved\s+€/i, /\bconversion\s+(rate|increase)/i
 
 const ROOT = join(__dirname, "..", "..");
 const SCANNED_DIRS = ["src", "docs"];
+/** The studio text names past employers and clients, by the author's decision. Nothing else may. */
+const NAMES_ALLOWED = join("src", "content", "dict", "studio.ts");
 const SCANNED_EXT = /\.(ts|tsx|css|md|mdx|json)$/;
 
 function walk(dir: string): string[] {
@@ -49,6 +51,7 @@ const hits = (text: string): number[] =>
 describe("confidentiality", () => {
   it.skipIf(!HAS_BLOCKLIST)("keeps client and internal names out of source and docs", () => {
     const found = SCANNED_DIRS.flatMap((dir) => walk(join(ROOT, dir)))
+      .filter((file) => relative(ROOT, file) !== NAMES_ALLOWED)
       .map((file) => ({ file: relative(ROOT, file), hits: hits(readFileSync(file, "utf8")) }))
       .filter((entry) => entry.hits.length > 0);
     assert.deepEqual(found, []);

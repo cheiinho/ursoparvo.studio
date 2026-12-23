@@ -65,8 +65,9 @@
   line-height: 1.45;
 }
 
+/* Out of the layout but still there: a region that is hidden is not announced when it fills */
 .dk-said:empty {
-  display: none;
+  position: absolute;
 }
 
 /* ——— The page around the screens ——— */
@@ -1054,7 +1055,7 @@
 }
 
 .dk-settings [role="status"]:empty {
-  display: none;
+  position: absolute;
 }
 
 .dk-home {
