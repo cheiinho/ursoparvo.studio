@@ -28,7 +28,7 @@ export const kioskPt: KioskContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "O quiosque original foi testado e está em uso em máquinas de alguns operadores.",
+      "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores.",
     disclosure:
       "Todos os ecrãs desta página foram desenhados de novo, em código. Não são imagens da empresa nem o software instalado nas máquinas. A empresa não é identificada e os produtos à venda são inventados.",
   },
@@ -320,7 +320,7 @@ export const kioskPt: KioskContent = {
   outcome: {
     kicker: "Resultado",
     title: "O essencial resistiu. O resto cresceu.",
-    body: "O quiosque original foi testado e continua em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
+    body: "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
     delivered: {
       title: "Do projecto original",
       items: [

@@ -137,7 +137,7 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
           id="outcome"
           kicker={c.outcome.kicker}
           title={c.outcome.statement}
-          tag={tag("research")}
+          tag={tag("context")}
         >
           <p className="type-lede">{c.outcome.body}</p>
           <dl className="cp-shift">

@@ -28,7 +28,7 @@ export const kioskEn: KioskContent = {
     ],
     resultLabel: "Outcome",
     result:
-      "The original kiosk was tested and is in use on machines run by some operators.",
+      "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators.",
     disclosure:
       "Every screen on this page was designed again, in code. None is a company image or the software installed on the machines. The company is not named and the products on sale are invented.",
   },
@@ -320,7 +320,7 @@ export const kioskEn: KioskContent = {
   outcome: {
     kicker: "Outcome",
     title: "The essentials held. The rest grew.",
-    body: "The original kiosk was tested and is still on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
+    body: "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
     delivered: {
       title: "From the original project",
       items: [

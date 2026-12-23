@@ -24,7 +24,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Não dizer mais do que se sabe",
             detail:
-              "«Um único componente para todos os mercados» passou a «Uma galeria, desenhada para 79 países». Foi desenhada. Se é usada, não se sabe.",
+              "«Um único componente para todos os mercados» passou a «Uma galeria, desenhada para 79 países». Foi desenhada para todos. Quantos a usam, não se sabe.",
           },
         ],
       },

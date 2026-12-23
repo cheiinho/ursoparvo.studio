@@ -44,7 +44,7 @@ export const carpoolEn: CarpoolContent = {
     ],
     resultLabel: "Outcome",
     result:
-      "The research changed the question before months of work began: from how to build a better platform, to why people could not use the service.",
+      "The new platform did not go ahead. The research showed there was no need to spend time and money on a new interface, with delivery expected to take 6 to 12 months.",
     disclosure:
       "Anonymised case. The interfaces are reconstructions. No original screenshots are shown.",
   },
@@ -345,12 +345,12 @@ export const carpoolEn: CarpoolContent = {
   },
   outcome: {
     kicker: "Outcome",
-    statement: "Deciding what to solve first",
+    statement: "The best outcome was not to build",
     beforeLabel: "The question before",
     before: "How do we build a better booking platform?",
     afterLabel: "The question after",
     after: "Why can’t people use the service in the first place?",
-    body: "The research challenged the case for rebuilding the platform. The team had evidence that the main constraint was elsewhere, and a list of fixes that did not need a new platform.",
+    body: "The recommendation was followed, and the new platform did not go ahead. The main constraint was the shortage of cars, not the screen. Instead of a new interface, the project left a decision: to save the time and money of a long delivery, with a list of fixes that did not need it.",
     delivered: {
       title: "What was delivered",
       items: [
@@ -371,7 +371,8 @@ export const carpoolEn: CarpoolContent = {
     },
     limitsTitle: "What is not known",
     limits: [
-      "Whether the next steps were taken. They are not part of this case.",
+      "How much was saved. No figure is documented.",
+      "Which fixes and next steps followed the decision.",
       "How booking for work goes: all five interviews were with leisure users.",
       "Whether the recommendations work: no usability tests were run.",
     ],

@@ -33,7 +33,7 @@ export const galleryPt: GalleryContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "Um só padrão. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição já está resolvida.",
+      "O componente foi validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição já está resolvida.",
     disclosure: "Caso anonimizado e reconstruído em código, com um carro fictício. As imagens e os vídeos são gerados por IA. Não é o ficheiro nem o código do cliente.",
   },
   contents: {
@@ -332,11 +332,11 @@ export const galleryPt: GalleryContent = {
   },
   outcome: {
     kicker: "Resultado",
-    title: "O componente ficou feito e seguiu para desenvolvimento",
-    body: "O componente responde ao que antes se decidia em cada mercado.",
+    title: "O componente foi validado e programado",
+    body: "Foi feito dentro da equipa de Design System, que o validou e programou. Responde ao que antes se decidia em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
-      "A participação terminou antes do lançamento. Não há dados de adopção nem dos mercados que o usam.",
+      "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
       "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     ],
     delivered: {

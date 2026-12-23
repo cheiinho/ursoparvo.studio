@@ -33,7 +33,7 @@ export const galleryEn: GalleryContent = {
     ],
     resultLabel: "Outcome",
     result:
-      "One standard. Each market picks 3 to 8 tiles and attaches its own content. The composition is already solved.",
+      "The component was validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content. The composition is already solved.",
     disclosure: "An anonymised case, rebuilt in code with a fictional car. The images and videos are AI-generated. It is neither the client’s file nor their code.",
   },
   contents: {
@@ -332,11 +332,11 @@ export const galleryEn: GalleryContent = {
   },
   outcome: {
     kicker: "Outcome",
-    title: "The component was finished and went to development",
-    body: "The component settles what each market used to decide.",
+    title: "The component was validated and built",
+    body: "It was made inside the Design System team, which validated and built it. It settles what each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
-      "Involvement ended before launch. There is no data on adoption or on which markets use it.",
+      "It is live, according to contacts in the team. Involvement ended before launch, and there is no data on which markets use it or with what results.",
       "The rules describe the reconstruction, not the version the client developed.",
     ],
     delivered: {

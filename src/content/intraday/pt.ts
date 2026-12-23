@@ -157,12 +157,12 @@ export const intradayPt: IntradayContent = {
     subtitle: "Quando a previsão muda sem ninguém pedir.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. Lançamento e precisão não estão documentados.",
+      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. A funcionalidade foi lançada, mas a precisão não está documentada.",
     heroCaption:
       "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
     resultLabel: "Resultado",
     result:
-      "Um caminho especificado e prototipado, da verificação silenciosa do modelo até ao período afectado no horário da equipa.",
+      "A funcionalidade foi lançada. O design definiu o caminho, da verificação silenciosa do modelo até ao período afectado no horário da equipa.",
     numbers: [
       { value: "30 min", label: "no máximo, entre verificações" },
       { value: "1", label: "interruptor por fila" },
@@ -319,7 +319,7 @@ export const intradayPt: IntradayContent = {
   outcome: {
     kicker: "Resultado",
     title: "Um caminho, da verificação ao período",
-    lede: "O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
+    lede: "A funcionalidade foi lançada. O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
     delivered: {
       title: "O que foi entregue",
       items: [
@@ -330,7 +330,7 @@ export const intradayPt: IntradayContent = {
       ],
     },
     unknowns: [
-      "Se e quando foi lançado.",
+      "Quando foi lançada, e o que mudou entre este design e a versão final.",
       "A precisão medida face ao alvo do brief.",
       "O que a simulação de horários mudou nos turnos.",
       "Que feedback dos clientes mudou o design.",

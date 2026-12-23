@@ -44,7 +44,7 @@ export const carpoolPt: CarpoolContent = {
     ],
     resultLabel: "Resultado",
     result:
-      "A pesquisa mudou a pergunta antes de meses de trabalho: de como fazer uma plataforma melhor, para porque é que as pessoas não conseguiam usar o serviço.",
+      "A nova plataforma não avançou. A pesquisa mostrou que não era preciso gastar tempo e dinheiro numa interface nova, com uma entrega prevista de 6 a 12 meses.",
     disclosure:
       "Caso anonimizado. As interfaces são reconstruções. Não há capturas de ecrã originais.",
   },
@@ -349,12 +349,12 @@ export const carpoolPt: CarpoolContent = {
   },
   outcome: {
     kicker: "Resultado",
-    statement: "Decidir o que resolver primeiro",
+    statement: "O melhor resultado foi não construir",
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",
     afterLabel: "A pergunta depois",
     after: "Porque é que as pessoas não conseguem usar o serviço?",
-    body: "A pesquisa pôs em causa a decisão de reconstruir a plataforma. A equipa ficou com evidência de que a principal restrição estava noutro sítio, e com uma lista de correcções que não precisavam de uma plataforma nova.",
+    body: "A recomendação foi seguida e a nova plataforma não avançou. A principal restrição estava na falta de carros, não no ecrã. Em vez de uma interface nova, o projecto deixou uma decisão: poupar o tempo e o dinheiro de uma entrega longa, e uma lista de correcções que não precisavam dela.",
     delivered: {
       title: "O que foi entregue",
       items: [
@@ -375,7 +375,8 @@ export const carpoolPt: CarpoolContent = {
     },
     limitsTitle: "O que não se sabe",
     limits: [
-      "Se os próximos passos foram dados. Não fazem parte deste caso.",
+      "Quanto se poupou. Não há um valor documentado.",
+      "Que correcções e próximos passos foram feitos depois da decisão.",
       "Como corre a reserva para trabalho: as cinco entrevistas foram a utilizadores de lazer.",
       "Se as recomendações funcionam: não houve testes de usabilidade.",
     ],

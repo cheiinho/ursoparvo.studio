@@ -23,7 +23,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Never say more than is known",
             detail:
-              "“A single component for every market” became “One gallery, designed for 79 countries”. It was designed. Whether it is used is not known.",
+              "“A single component for every market” became “One gallery, designed for 79 countries”. It was designed for all of them. How many use it is not known.",
           },
         ],
       },

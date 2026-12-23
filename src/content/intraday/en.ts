@@ -147,12 +147,12 @@ export const intradayEn: IntradayContent = {
     subtitle: "When the forecast changes and nobody asked.",
     lead: "In a contact centre, the day's forecast could be replaced on its own. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     disclosure:
-      "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. Launch and accuracy are not documented.",
+      "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. The feature went live, but its accuracy is not documented.",
     heroCaption:
       "Between 10:00 and 11:00 the day pulled away from the plan. At 11:00 a new forecast took the place of the previous one. Illustrative data.",
     resultLabel: "Outcome",
     result:
-      "A specified and prototyped path, from a silent model check to the affected period on the team's schedule.",
+      "The feature went live. The design set the path, from a silent model check to the affected period on the team’s schedule.",
     numbers: [
       { value: "30 min", label: "at most, between checks" },
       { value: "1", label: "switch per queue" },
@@ -342,7 +342,7 @@ export const intradayEn: IntradayContent = {
   outcome: {
     kicker: "Outcome",
     title: "One path, from the check to the period",
-    lede: "The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
+    lede: "The feature went live. The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
     delivered: {
       title: "What was delivered",
       items: [
@@ -353,7 +353,7 @@ export const intradayEn: IntradayContent = {
       ],
     },
     unknowns: [
-      "Whether and when it went live.",
+      "When it went live, and what changed between this design and the final version.",
       "Accuracy measured against the target set in the brief.",
       "What the scheduling simulation changed in the roster.",
       "Which customer feedback changed the design.",
