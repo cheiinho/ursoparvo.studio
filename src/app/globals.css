@@ -999,6 +999,14 @@ button.site-footer__item:hover {
   }
 }
 
+/* Small title over the list of cases */
+.work-title {
+  margin: 0 0 var(--space-3);
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+}
+
 /* The cases: one table straight on the page, rows separated by a single hairline */
 .work-table {
   width: 100%;

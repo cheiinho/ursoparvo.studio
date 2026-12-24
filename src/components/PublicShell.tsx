@@ -42,19 +42,16 @@ export default function PublicShell({
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
-          {/* On the home page the bear is the page itself; elsewhere it is the way back */}
-          {overHero ? null : (
-            <Link href={HOME_PATH[lang]} className="site-header__home" aria-label={SITE.name}>
-              <Image
-                src={BEAR_LOGO.src}
-                alt=""
-                width={BEAR_LOGO.width}
-                height={BEAR_LOGO.height}
-                className="site-header__logo"
-                priority
-              />
-            </Link>
-          )}
+          <Link href={HOME_PATH[lang]} className="site-header__home" aria-label={SITE.name}>
+            <Image
+              src={BEAR_LOGO.src}
+              alt=""
+              width={BEAR_LOGO.width}
+              height={BEAR_LOGO.height}
+              className="site-header__logo"
+              priority
+            />
+          </Link>
           <nav className="site-header__nav" aria-label={header.sectionsLabel}>
             <div className="site-header__langs">
               {LANGS.map((code) =>

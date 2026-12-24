@@ -10,7 +10,7 @@ export const pt: Dict = {
 
   header: {
     sectionsLabel: "Navegação principal",
-    workNav: "Casos",
+    workNav: "Trabalhos",
     contactNav: "Contacte-me",
     contactSubject: "Projecto",
     langAria: "EN, view this page in English",
