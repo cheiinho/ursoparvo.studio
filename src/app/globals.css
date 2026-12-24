@@ -408,46 +408,9 @@ time {
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 var(--space-6);
-}
-
-/* Product and Graphic: a second row on small screens, beside the tools from 768px */
-.site-header__sections {
-  order: 3;
-  flex: 1 0 100%;
-  display: flex;
-  gap: var(--space-6);
-}
-
-.site-header__section {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-corpo);
-  color: var(--text-secondary);
-  text-decoration: none;
-  text-underline-offset: 6px;
-}
-
-.site-header__section:hover,
-.site-header__section[aria-current] {
-  color: var(--text);
-}
-
-.site-header__section[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-@media (min-width: 900px) {
-  .site-header__sections {
-    order: 0;
-    flex: 0 1 auto;
-    margin-inline-start: auto;
-  }
+  gap: var(--space-2);
 }
 
 .site-header__logo {
@@ -487,26 +450,30 @@ time {
   text-decoration: none;
 }
 
-/* Wordmark: "Urso-Parvo" heavy, "Studio" regular */
-.site-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
-  font-size: var(--t-body);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.site-wordmark__name {
-  font-family: var(--font-sans);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-}
-
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(0px, 2vw, 12px);
+  margin-inline-start: auto;
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-ui);
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+.site-header__cta:hover {
+  opacity: 0.85;
 }
 
 .shell-main {
@@ -634,7 +601,7 @@ button.site-footer__item:hover {
   .work-table__link .ui-icon {
     position: absolute;
     inset-block-end: 24px;
-    inset-inline-end: 20px;
+    inset-inline-end: 0;
     width: 20px;
     height: 20px;
   }
@@ -685,10 +652,6 @@ button.site-footer__item:hover {
   justify-items: start;
   gap: var(--space-4);
   max-width: 40rem;
-}
-
-.home-studio .home-cta {
-  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
@@ -832,24 +795,25 @@ button.site-footer__item:hover {
   background: transparent;
 }
 
-/* Safari paints its bars with the colour of the body: by day it continues the
-   yellow, and the page under the hero keeps its own surface. */
-@media (hover: none) {
-  :root:not(.dark) body:has(.shell--hero) {
-    background-color: #ffff50;
-  }
+/* The whole page is the yellow of the video by day, and black by night. The body
+   takes it too: Safari paints its bars with that colour. */
+:root:not(.dark) body:has(.shell--hero) {
+  background-color: #ffff50;
+}
+
+:root:not(.dark) .shell--hero {
+  --surface: var(--hero-yellow);
+  --line: rgb(10 10 10 / 0.24);
+  --text: #0a0a0a; /* 18.9:1 on the yellow */
+  --text-secondary: #4a4a4a; /* 8.4:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
 }
 
 .shell--hero {
   position: relative;
   background: var(--surface);
-}
-
-:root:not(.dark) .shell--hero .site-header {
-  --text: #0a0a0a; /* 18.9:1 on the yellow */
-  --text-secondary: #4a4a4a; /* 8.4:1 */
-  --accent: #0a0a0a;
-  --focus-ring: #0a0a0a;
+  color: var(--text);
 }
 
 .home-hero {
@@ -1035,12 +999,10 @@ button.site-footer__item:hover {
   }
 }
 
-/* The cases: one table in one card, rows separated by a single hairline */
+/* The cases: one table straight on the page, rows separated by a single hairline */
 .work-table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 12px;
-  background: var(--field);
   text-align: left;
 }
 
@@ -1049,6 +1011,15 @@ button.site-footer__item:hover {
   padding: var(--space-4) var(--space-6);
   vertical-align: baseline;
   font-weight: inherit;
+}
+
+/* The text lines up with the page on both sides */
+.work-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.work-table :is(th, td):last-child {
+  padding-inline-end: 0;
 }
 
 .work-table__head th {
@@ -1142,7 +1113,7 @@ button.site-footer__item:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-1) var(--space-4);
-    padding: var(--space-5, 20px) var(--space-5, 20px);
+    padding: 20px 0;
   }
 
   .work-table tbody .work-table__row:first-child {
@@ -1314,24 +1285,6 @@ a.form-submit {
   gap: var(--space-4) var(--space-8);
 }
 
-/* Small screens: the bear, the languages and the theme. The sections are all on the home page. */
-@media (max-width: 767.98px) {
-  .site-wordmark {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 899.98px) {
-  .site-header__sections {
-    display: none;
-  }
-}
-
 /* Metadata voice: years, numbering and labels set as data */
 .type-meta {
   font-variant-numeric: tabular-nums lining-nums;
@@ -1413,8 +1366,9 @@ a.form-submit {
   white-space: nowrap;
 }
 
-/* The table card is --field too, so its tags take the page colour to stand out */
+/* On the yellow or the black of the home page: an outline, not another surface */
 .work-table .tags__item {
-  background: var(--surface);
+  border: 1px solid var(--line);
+  background: none;
 }
 

@@ -9,7 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import Motion from "@/components/Motion";
 import ThemeColor from "@/components/ThemeColor";
-import { HOME_PATH, LANGS, STUDIO_PATH, type Lang } from "@/lib/i18n";
+import { HOME_PATH, LANGS, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
   lang: Lang;
@@ -20,8 +20,6 @@ type PublicShellProps = {
   langHref: string;
   /** When true, the page has no translation and the toggle goes to the other home. */
   untranslated?: boolean;
-  /** The page the visitor is on, marked as current in the navigation. */
-  current?: "work";
   /** The header sits on the yellow hero of the home page, in both themes. */
   overHero?: boolean;
   children: React.ReactNode;
@@ -34,18 +32,9 @@ export default function PublicShell({
   theme,
   langHref,
   untranslated = false,
-  current,
   overHero = false,
   children,
 }: PublicShellProps) {
-  const links = [
-    { key: "work", href: HOME_PATH[lang], label: header.workNav },
-    { key: "studio", href: STUDIO_PATH[lang], label: header.studioLabel },
-  ].map(({ key, ...link }) => ({
-    ...link,
-    current: current === key ? ("page" as const) : undefined,
-  }));
-  const contact = { href: contactHref(header.contactSubject), label: header.contactNav };
   return (
     <div className={overHero ? "shell shell--hero" : "shell"}>
       <Motion />
@@ -53,37 +42,20 @@ export default function PublicShell({
       <SkipLink label={skipLink} />
       <SiteHeader>
         <div className="site-container site-container--full site-header__inner">
-          <Link href={HOME_PATH[lang]} className="site-header__home">
-            <Image
-              src={BEAR_LOGO.src}
-              alt=""
-              width={BEAR_LOGO.width}
-              height={BEAR_LOGO.height}
-              className="site-header__logo"
-              priority
-            />
-            {/* The visible name is the link's name (WCAG 2.5.3); the bear is decorative. */}
-            <span className="site-wordmark">
-              <span className="site-wordmark__name">{SITE.wordmark[0]}</span>{" "}
-              <span>{SITE.wordmark[1]}</span>
-            </span>
-          </Link>
+          {/* On the home page the bear is the page itself; elsewhere it is the way back */}
+          {overHero ? null : (
+            <Link href={HOME_PATH[lang]} className="site-header__home" aria-label={SITE.name}>
+              <Image
+                src={BEAR_LOGO.src}
+                alt=""
+                width={BEAR_LOGO.width}
+                height={BEAR_LOGO.height}
+                className="site-header__logo"
+                priority
+              />
+            </Link>
+          )}
           <nav className="site-header__nav" aria-label={header.sectionsLabel}>
-            <div className="site-header__sections">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="site-header__section"
-                  aria-current={link.current}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a href={contact.href} className="site-header__section">
-                {contact.label}
-              </a>
-            </div>
             <div className="site-header__langs">
               {LANGS.map((code) =>
                 code === lang ? (
@@ -105,6 +77,9 @@ export default function PublicShell({
               )}
             </div>
             <ThemeToggle labels={theme} />
+            <a href={contactHref(header.contactSubject)} className="site-header__cta">
+              {header.contactNav}
+            </a>
           </nav>
         </div>
       </SiteHeader>

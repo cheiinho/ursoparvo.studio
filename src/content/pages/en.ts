@@ -13,7 +13,7 @@ export const pagesEn: InfoPages = {
         items: [
           {
             term: "One destination, one name",
-            detail: "The invitation to talk had four names. One is left: Discuss a project.",
+            detail: "The invitation to talk had four names. One is left: Contact me.",
           },
           {
             term: "What changed comes first",

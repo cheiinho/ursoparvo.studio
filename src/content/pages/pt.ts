@@ -14,7 +14,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Um destino, um nome",
             detail:
-              "O convite ao contacto tinha quatro nomes. Ficou um: Falar sobre um projecto.",
+              "O convite ao contacto tinha quatro nomes. Ficou um: Contacte-me.",
           },
           {
             term: "Primeiro o que mudou",

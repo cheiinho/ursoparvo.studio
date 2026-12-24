@@ -5,19 +5,19 @@
  */
 
 export const studioPt = {
-  title: "O estúdio",
+  title: "Sobre",
   about: [
-    "João Pedro Leite faz design de produto há nove anos. Estudou Design de Comunicação e passou cinco anos numa agência, com sites, aplicações e alguns projectos de realidade aumentada, quase sempre do primeiro pedido ao lançamento.",
-    "Depois vieram ferramentas maiores: software para contact centres e projectos para o BMW Group, a Mercedes-Benz.io e a Segurança Social. Nesta última, redesenhou o pedido ao Fundo de Garantia Salarial, para que menos pessoas desistissem a meio.",
-    "Hoje também faz o Elo, uma plataforma de reservas para pequenos negócios, do desenho ao código.",
+    "Um bom produto começa por ouvir quem o usa. Às vezes, o que se ouve muda o plano.",
+    "Este trabalho não se faz a sós. Há quem dê tempo a entrevistas, quem aponte o que está errado no desenho e quem o ponha em código.",
+    "Por trás do Urso-Parvo está João Pedro Leite, designer de produto em Coimbra. Antes houve uma agência, software para contact centres e projectos para o BMW Group, a Mercedes-Benz.io e a Segurança Social. Agora há também o Elo, uma plataforma de reservas para pequenos negócios.",
   ],
 };
 
 export const studioEn = {
-  title: "The studio",
+  title: "About",
   about: [
-    "João Pedro Leite has been designing products for nine years. A degree in Communication Design came first, then five years at an agency: websites, apps and a few augmented reality projects, mostly from the first brief to launch.",
-    "Bigger tools followed: contact centre software, then projects for BMW Group, Mercedes-Benz.io and Portugal’s Social Security. That last one was the claim to the Wage Guarantee Fund, redesigned so that fewer people would give up halfway.",
-    "These days there is also Elo, a booking platform for small businesses, made from the design to the code.",
+    "A good product starts with listening to the people who use it. Sometimes what they say changes the plan.",
+    "Nobody does this work alone. Some people give their time to interviews, some point out what is wrong with the design, and some turn it into code.",
+    "Behind Urso-Parvo is João Pedro Leite, a product designer in Coimbra, Portugal. Before it came an agency, contact centre software, and projects for BMW Group, Mercedes-Benz.io and Portugal’s Social Security. Now there is also Elo, a booking platform for small businesses.",
   ],
 };

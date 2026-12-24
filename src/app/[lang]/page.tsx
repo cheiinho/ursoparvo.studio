@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Icon from "@/components/case/Icon";
 import HeroScene from "@/components/HeroScene";
 import PublicShell from "@/components/PublicShell";
 import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
-import { contactHref } from "@/content/site";
 import { hasLang, HOME_PATH, LANGS, OTHER_LANG, STUDIO_ID } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -42,7 +40,6 @@ export default async function HomePage({ params }: PageParams) {
       skipLink={dict.skipLink}
       theme={dict.theme}
       langHref={HOME_PATH[OTHER_LANG[lang]]}
-      current="work"
       overHero
     >
       <HeroScene alt={dict.home.sceneAlt} nightAlt={dict.home.sceneNightAlt} />
@@ -67,10 +64,6 @@ export default async function HomePage({ params }: PageParams) {
               {text}
             </p>
           ))}
-          <a href={contactHref(dict.header.contactSubject)} className="home-cta">
-            <Icon name="mail" inline />
-            {dict.header.contactNav}
-          </a>
         </div>
       </section>
     </PublicShell>

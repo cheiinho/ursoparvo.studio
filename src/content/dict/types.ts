@@ -1,5 +1,4 @@
 export type HeaderDict = {
-  studioLabel: string;
   /** Main navigation. */
   sectionsLabel: string;
   workNav: string;
