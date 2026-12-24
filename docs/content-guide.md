@@ -26,9 +26,9 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 
 | Conceito | PT | EN |
 |---|---|---|
-| Lista de trabalhos | Casos | Work |
+| Lista de trabalhos | Trabalhos | Work |
 | Um trabalho | Caso de estudo | Case study |
-| Convite ao contacto | Falar sobre um projecto | Discuss a project |
+| Convite ao contacto | Contacte-me | Contact me |
 | Ir para a lista, no corpo da página | Ver os casos | See the work |
 | Limites do que se conhece | O que não se sabe | What is not known |
 | Unidade da galeria | Tile | Tile |

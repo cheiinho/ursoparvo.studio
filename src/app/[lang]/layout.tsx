@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { ThemeScript } from "@/components/ThemeScript";
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
@@ -36,13 +36,6 @@ export async function generateMetadata({
     },
   };
 }
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
-};
 
 export default async function RootLayout({
   children,

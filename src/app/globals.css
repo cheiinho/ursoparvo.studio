@@ -97,7 +97,6 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-micro: 160ms;
   --dur-reveal: 560ms;
-  --dur-theme: 200ms;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -191,7 +190,6 @@ body {
   letter-spacing: var(--track-corpo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--dur-theme) var(--ease-standard);
 }
 
 a,
@@ -410,46 +408,9 @@ time {
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 var(--space-6);
-}
-
-/* Product and Graphic: a second row on small screens, beside the tools from 768px */
-.site-header__sections {
-  order: 3;
-  flex: 1 0 100%;
-  display: flex;
-  gap: var(--space-6);
-}
-
-.site-header__section {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-corpo);
-  color: var(--text-secondary);
-  text-decoration: none;
-  text-underline-offset: 6px;
-}
-
-.site-header__section:hover,
-.site-header__section[aria-current] {
-  color: var(--text);
-}
-
-.site-header__section[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-@media (min-width: 768px) {
-  .site-header__sections {
-    order: 0;
-    flex: 0 1 auto;
-    margin-inline-start: auto;
-  }
+  gap: var(--space-2);
 }
 
 .site-header__logo {
@@ -458,9 +419,17 @@ time {
   height: 40px;
 }
 
+/* PT and EN side by side: the page's own language in full ink, the other one is the link */
+.site-header__langs {
+  display: flex;
+  align-items: center;
+}
+
 .site-header__lang {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 36px;
   min-height: 44px;
   font-size: var(--t-body-sm);
   font-weight: var(--fw-medium);
@@ -468,7 +437,7 @@ time {
   text-decoration: none;
 }
 
-.site-header__lang:hover {
+.site-header__lang:is(:hover, [aria-current]) {
   color: var(--text);
 }
 
@@ -481,26 +450,30 @@ time {
   text-decoration: none;
 }
 
-/* Wordmark: "Urso-Parvo" heavy, "Studio" regular */
-.site-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
-  font-size: var(--t-body);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.site-wordmark__name {
-  font-family: var(--font-sans);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-}
-
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(0px, 2vw, 12px);
+  margin-inline-start: auto;
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-ui);
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--t-body-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+.site-header__cta:hover {
+  opacity: 0.85;
 }
 
 .shell-main {
@@ -582,9 +555,6 @@ button.site-footer__item:hover {
   height: 18px;
   border-radius: 999px;
   box-shadow: inset 6px -6px 0 0 var(--text);
-  transition:
-    box-shadow var(--dur-theme) var(--ease-standard),
-    background-color var(--dur-theme) var(--ease-standard);
 }
 
 .dark .theme-dot {
@@ -606,7 +576,7 @@ button.site-footer__item:hover {
   stroke-linejoin: round;
 }
 
-:is(.home-cta, .form-submit, .site-header__lang, .site-footer__item, .home-close__studio) {
+:is(.home-cta, .form-submit, .site-footer__item, .home-close__studio) {
   gap: var(--space-2);
 }
 
@@ -631,7 +601,7 @@ button.site-footer__item:hover {
   .work-table__link .ui-icon {
     position: absolute;
     inset-block-end: 24px;
-    inset-inline-end: 20px;
+    inset-inline-end: 0;
     width: 20px;
     height: 20px;
   }
@@ -652,9 +622,7 @@ button.site-footer__item:hover {
     color: HighlightText !important;
   }
 
-  .theme-dot,
-  .menu-glyph::before,
-  .menu-glyph::after {
+  .theme-dot {
     forced-color-adjust: none;
     background: ButtonText;
   }
@@ -665,12 +633,6 @@ button.site-footer__item:hover {
 }
 
 /* Plus control — same hit area and weight as the theme icon */
-
-/* Between the bear and the cases: what the studio does, in one sentence */
-.home-statement {
-  margin-block: 0 calc(-1 * var(--space-6));
-  text-wrap: balance;
-}
 
 /* After the cases: who is behind them */
 .home-studio {
@@ -690,10 +652,6 @@ button.site-footer__item:hover {
   justify-items: start;
   gap: var(--space-4);
   max-width: 40rem;
-}
-
-.home-studio .home-cta {
-  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
@@ -774,12 +732,6 @@ button.site-footer__item:hover {
   padding-block: 0 var(--space-16);
 }
 
-/* The work list follows the statement closely, not at the shell's section gap */
-
-/* Statement: large Casual title, short line under it */
-
-/* Compact statement: the product work is the first thing on screen */
-
 /* Product cards: a cover in the product's colour, then the documented facts */
 .info-page {
   display: grid;
@@ -836,27 +788,43 @@ button.site-footer__item:hover {
   --header-h: calc(92px + env(safe-area-inset-top, 0px));
 }
 
+/* Over the hero, whatever its own height, so no strip of page shows above the yellow */
 .shell--hero .site-header {
+  position: absolute;
+  inset: 0 0 auto;
   background: transparent;
 }
 
-:root:not(.dark) .shell--hero .site-header {
+/* The whole page is the yellow of the video by day, and black by night. The body
+   takes it too: Safari paints its bars with that colour. */
+:root:not(.dark) body:has(.shell--hero) {
+  background-color: #ffff50;
+}
+
+:root:not(.dark) .shell--hero {
+  --surface: var(--hero-yellow);
+  --line: rgb(10 10 10 / 0.24);
   --text: #0a0a0a; /* 18.9:1 on the yellow */
   --text-secondary: #4a4a4a; /* 8.4:1 */
   --accent: #0a0a0a;
   --focus-ring: #0a0a0a;
 }
 
+.shell--hero {
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+}
+
 .home-hero {
   --view-h: 100vh;
   --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
 
-  margin-top: calc(-1 * (var(--header-h) + var(--header-offset)));
+  margin-top: calc(-1 * var(--header-offset));
   padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
   position: relative;
   overflow: hidden;
   background: var(--hero-yellow);
-  transition: background-color 400ms var(--ease-standard);
 }
 
 .dark .home-hero {
@@ -889,9 +857,20 @@ button.site-footer__item:hover {
 /* Same query as HeroScene.tsx */
 @media (max-aspect-ratio: 1/1) {
   .home-hero {
-    --frame-h: min(177.78vw, var(--view-h));
+    /* As wide as the screen, so the drawing reaches both edges. The empty yellow
+       under the river is trimmed, and the cases start below it. */
+    --frame-h: min(177.78vw, var(--view-h) / 0.8);
 
+    height: calc(0.8 * var(--frame-h));
+    margin-bottom: calc(-1 * var(--space-12));
     padding-top: 0;
+  }
+}
+
+/* Tablets held upright: the top of the table stays in sight */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .home-hero {
+    --frame-h: min(177.78vw, 0.88 * var(--view-h) / 0.8);
   }
 }
 
@@ -912,6 +891,7 @@ button.site-footer__item:hover {
 .home-hero__day .home-hero__animation--mobile {
   inset: 41.25% 0 auto;
   height: 34.375%;
+  filter: brightness(1.015); /* its yellow is a shade darker than the page */
 }
 
 /*
@@ -955,7 +935,6 @@ button.site-footer__item:hover {
   height: 9.877%;
   background: #0a0a0a;
   mask: url("/hero/dormir-water.webp") 0 0 / 100% 100% no-repeat;
-  transition: background-color 400ms var(--ease-standard);
 }
 
 .dark .home-hero__water {
@@ -977,7 +956,14 @@ button.site-footer__item:hover {
   color: var(--hero-yellow);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 400ms var(--ease-standard);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* The sky between the header and the bear */
+  .home-hero__stars {
+    inset: var(--header-h) 0 auto;
+    height: calc((0.42 * var(--frame-h) - var(--header-h)) / 0.64);
+  }
 }
 
 .dark .home-hero__stars {
@@ -1013,12 +999,18 @@ button.site-footer__item:hover {
   }
 }
 
-/* The cases: one table in one card, rows separated by a single hairline */
+/* Small title over the list of cases */
+.work-title {
+  margin: 0 0 var(--space-3);
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+}
+
+/* The cases: one table straight on the page, rows separated by a single hairline */
 .work-table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 12px;
-  background: var(--field);
   text-align: left;
 }
 
@@ -1027,6 +1019,15 @@ button.site-footer__item:hover {
   padding: var(--space-4) var(--space-6);
   vertical-align: baseline;
   font-weight: inherit;
+}
+
+/* The text lines up with the page on both sides */
+.work-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.work-table :is(th, td):last-child {
+  padding-inline-end: 0;
 }
 
 .work-table__head th {
@@ -1120,7 +1121,7 @@ button.site-footer__item:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-1) var(--space-4);
-    padding: var(--space-5, 20px) var(--space-5, 20px);
+    padding: 20px 0;
   }
 
   .work-table tbody .work-table__row:first-child {
@@ -1292,196 +1293,6 @@ a.form-submit {
   gap: var(--space-4) var(--space-8);
 }
 
-/* Mobile header: the bear, the theme toggle and one menu. The menu opens full
-   screen in inverted colours: black and yellow in light mode, yellow and black
-   in dark. From 768px the wordmark, sections and studio cross return. */
-:root {
-  --menu-bg: var(--text);
-  --menu-fg: var(--surface);
-}
-
-.dark {
-  --menu-bg: var(--text);
-  --menu-fg: var(--surface);
-}
-
-.mobile-menu__button {
-  position: relative;
-  z-index: 2;
-}
-
-.mobile-menu.is-open .mobile-menu__button {
-  --text: var(--menu-fg);
-  --focus-ring: var(--menu-fg);
-}
-
-.site-header:has(.mobile-menu.is-open) {
-  transform: none;
-  background: transparent;
-  box-shadow: none;
-}
-
-.mobile-menu__panel {
-  --text: var(--menu-fg);
-  --focus-ring: var(--menu-fg);
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  padding: calc(env(safe-area-inset-top, 0px) + 120px) var(--container-gutter)
-    calc(env(safe-area-inset-bottom, 0px) + var(--space-8));
-  background: var(--menu-bg);
-  color: var(--menu-fg);
-  pointer-events: auto;
-  overflow-y: auto;
-  visibility: hidden;
-  clip-path: circle(0 at calc(100% - 40px) 56px);
-  transition:
-    clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
-    visibility 0s linear 0.6s;
-}
-
-.mobile-menu.is-open .mobile-menu__panel {
-  visibility: visible;
-  clip-path: circle(150% at calc(100% - 40px) 56px);
-  transition:
-    clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1),
-    visibility 0s;
-}
-
-.mobile-menu__nav {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-}
-
-.mobile-menu__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mobile-menu__list li {
-  overflow: hidden;
-}
-
-.mobile-menu__link {
-  display: block;
-  color: var(--menu-fg);
-  text-decoration: none;
-  transform: translateY(110%) rotate(4deg);
-  transform-origin: left bottom;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.mobile-menu.is-open .mobile-menu__link {
-  transform: none;
-  transition-delay: calc(0.25s + var(--i) * 0.08s);
-}
-
-.mobile-menu__label {
-  font-family: var(--font-sans);
-  font-size: clamp(3rem, min(15vw, 14vh), 5rem);
-  font-weight: var(--fw-semibold);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-@media (hover: hover) {
-  .mobile-menu__link:hover .mobile-menu__label {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.12em;
-  }
-}
-
-.mobile-menu__link[aria-current] .mobile-menu__label {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
-}
-
-/* The panel swaps --text for its own ink, so the button takes the panel colours */
-.mobile-menu__cta {
-  align-self: flex-start;
-  background: var(--menu-fg);
-  color: var(--menu-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-menu__panel,
-  .mobile-menu.is-open .mobile-menu__panel,
-  .mobile-menu__link,
-  .mobile-menu.is-open .mobile-menu__link {
-    transition: none;
-  }
-}
-
-/* Hamburger to cross */
-.menu-glyph {
-  position: relative;
-  display: block;
-  width: 22px;
-  height: 14px;
-}
-
-.menu-glyph::before,
-.menu-glyph::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--text);
-  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), top 0.4s cubic-bezier(0.7, 0, 0.2, 1);
-}
-
-.menu-glyph::before {
-  top: 2px;
-}
-
-.menu-glyph::after {
-  top: 10px;
-}
-
-.mobile-menu.is-open .menu-glyph::before {
-  top: 6px;
-  transform: rotate(45deg);
-}
-
-.mobile-menu.is-open .menu-glyph::after {
-  top: 6px;
-  transform: rotate(-45deg);
-}
-
-@media (max-width: 767.98px) {
-  .site-wordmark {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .site-header__sections {
-    display: none;
-  }
-}
-
-@media (min-width: 768px) {
-  .mobile-menu {
-    display: none;
-  }
-}
-
 /* Metadata voice: years, numbering and labels set as data */
 .type-meta {
   font-variant-numeric: tabular-nums lining-nums;
@@ -1563,8 +1374,9 @@ a.form-submit {
   white-space: nowrap;
 }
 
-/* The table card is --field too, so its tags take the page colour to stand out */
+/* On the yellow or the black of the home page: an outline, not another surface */
 .work-table .tags__item {
-  background: var(--surface);
+  border: 1px solid var(--line);
+  background: none;
 }
 

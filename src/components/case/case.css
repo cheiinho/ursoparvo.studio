@@ -108,10 +108,10 @@
   padding-top: calc(var(--header-offset) + 16px);
 }
 
-/* Out of the way going down, unless the keyboard or the menu is in it */
+/* Out of the way going down, unless the keyboard is in it */
 :root[data-header="hidden"]
   .shell:has(.case-study)
-  > .site-header:not(:has(:focus-visible, .mobile-menu.is-open)) {
+  > .site-header:not(:has(:focus-visible)) {
   top: calc(-80px - env(safe-area-inset-top, 0px));
 }
 

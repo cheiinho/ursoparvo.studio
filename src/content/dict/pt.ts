@@ -9,14 +9,10 @@ export const pt: Dict = {
   },
 
   header: {
-    studioLabel: "Estúdio",
     sectionsLabel: "Navegação principal",
-    menuOpen: "Abrir menu",
-    menuClose: "Fechar menu",
-    workNav: "Casos",
-    contactNav: "Falar sobre um projecto",
+    workNav: "Trabalhos",
+    contactNav: "Contacte-me",
     contactSubject: "Projecto",
-    langLabel: "EN",
     langAria: "EN, view this page in English",
     langAriaHome: "EN, home page in English",
     langHrefLang: "en",

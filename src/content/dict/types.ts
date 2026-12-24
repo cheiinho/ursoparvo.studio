@@ -1,14 +1,10 @@
 export type HeaderDict = {
-  studioLabel: string;
   /** Main navigation. */
   sectionsLabel: string;
-  menuOpen: string;
-  menuClose: string;
   workNav: string;
   contactNav: string;
   /** Subject of the email the invitation opens. */
   contactSubject: string;
-  langLabel: string;
   langAria: string;
   /** Used when the page has no translation and the toggle goes to the other home. */
   langAriaHome: string;
@@ -27,6 +23,7 @@ export type Dict = {
   skipLink: string;
   home: {
     /** What the studio does, between the bear and the cases. */
+    /** Page heading for screen readers and search engines; not on screen. */
     statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
