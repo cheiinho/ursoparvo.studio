@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -14,6 +15,9 @@ import OpenGallery from "./OpenGallery";
 import { pieceOffset } from "./pieces";
 import { useAutoplay, useReducedMotion } from "./preferences";
 import Icon from "@/components/case/Icon";
+
+/** The code that moves the tiles arrives after the page. */
+const travel = () => import("./motionFeatures").then((features) => features.default);
 
 export type GalleryItem = {
   id: MediaId;
@@ -119,6 +123,7 @@ export default function Gallery({
         </button>
       ) : null}
 
+      <LazyMotion features={travel}>
       <MotionConfig
         reducedMotion="user"
         transition={{ duration: animated ? TRAVEL_S : 0, ease: [0.16, 1, 0.3, 1] }}
@@ -128,7 +133,7 @@ export default function Gallery({
             const media = MEDIA[id];
             const title = [text.overline, text.headline, text.description].filter(Boolean).join(". ");
             return (
-              <motion.li
+              <m.li
                 key={id}
                 className="gg-tile"
                 data-editing={index === editing || undefined}
@@ -171,11 +176,12 @@ export default function Gallery({
                   ) : null}
                   {title ? null : <span className="sr-only">{ui.open}</span>}
                 </button>
-              </motion.li>
+              </m.li>
             );
           })}
         </ul>
       </MotionConfig>
+      </LazyMotion>
 
       <OpenGallery
         dialog={dialog}

@@ -42,7 +42,7 @@ export const intradayEn: IntradayContent = {
         id: "announce",
         label: "Announce it where the planner is",
         statement: "The reforecast announces itself on the pages that show the forecast, and in the notification centre.",
-        line: "Checks say nothing. Only a reforecast speaks up.",
+        line: "Checks send no notices. Only a reforecast does.",
         look: "The banner names the affected queue and the period. The bell carries the same notice, unread.",
         explore: [
           "Read the banner. It names the affected queue and period while the reforecast is in progress.",
@@ -55,7 +55,7 @@ export const intradayEn: IntradayContent = {
         id: "replace",
         label: "Replace the line, and name the issue",
         statement: "When the reforecast finishes, the new line is the forecast, and the notice points at what to check.",
-        line: "Finishing is not the end of the task: someone still has to decide whether there are enough people for the new numbers.",
+        line: "After the update, the planner still has to decide whether there are enough people.",
         look: "The state reads Forecast updated, and the banner leads to the issue.",
         explore: [
           "The status strip now reads Forecast updated, and the banner says from what time.",
@@ -67,7 +67,7 @@ export const intradayEn: IntradayContent = {
         id: "compare",
         label: "Keep the previous line",
         statement: "The original forecast is kept as a baseline, so the planner can put the two lines side by side.",
-        line: "A new number on its own explains nothing. Seeing what it replaced shows the size of the change.",
+        line: "The previous line shows the size of the change.",
         look: "The dashed line is the forecast this one replaced. Turn the comparison off to lose it.",
         explore: [
           "Turn Show previous forecast off and on. The dashed line is the forecast this one replaced.",
@@ -95,7 +95,7 @@ export const intradayEn: IntradayContent = {
     parts: [
       { id: "problem", label: "Problem", icon: "alert" },
       { id: "allow", label: "Design", icon: "component" },
-      { id: "whatifs", label: "What ifs", icon: "unknown" },
+      { id: "whatifs", label: "Edge cases", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -106,14 +106,14 @@ export const intradayEn: IntradayContent = {
       { id: "replace", label: "Replace" },
       { id: "compare", label: "Compare" },
       { id: "locate", label: "Locate" },
-      { id: "whatifs", label: "What ifs" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Outcome" },
     ],
   },
   problem: {
     kicker: "The problem",
-    title: "The morning plan does not last the day",
-    lede: "A planner decides how many people work from a forecast. When the day changes, the forecast stops fitting. Reforecasting fixes the numbers, but it also rewrites the plan without anyone asking.",
+    title: "The forecast stops fitting when the day changes",
+    lede: "A planner uses the forecast to decide how many people work. Reforecasting corrects the numbers, but it also changes the plan without anyone asking.",
     situations: [
       { title: "Too few people", detail: "It is 9:00 and the first shift called in sick. What does the rest of the day look like?" },
       { title: "The peak is at lunch", detail: "Volume climbs for a few hours, then drops." },
@@ -125,7 +125,7 @@ export const intradayEn: IntradayContent = {
   },
   rules: {
     kicker: "The rules",
-    title: "A check is not a reforecast",
+    title: "When the system changes the forecast",
     lede: "The system checks often and changes rarely. The design had to keep the two apart.",
     facts: [
       { title: "Same day only", detail: "In the account's time zone." },
@@ -145,7 +145,7 @@ export const intradayEn: IntradayContent = {
   cover: {
     kicker: "Case study · Product design",
     title: "Intraday Reforecasting",
-    subtitle: "When the forecast changes and nobody asked.",
+    subtitle: "Automatic forecast updates in a contact centre.",
     lead: "In a contact centre, the day's forecast could be replaced on its own. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     disclosure:
       "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. The feature went live, but its accuracy is not documented.",
@@ -305,13 +305,13 @@ export const intradayEn: IntradayContent = {
     heading: "Validation",
     body: "The prototype was high fidelity from early on, to show customer companies before the build.",
     paragraphs: [
-      "The designer has said the team worked directly with customer companies to get that feedback quickly. A later note put the number at three. The conversations themselves are not in the material. No count of sessions, no quotes, no list of what changed.",
-      "What was put in front of people was the flow in this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than hunting, what the schedule did after the simulation, and whether accuracy moved toward the target.",
+      "The team worked directly with customer companies to get that feedback early. A later note puts the number at three. The conversations are not documented: there is no count of sessions, no quotes and no list of what changed.",
+      "What was put in front of people was the flow in this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than searching, what the schedule did after the simulation, and whether accuracy moved toward the target.",
     ],
   },
   whatifs: {
-    kicker: "What ifs",
-    title: "What if it goes wrong?",
+    kicker: "Edge cases",
+    title: "Unresolved situations",
     lede: "Four questions the project material does not answer. The answers are proposals made for this page, and have not been tested with planners.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -343,8 +343,8 @@ export const intradayEn: IntradayContent = {
   estimate: ESTIMATES.intraday.en,
   outcome: {
     kicker: "Outcome",
-    title: "One path, from the check to the period",
-    lede: "The feature went live. The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
+    title: "The feature went live",
+    lede: "The planner can see that the forecast was replaced, understand what changed, and find the hour that needs a decision.",
     delivered: {
       title: "What was delivered",
       items: [
@@ -362,8 +362,8 @@ export const intradayEn: IntradayContent = {
     ],
   },
   reflection: {
-    heading: "Where the work stops",
-    body: "At the period, not at the roster or the model. The algorithm was not designed here, and moving people is still the planner's decision.",
+    heading: "Limits of the work",
+    body: "The design covers the notice and the affected period. It does not include the algorithm or changes to shifts, which are still the planner's decision.",
   },
   chart: {
     forecast: "Forecast",

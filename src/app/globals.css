@@ -5,8 +5,7 @@
    * Typographic system: Inter only. docs/tipografia.md
    * Hierarchy comes from size, weight and spacing, not from a second family.
    */
-  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-title: var(--font-sans);
+  --font-sans: var(--font-inter-ext, "Inter"), var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   /* Weights: 400 text, 500 UI and headings, 600 display and emphasis. */
   --fw-regular: 400;
@@ -21,14 +20,11 @@
   --t-h3: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
   --t-h4: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
   --t-h5: 1rem;
-  --t-h6: 0.875rem;
   --t-body-lg: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
   --t-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
   --t-body-sm: 0.875rem;
   --t-caption: 0.8125rem;
-  --t-overline: 0.75rem;
   --t-label: 0.8125rem;
-  --t-data: 0.875rem;
   --t-data-lg: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
 
   --lh-display: 1.02;
@@ -41,7 +37,6 @@
   --lh-body: 1.6;
   --lh-body-sm: 1.5;
   --lh-caption: 1.4;
-  --lh-ui: 1.25;
 
   /* Tracking tightens as size grows; small caps-like text opens up */
   --track-display: -0.035em;
@@ -49,31 +44,23 @@
   --track-h2: -0.02em;
   --track-h3: -0.012em;
   --track-body: 0;
-  --track-caption: 0.005em;
-  --track-label: 0.01em;
-  --track-overline: 0.08em;
 
   /* Legacy aliases used by component CSS — map onto the scale above */
-  --fs-display: var(--t-display);
   --fs-heading: var(--t-h2);
   --fs-lede: var(--t-body-lg);
   --fs-corpo: var(--t-body);
-  --fs-project: var(--t-h3);
   --fs-nota: var(--t-body-sm);
   --fs-label: var(--t-label);
   --fs-meta: var(--t-caption);
   --lh-heading: var(--lh-h2);
   --lh-lede: var(--lh-body-lg);
   --lh-corpo: var(--lh-body);
-  --lh-project: var(--lh-h3);
   --lh-nota: var(--lh-body-sm);
   --lh-label: var(--lh-caption);
   --track-heading: var(--track-h2);
   --track-lede: 0;
   --track-corpo: var(--track-body);
-  --track-project: var(--track-h3);
   --track-nota: 0;
-  --track-nav: 0.005em;
 
   --measure-lede: 36rem;
   --measure-body: 66ch;
@@ -89,7 +76,6 @@
 
   /* Project tile tones; every pair keeps AA against the opposing text color */
   --tone-clay: #d9b8a5;
-  --tone-moss: #b8c0a2;
   --tone-slate: #b6bcc6;
   --tone-sand: #e6dcc3;
 
@@ -120,6 +106,13 @@
   color-scheme: light;
 }
 
+/* The narrowest screens, such as the outside of a folding phone */
+@media (max-width: 319px) {
+  :root {
+    --container-gutter: 1rem;
+  }
+}
+
 .dark {
   --surface: #000000;
   --field: #141414;
@@ -129,7 +122,6 @@
   --focus-ring: #f5f5f5;
 
   --tone-clay: #6b5546;
-  --tone-moss: #565f4b;
   --tone-slate: #4b515c;
   --tone-sand: #6d6450;
 
@@ -218,13 +210,12 @@ button {
   text-wrap: balance;
 }
 
-/* Headings H1–H6 */
+/* Headings */
 .type-h1,
 .type-h2,
 .type-h3,
 .type-h4,
-.type-h5,
-.type-h6 {
+.type-h5 {
   font-family: var(--font-sans);
   font-weight: var(--fw-medium);
   text-wrap: balance;
@@ -234,46 +225,12 @@ button {
 .type-h3 { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--track-h3); }
 .type-h4 { font-size: var(--t-h4); line-height: var(--lh-h4); letter-spacing: 0; }
 .type-h5 { font-size: var(--t-h5); line-height: var(--lh-h5); letter-spacing: 0; }
-.type-h6 {
-  font-size: var(--t-h6);
-  line-height: var(--lh-h5);
-  letter-spacing: var(--track-label);
-  font-weight: var(--fw-bold);
-}
-
-.type-body-lg { font-size: var(--t-body-lg); line-height: var(--lh-body-lg); }
-.type-body { font-size: var(--t-body); line-height: var(--lh-body); }
-.type-body-sm { font-size: var(--t-body-sm); line-height: var(--lh-body-sm); }
-
-.type-caption {
-  font-size: var(--t-caption);
-  line-height: var(--lh-caption);
-  letter-spacing: var(--track-caption);
-}
-
-.type-overline {
-  font-size: var(--t-overline);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-ui);
-  letter-spacing: var(--track-overline);
-  font-feature-settings: "kern" 1, "case" 1;
-}
 
 /* Data: tabular lining figures so columns and counters do not jitter */
-.type-data,
-.type-data-lg,
 table,
 time {
   font-variant-numeric: tabular-nums lining-nums;
 }
-.type-data { font-size: var(--t-data); line-height: var(--lh-ui); }
-.type-data-lg {
-  font-size: var(--t-data-lg);
-  font-weight: var(--fw-medium);
-  line-height: 1;
-  letter-spacing: var(--track-h2);
-}
-
 /* Section statements — own hierarchy, not a mini-hero */
 .type-heading {
   font-family: var(--font-sans);
@@ -309,26 +266,11 @@ time {
   letter-spacing: var(--track-nota);
 }
 
-.type-label {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-label);
-  letter-spacing: var(--track-label);
-}
-
 .type-meta {
   font-size: var(--fs-meta);
   font-weight: var(--fw-regular);
   line-height: var(--lh-nota);
   letter-spacing: var(--track-nota);
-}
-
-/* Editorial aside: italic, for a sentence at most */
-/* The italic is a separate file, loaded only where the token points to it */
-.type-italic {
-  --font-sans: var(--font-inter-italic), system-ui, sans-serif;
-  font-family: var(--font-sans);
-  font-style: italic;
 }
 
 .text-secondary {
@@ -419,30 +361,41 @@ time {
   height: 40px;
 }
 
-/* PT and EN side by side: the page's own language in full ink, the other one is the link */
-.site-header__langs {
-  display: flex;
-  align-items: center;
-}
-
-.site-header__lang {
+/* Words in the header that are links: the list of cases and the other language */
+.site-header__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
+  min-width: 44px;
   min-height: 44px;
+  padding-inline: var(--space-2);
   font-size: var(--t-body-sm);
   font-weight: var(--fw-medium);
-  color: var(--text-secondary);
+  color: var(--text);
   text-decoration: none;
 }
 
-.site-header__lang:is(:hover, [aria-current]) {
-  color: var(--text);
+@media (hover: hover) {
+  .site-header__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Small phones: the bear is the way back, and the links stay large enough to touch */
+@media (max-width: 479px) {
+  .site-header__work {
+    display: none;
+  }
+
+  .site-header__link {
+    padding-inline: 0;
+  }
 }
 
 .site-header__home {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
@@ -470,6 +423,12 @@ time {
   text-decoration: none;
   white-space: nowrap;
   transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+@media (max-width: 359px) {
+  .site-header__cta {
+    padding-inline: var(--space-3);
+  }
 }
 
 .site-header__cta:hover {
@@ -632,8 +591,6 @@ button.site-footer__item:hover {
   cursor: not-allowed;
 }
 
-/* Plus control — same hit area and weight as the theme icon */
-
 /* After the cases: who is behind them */
 .home-studio {
   display: grid;
@@ -658,6 +615,10 @@ button.site-footer__item:hover {
   .home-studio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.home-studio .home-cta {
+  margin-top: var(--space-4);
 }
 
 .home-close__studio {
@@ -732,7 +693,7 @@ button.site-footer__item:hover {
   padding-block: 0 var(--space-16);
 }
 
-/* Product cards: a cover in the product's colour, then the documented facts */
+/* This site, and privacy */
 .info-page {
   display: grid;
   gap: var(--space-12);
@@ -774,228 +735,6 @@ button.site-footer__item:hover {
   .info-page h1 + p,
   .info-page h2 + * {
     grid-row: 1;
-  }
-}
-
-/*
- * Home hero: by day the bear fishes, on the yellow of the video. By night the
- * sky is the page's own black and the bear sleeps under the stars. The
- * header sits on the empty top of the frame: the drawing starts at 16% of the
- * wide one and 43% of the tall one. Short screens get extra room above it.
- */
-.shell--hero {
-  --hero-yellow: #ffff50;
-  --header-h: calc(92px + env(safe-area-inset-top, 0px));
-}
-
-/* Over the hero, whatever its own height, so no strip of page shows above the yellow */
-.shell--hero .site-header {
-  position: absolute;
-  inset: 0 0 auto;
-  background: transparent;
-}
-
-/* The whole page is the yellow of the video by day, and black by night. The body
-   takes it too: Safari paints its bars with that colour. */
-:root:not(.dark) body:has(.shell--hero) {
-  background-color: #ffff50;
-}
-
-:root:not(.dark) .shell--hero {
-  --surface: var(--hero-yellow);
-  --line: rgb(10 10 10 / 0.24);
-  --text: #0a0a0a; /* 18.9:1 on the yellow */
-  --text-secondary: #4a4a4a; /* 8.4:1 */
-  --accent: #0a0a0a;
-  --focus-ring: #0a0a0a;
-}
-
-.shell--hero {
-  position: relative;
-  background: var(--surface);
-  color: var(--text);
-}
-
-.home-hero {
-  --view-h: 100vh;
-  --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
-
-  margin-top: calc(-1 * var(--header-offset));
-  padding-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
-  position: relative;
-  overflow: hidden;
-  background: var(--hero-yellow);
-}
-
-.dark .home-hero {
-  background: var(--surface);
-}
-
-/* Behind a query: an unknown unit inside a custom property has no fallback, and
-   the frame would lose its height, leaving only the table on older browsers. */
-@supports (height: 100svh) {
-  .home-hero {
-    --view-h: 100svh;
-  }
-}
-
-/* On a wide screen the bear is a band, so the cases show under it. The
-   video keeps its shape, centred on its own yellow, and the empty yellow below
-   the river is trimmed. */
-@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
-  .home-hero {
-    --frame-h: min(56.25vw, 0.6 * var(--view-h));
-
-    margin-bottom: calc(-1 * var(--space-16));
-  }
-
-  .home-hero__frame {
-    margin-bottom: calc(-0.07 * var(--frame-h));
-  }
-}
-
-/* Same query as HeroScene.tsx */
-@media (max-aspect-ratio: 1/1) {
-  .home-hero {
-    /* As wide as the screen, so the drawing reaches both edges. The empty yellow
-       under the river is trimmed, and the cases start below it. */
-    --frame-h: min(177.78vw, var(--view-h) / 0.8);
-
-    height: calc(0.8 * var(--frame-h));
-    margin-bottom: calc(-1 * var(--space-12));
-    padding-top: 0;
-  }
-}
-
-/* Tablets held upright: the top of the table stays in sight */
-@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
-  .home-hero {
-    --frame-h: min(177.78vw, 0.88 * var(--view-h) / 0.8);
-  }
-}
-
-.home-hero__frame {
-  position: relative;
-  height: var(--frame-h);
-}
-
-.home-hero__day :is(img, video) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* The tall animated image holds only the rows with drawing: 528 to 968 of 1280 */
-.home-hero__day .home-hero__animation--mobile {
-  inset: 41.25% 0 auto;
-  height: 34.375%;
-  filter: brightness(1.015); /* its yellow is a shade darker than the page */
-}
-
-/*
- * Night. The box has the shape of the wide video (1440 by 810) and the drawings
- * sit in it by percentage. On the tall frame the same box is placed where the
- * tall video draws its bear, so one set of drawings serves both.
- */
-.home-hero__night {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: calc(var(--frame-h) * 16 / 9);
-  height: var(--frame-h);
-  translate: -50% 0;
-  pointer-events: none;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .home-hero__night {
-    top: calc(0.3503 * var(--frame-h));
-    left: calc(50% - 0.5256 * var(--frame-h));
-    width: calc(0.8145 * var(--frame-h));
-    height: calc(0.4582 * var(--frame-h));
-    translate: none;
-  }
-}
-
-.home-hero__night :is(img, canvas) {
-  position: absolute;
-  top: 20.988%;
-  left: 14.236%;
-  width: 83.333%;
-  height: 66.049%;
-}
-
-.home-hero__water {
-  position: absolute;
-  top: 77.16%;
-  left: 0;
-  width: 100%;
-  height: 9.877%;
-  background: #0a0a0a;
-  mask: url("/hero/dormir-water.webp") 0 0 / 100% 100% no-repeat;
-}
-
-.dark .home-hero__water {
-  background: var(--hero-yellow);
-}
-
-/* One scene at a time. While the bear lies down or gets up, HeroScene.tsx sets
-   data-moving and the canvas stands in for both. */
-.home-hero:not([data-moving]) canvas,
-.home-hero[data-moving] :is(.home-hero__day, .home-hero__night img),
-.dark .home-hero__day,
-:root:not(.dark) .home-hero:not([data-moving]) .home-hero__night {
-  display: none;
-}
-
-.home-hero__stars {
-  position: absolute;
-  inset: 0;
-  color: var(--hero-yellow);
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  /* The sky between the header and the bear */
-  .home-hero__stars {
-    inset: var(--header-h) 0 auto;
-    height: calc((0.42 * var(--frame-h) - var(--header-h)) / 0.64);
-  }
-}
-
-.dark .home-hero__stars {
-  opacity: 1;
-  transition: opacity 900ms var(--ease-standard) 300ms;
-}
-
-.home-hero__star {
-  position: absolute;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  overflow: visible;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dark .home-hero__star {
-    animation: star-twinkle 3.6s var(--ease-standard) infinite alternate;
-    animation-delay: var(--star-delay);
-  }
-}
-
-@keyframes star-twinkle {
-  from {
-    opacity: 1;
-    scale: 1;
-  }
-
-  to {
-    opacity: 0.5;
-    scale: 0.8;
   }
 }
 
@@ -1296,12 +1035,6 @@ a.form-submit {
 /* Metadata voice: years, numbering and labels set as data */
 .type-meta {
   font-variant-numeric: tabular-nums lining-nums;
-}
-
-/* Labels read as plain text: sentence case, normal tracking. */
-.type-overline {
-  text-transform: none;
-  letter-spacing: 0;
 }
 
 /* Case spec sheet: the same fields in every case, read as a two-column table. */

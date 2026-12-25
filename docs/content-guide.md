@@ -9,7 +9,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Camada | Onde | Voz |
 |---|---|---|
 | A. Interface | Menus, botões, formulários, erros, filtros, ajuda, página 404 | Neutra, exacta, breve. Não persuade |
-| B. Estúdio | Início, estúdio, convites ao contacto, «Este site» | Segura, humana, seca. Persuade com ideias, nunca com adjectivos |
+| B. Estúdio | Início, estúdio, convites ao contacto, «Este site» | Simples, natural e directa, na primeira pessoa quando fala do João. Informa, não vende |
 | C. Caso | Narrativa dos casos de estudo | Factual, de par para par |
 | D. Produto | Textos dentro das galerias e dos protótipos | A voz do próprio produto |
 
@@ -26,10 +26,10 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 
 | Conceito | PT | EN |
 |---|---|---|
-| Lista de trabalhos | Trabalhos | Work |
+| Lista de trabalhos | Trabalho | Work |
 | Um trabalho | Caso de estudo | Case study |
 | Convite ao contacto | Contacte-me | Contact me |
-| Ir para a lista, no corpo da página | Ver os casos | See the work |
+| Ir para a lista, no corpo da página | Ver o trabalho | See the work |
 | Limites do que se conhece | O que não se sabe | What is not known |
 | Unidade da galeria | Tile | Tile |
 | Campos do tile | Antetítulo, título, descrição | Overline, headline, description |
@@ -78,6 +78,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - Nenhuma das línguas é tradução da outra, mas os factos são os mesmos. Mudam no mesmo commit.
 - 1,6 em português e 1.6 em inglês. Horas em 24 horas. Algarismos para dados.
 - Maiúscula só no início. Títulos de secção sem ponto final.
+- Um título descreve o que a secção contém. Sem slogans, aforismos, jogos de palavras nem perguntas retóricas. Teste: lido sozinho, no índice, diz o que lá está.
 - Sem travessões, pontos de exclamação ou emojis.
 - O estúdio é uma pessoa: evitar «nós» e «a nossa equipa».
 - Não usar: inovador, revolucionário, solução, experiência única, excelência, à medida, alavancar, capacitar, robusto, intuitivo, sem falhas, elevar, desbloquear, de ponta, encantador, nem as formas inglesas.

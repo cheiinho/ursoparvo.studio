@@ -24,6 +24,9 @@ export const HOME_PATH: Record<Lang, string> = {
 /** The studio is a part of the home page. The id is the same in both languages. */
 export const STUDIO_ID = "studio";
 
+/** The list of cases, also on the home page. */
+export const WORK_ID = "cases";
+
 export const SITE_PATH: Record<Lang, string> = {
   pt: "/pt/este-site",
   en: "/en/this-site",

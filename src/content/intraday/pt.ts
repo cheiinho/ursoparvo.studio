@@ -20,7 +20,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
   announce: {
     label: "Anunciar onde o planeador está",
     statement: "A reprevisão anuncia-se nas páginas que mostram a previsão e no centro de notificações.",
-    line: "As verificações não dizem nada. Só uma reprevisão avisa.",
+    line: "As verificações não geram avisos. Só uma reprevisão avisa.",
     look: "O banner nomeia a fila e o período afectados. O sino tem o mesmo aviso, por ler.",
     explore: [
       "Leia o banner. Nomeia a fila e o período afectados enquanto a reprevisão decorre.",
@@ -31,7 +31,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
   replace: {
     label: "Substituir a linha, e nomear o problema",
     statement: "Quando a reprevisão termina, a nova linha é a previsão, e o aviso aponta o que verificar.",
-    line: "Terminar não é o fim da tarefa: falta decidir se há gente que chegue para os novos números.",
+    line: "Depois da actualização, o planeador ainda tem de decidir se há gente suficiente.",
     look: "O estado diz Previsão actualizada, e o banner leva ao problema.",
     explore: [
       "A faixa de estado diz agora Previsão actualizada, e o banner diz a partir de que hora.",
@@ -41,7 +41,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
   compare: {
     label: "Manter a linha anterior",
     statement: "A previsão original fica como referência, para o planeador pôr as duas linhas lado a lado.",
-    line: "Um número novo, sozinho, não explica nada. Ver o que substituiu mostra o tamanho da mudança.",
+    line: "A linha anterior mostra o tamanho da mudança.",
     look: "A linha tracejada é a previsão que esta substituiu. Desligue a comparação para a perder.",
     explore: [
       "Desligue e volte a ligar Mostrar previsão anterior. A linha tracejada é a previsão que esta substituiu.",
@@ -123,8 +123,8 @@ export const intradayPt: IntradayContent = {
   },
   problem: {
     kicker: "O problema",
-    title: "O plano da manhã não chega à tarde",
-    lede: "Um planeador decide quantas pessoas trabalham a partir de uma previsão. Quando o dia muda, a previsão deixa de servir. Reprever corrige os números, mas também reescreve o plano sem ninguém pedir.",
+    title: "A previsão deixa de servir quando o dia muda",
+    lede: "Um planeador usa a previsão para decidir quantas pessoas trabalham. Reprever corrige os números, mas também altera o plano sem ninguém o pedir.",
     situations: [
       { title: "Falta gente", detail: "São 9:00 e o primeiro turno faltou por doença. Como fica o resto do dia?" },
       { title: "O pico é ao almoço", detail: "O volume sobe durante umas horas e depois cai." },
@@ -135,7 +135,7 @@ export const intradayPt: IntradayContent = {
   },
   rules: {
     kicker: "As regras",
-    title: "Verificar não é reprever",
+    title: "Quando o sistema muda a previsão",
     lede: "O sistema verifica muitas vezes e muda poucas. O design tinha de separar as duas coisas.",
     facts: [
       { title: "Só o próprio dia", detail: "No fuso horário da conta." },
@@ -155,7 +155,7 @@ export const intradayPt: IntradayContent = {
   cover: {
     kicker: "Caso de estudo · Product design",
     title: en.cover.title,
-    subtitle: "Quando a previsão muda sem ninguém pedir.",
+    subtitle: "Actualização automática da previsão de um contact centre.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
       "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. A funcionalidade foi lançada, mas a precisão não está documentada.",
@@ -282,13 +282,13 @@ export const intradayPt: IntradayContent = {
     heading: "Validação",
     body: "O protótipo foi de alta fidelidade desde cedo, para mostrar a empresas clientes antes da construção.",
     paragraphs: [
-      "O designer disse que a equipa trabalhou directamente com empresas clientes para obter esse feedback depressa. Uma nota posterior fala em três. As conversas não estão no material. Nem número de sessões, nem citações, nem lista do que mudou.",
+      "A equipa trabalhou directamente com empresas clientes para ter esse feedback cedo. Uma nota posterior fala em três. As conversas não estão documentadas: não há número de sessões, citações nem lista do que mudou.",
       "O que foi mostrado às pessoas foi o fluxo desta página: um controlo na fila, um anúncio, uma comparação, um problema, um período. O que não ficou estabelecido: se os planeadores sabiam dizer porque começou uma execução, se o banner era notado, se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação, e se a precisão se aproximou do alvo.",
     ],
   },
   whatifs: {
     kicker: "Imprevistos",
-    title: "E se correr mal?",
+    title: "Situações por resolver",
     lede: "Quatro perguntas a que o material do projecto não responde. As respostas são propostas feitas para esta página e não foram testadas com planeadores.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
@@ -320,8 +320,8 @@ export const intradayPt: IntradayContent = {
   estimate: ESTIMATES.intraday.pt,
   outcome: {
     kicker: "Resultado",
-    title: "Um caminho, da verificação ao período",
-    lede: "A funcionalidade foi lançada. O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
+    title: "A funcionalidade foi lançada",
+    lede: "O planeador vê que a previsão foi substituída, percebe o que mudou e encontra a hora em que tem de agir.",
     delivered: {
       title: "O que foi entregue",
       items: [
@@ -339,8 +339,8 @@ export const intradayPt: IntradayContent = {
     ],
   },
   reflection: {
-    heading: "Onde o trabalho pára",
-    body: "No período, não nos turnos nem no modelo. O algoritmo não foi desenhado aqui, e mudar pessoas continua a ser decisão do planeador.",
+    heading: "Limites do trabalho",
+    body: "O design cobre o aviso e o período afectado. Não inclui o algoritmo nem a mudança dos turnos, que continua a ser decisão do planeador.",
   },
   chart: {
     forecast: "Previsão",

@@ -6,7 +6,7 @@ export const pagesPt: InfoPages = {
     metaDescription:
       "Como foi escrito e feito o site do Urso-Parvo Studio: regras de escrita, componentes, acessibilidade e créditos.",
     intro:
-      "Os casos mostram trabalho feito para outros. Esta página mostra como foi feito o que está a ver.",
+      "Como o site foi escrito, construído e testado, e de quem são os materiais que usa.",
     sections: [
       {
         title: "Como se escreve aqui",
@@ -24,7 +24,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Não dizer mais do que se sabe",
             detail:
-              "«Um único componente para todos os mercados» passou a «Uma galeria, desenhada para 79 países». Foi desenhada para todos. Quantos a usam, não se sabe.",
+              "No caso Galeria global, diz-se que o componente foi desenhado para 79 países. Não se diz em quantos é usado, porque não se sabe.",
           },
         ],
       },
@@ -60,6 +60,11 @@ export const pagesPt: InfoPages = {
               "Todas as páginas, nas duas línguas, em tema claro e escuro, a 320 e a 1440 px, com teclado e com a ferramenta axe, no Chromium.",
           },
           {
+            term: "Animações",
+            detail:
+              "A animação da página inicial tem um botão para parar. Para quem pede menos movimento no sistema, começa parada.",
+          },
+          {
             term: "O que falta testar",
             detail: "Leitores de ecrã, como o VoiceOver e o NVDA, e outros browsers.",
           },
@@ -84,7 +89,7 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 23 de Dezembro de 2026.",
+    reviewed: "Página revista em 25 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",
@@ -104,7 +109,7 @@ export const pagesPt: InfoPages = {
       {
         title: "No seu browser",
         paragraphs: [
-          "O site não usa cookies nem estatísticas de visita. Guarda no browser uma só coisa: o tema claro ou escuro, se o escolher.",
+          "O site não usa cookies nem estatísticas de visita. Guarda no browser o tema claro ou escuro, se o escolher, e, por um instante, o ponto da página em que estava ao mudar de língua.",
         ],
       },
       {
@@ -115,6 +120,6 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Para qualquer pedido, escreva para",
-    reviewed: "Página revista em 23 de Dezembro de 2026.",
+    reviewed: "Página revista em 25 de Dezembro de 2026.",
   },
 };
