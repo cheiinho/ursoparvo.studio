@@ -21,7 +21,7 @@ export const carpoolPt: CarpoolContent = {
   cover: {
     kicker: "Caso de estudo · UX research",
     title: "Carpool",
-    subtitle: "Carros da empresa: quando o problema não é a plataforma.",
+    subtitle: "Pesquisa sobre a reserva de carros da empresa.",
     lead: "Os colaboradores podiam reservar carros da empresa num serviço interno. O plano era uma nova plataforma de reservas. Antes de a desenhar, a pesquisa procurou o que impedia as pessoas de conseguir um carro.",
     facts: [
       { term: "Sector", detail: "Indústria automóvel · produto interno" },
@@ -64,7 +64,7 @@ export const carpoolPt: CarpoolContent = {
       { id: "research", label: "Pesquisa" },
       { id: "findings", label: "Conclusões" },
       { id: "review", label: "Interface" },
-      { id: "turning", label: "Viragem" },
+      { id: "turning", label: "Causa" },
       { id: "service", label: "Serviço" },
       { id: "investment", label: "Investimento" },
       { id: "whatifs", label: "Imprevistos" },
@@ -74,7 +74,7 @@ export const carpoolPt: CarpoolContent = {
   brief: {
     kicker: "O brief",
     statement: "O plano era investir numa nova plataforma",
-    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e assentava nesta cadeia. A pesquisa testou-a em vez de desenhar à volta dela.",
+    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e o plano assentava neste raciocínio. A pesquisa começou por o testar.",
     chain: [
       "A experiência de reserva é o problema",
       "Constrói-se uma nova plataforma",
@@ -83,7 +83,7 @@ export const carpoolPt: CarpoolContent = {
   },
   research: {
     kicker: "Pesquisa",
-    headline: "Quatro entradas no mesmo serviço",
+    headline: "Métodos usados",
     intro: "Quem prepara os carros, quem os reserva, e o produto entre os dois.",
     activities: [
       { title: "Inquérito contextual", detail: "Com a equipa que prepara a frota: carregar, inspeccionar, entregar." },
@@ -110,7 +110,7 @@ export const carpoolPt: CarpoolContent = {
   },
   findings: {
     kicker: "Conclusões",
-    headline: "Cinco obstáculos entre a pessoa e o carro",
+    headline: "Cinco problemas na reserva de um carro",
     intro: "Cinco conclusões. Cada uma tem um ecrã para experimentar: como estava, e uma exploração da recomendação.",
     position: "Conclusão {n} de {total}",
     evidenceLabel: "Evidência",
@@ -134,7 +134,7 @@ export const carpoolPt: CarpoolContent = {
           lang: "en",
           note: "Utilizador III. «Deixei de usar este benefício porque não compensa o tempo de espera.»",
         },
-        implication: "O difícil não era escolher um carro. Era descobrir, por tentativa e erro, quando havia algum.",
+        implication: "A dificuldade estava em descobrir, por tentativa e erro, quando havia um carro livre.",
         recommendation: [
           "Procurar pela data em que o carro é preciso.",
           "Sugerir as próximas datas livres.",
@@ -156,7 +156,7 @@ export const carpoolPt: CarpoolContent = {
           "No lazer, as pessoas queriam a próxima vaga livre.",
           "As duas reservas passavam pela mesma interface.",
         ],
-        implication: "Um formulário fazia dois trabalhos diferentes, e servia mal o flexível.",
+        implication: "O mesmo formulário servia dois casos diferentes e funcionava mal no lazer.",
         recommendation: ["Perguntar primeiro para que é a reserva.", "Adaptar as opções à resposta."],
         scene: "intent",
         explore: [
@@ -168,7 +168,7 @@ export const carpoolPt: CarpoolContent = {
       },
       {
         id: "ready",
-        title: "Disponível não queria dizer pronto",
+        title: "Um carro livre no calendário podia não estar pronto",
         evidence: [
           "Os carros de lazer eram eléctricos e precisavam de tempo para carregar.",
           "Entre reservas seguidas, faltava tempo para carregar ou inspeccionar.",
@@ -190,7 +190,7 @@ export const carpoolPt: CarpoolContent = {
       },
       {
         id: "cancel",
-        title: "Uma reserva podia desaparecer",
+        title: "Reservas canceladas sem explicação",
         evidence: [
           "Reserva feita em Janeiro para Setembro, anulada cerca de 20 dias antes.",
           "Vários utilizadores sem explicação, resposta ou alternativa.",
@@ -208,7 +208,7 @@ export const carpoolPt: CarpoolContent = {
       },
       {
         id: "rules",
-        title: "O sistema escondia as suas regras",
+        title: "As regras só apareciam depois do erro",
         evidence: [
           "Só era permitida uma reserva activa, e isso só se sabia depois de carregar em Reservar.",
           "O histórico escondia as reservas do ano seguinte.",
@@ -219,7 +219,7 @@ export const carpoolPt: CarpoolContent = {
           text: "“Eu tive de abrir um ticket, estupidamente.”",
           note: "Utilizador IV, sobre uma reserva que o histórico não mostrava.",
         },
-        implication: "O sistema conhecia a regra, e a reserva, antes da pessoa.",
+        implication: "O sistema tinha esta informação e não a mostrava a tempo.",
         recommendation: [
           "Mostrar os limites antes do compromisso.",
           "Mostrar primeiro as próximas reservas.",
@@ -231,14 +231,14 @@ export const carpoolPt: CarpoolContent = {
           "Em Exploração, a regra vem antes do botão e as reservas futuras estão listadas.",
         ],
         captionFound: "Reconstrução: a regra aparece depois de Reservar, e o histórico esconde o ano seguinte.",
-        captionExplored: "Exploração: a regra vem primeiro, e o histórico responde à pergunta real.",
+        captionExplored: "Exploração: a regra vem primeiro, e o histórico mostra as próximas reservas.",
       },
     ],
   },
   review: {
     kicker: "Avaliação heurística",
-    headline: "Os problemas de interface eram reais",
-    intro: "Muitos problemas individuais, em quatro temas.",
+    headline: "Problemas de interface, em quatro temas",
+    intro: "Agrupados por tipo.",
     themes: [
       {
         title: "Visibilidade",
@@ -259,16 +259,16 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   turning: {
-    kicker: "Ponto de viragem",
-    statement: "O estrangulamento não estava na interface",
+    kicker: "Causa principal",
+    statement: "O principal problema era a falta de carros",
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteLang: "en",
     quoteSource: "Utilizador III. «A interface não é um problema desde que haja carros disponíveis.»",
-    body: "Quando não havia carro livre, um ecrã melhor não criava um. A falta de carros disponíveis era o principal problema. A usabilidade vinha a seguir.",
+    body: "Quando não havia um carro livre, melhorar o ecrã não resolvia. A usabilidade era um problema secundário.",
   },
   service: {
-    kicker: "O serviço por trás do ecrã",
-    statement: "Reservar era um passo de um serviço mais longo",
+    kicker: "Serviço",
+    statement: "A reserva é um dos onze passos do serviço",
     body: "O que vem depois da reserva depende de um carro físico, de uma equipa e de tempo. O ecrã só mostrava o passo marcado.",
     steps: [
       "Necessidade",
@@ -306,8 +306,8 @@ export const carpoolPt: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "A pergunta de investimento",
-    statement: "Uma interface nova, com a mesma frota",
+    kicker: "Investimento",
+    statement: "Uma nova interface não aumentava a frota",
     body: "Se a restrição está fora da interface, reconstruir a interface pode não a resolver.",
     chain: [
       { title: "6 a 12 meses" },
@@ -320,14 +320,14 @@ export const carpoolPt: CarpoolContent = {
   },
   whatifs: {
     kicker: "Imprevistos",
-    title: "E se correr mal?",
+    title: "Situações por resolver",
     lede: "Quatro situações que ficaram por resolver no projecto. As respostas são propostas feitas para esta página e não foram testadas.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
         title: "E se o carro voltar tarde?",
-        risk: "A pessoa seguinte chega ao parque e não há carro. O atraso de um passa a ser o problema de outro.",
+        risk: "A pessoa seguinte chega ao parque e não há carro.",
         answer: "A hora a que o carro fica pronto é recalculada quando se sabe do atraso. A pessoa seguinte é avisada antes de sair de casa e escolhe: outro carro, ou esperar.",
         look: { label: "Atrasar a devolução no ecrã", target: "finding-ready" },
       },
@@ -351,12 +351,12 @@ export const carpoolPt: CarpoolContent = {
   estimate: ESTIMATES.carpool.pt,
   outcome: {
     kicker: "Resultado",
-    statement: "O melhor resultado foi não construir",
+    statement: "A nova plataforma não foi construída",
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",
     afterLabel: "A pergunta depois",
     after: "Porque é que as pessoas não conseguem usar o serviço?",
-    body: "A recomendação foi seguida e a nova plataforma não avançou. A principal restrição estava na falta de carros, não no ecrã. Em vez de uma interface nova, o projecto deixou uma decisão: poupar o tempo e o dinheiro de uma entrega longa, e uma lista de correcções que não precisavam dela.",
+    body: "A recomendação foi seguida e a nova plataforma não avançou. A principal restrição estava na falta de carros, não no ecrã. O projecto terminou com a decisão de não investir na plataforma e com uma lista de correcções ao serviço existente.",
     delivered: {
       title: "O que foi entregue",
       items: [

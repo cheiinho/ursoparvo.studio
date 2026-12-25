@@ -22,12 +22,13 @@ export type Dict = {
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
-    /** What the studio does, between the bear and the cases. */
     /** Page heading for screen readers and search engines; not on screen. */
     statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
     sceneNightAlt: string;
+    /** The button that stops whatever moves in the drawing. */
+    motion: { pause: string; play: string };
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;

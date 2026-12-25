@@ -119,7 +119,7 @@ export default function DayCard({ t, info, day, onChange, onWho, marks = false }
 }
 
 /** The same button before and after, so the focus stays where it was. */
-export function BookButton({
+function BookButton({
   t,
   label,
   day,

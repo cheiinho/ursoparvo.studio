@@ -29,8 +29,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "UI e design system · Uma galeria, desenhada para 79 países",
-      en: "UI and design system · One gallery, designed for 79 countries",
+      pt: "UI e design system · Componente de galeria para sites de automóveis",
+      en: "UI and design system · Gallery component for automotive websites",
     },
     facts: {
       year: "2025",
@@ -44,8 +44,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Carpool", en: "Carpool" },
     meta: {
-      pt: "UX research · Carros da empresa: o problema era a disponibilidade, antes da interface",
-      en: "UX research · Company cars: the problem was availability, before the interface",
+      pt: "UX research · Reserva de carros da empresa",
+      en: "UX research · Booking company cars",
     },
     facts: {
       year: "2024",
@@ -59,8 +59,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Reserva de secretárias", en: "Desk booking" },
     meta: {
-      pt: "Product design · Do piso ao lugar, um cartão por dia",
-      en: "Product design · From floor to desk, one card for each day",
+      pt: "Product design · Reserva de lugares no escritório",
+      en: "Product design · Booking a place at the office",
     },
     facts: {
       year: "2024",
@@ -74,8 +74,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Intraday Reforecasting", en: "Intraday Reforecasting" },
     meta: {
-      pt: "Product design · Uma previsão que muda sozinha, visível e verificável",
-      en: "Product design · A forecast that changes by itself, made visible and inspectable",
+      pt: "Product design · Actualização automática da previsão",
+      en: "Product design · Automatic forecast updates",
     },
     facts: {
       year: "2023",
@@ -89,8 +89,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Quiosque", en: "Kiosk" },
     meta: {
-      pt: "Marca e product design · O ecrã é só a parte que se vê",
-      en: "Brand and product design · The screen is only the part you see",
+      pt: "Marca e product design · Ecrã de compra para máquinas e restaurantes",
+      en: "Brand and product design · Buying screen for machines and restaurants",
     },
     facts: {
       year: "2020",

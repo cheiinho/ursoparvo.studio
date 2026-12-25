@@ -14,6 +14,8 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 - `src/content/dict` interface copy; `src/content/carpool`, `src/content/desks`, `src/content/intraday`, `src/content/gallery` and `src/content/kiosk` case-study copy and data.
 - `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery` and `src/components/kiosk` the case studies, each with its own stylesheet.
+- `src/components/hero` the bear on the home page: `Hero.tsx` puts the scenes together, `bear.ts` draws the way between day and night in WebGL, `sky.ts` the stars. The day is a video (`public/hero/pescar-*`, AV1 with an H.264 copy); `bear.webp` and `flow-*.webp` belong together and to that video: change one and the others have to be made again.
+- `src/fonts` Inter, served from here, with its licence.
 - `docs/` evidence audits and research notes behind the case studies.
 
 ## Commands

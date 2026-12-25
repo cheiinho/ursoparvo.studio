@@ -6,7 +6,7 @@ export const pagesEn: InfoPages = {
     metaDescription:
       "How the Urso-Parvo Studio site was written and made: writing rules, components, accessibility and credits.",
     intro:
-      "The cases show work made for others. This page shows how the site you are looking at was made.",
+      "How the site was written, built and tested, and who owns the materials it uses.",
     sections: [
       {
         title: "How it is written",
@@ -23,7 +23,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Never say more than is known",
             detail:
-              "“A single component for every market” became “One gallery, designed for 79 countries”. It was designed for all of them. How many use it is not known.",
+              "The Global Gallery case says the component was designed for 79 countries. It does not say how many use it, because that is not known.",
           },
         ],
       },
@@ -57,6 +57,11 @@ export const pagesEn: InfoPages = {
               "Every page, in both languages, in light and dark themes, at 320 and 1440 px, by keyboard and with the axe tool, in Chromium.",
           },
           {
+            term: "Animation",
+            detail:
+              "The animation on the home page has a button to stop it. For anyone whose system asks for less motion, it starts stopped.",
+          },
+          {
             term: "Still to be tested",
             detail: "Screen readers, such as VoiceOver and NVDA, and other browsers.",
           },
@@ -81,7 +86,7 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 23 December 2026.",
+    reviewed: "Page reviewed on 25 December 2026.",
   },
   privacy: {
     title: "Privacy",
@@ -101,7 +106,7 @@ export const pagesEn: InfoPages = {
       {
         title: "In your browser",
         paragraphs: [
-          "The site uses no cookies and no visitor analytics. It keeps one thing in your browser: the light or dark theme, if you choose one.",
+          "The site uses no cookies and no visitor analytics. It keeps in your browser the light or dark theme, if you choose one, and, for a moment, your place on the page when you change language.",
         ],
       },
       {
@@ -112,6 +117,6 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "For any request, write to",
-    reviewed: "Page reviewed on 23 December 2026.",
+    reviewed: "Page reviewed on 25 December 2026.",
   },
 };

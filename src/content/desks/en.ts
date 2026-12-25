@@ -33,7 +33,7 @@ export const desksEn: DesksContent = {
   cover: {
     kicker: "Case study · Product design",
     title: "Desk booking",
-    subtitle: "From floor to desk: a day at the office, on a single card.",
+    subtitle: "Booking a place at the office, day by day.",
     lead: "An internal product for people who split their time between home and the office: book a desk, see who will be there, host guests. This case shows how it was thought through and how it works, from scenarios to reports.",
     disclosure:
       "Anonymised case. The screens were rebuilt from the design files, with text translated and revised for this case. Names, places and data are fictional.",
@@ -57,7 +57,7 @@ export const desksEn: DesksContent = {
   },
   hero: {
     alt: "Four cards, one for each day: today, with a desk ready to confirm; Tuesday, already booked; Wednesday, with the floor full; and Thursday, with the floor unavailable.",
-    caption: "One card for each day. What changes is what can be done on it.",
+    caption: "One card for each day, with the actions available in each situation.",
   },
   contents: {
     label: "Parts of the case",
@@ -70,7 +70,7 @@ export const desksEn: DesksContent = {
       { id: "messages", label: "Messages", icon: "mail" },
       { id: "guests", label: "Management", icon: "people" },
       { id: "standards", label: "Standards", icon: "shield" },
-      { id: "whatifs", label: "What ifs", icon: "unknown" },
+      { id: "whatifs", label: "Edge cases", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -89,13 +89,13 @@ export const desksEn: DesksContent = {
       { id: "guests", label: "Guests" },
       { id: "reports", label: "Reports" },
       { id: "standards", label: "Standards" },
-      { id: "whatifs", label: "What ifs" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Outcome" },
     ],
   },
   brief: {
     kicker: "Where it started",
-    headline: "Booking a floor did not say where to sit",
+    headline: "From booking a floor to booking a desk",
     body: "The previous version gave people access to a floor, but not a place on it. In the new version you book the desk, and there is a map to find it.",
     beforeLabel: "Before",
     before: "Can I go to this floor?",
@@ -104,8 +104,8 @@ export const desksEn: DesksContent = {
   },
   scenarios: {
     kicker: "Scenarios",
-    headline: "Nine situations, before any screen",
-    body: "The work began with people who had a reason, rather than a list of features. Full, closed and cancelled were designed from the start.",
+    headline: "Nine use scenarios",
+    body: "The work began with people’s reasons for coming in, before any list of features. The full, closed and cancelled states were designed from the start.",
     items: [
       { title: "Book for tomorrow", detail: "Needs a place to work." },
       { title: "Cancel the week", detail: "A child is ill and plans have changed." },
@@ -119,8 +119,8 @@ export const desksEn: DesksContent = {
     ],
   },
   requirements: {
-    kicker: "Rules",
-    headline: "The rules of the product, in one place",
+    kicker: "Requirements",
+    headline: "Product rules",
     body: "These are the requirements the screens had to meet. Each group leads to the part of the case where they can be seen at work.",
     groups: [
       {
@@ -190,7 +190,7 @@ export const desksEn: DesksContent = {
   },
   process: {
     kicker: "Process",
-    headline: "From situation to screen, and from screen to adjustment",
+    headline: "From scenarios to adjustments",
     body: "Each scenario was designed from start to finish, including the email that arrives afterwards. The work included research and usability testing, and the design was adjusted along the way with the feedback received. Two of those adjustments were documented.",
     steps: [
       { title: "Scenarios", detail: "Who the person is, what they need and what can go wrong." },
@@ -199,14 +199,14 @@ export const desksEn: DesksContent = {
       { title: "Adjustments", detail: "Messages, presence card, guests and reports." },
     ],
     tone: {
-      title: "Having no desks left is not an error",
+      title: "No desks left: from error to information",
       detail: "The message appeared in red, as if the person had failed. It became neutral: it is information, and the words are the same.",
       before: "Before",
       after: "After",
       message: "There are no desks available",
     },
     presenceCard: {
-      title: "A card that gained a date",
+      title: "Calculation date on the presence card",
       detail: "When the date of the calculation had to be shown, the card ran out of room. Three answers were designed, from the quickest to the one that reorganises the information.",
       versions: ["Quick fix", "With a button", "New proposal"],
       info: { value: "4.98", unit: "days a week", processed: "Calculated on 03/12/2024 at 14:35" },
@@ -215,8 +215,8 @@ export const desksEn: DesksContent = {
   },
   flow: {
     kicker: "How it works",
-    headline: "Booking is one half. Checking in is the other",
-    body: "The product brings two things together: what the person booked and whether they came in. Presence is what comes out of the two.",
+    headline: "Booking and checking in",
+    body: "The product combines two pieces of information: what the person booked and whether they came in. Presence is calculated from both.",
     steps: [
       { title: "First visit", detail: "Consent to use personal data and an introduction to what changed." },
       { title: "Book", detail: "Office, floor, day and desk. The confirmation arrives by email." },
@@ -305,7 +305,7 @@ export const desksEn: DesksContent = {
   },
   card: {
     kicker: "The card",
-    headline: "The same piece for every situation",
+    headline: "One component for every state of a day",
     body: "The card always keeps the same order: the day at the top, the situation in the middle, the actions at the bottom. Once you understand one, you understand the others. On a phone they form one column, starting with today.",
     anatomyTitle: "How it is made",
     anatomy: [
@@ -340,7 +340,7 @@ export const desksEn: DesksContent = {
   },
   presence: {
     kicker: "Presence",
-    headline: "The average, and where it comes from",
+    headline: "Average presence, and how it is calculated",
     body: "Each person sees how many days a week they go to the office and what goes into that number. Days with a fixed desk are left out, and the screen says so.",
     caption: "Reconstruction of the Presence tab, with example values.",
     ui: {
@@ -365,7 +365,7 @@ export const desksEn: DesksContent = {
   },
   fixed: {
     kicker: "Settings · fixed desk",
-    headline: "A desk of your own, with known rules",
+    headline: "Rules for having a fixed desk",
     body: "People who go in often can have their own desk and stop booking. The desk depends on presence, so the product gives notice before removing it.",
     guide: [
       "Select a desk and fix it. Then remove it.",
@@ -411,7 +411,7 @@ export const desksEn: DesksContent = {
   },
   vehicle: {
     kicker: "Settings · vehicle",
-    headline: "Only the data needed, and with consent",
+    headline: "Vehicle details, with the person’s consent",
     body: "People who bring a vehicle register it in settings. A number plate is personal data, so consent comes before the button.",
     guide: ["Choose the type of vehicle and see which fields change.", "Fill in, give consent and add it."],
     caption: "Reconstruction of the vehicle settings. How the bicycle behaves, with no plate or engine, is an interpretation.",
@@ -504,8 +504,8 @@ export const desksEn: DesksContent = {
   },
   notices: {
     kicker: "Notices",
-    headline: "When there is nothing to show",
-    body: "An empty screen is an answer too. Each notice says what is happening and, when there is a way out, what it is.",
+    headline: "Empty and unavailable states",
+    body: "Each notice says what is happening and, when there is a way out, what it is.",
     items: [
       { tone: "info", when: "Floor with no desks", title: "No desks available", detail: "This floor is full, but you can book on another." },
       { tone: "info", when: "Desks free again", title: "There are desks available now", detail: "Monday 18 March, on floor 5." },
@@ -517,7 +517,7 @@ export const desksEn: DesksContent = {
   },
   guests: {
     kicker: "Guests",
-    headline: "Returning guests are not typed in twice",
+    headline: "Guest bookings, with saved details",
     body: "People who host visitors book on their behalf. They search for the guest and the form fills itself in. For a first visit, they fill it in by hand.",
     guide: [
       "Type “Pe” and choose a guest, or switch on “Fill in by hand”.",
@@ -557,7 +557,7 @@ export const desksEn: DesksContent = {
   },
   reports: {
     kicker: "Reports",
-    headline: "Knowing which fixed desks are no longer used",
+    headline: "Fixed desk report",
     body: "People who run the space need to see every fixed desk, find one and remove it if necessary. The report does that with filters, search and a list that can be exported.",
     guide: [
       "Filter by presence and remove a desk.",
@@ -606,7 +606,7 @@ export const desksEn: DesksContent = {
   },
   standards: {
     kicker: "Standards",
-    headline: "Checked against accessibility rules",
+    headline: "Accessibility check",
     body: "The screens in this case were checked against WCAG 2.2 criteria, level AA, and adjusted where needed.",
     criterion: "Criterion",
     how: "How it applies",
@@ -623,8 +623,8 @@ export const desksEn: DesksContent = {
     note: "This is a check of the rebuilt screens, made for this case. It is not a certification of the product.",
   },
   whatifs: {
-    kicker: "What ifs",
-    title: "What if it goes wrong?",
+    kicker: "Edge cases",
+    title: "Unresolved situations",
     lede: "Five situations the project files leave unsolved. The answers are proposals made for this page, and have not been tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -664,8 +664,8 @@ export const desksEn: DesksContent = {
   estimate: ESTIMATES.desks.en,
   outcome: {
     kicker: "Outcome",
-    headline: "A card that answers, even when the answer is no",
-    body: "The product is live, and thousands of people use it every day. What holds the design together is consistency: the same piece, the same order and the same vocabulary, from the booking to the email. It is not the only way to solve the problem. It is the one these situations called for.",
+    headline: "The product is in use",
+    body: "The product is live, and thousands of people use it every day. The design uses the same structure, the same order and the same vocabulary, from the booking to the email.",
     delivered: {
       title: "What was designed",
       items: [

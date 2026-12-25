@@ -5,14 +5,14 @@ export const kioskPt: KioskContent = {
   meta: {
     title: "Quiosque · Caso de estudo de produto · Urso-Parvo Studio",
     description:
-      "O que está por trás de uma máquina de vending: ecrã, gestão e publicidade. E o quiosque onde se compra, redesenhado e pronto a experimentar.",
+      "O que está por trás de uma máquina de vending: ecrã, gestão e publicidade. E o quiosque onde se compra, redesenhado, com um protótipo.",
   },
   labels: { context: "Contexto do projecto", exploration: "Exploração de design" },
   cover: {
     kicker: "Caso de estudo · Self-service",
     title: "Quiosque",
-    subtitle: "O ecrã é só a parte que se vê.",
-    lead: "Quem compra uma bebida numa máquina vê um ecrã. Por trás há stock, preços, pagamentos, avarias e publicidade. Uma plataforma gere tudo isso com três produtos: ecrã, gestão e publicidade. Este caso mostra como se ligam e aprofunda o quiosque, a peça que está à frente de quem compra.",
+    subtitle: "Ecrã de compra para máquinas de vending e restaurantes.",
+    lead: "Quem compra uma bebida numa máquina vê um ecrã. Por trás há stock, preços, pagamentos, avarias e publicidade. Uma plataforma gere tudo isso com três produtos: ecrã, gestão e publicidade. Este caso mostra como se ligam e trata em pormenor o quiosque, a parte que o cliente usa.",
     facts: [
       { term: "Categoria", detail: "Plataforma de self-service (unattended retail)" },
       { term: "Sector", detail: "Vending · pagamentos · digital signage" },
@@ -65,8 +65,8 @@ export const kioskPt: KioskContent = {
   },
   ecosystem: {
     kicker: "Ecossistema",
-    title: "Uma compra, três produtos a trabalhar.",
-    body: "Uma máquina sem ninguém ao lado precisa de um ecrã que não pare, de quem saiba o que falta lá dentro e de uma razão para o ecrã trabalhar quando ninguém compra. A plataforma tem um produto para cada coisa, sob a mesma marca.",
+    title: "Três produtos ligados: ecrã, gestão e publicidade",
+    body: "Uma máquina sem pessoal precisa de três coisas: um ecrã sempre disponível, controlo do stock e uso para o ecrã quando ninguém compra. A plataforma tem um produto para cada uma, sob a mesma marca.",
     map: {
       alt: "Ecrã de compra com três marcas: 1 no ecrã inteiro, 2 nos produtos e preços, 3 no anúncio.",
       caption: "Um só ecrã, com partes que vêm de três produtos.",
@@ -98,7 +98,7 @@ export const kioskPt: KioskContent = {
       },
     ],
     momentsTitle: "O que acontece numa só compra",
-    momentsNote: "Da máquina parada à visita do técnico, nenhum produto trabalha sozinho.",
+    momentsNote: "O que cada produto faz, da máquina parada à visita do técnico.",
     moment: "Momento",
     moments: [
       { title: "Ninguém à frente", does: ["Mantém o ecrã ligado e actualizado", "Confirma o que ainda há na máquina", "Passa uma campanha"] },
@@ -108,22 +108,22 @@ export const kioskPt: KioskContent = {
       { title: "No escritório", does: ["Avisa se o ecrã falhar", "Só manda visitar a máquina quando é preciso", "Conta as vezes que o anúncio passou"] },
     ],
     kiosk: {
-      title: "E o quiosque?",
+      title: "O quiosque",
       detail:
-        "É a parte que toca nas pessoas: a aplicação para comprar pelo telemóvel e o ecrã de compra na máquina. Depende dos três produtos, e por isso é o melhor sítio para perceber o conjunto. É o que se segue.",
+        "É a parte que as pessoas usam: a aplicação para comprar pelo telemóvel e o ecrã de compra na máquina. Depende dos três produtos.",
     },
   },
   problem: {
     kicker: "Problema",
-    title: "Três produtos, três vezes à procura de moedas.",
+    title: "Cada produto obrigava a um pagamento",
     body: "Quem compra numa máquina tradicional repete tudo a cada produto: procurar moedas, marcar o código, esperar pelo troco. Nos quiosques de restaurante o cesto já existe, mas o ecrã assume uma pessoa de pé, com boa visão e sem ninguém atrás.",
     goals: [
-      { title: "Esquecer os trocos", detail: "Paga-se o valor exacto. Se sobrar, fica em saldo." },
-      { title: "Levar tudo de uma vez", detail: "Um cesto, um pagamento, uma recolha." },
-      { title: "Contar com toda a gente", detail: "Ver mal, estar sentado ou precisar de tempo não pode impedir uma compra." },
+      { title: "Pagar sem trocos", detail: "Paga-se o valor exacto. Se sobrar, fica em saldo." },
+      { title: "Pagar vários produtos de uma vez", detail: "Um cesto, um pagamento, uma recolha." },
+      { title: "Funcionar para todos", detail: "Ver mal, estar sentado ou precisar de tempo não pode impedir uma compra." },
     ],
     origin:
-      "O quiosque nasceu para o vending português, com os olhos postos no resto da Europa. Mas o problema aparece onde quer que alguém escolha e pague num ecrã.",
+      "O quiosque foi feito para o vending português, com a intenção de chegar ao resto da Europa. O mesmo problema existe noutros ecrãs onde se escolhe e paga.",
     compareTitle: "Do original à revisão",
     changes: [
       { title: "Fica", detail: "O cesto em baixo, o saldo à vista, as promoções na imagem e a escolha de idioma." },
@@ -133,13 +133,13 @@ export const kioskPt: KioskContent = {
   },
   process: {
     kicker: "Processo",
-    title: "Desenhado a partir do braço.",
-    body: "Tudo parte de uma linha a 1,22 m do chão, até onde chega uma pessoa sentada. Acima dela, o que se vê. Abaixo, os botões que contam. Arraste e tire a cor ao ecrã: se a estrutura não se aguentar sozinha, a cor não a salva.",
+    title: "Desenhado a partir do alcance da mão",
+    body: "A referência é uma linha a 1,22 m do chão, o alcance de uma pessoa sentada. Acima fica o que é para ver. Abaixo ficam os botões. Arraste para tirar a cor ao ecrã e ver só a estrutura.",
     steps: [
-      { title: "Começar", detail: "Um só botão, impossível de falhar. O anúncio fica acima da linha." },
+      { title: "Começar", detail: "Um só botão, grande. O anúncio fica acima da linha." },
       { title: "Escolher", detail: "O ecrã é o vidro: prateleiras, códigos e quantos restam. Tocar no preço adiciona." },
-      { title: "Ver", detail: "Fotografia, alergénios e preço, para decidir com confiança." },
-      { title: "Pagar", detail: "O leitor está pronto assim que o cesto abre. Basta o cartão." },
+      { title: "Ver", detail: "Fotografia, alergénios e preço, antes de decidir." },
+      { title: "Pagar", detail: "O leitor está pronto assim que o cesto abre. Basta aproximar o cartão." },
       { title: "Levantar", detail: "Vê-se cada produto cair do seu lugar. No restaurante, um número para levantar." },
     ],
     format: "Ecrã",
@@ -151,15 +151,15 @@ export const kioskPt: KioskContent = {
     decisions: [
       { title: "O cesto acompanha o formato", detail: "Na vertical, uma barra em baixo. Na horizontal há espaço para o manter aberto." },
       { title: "A ajuda está sempre no mesmo sítio", detail: "Acessibilidade, idioma, ajuda e início nunca mudam de lugar." },
-      { title: "A publicidade sabe quando sair", detail: "Aparece no início e no menu. No cesto e no pagamento, nunca." },
+      { title: "Sem anúncios no cesto e no pagamento", detail: "A publicidade só aparece no início e no menu." },
     ],
   },
   access: {
     kicker: "Acessibilidade",
-    title: "Um quiosque é o ecrã de toda a gente.",
-    body: "No próprio telemóvel, cada um escolhe o tamanho do texto e o leitor de ecrã. Num quiosque, não. Tudo o que uma pessoa possa precisar tem de já lá estar, e estar à mão.",
+    title: "Ajudas disponíveis no próprio ecrã",
+    body: "No telemóvel, cada pessoa escolhe o tamanho do texto e o leitor de ecrã. Num quiosque isso não é possível: as ajudas têm de estar incluídas e ao alcance.",
     reach: {
-      title: "Até onde chega a mão",
+      title: "Zona de alcance",
       detail:
         "Num ecrã vertical de 32 polegadas, parte dos botões fica alta demais, por isso têm de poder descer. Num horizontal de 27, está tudo ao alcance.",
       high: "1,22 m",
@@ -167,7 +167,7 @@ export const kioskPt: KioskContent = {
       floor: "Chão",
       alt: "Alçado à escala com dois ecrãs. O vertical vai dos 80 cm aos 1,51 m e passa o limite de alcance de 1,22 m. O horizontal vai dos 85 cm aos 1,19 m e fica todo abaixo do limite.",
     },
-    placesTitle: "Quatro cenários, quatro obstáculos",
+    placesTitle: "Quatro cenários de uso",
     places: [
       {
         title: "Vending na vertical",
@@ -179,11 +179,11 @@ export const kioskPt: KioskContent = {
       },
       {
         title: "Quiosque de pé",
-        points: ["A fila pressiona. Sem pressa dá cinco minutos de sossego", "Alergénios visíveis em cada prato", "Servir à mesa, para quem não pode levar o tabuleiro"],
+        points: ["Com fila atrás, Sem pressa dá cinco minutos para escolher", "Alergénios visíveis em cada prato", "Servir à mesa, para quem não pode levar o tabuleiro"],
       },
       {
         title: "Quiosque de balcão",
-        points: ["Pensado para usar sentado", "O pedido está sempre à vista. Nada fica entregue à memória", "Quem preferir paga a uma pessoa, ao balcão"],
+        points: ["Pensado para usar sentado", "O pedido está sempre à vista", "Quem preferir paga a uma pessoa, ao balcão"],
       },
     ],
     normsTitle: "Da norma ao pormenor",
@@ -232,20 +232,20 @@ export const kioskPt: KioskContent = {
         does: "As ajudas já vêm incluídas, desde o primeiro ecrã.",
       },
     ],
-    beyondTitle: "Para lá da norma",
+    beyondTitle: "Além das normas",
     beyond: [
       { title: "Só o essencial", detail: "Sem anúncios nem sugestões, para quem se cansa com demasiada informação." },
-      { title: "As preferências vão consigo", detail: "Definem-se uma vez no telemóvel e chegam ao quiosque com o cesto." },
-      { title: "O ecrã esquece", detail: "Acabada a compra, apaga tudo. Ninguém fica a saber do que precisou." },
-      { title: "Alguém a um toque de distância", detail: "Pedir ajuda não apaga o que já se escolheu." },
+      { title: "Preferências guardadas no telemóvel", detail: "Definem-se uma vez no telemóvel e chegam ao quiosque com o cesto." },
+      { title: "Dados apagados no fim", detail: "Terminada a compra, o ecrã apaga as preferências usadas." },
+      { title: "Ajuda de uma pessoa", detail: "Pedir ajuda não apaga o que já se escolheu." },
       { title: "Voz com legendas", detail: "O que se ouve também se lê." },
-      { title: "Anúncios que toda a gente lê", detail: "Se não tiver contraste suficiente, não é publicado." },
+      { title: "Anúncios legíveis", detail: "Se não tiver contraste suficiente, não é publicado." },
     ],
   },
   demo: {
     kicker: "Simulador",
-    title: "Faça uma compra.",
-    body: "Os três produtos encontram-se aqui. Está tudo a funcionar: ecrã, leitor, moedas e avarias. Mude de equipamento ou de formato e veja o que se adapta.",
+    title: "Experimentar uma compra",
+    body: "Os três produtos funcionam aqui em conjunto: ecrã, leitor, moedas e avarias. Mude de equipamento ou de formato para ver o que se adapta.",
     stepsTitle: "Por onde começar",
     steps: [
       "Toque no preço de uma bebida e de umas batatas. Depois aproxime o cartão do leitor.",
@@ -257,29 +257,29 @@ export const kioskPt: KioskContent = {
   },
   backoffice: {
     kicker: "Back-office",
-    title: "Arrastar, dar um preço, publicar.",
-    body: "Quem gere as máquinas não é designer, nem tem de ser. Larga a imagem, escreve o nome e o preço, e o sistema trata do recorte, das margens e do desconto. Experimente com um produto seu.",
+    title: "Adicionar e publicar um produto",
+    body: "Quem gere as máquinas larga a imagem e escreve o nome e o preço. O sistema trata do recorte, das margens e do desconto. Experimente com um produto seu.",
     rules: [
-      { title: "As regras estão no sistema", detail: "Quadrada ou horizontal, e nítida. O que não serve é recusado na hora, com o motivo." },
-      { title: "O desconto faz-se sozinho", detail: "Escolhe-se a percentagem. O preço antigo, o novo e a etiqueta aparecem no ecrã." },
-      { title: "Uma alteração, todos os ecrãs", detail: "Vertical, horizontal ou telemóvel: publica-se uma vez." },
+      { title: "Verificação da imagem", detail: "Quadrada ou horizontal, e nítida. O que não serve é recusado na hora, com o motivo." },
+      { title: "Cálculo do desconto", detail: "Escolhe-se a percentagem. O preço antigo, o novo e a etiqueta aparecem no ecrã." },
+      { title: "Publicação em todos os ecrãs", detail: "Vertical, horizontal ou telemóvel: publica-se uma vez." },
     ],
   },
   ads: {
     kicker: "Publicidade",
-    title: "Um anúncio que não se lê é espaço perdido.",
+    title: "Verificação dos anúncios antes de publicar",
     body: "O operador escolhe a mensagem, a cor, o local e a hora. Antes de publicar, o sistema confirma que toda a gente a consegue ler. Experimente o amarelo e veja o que acontece.",
     rules: [
-      { title: "Texto a sério, nunca uma imagem", detail: "Pode ser ouvido, ampliado e traduzido." },
-      { title: "Não se mete na compra", detail: "Sai de cena no cesto e no pagamento, e nunca faz barulho." },
-      { title: "Troca entre clientes", detail: "Uma campanha nova espera que a compra em curso termine." },
+      { title: "Texto real, não uma imagem", detail: "Pode ser ouvido, ampliado e traduzido." },
+      { title: "Fora do cesto e do pagamento", detail: "Não aparece no cesto nem no pagamento, e não tem som." },
+      { title: "Troca entre compras", detail: "Uma campanha nova espera que a compra em curso termine." },
     ],
   },
   anywhere: {
     kicker: "No telemóvel",
-    title: "O quiosque também cabe no bolso.",
-    body: "Para muita gente, o ecrã mais acessível é o que já conhece. A aplicação original já encontra máquinas por perto e paga com o telemóvel ou com cartão. Esta versão junta-lhe os restaurantes, as preferências de cada pessoa e um cesto que passa do telemóvel para o ecrã grande.",
-    pathTitle: "Quatro passos, em qualquer cidade",
+    title: "Comprar pelo telemóvel",
+    body: "O telemóvel já tem as definições de acessibilidade de cada pessoa. A aplicação original já encontra máquinas por perto e paga com o telemóvel ou com cartão. Esta versão junta-lhe os restaurantes, as preferências de cada pessoa e um cesto que passa do telemóvel para o ecrã grande.",
+    pathTitle: "Quatro passos",
     path: [
       { title: "Encontrar", detail: "Por nome, cidade ou pelo código que está no vidro." },
       { title: "Escolher", detail: "O menu daquele local, com o que há neste momento." },
@@ -289,7 +289,7 @@ export const kioskPt: KioskContent = {
   },
   whatifs: {
     kicker: "Imprevistos",
-    title: "E se correr mal?",
+    title: "Situações por resolver",
     lede: "Uma máquina não tem ninguém ao lado para explicar. Estas falhas têm de se resolver no ecrã. As respostas fazem parte desta revisão e não foram testadas em máquinas.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
@@ -321,8 +321,8 @@ export const kioskPt: KioskContent = {
   estimate: ESTIMATES.kiosk.pt,
   outcome: {
     kicker: "Resultado",
-    title: "O essencial resistiu. O resto cresceu.",
-    body: "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Abre-o aos restaurantes, ao formato horizontal e a quem antes ficava de fora.",
+    title: "O quiosque original está no mercado",
+    body: "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Acrescenta os restaurantes, o formato horizontal e as ajudas de acessibilidade.",
     delivered: {
       title: "Do projecto original",
       items: [

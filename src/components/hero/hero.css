@@ -1,0 +1,278 @@
+/* Registered, so a change of theme can cross from one colour to the other */
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a0a0a;
+}
+
+@property --text-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5c5c5c;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e5e5e5;
+}
+
+/*
+ * Home hero: by day the bear fishes, on the yellow of the video. By night the
+ * sky is the page's own black and the bear sleeps under the stars. The
+ * header sits on the empty top of the frame: the drawing starts at 16% of the
+ * wide one and 43% of the tall one. Short screens get extra room above it.
+ */
+.shell--hero {
+  --hero-yellow: #ffff50;
+  --header-h: calc(92px + env(safe-area-inset-top, 0px));
+  /* Nightfall: every colour of the page crosses over while the bear lies down */
+  --nightfall: 1500ms cubic-bezier(0.5, 0, 0.3, 1);
+
+  transition:
+    --surface var(--nightfall),
+    /* Text turns over at half way, quickly: it is never the colour of the page */
+    --text 160ms linear 500ms,
+    --text-secondary 160ms linear 500ms,
+    --line var(--nightfall);
+}
+
+body:has(.shell--hero) {
+  transition: background-color 1500ms cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+/* Over the hero, whatever its own height, so no strip of page shows above the yellow */
+.shell--hero .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+
+/* The whole page is the yellow of the video by day, and black by night. The body
+   takes it too: Safari paints its bars with that colour. */
+:root:not(.dark) body:has(.shell--hero) {
+  background-color: #ffff50;
+}
+
+:root:not(.dark) .shell--hero {
+  --surface: var(--hero-yellow);
+  --line: rgb(10 10 10 / 0.24);
+  --text: #0a0a0a; /* 18.9:1 on the yellow */
+  --text-secondary: #4a4a4a; /* 8.4:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
+}
+
+.shell--hero {
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.home-hero {
+  --view-h: 100vh;
+  --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
+
+  margin-top: calc(-1 * var(--header-offset));
+  --hero-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  padding-top: var(--hero-top);
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* Behind a query: an unknown unit inside a custom property has no fallback, and
+   the frame would lose its height, leaving only the table on older browsers. */
+@supports (height: 100svh) {
+  .home-hero {
+    --view-h: 100svh;
+  }
+}
+
+/* On a wide screen the bear is a band, so the cases show under it. The
+   video keeps its shape, centred on its own yellow, and the empty yellow below
+   the river is trimmed. */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .home-hero {
+    --frame-h: min(56.25vw, 0.6 * var(--view-h));
+
+    margin-bottom: calc(-1 * var(--space-16));
+  }
+
+  .home-hero__frame {
+    margin-bottom: calc(-0.07 * var(--frame-h));
+  }
+}
+
+/* Same query as Hero.tsx */
+@media (max-aspect-ratio: 1/1) {
+  .home-hero {
+    /* As wide as the screen, so the drawing reaches both edges. The empty yellow
+       under the river is trimmed, and the cases start below it. */
+    --frame-h: min(177.78vw, var(--view-h) / 0.8);
+
+    height: calc(0.8 * var(--frame-h));
+    margin-bottom: calc(-1 * var(--space-12));
+    padding-top: 0;
+  }
+}
+
+/* Tablets held upright: the top of the table stays in sight */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .home-hero {
+    --frame-h: min(177.78vw, 0.88 * var(--view-h) / 0.8);
+  }
+}
+
+.home-hero__frame {
+  position: relative;
+  height: var(--frame-h);
+}
+
+/* The two scenes share the frame. Without the canvas they fade into each other.
+   What appears is visible at once; what leaves is hidden when its fade ends. */
+.home-hero__day,
+.home-hero__night > :is(img, .home-hero__water) {
+  transition: opacity 700ms var(--ease-standard);
+}
+
+.dark .home-hero__day,
+:root:not(.dark) .home-hero__night > :is(img, .home-hero__water) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms var(--ease-standard),
+    visibility 0s 700ms;
+}
+
+.home-hero__night canvas {
+  visibility: hidden;
+}
+
+/* The canvas takes over from both in a single frame: it starts on the same drawing */
+.home-hero[data-drawn] :is(.home-hero__day, .home-hero__night > :is(img, .home-hero__water)) {
+  visibility: hidden;
+  transition: none;
+}
+
+.home-hero[data-drawn] .home-hero__night canvas {
+  visibility: visible;
+}
+
+.home-hero__day :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The tall animated image holds only the rows with drawing: 528 to 968 of 1280 */
+.home-hero__day .home-hero__animation--mobile {
+  inset: 41.25% 0 auto;
+  height: 34.375%;
+}
+
+/*
+ * Night. The box has the shape of the wide video (1440 by 810) and the drawings
+ * sit in it by percentage. On the tall frame the same box is placed where the
+ * tall video draws its bear, so one set of drawings serves both.
+ */
+.home-hero__night {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--frame-h) * 16 / 9);
+  height: var(--frame-h);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__night {
+    top: calc(0.35 * var(--frame-h));
+    left: calc(50% - 0.525 * var(--frame-h));
+    width: calc(0.8141 * var(--frame-h));
+    height: calc(0.4578 * var(--frame-h));
+    translate: none;
+  }
+}
+
+.home-hero__night canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero__night img {
+  position: absolute;
+  top: 20.988%;
+  left: 14.236%;
+  width: 83.333%;
+  height: 66.049%;
+  max-width: none;
+}
+
+.home-hero__water {
+  position: absolute;
+  top: 77.16%;
+  left: 0;
+  width: 100%;
+  height: 9.877%;
+  background: var(--hero-yellow);
+  mask: url("/hero/dormir-water.webp") 0 0 / 100% 100% no-repeat;
+}
+
+/* The sky ends at the river */
+.home-hero__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(var(--hero-top) + 0.79 * var(--frame-h));
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__sky {
+    height: calc(0.71 * var(--frame-h));
+  }
+}
+
+/* Whatever moves by itself can be stopped (WCAG 2.2.2) */
+.home-hero__pause {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-end: calc(var(--container-gutter) - 12px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-secondary);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__pause {
+    inset-block-end: 0;
+  }
+}
+
+.home-hero__pause:hover {
+  color: var(--text);
+}
+
+.home-hero__pause svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}

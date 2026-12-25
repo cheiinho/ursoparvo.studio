@@ -5,14 +5,14 @@ export const kioskEn: KioskContent = {
   meta: {
     title: "Kiosk · Product case study · Urso-Parvo Studio",
     description:
-      "What sits behind a vending machine: screen, management and advertising. And the kiosk where people buy, redesigned and ready to try.",
+      "What sits behind a vending machine: screen, management and advertising. And the kiosk where people buy, redesigned, with a prototype.",
   },
   labels: { context: "Project context", exploration: "Design exploration" },
   cover: {
     kicker: "Case study · Self-service",
     title: "Kiosk",
-    subtitle: "The screen is only the part you see.",
-    lead: "Buy a drink from a machine and all you see is a screen. Behind it are stock, prices, payments, faults and advertising. One platform runs all of that with three products: screen, management and advertising. This case shows how they connect, then goes deep into the kiosk, the piece that faces the customer.",
+    subtitle: "A buying screen for vending machines and restaurants.",
+    lead: "Someone buying a drink from a machine sees a screen. Behind it are stock, prices, payments, faults and advertising. One platform runs all of that with three products: screen, management and advertising. This case shows how they connect, then looks in detail at the kiosk, the part the customer uses.",
     facts: [
       { term: "Category", detail: "Self-service platform (unattended retail)" },
       { term: "Sector", detail: "Vending · payments · digital signage" },
@@ -47,7 +47,7 @@ export const kioskEn: KioskContent = {
       { id: "ecosystem", label: "Problem", icon: "alert" },
       { id: "process", label: "Design", icon: "component" },
       { id: "prototype", label: "Prototype", icon: "touch" },
-      { id: "whatifs", label: "What ifs", icon: "unknown" },
+      { id: "whatifs", label: "Edge cases", icon: "unknown" },
       { id: "outcome", label: "Outcome", icon: "flag" },
     ],
     items: [
@@ -59,14 +59,14 @@ export const kioskEn: KioskContent = {
       { id: "backoffice", label: "Back office" },
       { id: "ads", label: "Ads" },
       { id: "anywhere", label: "Anywhere" },
-      { id: "whatifs", label: "What ifs" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Outcome" },
     ],
   },
   ecosystem: {
     kicker: "Ecosystem",
-    title: "One purchase, three products at work.",
-    body: "A machine with nobody beside it needs a screen that never stops, someone who knows what’s running low, and a way for the screen to earn its keep between customers. The platform has a product for each, under one brand.",
+    title: "Three connected products: screen, management and advertising",
+    body: "A machine with no staff needs three things: a screen that is always available, stock control, and a use for the screen when nobody is buying. The platform has a product for each, under one brand.",
     map: {
       alt: "Buying screen with three marks: 1 on the whole screen, 2 on the products and prices, 3 on the ad.",
       caption: "One screen, with parts that come from three products.",
@@ -75,7 +75,7 @@ export const kioskEn: KioskContent = {
       {
         id: "screen",
         title: "Screen",
-        detail: "Keeps the kiosk running and lets you control it from afar.",
+        detail: "Keeps the kiosk running and lets it be controlled remotely.",
         parts: ["Its own system for the screen", "An editor for building layouts without code", "Live status and remote control"],
         link: "Use the screen in the simulator",
         target: "prototype",
@@ -98,7 +98,7 @@ export const kioskEn: KioskContent = {
       },
     ],
     momentsTitle: "What happens in a single purchase",
-    momentsNote: "From an idle machine to the technician’s visit, nothing works alone.",
+    momentsNote: "What each product does, from an idle machine to the technician’s visit.",
     moment: "Moment",
     moments: [
       { title: "Nobody there", does: ["Keeps the screen on and up to date", "Checks what is left in the machine", "Runs a campaign"] },
@@ -108,22 +108,22 @@ export const kioskEn: KioskContent = {
       { title: "Back at the office", does: ["Raises an alert if the screen fails", "Sends someone only when the machine needs it", "Counts how often the ad was shown"] },
     ],
     kiosk: {
-      title: "And the kiosk?",
+      title: "The kiosk",
       detail:
-        "It’s the part people touch: the app for buying from a phone, and the buying screen on the machine. It relies on all three products, which makes it the best place to understand the whole. It comes next.",
+        "It is the part people use: the app for buying from a phone, and the buying screen on the machine. It relies on all three products.",
     },
   },
   problem: {
     kicker: "Problem",
-    title: "Three products, three hunts for coins.",
-    body: "Buy from a traditional machine and you start over with every product: find the coins, key in the code, wait for the change. Restaurant kiosks already have a basket, but they assume someone standing, with good eyesight and nobody waiting behind them.",
+    title: "Every product needed its own payment",
+    body: "On a traditional machine, people repeat every step for each product: find the coins, key in the code, wait for the change. Restaurant kiosks already have a basket, but they assume someone standing, with good eyesight and nobody waiting behind them.",
     goals: [
-      { title: "Forget about change", detail: "People pay the exact amount. Anything left over stays as credit." },
-      { title: "Buy it all at once", detail: "One basket, one payment, one pick-up." },
-      { title: "Count everyone in", detail: "Low vision, a wheelchair or needing more time should never stop a purchase." },
+      { title: "Pay without change", detail: "People pay the exact amount. Anything left over stays as credit." },
+      { title: "Pay for several products at once", detail: "One basket, one payment, one pick-up." },
+      { title: "Work for everyone", detail: "Low vision, a wheelchair or needing more time should never stop a purchase." },
     ],
     origin:
-      "The kiosk started in Portuguese vending, with the rest of Europe in its sights. But the problem turns up wherever people choose and pay on a screen.",
+      "The kiosk was made for Portuguese vending, with the aim of reaching the rest of Europe. The same problem exists on other screens where people choose and pay.",
     compareTitle: "From the original to the revision",
     changes: [
       { title: "What stays", detail: "The basket at the bottom, credit in view, offers on the picture and a choice of language." },
@@ -133,13 +133,13 @@ export const kioskEn: KioskContent = {
   },
   process: {
     kicker: "Process",
-    title: "Designed from the arm up.",
-    body: "It all hangs on a line 1.22 m from the floor, as far as a seated person can reach. Above it, things to look at. Below it, the buttons that matter. Drag to take the colour away: if the structure can’t stand on its own, colour won’t save it.",
+    title: "Designed around reach",
+    body: "The reference is a line 1.22 m from the floor, as far as a seated person can reach. What is there to be seen sits above it. The buttons sit below it. Drag to take the colour away and see the structure alone.",
     steps: [
-      { title: "Start", detail: "One button, impossible to miss. The ad sits above the line." },
+      { title: "Start", detail: "One large button. The ad sits above the line." },
       { title: "Choose", detail: "The screen is the window: shelves, codes and how many are left. Touch the price to add." },
-      { title: "Look", detail: "Photo, allergens and price, enough to decide with confidence." },
-      { title: "Pay", detail: "The reader is ready the moment the basket opens. Just tap." },
+      { title: "Look", detail: "Photo, allergens and price, before deciding." },
+      { title: "Pay", detail: "The reader is ready as soon as the basket opens. Tap the card to pay." },
       { title: "Collect", detail: "Each product is seen leaving its place. In a restaurant, a number to collect." },
     ],
     format: "Screen",
@@ -150,16 +150,16 @@ export const kioskEn: KioskContent = {
     decisionsTitle: "What the structure decides",
     decisions: [
       { title: "The basket follows the format", detail: "In portrait, a bar at the bottom. Landscape has room to keep it open." },
-      { title: "Help never moves", detail: "Accessibility, language, help and home stay in the same place." },
-      { title: "Ads know when to leave", detail: "They show on the start screen and the menu. Never in the basket, never at payment." },
+      { title: "Help is always in the same place", detail: "Accessibility, language, help and home stay in the same place." },
+      { title: "No ads in the basket or at payment", detail: "Ads only show on the start screen and the menu." },
     ],
   },
   access: {
     kicker: "Accessibility",
-    title: "A kiosk is everybody’s screen.",
-    body: "On your own phone you choose the text size and the screen reader. On a kiosk you can’t. Whatever a person might need has to be there already, and within reach.",
+    title: "Aids available on the screen itself",
+    body: "On a phone, people choose their own text size and screen reader. On a kiosk they cannot, so the aids have to be built in and within reach.",
     reach: {
-      title: "How far a hand can go",
+      title: "Reach",
       detail:
         "On a 32-inch portrait screen some buttons sit too high, so they have to be able to come down. On a 27-inch landscape one, everything is within reach.",
       high: "1.22 m",
@@ -167,7 +167,7 @@ export const kioskEn: KioskContent = {
       floor: "Floor",
       alt: "Scale elevation with two screens. The portrait one runs from 80 cm to 1.51 m and crosses the 1.22 m reach limit. The landscape one runs from 85 cm to 1.19 m and stays below it.",
     },
-    placesTitle: "Four settings, four obstacles",
+    placesTitle: "Four settings",
     places: [
       {
         title: "Portrait vending",
@@ -179,11 +179,11 @@ export const kioskEn: KioskContent = {
       },
       {
         title: "Standing kiosk",
-        points: ["Queues add pressure. No rush buys five quiet minutes", "Allergens shown on every meal", "Table service for anyone who can’t carry a tray"],
+        points: ["With a queue behind, No rush gives five minutes to choose", "Allergens shown on every meal", "Table service for anyone who can’t carry a tray"],
       },
       {
         title: "Counter kiosk",
-        points: ["Made for sitting down", "The order stays in view, so there is nothing to remember", "Anyone can choose to pay a person at the counter"],
+        points: ["Made for sitting down", "The order stays in view", "Anyone can choose to pay a person at the counter"],
       },
     ],
     normsTitle: "From the standard to the detail",
@@ -235,17 +235,17 @@ export const kioskEn: KioskContent = {
     beyondTitle: "Beyond the standard",
     beyond: [
       { title: "Just the essentials", detail: "No ads and no suggestions, for anyone worn out by too much information." },
-      { title: "Preferences that travel", detail: "Set once on a phone, they reach the kiosk along with the basket." },
-      { title: "The screen forgets", detail: "When the purchase ends, it wipes everything. Nobody learns what the last person needed." },
-      { title: "Someone, one touch away", detail: "Asking for help never empties the basket." },
-      { title: "A voice with captions", detail: "Whatever is spoken can also be read." },
-      { title: "Ads everyone can read", detail: "Without enough contrast, it doesn’t get published." },
+      { title: "Preferences kept on the phone", detail: "Set once on a phone, they reach the kiosk along with the basket." },
+      { title: "Data erased at the end", detail: "When the purchase ends, the screen erases the preferences that were used." },
+      { title: "Help from a person", detail: "Asking for help never empties the basket." },
+      { title: "Voice with captions", detail: "Whatever is spoken can also be read." },
+      { title: "Readable ads", detail: "Without enough contrast, it doesn’t get published." },
     ],
   },
   demo: {
     kicker: "Simulator",
-    title: "Go on, buy something.",
-    body: "This is where the three products meet. It all works: the screen, the reader, the coins, even the faults. Switch the equipment or the format and watch what adapts.",
+    title: "Try a purchase",
+    body: "The three products work together here: the screen, the reader, the coins and the faults. Change the equipment or the format to see what adapts.",
     stepsTitle: "Where to start",
     steps: [
       "Touch the price of a drink and a bag of crisps. Then tap your card on the reader.",
@@ -257,29 +257,29 @@ export const kioskEn: KioskContent = {
   },
   backoffice: {
     kicker: "Back office",
-    title: "Drop it in, price it, publish.",
-    body: "The people who run the machines aren’t designers, and shouldn’t have to be. They drop in a picture, type a name and a price, and the system handles the crop, the margins and the discount. Try it with a product of your own.",
+    title: "Adding and publishing a product",
+    body: "The people who run the machines drop in a picture and type a name and a price. The system handles the crop, the margins and the discount. Try it with a product of your own.",
     rules: [
-      { title: "The system knows the rules", detail: "Square or landscape, and sharp. Anything else is turned down on the spot, with the reason." },
-      { title: "Discounts do their own maths", detail: "Pick a percentage. The old price, the new one and the label show up on screen." },
-      { title: "One change, every screen", detail: "Portrait, landscape or phone: publish once." },
+      { title: "Picture check", detail: "Square or landscape, and sharp. Anything else is turned down on the spot, with the reason." },
+      { title: "Discount calculation", detail: "Pick a percentage. The old price, the new one and the label show up on screen." },
+      { title: "Published to every screen", detail: "Portrait, landscape or phone: publish once." },
     ],
   },
   ads: {
     kicker: "Advertising",
-    title: "An ad nobody can read is wasted space.",
+    title: "Checking ads before they go live",
     body: "The operator picks the message, the colour, the place and the time. Before it goes live, the system checks that everyone can read it. Try yellow and see what happens.",
     rules: [
-      { title: "Real text, never a picture", detail: "It can be heard, enlarged and translated." },
-      { title: "It stays out of the way", detail: "It steps aside in the basket and at payment, and never makes a sound." },
-      { title: "It switches between customers", detail: "A new campaign waits for the current purchase to finish." },
+      { title: "Real text, not a picture", detail: "It can be heard, enlarged and translated." },
+      { title: "Not in the basket or at payment", detail: "It does not appear in the basket or at payment, and has no sound." },
+      { title: "Changes between purchases", detail: "A new campaign waits for the current purchase to finish." },
     ],
   },
   anywhere: {
     kicker: "On a phone",
-    title: "The kiosk also fits in a pocket.",
-    body: "For many people, the most accessible screen is the one they already know. The original app already finds machines nearby and takes phone or card payments. This version adds restaurants, personal preferences and a basket that moves from the phone to the big screen.",
-    pathTitle: "Four steps, in any city",
+    title: "Buying from a phone",
+    body: "A phone already has each person’s accessibility settings. The original app already finds machines nearby and takes phone or card payments. This version adds restaurants, personal preferences and a basket that moves from the phone to the big screen.",
+    pathTitle: "Four steps",
     path: [
       { title: "Find", detail: "By name, by city or by the code on the glass." },
       { title: "Choose", detail: "That place’s menu, with what it has right now." },
@@ -288,8 +288,8 @@ export const kioskEn: KioskContent = {
     ],
   },
   whatifs: {
-    kicker: "What ifs",
-    title: "What if it goes wrong?",
+    kicker: "Edge cases",
+    title: "Unresolved situations",
     lede: "A machine has nobody beside it to explain. These faults have to be solved on the screen. The answers belong to this revision, and have not been tested on machines.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -321,8 +321,8 @@ export const kioskEn: KioskContent = {
   estimate: ESTIMATES.kiosk.en,
   outcome: {
     kicker: "Outcome",
-    title: "The essentials held. The rest grew.",
-    body: "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It opens it up to restaurants, to landscape screens and to the people who used to be left out.",
+    title: "The original kiosk is on the market",
+    body: "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It adds restaurants, landscape screens and accessibility aids.",
     delivered: {
       title: "From the original project",
       items: [

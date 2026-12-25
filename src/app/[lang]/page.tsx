@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import HeroScene from "@/components/HeroScene";
+import Hero from "@/components/hero/Hero";
 import PublicShell from "@/components/PublicShell";
 import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
-import { hasLang, HOME_PATH, LANGS, OTHER_LANG, STUDIO_ID } from "@/lib/i18n";
+import { contactHref } from "@/content/site";
+import { hasLang, HOME_PATH, LANGS, OTHER_LANG, STUDIO_ID, WORK_ID } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -42,10 +43,10 @@ export default async function HomePage({ params }: PageParams) {
       langHref={HOME_PATH[OTHER_LANG[lang]]}
       overHero
     >
-      <HeroScene alt={dict.home.sceneAlt} nightAlt={dict.home.sceneNightAlt} />
+      <Hero alt={dict.home.sceneAlt} nightAlt={dict.home.sceneNightAlt} labels={dict.home.motion} />
       <h1 className="sr-only">{dict.home.statement}</h1>
-      <section className="site-container site-container--full work-bleed" aria-labelledby="cases">
-        <h2 id="cases" className="work-title">
+      <section className="site-container site-container--full work-bleed" aria-labelledby={WORK_ID}>
+        <h2 id={WORK_ID} className="work-title">
           {dict.header.workNav}
         </h2>
         <ProductCards lang={lang} />
@@ -64,6 +65,9 @@ export default async function HomePage({ params }: PageParams) {
               {text}
             </p>
           ))}
+          <a href={contactHref(dict.header.contactSubject)} className="home-cta">
+            {dict.header.contactNav}
+          </a>
         </div>
       </section>
     </PublicShell>

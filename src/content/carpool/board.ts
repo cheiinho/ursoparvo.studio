@@ -7,7 +7,7 @@ export type CarId = "compact1" | "compact2" | "estate" | "car07";
 type FleetId = Exclude<CarId, "car07">;
 
 export const FIRST_DAY = 10;
-export const LAST_DAY = 31;
+const LAST_DAY = 31;
 export const TRIP_DAYS = 3;
 export const LAST_START = LAST_DAY - TRIP_DAYS + 1;
 export const DAYS = Array.from({ length: LAST_DAY - FIRST_DAY + 1 }, (_, i) => FIRST_DAY + i);
@@ -48,7 +48,7 @@ export function nearestStart(start: number): number {
 }
 
 /** One afternoon of Car 07, in minutes after midnight. */
-export const CHARGE = { returned: 960, plugged: 980, ready: 1110, end: 1140 } as const;
+const CHARGE = { returned: 960, plugged: 980, ready: 1110, end: 1140 } as const;
 /** The next person booked Car 07 from 19:00. */
 export const NEXT_TRIP = 1140;
 export const LATE_BY = 60;

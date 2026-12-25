@@ -59,7 +59,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
         { label: "Duração, o prazo do caso", value: `${carpool.months.join(" a ")} meses` },
       ],
       value: `${RESULTS.carpool.join(" a ")} meses`,
-      result: "de trabalho de uma pessoa, para continuar com os mesmos carros.",
+      result: "de trabalho de uma pessoa, sem aumentar a frota.",
     },
     en: {
       ...EN,
@@ -69,7 +69,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
         { label: "Duration, the time frame in the case", value: `${carpool.months.join(" to ")} months` },
       ],
       value: `${RESULTS.carpool.join(" to ")} months`,
-      result: "of one person's work, to end up with the same cars.",
+      result: "of one person’s work, with no cars added to the fleet.",
     },
   },
   desks: {
