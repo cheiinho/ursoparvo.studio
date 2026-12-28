@@ -146,7 +146,7 @@ export const carpoolPt: CarpoolContent = {
           "Em Exploração, arraste a viagem pelas datas. Uma chave aparece no painel quando há um carro livre.",
         ],
         captionFound: "Reconstrução: escolher dias um a um até encontrar um carro livre.",
-        captionExplored: "Exploração: começar pelas datas e ver, no painel de chaves, que carros há. Datas ilustrativas.",
+        captionExplored: "Exploração: começar pelas datas e ver, no painel de chaves, que carros há.",
       },
       {
         id: "intent",
@@ -186,7 +186,7 @@ export const carpoolPt: CarpoolContent = {
           "Marque O carro volta 1 hora mais tarde e veja o aviso que a pessoa seguinte recebe.",
         ],
         captionFound: "Reconstrução: o calendário mostra uma vaga livre.",
-        captionExplored: "Exploração: o carro mostra quando estará realmente pronto. Horas ilustrativas.",
+        captionExplored: "Exploração: o carro mostra quando estará realmente pronto.",
       },
       {
         id: "cancel",
@@ -316,12 +316,12 @@ export const carpoolPt: CarpoolContent = {
       { title: "A mesma frota", marked: true },
       { title: "A mesma falta de disponibilidade", marked: true },
     ],
-    note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. O projecto não calculou custos. A estimativa no fim da página foi feita para este site.",
+    note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Os custos não foram calculados no projecto.",
   },
   whatifs: {
     kicker: "Imprevistos",
     title: "Situações por resolver",
-    lede: "Quatro situações que ficaram por resolver no projecto. As respostas são propostas feitas para esta página e não foram testadas.",
+    lede: "Quatro situações que ficaram por resolver no projecto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [

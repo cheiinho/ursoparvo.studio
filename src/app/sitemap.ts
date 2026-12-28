@@ -3,6 +3,7 @@ import { SITE } from "@/content/site";
 import {
   CARPOOL_PATH,
   DESKS_PATH,
+  ELO_PATH,
   GALLERY_PATH,
   HOME_PATH,
   INTRADAY_PATH,
@@ -16,6 +17,7 @@ import {
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     HOME_PATH,
+    ELO_PATH,
     GALLERY_PATH,
     CARPOOL_PATH,
     DESKS_PATH,

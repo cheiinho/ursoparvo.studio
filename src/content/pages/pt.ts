@@ -39,7 +39,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Etiqueta de evidência",
             detail:
-              "Diz de onde vem cada parte de um caso: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design, ilustrativo ou estimativa.",
+              "Diz de onde vem cada parte dos casos feitos para clientes: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design ou estimativa.",
           },
           {
             term: "Como estava e Exploração",
@@ -71,7 +71,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
+              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler. No caso elo, a página inicial do produto aparece como imagem, e o texto dela não se pode ampliar à parte.",
           },
         ],
       },
@@ -79,17 +79,17 @@ export const pagesPt: InfoPages = {
         title: "Créditos",
         items: [
           { term: "Letra", detail: "Inter, com licença SIL Open Font." },
-          { term: "Fotografia", detail: "Unsplash, no caso Carpool." },
+          { term: "Fotografia", detail: "Unsplash, nos casos Carpool e elo." },
           {
             term: "Imagens geradas por IA",
-            detail: "As imagens e os vídeos da Galeria global. O carro é fictício.",
+            detail: "As imagens e os vídeos da Galeria global.",
           },
           { term: "Tecnologia", detail: "Next.js e React, com alojamento na Vercel." },
         ],
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 25 de Dezembro de 2026.",
+    reviewed: "Página revista em 28 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",

@@ -38,12 +38,12 @@ export const RESULTS = {
 
 const PT = {
   tag: "Estimativa",
-  note: "Conta feita para esta página, a partir de hipóteses. Não é um resultado do projecto.",
+  note: "Conta feita a partir de hipóteses. Não é um resultado do projecto.",
   assumptionsLabel: "Hipóteses",
 };
 const EN = {
   tag: "Estimate",
-  note: "Worked out for this page, from assumptions. It is not a result of the project.",
+  note: "Worked out from assumptions. It is not a result of the project.",
   assumptionsLabel: "Assumptions",
 };
 

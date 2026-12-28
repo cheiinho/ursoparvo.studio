@@ -1,0 +1,573 @@
+/* ——— elo: panels, controls and brand ———
+ * The page keeps the type and the neutrals of the site. The colours of elo stay
+ * inside its own pieces, the same in the light and the dark theme.
+ */
+
+.elo {
+  --elo-coral: #ff5a36;
+  --elo-cta: #e13109;
+  --elo-soft: #fff1ec;
+  --elo-canvas: #fffcfa;
+  --elo-ink: #241c15;
+  --elo-secondary: #5b514b;
+  --elo-espresso: #201b18;
+  --elo-border: #eae5e1;
+  --accent: var(--elo-cta);
+}
+
+.elo button:not(:disabled) {
+  cursor: pointer;
+}
+
+.elo :is(button, input, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.el-strong {
+  font-weight: var(--fw-medium);
+}
+
+/* ——— Pictures ——— */
+
+.el-hero {
+  position: relative;
+}
+
+.el-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.el-film {
+  position: relative;
+}
+
+.el-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.el-film button {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--elo-ink);
+  color: #fff;
+}
+
+.el-scenes {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.el-written {
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  width: 24%;
+  color: #fff;
+  pointer-events: none;
+}
+
+.el-written mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 38;
+  stroke-dasharray: 1.02;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .el-written mask path {
+    animation: el-write 0.75s 0.4s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+
+  .el-written mask path:nth-child(2) {
+    animation-duration: 0.45s;
+    animation-delay: 1.15s;
+  }
+
+  .el-written mask path:nth-child(3) {
+    animation-duration: 0.6s;
+    animation-delay: 1.65s;
+  }
+}
+
+@keyframes el-write {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+/* ——— Panel of a demo: controls beside what they change ——— */
+
+.el-lab {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.el-lab.el-lab--bare {
+  padding: 0;
+}
+
+.el-lab > *,
+.el-lab__side {
+  min-width: 0;
+}
+
+.el-lab__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .el-lab {
+    gap: var(--space-8);
+    padding: var(--space-6);
+  }
+
+  .el-lab--split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .el-lab--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.el-field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.elo :is(input[type="text"], textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--text-secondary);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  /* Under 16px the phone zooms the page in */
+  font-size: 1rem;
+}
+
+.elo textarea {
+  resize: vertical;
+}
+
+.el-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.el-choice button,
+.el-key {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-body-sm);
+  text-align: start;
+}
+
+.elo :is(.el-choice button, .el-stages button, .el-key, .el-tour__parts button)[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+.el-key {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  border-color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.el-key .case-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.el-key--strong {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+.el-key:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.el-toggles {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.el-toggles legend {
+  margin-bottom: var(--space-2);
+}
+
+.el-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.el-toggle input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--text);
+}
+
+.el-slider__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.el-slider__value {
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.el-slider {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+.el-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.el-swatches button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.el-swatches button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--field),
+    0 0 0 5px var(--text);
+}
+
+/* ——— The chat ——— */
+
+.el-chat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 24rem;
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--elo-canvas);
+  color: var(--elo-ink);
+}
+
+.el-chat li {
+  display: grid;
+  justify-self: start;
+  gap: 2px;
+  max-width: min(85%, 26rem);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--elo-border);
+  border-radius: 12px 12px 12px 2px;
+  font-size: var(--t-body-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.el-chat li[data-from="pro"] {
+  justify-self: end;
+  border-color: transparent;
+  border-radius: 12px 12px 2px 12px;
+  background: var(--elo-soft);
+}
+
+.el-chat li[data-from="system"] {
+  grid-template-columns: auto 1fr;
+  justify-self: center;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  border-radius: 12px;
+  background: var(--elo-ink);
+  color: var(--elo-canvas);
+}
+
+.el-chat__who {
+  color: var(--elo-secondary);
+  font-size: var(--t-caption);
+}
+
+/* ——— The path and its barriers ——— */
+
+.el-path {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.el-path li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.el-path li + li {
+  border-top: 1px solid var(--line);
+}
+
+.el-path li > span {
+  display: grid;
+}
+
+.el-path li[data-extra] {
+  border-radius: 8px;
+  background: var(--elo-soft);
+  color: var(--elo-ink);
+  font-weight: var(--fw-medium);
+}
+
+/* ——— Brand ——— */
+
+.el-words {
+  max-width: var(--measure-lede);
+}
+
+.el-tagline {
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--elo-coral);
+  color: var(--elo-ink);
+}
+
+.el-tagline svg {
+  width: 100%;
+  height: auto;
+}
+
+.el-tagline > p {
+  margin-top: var(--space-6);
+}
+
+.el-marks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.el-marks > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  background: var(--elo-espresso);
+  color: var(--elo-coral);
+}
+
+.el-marks > span:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2;
+  background: var(--elo-coral);
+  color: var(--elo-ink);
+}
+
+.el-marks > span:last-child {
+  background: var(--elo-canvas);
+  color: var(--elo-ink);
+}
+
+.el-marks svg {
+  width: 46%;
+}
+
+.el-crops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.el-crops svg {
+  width: 100%;
+  background: var(--elo-coral);
+  color: var(--elo-ink);
+}
+
+.el-crops svg:nth-child(2) {
+  background: var(--elo-ink);
+  color: var(--elo-coral);
+}
+
+.el-crops svg:nth-child(3) {
+  background: var(--elo-canvas);
+  color: var(--elo-coral);
+}
+
+.el-colours {
+  display: grid;
+  grid-template: "coral coral" 20rem "canvas ink" 11rem "canvas sage" 7rem / 3fr 2fr;
+}
+
+.el-colours li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  color: var(--elo-ink);
+}
+
+.el-colours [data-colour="coral"] {
+  grid-area: coral;
+}
+
+.el-colours [data-colour="canvas"] {
+  grid-area: canvas;
+}
+
+.el-colours [data-colour="ink"] {
+  grid-area: ink;
+  color: #fff;
+}
+
+.el-colours [data-colour="sage"] {
+  grid-area: sage;
+  color: #000;
+}
+
+.el-notes {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.el-notes dd {
+  margin-top: var(--space-2);
+}
+
+.el-posters {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.el-posters__sheet {
+  max-width: 36rem;
+}
+
+.el-rewrites {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.el-rewrites s {
+  color: var(--muted-foreground, inherit);
+}
+
+.el-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.el-stages button {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 44px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-body-sm);
+  text-align: start;
+}
+
+@media (min-width: 768px) {
+  .el-stages {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .el-colours {
+    grid-template: "coral coral canvas" 18rem "coral coral ink" 11rem "coral coral sage" 6rem / 1fr 1fr 1fr;
+  }
+
+  .el-notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .el-posters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+    grid-template-rows: auto 1fr;
+  }
+
+  .el-posters__sheet {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .el-rewrites {
+    align-self: end;
+  }
+}
+
+/* ——— Brand book ——— */
+
+.el-book {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: 8px;
+  background: var(--elo-coral);
+  color: var(--elo-ink);
+}
+
+.el-book > svg {
+  width: 6rem;
+}
+
+.el-book .el-key {
+  border-color: var(--elo-ink);
+  background: var(--elo-ink);
+  color: var(--elo-canvas);
+}
+
+@media (min-width: 768px) {
+  .el-book {
+    grid-template-columns: auto 1fr auto;
+  }
+}

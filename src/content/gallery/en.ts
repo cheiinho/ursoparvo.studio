@@ -35,7 +35,7 @@ export const galleryEn: GalleryContent = {
     resultLabel: "Outcome",
     result:
       "The component was validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content. The composition is set for each count.",
-    disclosure: "An anonymised case, rebuilt in code with a fictional car. The images and videos are AI-generated. It is neither the client’s file nor their code.",
+    disclosure: "An anonymised case, with no brand or model. The component was rebuilt in code.",
   },
   contents: {
     label: "Parts of the case",
@@ -351,7 +351,7 @@ export const galleryEn: GalleryContent = {
       ],
     },
     added: {
-      title: "Made for this page",
+      title: "Added in this reconstruction",
       items: [
         "2:3 in place of 9:16, with the calculation redone",
         "The six compositions, which may differ from the originals",
@@ -410,7 +410,7 @@ export const galleryEn: GalleryContent = {
     previous: "Previous",
     next: "Next",
     position: "{n} of {total}",
-    credit: "AI-generated images and videos of a fictional car. The tile texts are examples written for this page.",
+    credit: "AI-generated images and videos.",
     library: {
       film: {
         overline: "The film",

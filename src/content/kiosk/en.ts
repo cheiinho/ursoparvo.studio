@@ -31,7 +31,7 @@ export const kioskEn: KioskContent = {
     result:
       "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators.",
     disclosure:
-      "Every screen on this page was designed again, in code. None is a company image or the software installed on the machines. The company is not named and the products on sale are invented.",
+      "For confidentiality, the company is not named, and the products, prices and places are not its own. The screens were designed again, in code.",
   },
   hero: {
     vending:
@@ -348,7 +348,6 @@ export const kioskEn: KioskContent = {
       "The interface was designed to the standards, but it has not been certified or tested with disabled people. That is the next step.",
       "Measurements assume 32 and 27-inch screens at the heights shown. Other equipment needs new calculations.",
       "European law covers payment and self-service terminals. How it applies to each vending machine has to be assessed case by case.",
-      "Products, packaging, prices, stock, campaigns and places are fictional.",
     ],
   },
   ui: {

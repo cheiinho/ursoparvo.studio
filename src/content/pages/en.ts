@@ -38,7 +38,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Evidence label",
             detail:
-              "Says where each part of a case comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration, illustrative or estimate.",
+              "Says where each part of the cases done for clients comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration or estimate.",
           },
           {
             term: "As found and Exploration",
@@ -68,7 +68,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Known failures",
             detail:
-              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read.",
+              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read. In the elo case, the home page of the product appears as a picture, so its text cannot be enlarged on its own.",
           },
         ],
       },
@@ -76,17 +76,17 @@ export const pagesEn: InfoPages = {
         title: "Credits",
         items: [
           { term: "Typeface", detail: "Inter, under the SIL Open Font License." },
-          { term: "Photography", detail: "Unsplash, in the Carpool case." },
+          { term: "Photography", detail: "Unsplash, in the Carpool and elo cases." },
           {
             term: "AI-generated images",
-            detail: "The images and videos in Global Gallery. The car is fictional.",
+            detail: "The images and videos in Global Gallery.",
           },
           { term: "Technology", detail: "Next.js and React, hosted on Vercel." },
         ],
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 25 December 2026.",
+    reviewed: "Page reviewed on 28 December 2026.",
   },
   privacy: {
     title: "Privacy",

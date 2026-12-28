@@ -1,4 +1,4 @@
-import { KIOSK_PATH, CARPOOL_PATH, DESKS_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
+import { ELO_PATH, KIOSK_PATH, CARPOOL_PATH, DESKS_PATH, GALLERY_PATH, INTRADAY_PATH, type Lang } from "@/lib/i18n";
 
 export type ProjectKind = "product" | "graphic";
 
@@ -24,6 +24,21 @@ export type Project = {
  * Placeholders and invented briefs do not belong here.
  */
 const PROJECTS: readonly Project[] = [
+  {
+    slug: "elo",
+    kind: "product",
+    title: { pt: "elo", en: "elo" },
+    meta: {
+      pt: "Marca, produto e código · Marcações para quem trabalha por conta própria",
+      en: "Brand, product and code · Bookings for people who work for themselves",
+    },
+    facts: {
+      year: "2026",
+      sector: { pt: "Serviços por marcação", en: "Services by appointment" },
+      role: { pt: "Marca, Product design, Código", en: "Brand, Product design, Code" },
+    },
+    href: ELO_PATH,
+  },
   {
     slug: "global-gallery",
     kind: "product",

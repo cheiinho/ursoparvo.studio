@@ -1,6 +1,5 @@
 type Props = {
   text: string;
-  illustrative?: string;
   account?: string;
   queue?: string;
   dateLabel?: string;
@@ -8,7 +7,7 @@ type Props = {
   labels: { account: string; queue: string; day: string };
 };
 
-export default function InsightsBody({ text, illustrative, account, queue, dateLabel, timeZone, labels }: Props) {
+export default function InsightsBody({ text, account, queue, dateLabel, timeZone, labels }: Props) {
   return (
     <div className="intraday-insights">
       <dl className="pfacts">
@@ -35,7 +34,6 @@ export default function InsightsBody({ text, illustrative, account, queue, dateL
         ) : null}
       </dl>
       <div className="intraday-insights__empty">
-        {illustrative ? <p className="intraday-kicker">{illustrative}</p> : null}
         <p className="intraday-insights__text">{text}</p>
       </div>
     </div>

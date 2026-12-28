@@ -3,6 +3,8 @@ import { describe, it } from "vitest";
 import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
+import { eloEn } from "@/content/elo/en";
+import { eloPt } from "@/content/elo/pt";
 import { kioskEn } from "@/content/kiosk/en";
 import { KIOSK_TEXT } from "@/content/kiosk/kiosk";
 import { kioskPt } from "@/content/kiosk/pt";
@@ -76,6 +78,8 @@ describe("user-facing copy", () => {
     ...stringsOf(pagesEn, "pages.en"),
   ];
   const caseStudies = [
+    ...stringsOf(eloPt, "elo.pt"),
+    ...stringsOf(eloEn, "elo.en"),
     ...stringsOf(kioskPt, "kiosk.pt"),
     ...stringsOf(kioskEn, "kiosk.en"),
     ...stringsOf(KIOSK_TEXT, "kiosk"),
@@ -123,6 +127,11 @@ describe("user-facing copy", () => {
 
   it("does not use agency clichés", () => {
     const hits = live.filter(({ text }) => CLICHES.some((pattern) => pattern.test(text)));
+    assert.deepEqual(hits, []);
+  });
+
+  it("shows the work without apologies for its content", () => {
+    const hits = corpus.filter(({ text }) => /invent(ad|ed)|fict[íi]ci|fictional|made up|para esta página|for this page/i.test(text));
     assert.deepEqual(hits, []);
   });
 

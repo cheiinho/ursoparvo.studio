@@ -158,9 +158,9 @@ export const intradayPt: IntradayContent = {
     subtitle: "Actualização automática da previsão de um contact centre.",
     lead: "Num contact centre, a previsão do dia podia ser substituída sozinha. O trabalho foi tornar essa mudança permitida, visível e verificável, sem transformar as regras do modelo em configurações.",
     disclosure:
-      "A empresa não é nomeada. Os ecrãs são reconstruções com textos revistos e os números são ilustrativos. A funcionalidade foi lançada, mas a precisão não está documentada.",
+      "Por confidencialidade, a empresa não é identificada e os números não são os dela. Os ecrãs são reconstruções com textos revistos. A funcionalidade foi lançada, mas a precisão não está documentada.",
     heroCaption:
-      "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior. Dados ilustrativos.",
+      "Entre as 10:00 e as 11:00 o dia afastou-se do plano. Às 11:00, uma nova previsão tomou o lugar da anterior.",
     resultLabel: "Resultado",
     result:
       "A funcionalidade foi lançada. O design definiu o caminho, da verificação silenciosa do modelo até ao período afectado no horário da equipa.",
@@ -268,13 +268,13 @@ export const intradayPt: IntradayContent = {
     delta: "A partir das 11:00, a previsão ilustrada está 20 contactos acima da linha anterior em cada quarto de hora.",
     issue: "Suporte, das 10:00 às 11:00. Contactos cerca de 30% acima do previsto. Veja quem está no turno.",
     severity:
-      "Ilustrativo. O protótipo mostrava também uma palavra de gravidade: Crítico, Maior, Menor. Como era escolhida não está documentado, por isso não é mostrada.",
+      "O protótipo mostrava também uma palavra de gravidade: Crítico, Maior, Menor. Como era escolhida não está documentado, por isso não é mostrada.",
     showForecast: "Mostrar este período na previsão",
     showSchedule: "Mostrar este período no horário",
     periodPrefix: "Período afectado",
     periodLabel: "Período afectado, 10:00 a 11:00",
     scheduleNote:
-      "O período no horário. Quem já estava no turno é ilustrativo. O que a simulação de horários mudou não está documentado.",
+      "O período no horário. O que a simulação de horários mudou não está documentado.",
     chartRegion: "Previsão de Suporte",
     columns: { time: "Hora", previous: "Anterior", current: "Actual", actual: "Real" },
   },
@@ -289,7 +289,7 @@ export const intradayPt: IntradayContent = {
   whatifs: {
     kicker: "Imprevistos",
     title: "Situações por resolver",
-    lede: "Quatro perguntas a que o material do projecto não responde. As respostas são propostas feitas para esta página e não foram testadas com planeadores.",
+    lede: "Quatro perguntas a que o material do projecto não responde. As respostas são propostas de design, por testar com planeadores.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -415,6 +415,6 @@ export const intradayPt: IntradayContent = {
     product: "Gestão de força de trabalho",
     reconstruction: "Interface reconstruída, textos revistos",
     sentence:
-      "Reconstrução. A interacção segue o protótipo, com textos revistos. A interface não é uma captura de ecrã histórica, e os dados são ilustrativos.",
+      "Reconstrução. A interacção segue o protótipo, com textos revistos. A interface não é uma captura de ecrã histórica, e os dados não são os da empresa.",
   },
 };

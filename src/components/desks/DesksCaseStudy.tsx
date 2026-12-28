@@ -270,7 +270,7 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
         <Section id="reports" kicker={c.reports.kicker} title={c.reports.headline} tag={tag("context")}>
           <p className="type-lede">{c.reports.body}</p>
           <Steps items={c.reports.steps} across={4} />
-          <Figure guide={guide(c.reports.guide)} label={c.labels.illustrative} caption={c.reports.caption}>
+          <Figure guide={guide(c.reports.guide)} label={c.labels.reconstruction} caption={c.reports.caption}>
             <Reports t={c.reports.ui} locale={c.locale} />
           </Figure>
         </Section>

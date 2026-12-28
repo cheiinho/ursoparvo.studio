@@ -148,9 +148,9 @@ export const intradayEn: IntradayContent = {
     subtitle: "Automatic forecast updates in a contact centre.",
     lead: "In a contact centre, the day's forecast could be replaced on its own. The work was to make that change allowed, visible and inspectable, without turning the model's rules into settings.",
     disclosure:
-      "The company is not named. The screens are reconstructions with revised text and the numbers are illustrative. The feature went live, but its accuracy is not documented.",
+      "For confidentiality, the company is not named and the numbers are not its own. The screens are reconstructions with revised text. The feature went live, but its accuracy is not documented.",
     heroCaption:
-      "Between 10:00 and 11:00 the day pulled away from the plan. At 11:00 a new forecast took the place of the previous one. Illustrative data.",
+      "Between 10:00 and 11:00 the day pulled away from the plan. At 11:00 a new forecast took the place of the previous one.",
     resultLabel: "Outcome",
     result:
       "The feature went live. The design set the path, from a silent model check to the affected period on the team’s schedule.",
@@ -291,13 +291,13 @@ export const intradayEn: IntradayContent = {
     delta: "From 11:00, the illustrated forecast is 20 contacts higher in each quarter-hour than the previous line.",
     issue: "Support, 10:00 to 11:00. Contacts about 30% above forecast. Check who is on shift.",
     severity:
-      "Illustrative. The prototype also showed a severity word. Critical, Major, Minor. How it was chosen is not documented, so it is not shown.",
+      "The prototype also showed a severity word. Critical, Major, Minor. How it was chosen is not documented, so it is not shown.",
     showForecast: "Show this period on the forecast",
     showSchedule: "Show this period on the schedule",
     periodPrefix: "Affected period",
     periodLabel: "Affected period, 10:00 to 11:00",
     scheduleNote:
-      "The period on the schedule. Who was already on the shift is illustrative. What the scheduling simulation changed is not documented.",
+      "The period on the schedule. What the scheduling simulation changed is not documented.",
     chartRegion: "Support forecast",
     columns: { time: "Time", previous: "Previous", current: "Current", actual: "Actual" },
   },
@@ -312,7 +312,7 @@ export const intradayEn: IntradayContent = {
   whatifs: {
     kicker: "Edge cases",
     title: "Unresolved situations",
-    lede: "Four questions the project material does not answer. The answers are proposals made for this page, and have not been tested with planners.",
+    lede: "Four questions the project material does not answer. The answers are design proposals, still to be tested with planners.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -444,6 +444,6 @@ export const intradayEn: IntradayContent = {
     product: "Workforce management",
     reconstruction: "Reconstructed interface, revised text",
     sentence:
-      "Reconstruction. The interaction follows the prototype, with revised text. The interface is not a historical screenshot, and the data is illustrative.",
+      "Reconstruction. The interaction follows the prototype, with revised text. The interface is not a historical screenshot, and the data is not the company’s.",
   },
 };

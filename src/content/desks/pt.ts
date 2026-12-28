@@ -26,7 +26,6 @@ export const desksPt: DesksContent = {
     requirement: "Requisito",
     inference: "Interpretação",
     reconstruction: "Interface reconstruída, textos revistos",
-    illustrative: "Ilustrativo",
     exploration: "Exploração de design",
   },
   guide: "Como explorar",
@@ -36,7 +35,7 @@ export const desksPt: DesksContent = {
     subtitle: "Reserva de lugares no escritório, dia a dia.",
     lead: "Um produto interno para quem alterna entre a casa e o escritório: reservar uma secretária, saber quem lá vai estar, receber convidados. Este caso mostra como foi pensado e como funciona, dos cenários aos relatórios.",
     disclosure:
-      "Caso anonimizado. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos para este caso. Nomes, locais e dados são fictícios.",
+      "Caso anonimizado. Os nomes, os locais e os dados não são os da empresa. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
     resultLabel: "Resultado",
     result:
       "Está a funcionar e é usado todos os dias por milhares de pessoas. Cada dia é um cartão que diz o que se pode fazer: reservar uma secretária, entrar sem lugar marcado, cancelar ou saber porque não é possível.",
@@ -246,7 +245,7 @@ export const desksPt: DesksContent = {
       "Veja «Quem está no escritório?» e reserve a partir daí.",
       "Abra «As minhas reservas» para rever ou cancelar.",
     ],
-    caption: "Reconstrução do ecrã principal e de «Quem está no escritório?». Dados fictícios. O mapa de secretárias não faz parte da reconstrução.",
+    caption: "Reconstrução do ecrã principal e de «Quem está no escritório?». O mapa de secretárias não faz parte da reconstrução.",
     ui: {
       tabs: { label: "Reservas", book: "Reservar", mine: "As minhas reservas", presence: "Presença" },
       office: { label: "Escritório", value: OFFICE },
@@ -523,7 +522,7 @@ export const desksPt: DesksContent = {
       "Escreva «Pe» e escolha um convidado, ou ligue «Preencher à mão».",
       "Crie duas reservas para ver o limite.",
     ],
-    caption: "Reconstrução do formulário de convidados. Começa com oito reservas feitas. Pessoas e empresas fictícias.",
+    caption: "Reconstrução do formulário de convidados. Começa com oito reservas feitas.",
     restart: "Recomeçar o exemplo",
     ui: {
       start: 8,
@@ -625,7 +624,7 @@ export const desksPt: DesksContent = {
   whatifs: {
     kicker: "Imprevistos",
     title: "Situações por resolver",
-    lede: "Cinco situações que os ficheiros do projecto não resolvem. As respostas são propostas feitas para esta página e não foram testadas.",
+    lede: "Cinco situações que os ficheiros do projecto não resolvem. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
