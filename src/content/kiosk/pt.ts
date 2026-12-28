@@ -31,7 +31,7 @@ export const kioskPt: KioskContent = {
     result:
       "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores.",
     disclosure:
-      "Todos os ecrãs desta página foram desenhados de novo, em código. Não são imagens da empresa nem o software instalado nas máquinas. A empresa não é identificada e os produtos à venda são inventados.",
+      "Por confidencialidade, a empresa não é identificada e os produtos, os preços e os locais não são os dela. Os ecrãs foram desenhados de novo, em código.",
   },
   hero: {
     vending:
@@ -348,7 +348,6 @@ export const kioskPt: KioskContent = {
       "A interface foi desenhada segundo as normas, mas não foi certificada nem testada com pessoas com deficiência. É o próximo passo.",
       "As medidas partem de ecrãs de 32 e 27 polegadas às alturas indicadas. Outros equipamentos pedem novos cálculos.",
       "A lei europeia abrange terminais de pagamento e de self-service. A forma como se aplica a cada máquina de vending tem de ser avaliada caso a caso.",
-      "Produtos, embalagens, preços, stock, campanhas e locais são fictícios.",
     ],
   },
   ui: {

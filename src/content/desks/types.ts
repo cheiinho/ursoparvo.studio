@@ -1,7 +1,7 @@
 import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 import type { Day, Place } from "./rules";
 
-export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "illustrative" | "exploration";
+export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "exploration";
 
 type Head = { kicker: string; headline: string; body: string };
 type Titled = { title: string; detail: string };

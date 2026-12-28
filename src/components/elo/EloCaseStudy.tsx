@@ -4,7 +4,6 @@ import {
   CaseStudy,
   Checklist,
   Limits,
-  More,
   Part,
   piecesOf,
   Section,
@@ -13,12 +12,11 @@ import {
 } from "@/components/case/blocks";
 import Icon from "@/components/case/Icon";
 import MockGuide from "@/components/case/MockGuide";
-import type { EloContent, EloTag } from "@/content/elo/types";
+import type { EloContent } from "@/content/elo/types";
 import type { Lang } from "@/lib/i18n";
 import { Commits, StayOrGo } from "./AiLog";
 import Barriers from "./Barriers";
-import { Letters, LogoUse, Promise, Rewrites } from "./Brand";
-import { ColourInPlace, Meanings, VoiceLab } from "./Identity";
+import { ColourField, LogoPlates, Plate, Posters, Tagline, WrittenMark } from "./Brand";
 import { Mark } from "./Mark";
 import MenuImport from "./MenuImport";
 import { DepositLab, Plans, PriceLab } from "./Money";
@@ -30,8 +28,6 @@ import "./elo.css";
 import "./product.css";
 
 export default function EloCaseStudy({ content: c, lang }: { content: EloContent; lang: Lang }) {
-  const tag = (kind: EloTag) => ({ kind, label: c.labels[kind] });
-
   return (
     <CaseStudy
       id="elo"
@@ -41,81 +37,65 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       contents={c.contents}
       pieces={piecesOf(c.contents, "need", "brand", "start")}
       hero={
-        <figure className="el-hero case-wide">
-          <div>
-            <div className="el-hero__mark">
-              <Mark label={c.hero.logo} />
-            </div>
-            <Image
-              src={`/images/elo/home-${lang}.webp`}
-              alt={c.hero.site}
-              width={1280}
-              height={800}
-              sizes="(min-width: 768px) 60vw, 100vw"
-              priority
-            />
-          </div>
-          <figcaption className="type-nota text-secondary">{c.hero.caption}</figcaption>
-        </figure>
+        <div className="el-hero case-wide">
+          <WrittenMark />
+          <Image src="/images/elo/hands.webp" alt={c.hero.photo} width={2000} height={940} sizes="100vw" priority />
+        </div>
       }
     >
       <Part>
-        <Section id="need" kicker={c.need.kicker} title={c.need.title} tag={tag("illustrative")}>
+        <Section id="need" kicker={c.need.kicker} title={c.need.title}>
           <p className="type-lede">{c.need.body}</p>
           <Chat t={c.need.chat} />
           <TimeSpent t={c.need.time} tag={c.labels.estimate} />
-          <More title={c.need.peopleTitle}>
-            <dl className="el-people">
-              {c.need.people.map(({ title, detail }) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd>{detail}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="type-nota text-secondary">{c.need.peopleNote}</p>
-          </More>
         </Section>
 
-        <Section id="idea" kicker={c.idea.kicker} title={c.idea.title} tag={tag("interpretation")}>
+        <Section id="idea" kicker={c.idea.kicker} title={c.idea.title}>
           <p className="type-lede">{c.idea.body}</p>
           <Barriers t={c.idea.lab} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="brand" kicker={c.brand.kicker} title={c.brand.title} tag={tag("interpretation")}>
+        <Section id="brand" kicker={c.brand.kicker} title={c.brand.title}>
           <p className="type-lede">{c.brand.body}</p>
-          <Promise t={c.brand} />
+          <Plate src="idea" alt={c.brand.plate} ratio={2} />
+          <p className="el-words">{c.brand.system}</p>
+          <Tagline note={c.brand.taglineNote} />
         </Section>
 
-        <Section id="name" kicker={c.name.kicker} title={c.name.title} tag={tag("context")}>
+        <Section id="name" kicker={c.name.kicker} title={c.name.title}>
           <p className="type-lede">{c.name.body}</p>
-          <Meanings t={c.name.lab} />
-          <div className="case-group">
-            <h3 className="type-h4">{c.name.logoTitle}</h3>
-            <p className="case-measure">{c.name.logoBody}</p>
-            <LogoUse t={c.name.use} />
-            <Cards items={c.name.rules} icons={["expand", "focus"]} />
-            <p className="type-nota text-secondary">{c.name.rulesNote}</p>
-          </div>
+          <LogoPlates logo={c.name.logo} crop={c.name.crop} />
         </Section>
 
-        <Section id="look" kicker={c.look.kicker} title={c.look.title} tag={tag("context")}>
+        <Section id="look" kicker={c.look.kicker} title={c.look.title}>
           <p className="type-lede">{c.look.body}</p>
-          <ColourInPlace t={c.look} />
-          <Letters t={c.look} />
+          <ColourField names={c.look.names} />
+          <Plate src="type" alt={c.look.lettersPlate} ratio={2} />
+          <dl className="el-notes">
+            {c.look.letters.map(({ title, detail }) => (
+              <div key={title}>
+                <dt className="type-h4">{title}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
-        <Section id="voice" kicker={c.voice.kicker} title={c.voice.title} tag={tag("context")}>
+        <Section id="voice" kicker={c.voice.kicker} title={c.voice.title}>
           <p className="type-lede">{c.voice.body}</p>
-          <Rewrites t={c.voice.pairs} />
-          <VoiceLab t={c.voice.lab} />
+          <Posters t={c.voice} lang={lang} />
         </Section>
 
-        <Section id="uses" kicker={c.uses.kicker} title={c.uses.title} tag={tag("illustrative")}>
+        <Section id="uses" kicker={c.uses.kicker} title={c.uses.title}>
           <p className="type-lede">{c.uses.body}</p>
-          <Uses t={c.uses.lab} accents={c.prototype.accents} />
+          <Plate src={`window-${lang}`} alt={c.uses.windowAlt} ratio={16 / 9} />
+          <Plate src={`cards-${lang}`} alt={c.uses.cardsAlt} ratio={16 / 9} />
+          <div className="case-group">
+            <h3 className="type-h4">{c.uses.labTitle}</h3>
+            <Uses t={c.uses.lab} accents={c.prototype.accents} />
+          </div>
           <div className="el-book">
             <Mark />
             <div>
@@ -132,7 +112,7 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       </Part>
 
       <Part>
-        <Section id="start" kicker={c.start.kicker} title={c.start.title} tag={tag("reconstruction")}>
+        <Section id="start" kicker={c.start.kicker} title={c.start.title}>
           <p className="type-lede">{c.start.body}</p>
           <Steps items={c.start.steps} across={3} />
           <div className="case-group">
@@ -142,19 +122,19 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           </div>
         </Section>
 
-        <Section id="prototype" kicker={c.prototype.kicker} title={c.prototype.title} tag={tag("reconstruction")}>
+        <Section id="prototype" kicker={c.prototype.kicker} title={c.prototype.title}>
           <p className="type-lede">{c.prototype.body}</p>
           <MockGuide title={c.prototype.guide} steps={c.prototype.steps} />
           <Prototype t={c.prototype} lang={lang} />
           <Cards items={c.prototype.rules} icons={["shield", "check", "brand"]} />
         </Section>
 
-        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
+        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title}>
           <p className="type-lede">{c.whatifs.lede}</p>
           <WhatIfList content={c.whatifs} />
         </Section>
 
-        <Section id="pricing" kicker={c.pricing.kicker} title={c.pricing.title} tag={tag("illustrative")}>
+        <Section id="pricing" kicker={c.pricing.kicker} title={c.pricing.title}>
           <p className="type-lede">{c.pricing.body}</p>
           <PriceLab t={c.pricing.lab} lang={lang} />
           <Plans t={c.pricing} lang={lang} />
@@ -174,23 +154,15 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           <DepositLab t={c.payments.lab} lang={lang} />
         </Section>
 
-        <Section id="site" kicker={c.site.kicker} title={c.site.title} tag={tag("context")}>
+        <Section id="site" kicker={c.site.kicker} title={c.site.title}>
           <p className="type-lede">{c.site.body}</p>
           <SiteTour t={c.site.lab} lang={lang} />
-          <p className="type-nota text-secondary">{c.site.note}</p>
         </Section>
       </Part>
 
       <Part>
-        <Section id="ai" kicker={c.ai.kicker} title={c.ai.title} tag={tag("context")}>
+        <Section id="ai" kicker={c.ai.kicker} title={c.ai.title}>
           <p className="type-lede">{c.ai.body}</p>
-          <div className="case-group">
-            <h3 className="type-h4">{c.ai.splitTitle}</h3>
-            <div className="case-outcome">
-              <Checklist {...c.ai.split.person} icon="person" />
-              <Checklist {...c.ai.split.ai} icon="code" />
-            </div>
-          </div>
           <div className="case-group">
             <h3 className="type-h4">{c.ai.stepsTitle}</h3>
             <Steps items={c.ai.steps} across={4} />
@@ -201,7 +173,7 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       </Part>
 
       <Part>
-        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title} tag={tag("context")}>
+        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title}>
           <p className="type-lede">{c.outcome.body}</p>
           <div className="case-outcome">
             <Checklist {...c.outcome.done} icon="check" />

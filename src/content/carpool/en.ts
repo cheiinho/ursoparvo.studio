@@ -145,7 +145,7 @@ export const carpoolEn: CarpoolContent = {
           "In Exploration, drag the trip along the dates. A key appears on the board when a car is free.",
         ],
         captionFound: "Reconstruction: picking days one by one to find a free car.",
-        captionExplored: "Exploration: start from the dates and see on the key board which cars there are. Dates are illustrative.",
+        captionExplored: "Exploration: start from the dates and see on the key board which cars there are.",
       },
       {
         id: "intent",
@@ -182,7 +182,7 @@ export const carpoolEn: CarpoolContent = {
           "Tick The car comes back 1 hour late and read the notice the next person gets.",
         ],
         captionFound: "Reconstruction: the calendar shows a free slot.",
-        captionExplored: "Exploration: the car shows when it will actually be ready. Times are illustrative.",
+        captionExplored: "Exploration: the car shows when it will actually be ready.",
       },
       {
         id: "cancel",
@@ -312,12 +312,12 @@ export const carpoolEn: CarpoolContent = {
       { title: "Same fleet", marked: true },
       { title: "Same lack of availability", marked: true },
     ],
-    note: "The 6 to 12 month estimate is project context, not a research figure. The project calculated no costs. The estimate at the end of the page was made for this site.",
+    note: "The 6 to 12 month estimate is project context, not a research figure. Costs were not calculated in the project.",
   },
   whatifs: {
     kicker: "Edge cases",
     title: "Unresolved situations",
-    lede: "Four situations the project left unsolved. The answers are proposals made for this page, and have not been tested.",
+    lede: "Four situations the project left unsolved. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [

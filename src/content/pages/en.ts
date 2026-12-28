@@ -38,7 +38,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Evidence label",
             detail:
-              "Says where each part of a case comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration, illustrative or estimate.",
+              "Says where each part of the cases done for clients comes from: measured data, research evidence, requirement, project context, reconstructed interface, design exploration or estimate.",
           },
           {
             term: "As found and Exploration",
@@ -79,7 +79,7 @@ export const pagesEn: InfoPages = {
           { term: "Photography", detail: "Unsplash, in the Carpool case." },
           {
             term: "AI-generated images",
-            detail: "The images and videos in Global Gallery. The car is fictional.",
+            detail: "The images and videos in Global Gallery.",
           },
           { term: "Technology", detail: "Next.js and React, hosted on Vercel." },
         ],

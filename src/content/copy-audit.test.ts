@@ -130,6 +130,11 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
+  it("shows the work without apologies for its content", () => {
+    const hits = corpus.filter(({ text }) => /invent(ad|ed)|fict[íi]ci|fictional|made up|para esta página|for this page/i.test(text));
+    assert.deepEqual(hits, []);
+  });
+
   it("keeps the studio to a short text", () => {
     for (const { studio } of [dictPt, dictEn]) {
       assert.ok(studio.about.join(" ").split(/\s+/).length <= 100);

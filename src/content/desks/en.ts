@@ -26,7 +26,6 @@ export const desksEn: DesksContent = {
     requirement: "Requirement",
     inference: "Interpretation",
     reconstruction: "Reconstructed interface, revised text",
-    illustrative: "Illustrative",
     exploration: "Design exploration",
   },
   guide: "How to explore",
@@ -36,7 +35,7 @@ export const desksEn: DesksContent = {
     subtitle: "Booking a place at the office, day by day.",
     lead: "An internal product for people who split their time between home and the office: book a desk, see who will be there, host guests. This case shows how it was thought through and how it works, from scenarios to reports.",
     disclosure:
-      "Anonymised case. The screens were rebuilt from the design files, with text translated and revised for this case. Names, places and data are fictional.",
+      "An anonymised case. The names, places and data are not the company’s. The screens were rebuilt from the design files, with text translated and revised.",
     resultLabel: "Outcome",
     result:
       "It is live, and thousands of people use it every day. Each day is a card that says what can be done: book a desk, come in without one, cancel, or find out why it is not possible.",
@@ -246,7 +245,7 @@ export const desksEn: DesksContent = {
       "Open “Who’s in the office?” and book from there.",
       "Open “My bookings” to check or cancel.",
     ],
-    caption: "Reconstruction of the main screen and of “Who’s in the office?”. Fictional data. The desk map is not part of the reconstruction.",
+    caption: "Reconstruction of the main screen and of “Who’s in the office?”. The desk map is not part of the reconstruction.",
     ui: {
       tabs: { label: "Bookings", book: "Book a desk", mine: "My bookings", presence: "Presence" },
       office: { label: "Office", value: OFFICE },
@@ -523,7 +522,7 @@ export const desksEn: DesksContent = {
       "Type “Pe” and choose a guest, or switch on “Fill in by hand”.",
       "Create two bookings to see the limit.",
     ],
-    caption: "Reconstruction of the guest form. It starts with eight bookings made. Fictional people and companies.",
+    caption: "Reconstruction of the guest form. It starts with eight bookings made.",
     restart: "Restart the example",
     ui: {
       start: 8,
@@ -625,7 +624,7 @@ export const desksEn: DesksContent = {
   whatifs: {
     kicker: "Edge cases",
     title: "Unresolved situations",
-    lede: "Five situations the project files leave unsolved. The answers are proposals made for this page, and have not been tested.",
+    lede: "Five situations the project files leave unsolved. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [

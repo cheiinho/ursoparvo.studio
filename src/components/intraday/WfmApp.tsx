@@ -309,7 +309,6 @@ export default function WfmApp({ content }: { content: IntradayContent }) {
               </header>
               <InsightsBody
                 text={two.insightsBody}
-                illustrative={content.labels.illustrative}
                 account={dataset.account}
                 queue={ui.queue}
                 dateLabel={ui.dateLabel}

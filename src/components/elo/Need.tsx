@@ -42,7 +42,6 @@ export function Chat({ t }: { t: EloContent["need"]["chat"] }) {
           <Icon name={over ? "undo" : "arrow"} />
           {over ? t.restart : t.next}
         </button>
-        <p className="type-nota text-secondary">{t.note}</p>
       </div>
       <ol className="el-chat" aria-live="polite">
         {shown.map(({ from, text }) => (

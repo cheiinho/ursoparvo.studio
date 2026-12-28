@@ -6,7 +6,7 @@ import { ACCENTS, QR, QR_SIZE, type AccentId } from "@/content/elo/brand";
 import type { EloContent } from "@/content/elo/types";
 import AccentPicker from "./AccentPicker";
 import { Choice } from "./controls";
-import { Mark } from "./Mark";
+import { LetterCrop, Mark } from "./Mark";
 
 type Place = keyof EloContent["uses"]["lab"]["places"];
 const PLACES: readonly Place[] = ["instagram", "whatsapp", "card"];
@@ -55,20 +55,16 @@ export default function Uses({
               <span className="el-avatar" aria-hidden="true">
                 {shown[0]}
               </span>
-              <span aria-hidden="true" className="el-profile__stats">
-                <span>{t.instagram.posts}</span>
-                <span>{t.instagram.followers}</span>
-              </span>
+              <p className="el-strong">{shown}</p>
             </div>
-            <p className="el-strong">{shown}</p>
             <p>{t.bio}</p>
             <p className="el-link">
               <Icon name="external" inline />
               {address}
             </p>
             <div className="el-profile__grid" aria-hidden="true">
-              {[0, 1, 2, 3, 4, 5].map((n) => (
-                <span key={n} />
+              {(["e", "l", "o"] as const).map((letter) => (
+                <LetterCrop key={letter} letter={letter} />
               ))}
             </div>
           </div>

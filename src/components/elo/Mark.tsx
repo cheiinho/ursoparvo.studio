@@ -1,4 +1,4 @@
-import { LOGO, LOGO_BOX } from "@/content/elo/brand";
+import { LETTERS, LOGO, LOGO_BOX, type Letter } from "@/content/elo/brand";
 import { OUTLINES, type OutlineName } from "@/content/elo/outlines";
 
 /** The logo. Decorative unless it has a name. */
@@ -13,6 +13,17 @@ export function Mark({ label, className }: { label?: string; className?: string 
       aria-hidden={label ? undefined : true}
     >
       <path d={LOGO} />
+    </svg>
+  );
+}
+
+const CROPS: Record<Letter, string> = { e: "0 30 110 110", l: "160 95 110 110", o: "215 35 110 110" };
+
+/** One letter so close that only the line is left. */
+export function LetterCrop({ letter }: { letter: Letter }) {
+  return (
+    <svg viewBox={CROPS[letter]} fill="currentColor" aria-hidden="true">
+      <path d={LETTERS[letter]} />
     </svg>
   );
 }

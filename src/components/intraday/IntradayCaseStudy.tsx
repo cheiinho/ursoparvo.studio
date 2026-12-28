@@ -44,10 +44,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
           <p className="type-lede">{rules.lede}</p>
           <Cards items={rules.facts} icons={["day", "clock", "gap", "replace"]} />
           <div className="case-group">
-            <div className="case-section__head">
-              <h3 className="type-h3">{rules.morningTitle}</h3>
-              <Tag {...tag("illustrative")} />
-            </div>
+            <h3 className="type-h3">{rules.morningTitle}</h3>
             <Steps items={rules.morning} across={5} />
           </div>
           <p className="type-nota text-secondary case-measure">{content.frame.sentence}</p>

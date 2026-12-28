@@ -42,14 +42,6 @@
   gap: var(--space-6);
 }
 
-.el-profile__stats {
-  display: flex;
-  gap: var(--space-3);
-  color: var(--elo-secondary);
-  font-size: var(--t-caption);
-  white-space: nowrap;
-}
-
 .el-link {
   color: color-mix(in srgb, var(--accent) 88%, var(--elo-ink));
   font-weight: var(--fw-medium);
@@ -62,13 +54,15 @@
   margin-top: var(--space-4);
 }
 
-.el-profile__grid span {
-  aspect-ratio: 1;
-  background: color-mix(in srgb, var(--accent) 14%, var(--elo-canvas));
+.el-profile__grid svg {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
 }
 
-.el-profile__grid span:nth-child(even) {
-  background: color-mix(in srgb, var(--accent) 30%, var(--elo-canvas));
+.el-profile__grid svg:nth-child(2) {
+  background: var(--elo-soft);
+  color: var(--accent);
 }
 
 .el-uses .el-chat li[data-from="pro"] {

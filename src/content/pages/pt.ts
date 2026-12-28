@@ -39,7 +39,7 @@ export const pagesPt: InfoPages = {
           {
             term: "Etiqueta de evidência",
             detail:
-              "Diz de onde vem cada parte de um caso: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design, ilustrativo ou estimativa.",
+              "Diz de onde vem cada parte dos casos feitos para clientes: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design ou estimativa.",
           },
           {
             term: "Como estava e Exploração",
@@ -82,7 +82,7 @@ export const pagesPt: InfoPages = {
           { term: "Fotografia", detail: "Unsplash, no caso Carpool." },
           {
             term: "Imagens geradas por IA",
-            detail: "As imagens e os vídeos da Galeria global. O carro é fictício.",
+            detail: "As imagens e os vídeos da Galeria global.",
           },
           { term: "Tecnologia", detail: "Next.js e React, com alojamento na Vercel." },
         ],

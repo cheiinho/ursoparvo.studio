@@ -15,7 +15,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 
 ### Vozes de produto
 
-- **Galeria global.** Frases curtas, sem superlativos, pessoas antes da tecnologia, um pormenor concreto. O antetítulo dá o nome à parte, o título tem 2 a 5 palavras, a descrição fala do que se vê. O carro é fictício: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
+- **Galeria global.** Frases curtas, sem superlativos, pessoas antes da tecnologia, um pormenor concreto. O antetítulo dá o nome à parte, o título tem 2 a 5 palavras, a descrição fala do que se vê. O carro não é do cliente: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
   - Comum: serena, frases inteiras.
   - Desportiva: tensa, muito curta, verbos.
   - Luxo: baixa, táctil, poucas palavras.
@@ -95,3 +95,9 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - Nenhum cliente, sub-marca, modelo, produto interno ou equipa interna em textos, código, nomes de ficheiros, commits ou metadados.
 - Um pormenor inocente pode identificar quando se junta a outros. Preferir totais a listas, e a função ao nome do fornecedor.
 - A lista de termos vive fora do repositório, em `../blocklist.txt`.
+
+## Conteúdo de demonstração
+
+- Nenhuma página anuncia que um nome, um preço ou um dado foi inventado. `copy-audit.test.ts` verifica-o.
+- Nos casos de clientes diz-se uma vez, na abertura, que o caso é anonimizado e que os dados não são os do cliente.
+- Um exemplo nunca é apresentado como cliente, resultado ou testemunho. O que está por lançar diz-se por lançar.

@@ -39,9 +39,7 @@ export const COMMITS: readonly (readonly [day: string, commits: number])[] = [
 
 export const TOTAL = COMMITS.reduce((sum, [, commits]) => sum + commits, 0);
 
-/** Commits that name an AI as co-author. A floor: not every tool signs. */
-export const SIGNED_BY_AI = 259;
-
+/** Tests that run on their own, in the repository of elo. */
 export const TESTS = 187;
 
 /** First day of each stage of the work. */

@@ -25,6 +25,7 @@ npm run dev     # local server on http://localhost:3000
 npm run lint
 npm test        # copy audit, confidentiality guard, case-study data
 npm run build
+ELO_REPO=../elolink node --experimental-strip-types scripts/elo-plates.mjs   # pictures of the elo brand, needs Playwright, ffmpeg and the elo repository
 node --experimental-strip-types scripts/elo-brand-book.mjs   # brand book of elo, needs Playwright
 ```
 
@@ -34,5 +35,5 @@ Voices, glossary and interface rules: `docs/content-guide.md`.
 
 - elo is the author's own product and is named, brand and all. Client names, internal team names and codenames never appear in the repository, with one exception decided by the author: the career text in `src/content/dict/studio.ts`. It never says which case belongs to whom. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
 - Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
-- Case-study claims are labelled by evidence type. No metric is published as a result unless the source documents it. Estimates live in `src/content/estimates.ts`: always labelled, with their assumptions shown.
+- Client case-study claims are labelled by evidence type. Demo content is never announced as invented or fictional: client cases say, once, that the case is anonymised and the data is not the client’s. No metric is published as a result unless the source documents it. Estimates live in `src/content/estimates.ts`: always labelled, with their assumptions shown.
 - Contact is an email link (`contactHref` in `src/content/site.ts`). The site has no form and sends no mail.

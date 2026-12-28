@@ -4,7 +4,7 @@ import { useState } from "react";
 import Icon from "@/components/case/Icon";
 import { More } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
-import { COMMITS, SIGNED_BY_AI, stageDays, sumOf, TOTAL } from "@/content/elo/history";
+import { COMMITS, stageDays, sumOf, TOTAL } from "@/content/elo/history";
 import type { EloContent } from "@/content/elo/types";
 import { HTML_LANG, type Lang } from "@/lib/i18n";
 
@@ -62,7 +62,7 @@ export function Commits({ t, lang }: { t: EloContent["ai"]["log"]; lang: Lang })
         </div>
       </div>
       <p className="type-nota text-secondary case-measure">
-        {t.note} {fill(t.signed, { n: SIGNED_BY_AI, total: TOTAL })}
+        {t.note}
       </p>
     </More>
   );

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "vitest";
 import { freeTimes, initial, reduce, SERVICES, type Action, type State } from "./agenda";
 import { ACCENTS, COLOURS, contrast, verdict } from "./brand";
@@ -108,13 +109,19 @@ describe("the brand of elo", () => {
     }
   });
 
-  it("follows its own voice guide in the examples it gives", () => {
-    for (const { after } of eloPt.voice.pairs.items) assert.deepEqual(review(after), []);
-    const [bad, good, worse] = eloPt.voice.lab.examples;
-    assert.ok(review(bad).length >= 3);
-    assert.deepEqual(review(good), []);
-    assert.ok(review(worse).some(({ rule }) => rule === "formal"));
+  it("follows its own voice guide in the lines it shows", () => {
+    const { pairs, posters } = eloPt.voice;
+    const lines = [...Object.values(posters).map(({ lines }) => lines.join(" ")), eloPt.uses.window.lines.join(" "), ...pairs.map(({ after }) => after)];
+    for (const line of lines) assert.deepEqual(review(line), [], line);
+    assert.ok(review("A plataforma completa para gerir o seu negócio").length >= 3);
+    assert.ok(review("Uma experiência intuitiva para o utilizador").some(({ rule }) => rule === "formal"));
     assert.deepEqual(review("A gerência abre às nove"), []);
+  });
+
+  it("has every picture it asks for", () => {
+    const pictures = Object.keys(eloPt.voice.posters).map((trade) => `poster-${trade}`).concat("window", "cards");
+    const files = ["idea", "type", "hands", ...pictures.flatMap((name) => [`${name}-pt`, `${name}-en`])];
+    for (const file of files) assert.ok(existsSync(`public/images/elo/${file}.webp`), file);
   });
 });
 
