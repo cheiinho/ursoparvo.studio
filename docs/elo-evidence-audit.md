@@ -37,6 +37,6 @@ The home page has a sample profile with a rating of "4.9 · 184". elo has no rev
 
 ## Photographs and fonts
 
-The photographs are frames of the film on the elo website. Its licence has to cover this use as well.
+The photographs are frames of the film on the elo website. The author holds the licences of the film and of both typefaces (confirmed on 28 December 2026).
 
 Sfizia and Nudica appear only as outlines (`src/content/elo/outlines.ts`) and inside pictures (`scripts/elo-plates.mjs`). The font files are not in this repository.
