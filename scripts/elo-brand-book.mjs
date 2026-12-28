@@ -46,6 +46,9 @@ const font = readFileSync(new URL("../src/fonts/inter-latin-opsz-normal.woff2", 
 /** As JPEG, which a PDF keeps small. */
 const picture = (name) =>
   `data:image/jpeg;base64,${execFileSync("ffmpeg", ["-v", "error", "-i", new URL(`../public/images/elo/${name}.webp`, import.meta.url).pathname, "-q:v", "4", "-f", "mjpeg", "-"], { maxBuffer: 2 ** 25 }).toString("base64")}`;
+/** The middle of a scene of the film, whole. */
+const still = (second) =>
+  `data:image/jpeg;base64,${execFileSync("ffmpeg", ["-v", "error", "-ss", String(second), "-i", new URL("../public/elo/elo-filme.mp4", import.meta.url).pathname, "-frames:v", "1", "-q:v", "3", "-f", "mjpeg", "-"], { maxBuffer: 2 ** 25 }).toString("base64")}`;
 const mark = (style = "", attrs = "", d = LOGO, box = LOGO_BOX) => `<svg viewBox="${box}" style="${style}" ${attrs}><path fill="currentColor" d="${d}"/></svg>`;
 const drawn = (name) =>
   `<svg viewBox="${OUTLINES[name].box}" style="width:100%" role="img" aria-label="${OUTLINES[name].text}"><path fill="currentColor" d="${OUTLINES[name].d}"/></svg>`;
@@ -78,7 +81,7 @@ function pages(t, w, lang) {
   const posters = Object.entries(t.voice.posters);
   return [
     `<section class="centre" style="background:${C.coral}">${mark("width:620px")}<p style="position:absolute;left:56px;bottom:48px;font-weight:500">${w.title}</p><p style="position:absolute;right:56px;bottom:48px">${w.year}</p></section>`,
-    `<section class="split">${text(t.brand.title, t.brand.body, t.brand.system)}<img src="${picture("hands")}" alt="" style="object-position:62% 50%"></section>`,
+    `<section class="split">${text(t.brand.title, t.brand.body, t.brand.system)}<img src="${picture("hands")}" alt=""></section>`,
     full("idea", t.brand.plate),
     `<section class="centre" style="background:${C.coral}"><div style="width:1080px">${drawn("tagline1")}${drawn("tagline2")}</div></section>`,
     `<section class="split">${text(t.name.title, t.name.body, t.name.logo)}<div class="centre" style="background:${C.espresso};color:${C.coral}">${mark("width:420px")}</div></section>`,
@@ -86,6 +89,7 @@ function pages(t, w, lang) {
     `<section style="background:${C.ink};color:${C.coral}"><div style="position:absolute;left:-60px;top:-170px">${mark("width:1700px", 'overflow="visible"', LETTERS.e + LETTERS.l)}</div><p style="position:absolute;right:56px;top:56px;width:300px;color:#fff">${t.name.crop}</p></section>`,
     `<section><div style="display:grid;height:100%;grid-template-columns:2.2fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr"><div style="grid-row:1/-1;background:${C.coral};padding:56px;display:flex;flex-direction:column;justify-content:space-between"><h1>${t.look.title}</h1><p>${t.look.names.coral}<br>${C.coral}</p></div>${["canvas", "ink", "espresso", "cta", "soft", "secondary", "sage", "blue"].map(swatch).join("")}</div></section>`,
     `<section><img src="${picture("type")}" alt="${t.look.lettersPlate}" style="height:560px;object-position:top"><div style="display:grid;grid-template-columns:1fr 1fr;height:160px">${t.look.letters.slice(0, 2).map(({ title, detail }) => `<div style="padding:26px 40px"><b style="font-weight:500">${title}</b><p>${detail}</p></div>`).join("")}</div></section>`,
+    `<section style="background:${C.espresso};color:#fff"><div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:48px 56px 0;height:240px"><h1>${t.film.title}</h1><p>${t.film.body}</p></div><div style="display:grid;grid-template-columns:repeat(3,1fr)">${[3, 8.5, 14, 19.5, 24.5, 29.5].map((second, n) => `<img src="${still(second)}" alt="${t.film.scenes[n].trade}" style="height:240px">`).join("")}</div></section>`,
     `<section class="split">${text(t.voice.title, t.voice.body)}<div class="text" style="background:${C.espresso};color:#fff"><div><h2>${w.how.title}</h2>${w.how.rules.map((r) => `<p>${r}</p>`).join("")}</div><div><h2>${w.banned.title}</h2><p lang="pt">${w.banned.words}</p></div></div></section>`,
     `<section style="background:${C.espresso};display:flex;gap:28px;justify-content:center;align-items:center">${posters.slice(0, 3).map(([trade, { lines }]) => `<img src="${picture(`poster-${trade}-${lang}`)}" alt="${lines.join(" ")}" style="width:384px;height:512px">`).join("")}</section>`,
     full(`window-${lang}`, t.uses.windowAlt),

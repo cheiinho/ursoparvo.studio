@@ -79,7 +79,7 @@ export const pagesPt: InfoPages = {
         title: "Créditos",
         items: [
           { term: "Letra", detail: "Inter, com licença SIL Open Font." },
-          { term: "Fotografia", detail: "Unsplash, no caso Carpool." },
+          { term: "Fotografia", detail: "Unsplash, nos casos Carpool e elo." },
           {
             term: "Imagens geradas por IA",
             detail: "As imagens e os vídeos da Galeria global.",

@@ -120,8 +120,9 @@ describe("the brand of elo", () => {
 
   it("has every picture it asks for", () => {
     const pictures = Object.keys(eloPt.voice.posters).map((trade) => `poster-${trade}`).concat("window", "cards");
-    const files = ["idea", "type", "hands", ...pictures.flatMap((name) => [`${name}-pt`, `${name}-en`])];
+    const files = ["idea", "type", "hands", "film", ...pictures.flatMap((name) => [`${name}-pt`, `${name}-en`])];
     for (const file of files) assert.ok(existsSync(`public/images/elo/${file}.webp`), file);
+    assert.ok(existsSync("public/elo/elo-filme.mp4"));
   });
 });
 

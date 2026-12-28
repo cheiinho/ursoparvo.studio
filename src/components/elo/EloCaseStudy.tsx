@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Cards,
   CaseStudy,
@@ -17,6 +16,7 @@ import type { Lang } from "@/lib/i18n";
 import { Commits, StayOrGo } from "./AiLog";
 import Barriers from "./Barriers";
 import { ColourField, LogoPlates, Plate, Posters, Tagline, WrittenMark } from "./Brand";
+import { Film, FilmScenes } from "./Film";
 import { Mark } from "./Mark";
 import MenuImport from "./MenuImport";
 import { DepositLab, Plans, PriceLab } from "./Money";
@@ -38,8 +38,8 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       pieces={piecesOf(c.contents, "need", "brand", "start")}
       hero={
         <div className="el-hero case-wide">
+          <Film t={c.hero} />
           <WrittenMark />
-          <Image src="/images/elo/hands.webp" alt={c.hero.photo} width={2000} height={940} sizes="100vw" priority />
         </div>
       }
     >
@@ -75,6 +75,19 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           <Plate src="type" alt={c.look.lettersPlate} ratio={2} />
           <dl className="el-notes">
             {c.look.letters.map(({ title, detail }) => (
+              <div key={title}>
+                <dt className="type-h4">{title}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="film" kicker={c.film.kicker} title={c.film.title}>
+          <p className="type-lede">{c.film.body}</p>
+          <FilmScenes t={c.film} label={c.hero} />
+          <dl className="el-notes">
+            {c.film.notes.map(({ title, detail }) => (
               <div key={title}>
                 <dt className="type-h4">{title}</dt>
                 <dd>{detail}</dd>

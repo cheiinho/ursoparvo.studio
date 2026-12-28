@@ -76,7 +76,7 @@ export const pagesEn: InfoPages = {
         title: "Credits",
         items: [
           { term: "Typeface", detail: "Inter, under the SIL Open Font License." },
-          { term: "Photography", detail: "Unsplash, in the Carpool case." },
+          { term: "Photography", detail: "Unsplash, in the Carpool and elo cases." },
           {
             term: "AI-generated images",
             detail: "The images and videos in Global Gallery.",

@@ -31,35 +31,51 @@
 /* ——— Pictures ——— */
 
 .el-hero {
-  display: grid;
-  background: var(--elo-coral);
+  position: relative;
 }
 
-.el-hero img,
 .el-plate {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.el-hero img {
-  height: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 63% 50%;
+.el-film {
+  position: relative;
 }
 
-@media (min-width: 768px) {
-  .el-hero {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.el-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.el-film button {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--elo-ink);
+  color: #fff;
+}
+
+.el-scenes {
+  display: grid;
+  gap: var(--space-6);
 }
 
 .el-written {
-  width: 64%;
-  margin: clamp(3rem, 14vw, 5rem) auto;
-  align-self: center;
-  color: var(--elo-ink);
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  width: 24%;
+  color: #fff;
+  pointer-events: none;
 }
 
 .el-written mask path {

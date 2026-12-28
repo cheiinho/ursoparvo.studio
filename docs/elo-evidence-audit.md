@@ -8,7 +8,7 @@ Source: the private repository of elo, read in December 2026. Its last commit is
 |---|---|---|
 | 10 weeks of work, 703 commits, commits per day | `git log`, without the commit of the starting template | Stated in the text |
 | 187 automated tests | The test suite, run in December 2026 | Stated in the text |
-| The idea "De mão em mão", the line, the posters, the shop window and the cards | Brand work done for this case in December 2026, from the logo, the voice guide and the film of the product. Not in use yet | Shown as brand work, with no claim that it was launched |
+| The idea "De mão em mão", the line, the posters, the shop window and the cards | Brand work done for this case in December 2026, from the logo, the voice guide and the film of the brand. Not in use yet | Shown as brand work, with no claim that it was launched |
 | No account, no commission, 30 free bookings | Code of the product, and the live website on 28 December 2026 | Cover figures |
 | 6 minutes per booking, 4.33 weeks a month | The calculator of elo, which bases it on talks with beta professionals | Estimate |
 | Name, voice, before and after sentences | Voice guide and interface copy | Stated in the text |
@@ -37,6 +37,6 @@ The home page has a sample profile with a rating of "4.9 · 184". elo has no rev
 
 ## Photographs and fonts
 
-The photographs are frames of the film on the elo website. The author holds the licences of the film and of both typefaces (confirmed on 28 December 2026).
+The film is the one on the elo website, shown whole. The author made it for the brand, and holds its licence and those of both typefaces (confirmed on 28 December 2026). The photographs in the posters, the shop window and the idea are from Unsplash; their ids are in `scripts/elo-plates.mjs`.
 
 Sfizia and Nudica appear only as outlines (`src/content/elo/outlines.ts`) and inside pictures (`scripts/elo-plates.mjs`). The font files are not in this repository.
