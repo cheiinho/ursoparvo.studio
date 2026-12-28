@@ -1,349 +1,368 @@
 /**
- * The bear between day and night, drawn in WebGL.
- *
- * By day the fishing is a video. When night falls this takes the frame on
- * screen and carries it, without a cut, to the seated pose, then to sleep, and
- * keeps it breathing. By day again it runs back the same way and hands over to
- * the video, whose first frame is the seated pose.
- *
- * bear.webp: fourteen drawings of the body, from seated to asleep, plus the rod
- * and the river. flow-*.webp: how far each point moves from one drawing to the
- * next (13 tiles), then from the seated pose to every third frame of the video.
+ * The bear, as lines. Every line is given twice, sitting and asleep, with the
+ * same points, so one drawing goes all the way from one to the other. What the
+ * bear does by day, and its breath, move the points and never a picture.
  */
+import type { Story } from "./story";
+import {
+  along, bump, clamp01, curve, ease, mix, mixPoint, seeded, TAU, type Pencil, type Point,
+} from "./pencil";
 
-/** Sizes in the space of the wide video, 1440 by 810. */
-const BOX = { width: 1440, height: 810 };
-const VIDEO_FPS = 12;
-const FLOW_EVERY = 3;
-const FLOW_FRAMES = 51;
-const POSES = 13;
+export const YELLOW = "#ffff50";
+export const INK = "#0a0a0a";
 
-/** Seconds along the way from fishing (0) to asleep (END). */
-const BRIDGE = 0.55;
-const LIE_FROM = 0.35;
-const LIE_FOR = 2.35;
-const END = LIE_FROM + LIE_FOR;
+type Two = readonly [sitting: Point[], asleep: Point[]];
+type LineName = "back" | "base" | "chest" | "haunch" | "foot" | "head" | "arm" | "ear" | "farEar" | "jaw";
 
-/** Where the wide box falls in each video, in shares of the video. */
-const VIDEO_MAP = {
-  desktop: [0, 0, 1, 1],
-  mobile: [-312 / 720, 448 / 1280, 1042 / 720, 586 / 1280],
-} as const;
-
-export type Shape = keyof typeof VIDEO_MAP;
-
-const VERTEX = `
-attribute vec2 corner;
-varying vec2 at;
-void main() {
-  at = vec2(corner.x * 0.5 + 0.5, 0.5 - corner.y * 0.5) * vec2(1440.0, 810.0);
-  gl_Position = vec4(corner, 0.0, 1.0);
-}`;
-
-const FRAGMENT = `
-precision highp float;
-varying vec2 at;
-uniform sampler2D drawings;
-uniform sampler2D flows;
-uniform sampler2D fishing;
-uniform vec4 map;
-uniform float pose;
-uniform float bridge;
-uniform float tile;
-uniform vec3 rod;
-uniform float asleep;
-uniform float breath;
-uniform float ear;
-uniform float night;
-uniform float time;
-
-const vec2 SHEET = vec2(2400.0, 1712.0);
-const vec3 PAPER = vec3(1.0, 1.0, 0.3137);
-const vec3 INK = vec3(0.039);
-
-vec2 flow(float index, vec2 share, float reach) {
-  vec2 size = vec2(96.0, 54.0);
-  vec2 inside = clamp(share * size, vec2(0.5), size - 0.5);
-  vec2 cell = vec2(mod(index, 8.0), floor(index / 8.0)) * size;
-  vec2 value = texture2D(flows, (cell + inside) / (size * 8.0)).rg;
-  return (value * 255.0 - 128.0) / 127.0 * reach;
-}
-
-float within(vec2 p, vec2 size) {
-  vec2 edge = step(vec2(0.5), p) * step(p, size - 0.5);
-  return edge.x * edge.y;
-}
-
-vec4 body(float index, vec2 p) {
-  vec2 q = p - vec2(360.0, 0.0);
-  vec2 cell = vec2(mod(index, 4.0), floor(index / 4.0)) * vec2(600.0, 428.0);
-  return texture2D(drawings, (cell + q) / SHEET) * within(q, vec2(600.0, 428.0));
-}
-
-vec4 stick(vec2 p) {
-  float c = cos(rod.x);
-  float s = sin(rod.x);
-  vec2 d = p - rod.yz;
-  vec2 q = vec2(c * d.x + s * d.y, c * d.y - s * d.x) + vec2(286.0, 172.0);
-  return texture2D(drawings, (vec2(1206.0, 1290.0) + q) / SHEET) * within(q, vec2(294.0, 185.0));
-}
-
-/* The bear and its rod, in the pixels of the drawings: 960 by 428 */
-vec4 bear(vec2 p) {
-  vec2 b = p;
-  float back = exp(-pow((p.x - 700.0) / 190.0, 2.0));
-  float head = exp(-pow((p.x - 455.0) / 90.0, 2.0));
-  float rise = clamp((400.0 - p.y) / 240.0, 0.0, 1.2);
-  b.y += breath * rise * (back * 8.0 + head * 2.6);
-  b.x += breath * rise * (p.x - 700.0) * 0.008;
-  vec2 e = p - vec2(503.0, 196.0);
-  float near = exp(-dot(e, e) / 700.0);
-  b += ear * near * vec2(7.0, 3.0);
-
-  float k = min(floor(pose), 12.0);
-  float t = pose - k;
-  vec2 f = flow(k, vec2((b.x - 360.0) / 600.0, b.y / 428.0), 32.0);
-  vec4 drawn = mix(body(k, b + t * f), body(k + 1.0, b - (1.0 - t) * f), t);
-  vec4 r = stick(p);
-  return drawn + r * (1.0 - drawn.a);
-}
-
-float river(vec2 p) {
-  float calm = 1.0 - asleep;
-  vec2 q = p - vec2(0.0, 625.0);
-  q.y += asleep * (sin(p.x * 0.013 + time * 0.7) * 2.6 + sin(p.x * 0.031 - time * 0.5) * 1.3);
-  q.x += asleep * sin(time * 0.33 + p.y * 0.06) * 7.0;
-  vec2 share = q / vec2(1440.0, 80.0);
-  vec2 size = vec2(1188.0, 66.0);
-  float ink = texture2D(drawings, (vec2(1206.0, 1600.0) + share * size) / SHEET).a * within(share * size, size);
-  float glint = 0.72 + 0.28 * sin(p.x * 0.02 - time * 0.9 + p.y * 0.2);
-  return ink * mix(glint, 1.0, calm);
-}
-
-void main() {
-  vec2 f = flow(tile, at / vec2(1440.0, 810.0), 96.0);
-  vec4 drawn = bear((at - (1.0 - bridge) * f - vec2(205.0, 170.0)) / 1.25);
-
-  float fished = 0.0;
-  if (bridge < 1.0) {
-    vec2 v = map.xy + (at + bridge * f) / vec2(1440.0, 810.0) * map.zw;
-    float inside = step(0.0, v.x) * step(v.x, 1.0) * step(0.0, v.y) * step(v.y, 1.0);
-    fished = clamp((0.97 - texture2D(fishing, v).r) / 0.9, 0.0, 1.0) * inside;
-    fished *= 1.0 - smoothstep(0.3, 1.0, bridge);
-  }
-  float ink = max(fished, (drawn.a - drawn.r) * smoothstep(0.0, 0.7, bridge));
-  float water = river(at) * bridge;
-
-  vec4 colour = vec4(mix(INK, PAPER, night) * water, water);
-  float alpha = drawn.a + ink * (1.0 - drawn.a);
-  vec3 bearInk = PAPER * drawn.a * (1.0 - ink) + INK * ink;
-  colour = vec4(bearInk, alpha) + colour * (1.0 - alpha);
-  gl_FragColor = colour;
-}`;
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-const ease = (value: number) => {
-  const x = clamp01(value);
-  return x * x * x * (x * (x * 6 - 15) + 10);
+const LINES: Record<LineName, Two> = {
+  back: [
+    [[206, 86], [262, 48], [335, 18], [405, 48], [475, 118], [535, 212], [562, 312], [548, 394]],
+    [[140, 232], [200, 214], [290, 172], [375, 160], [462, 186], [540, 250], [576, 330], [556, 396]],
+  ],
+  base: [
+    [[548, 394], [450, 397], [340, 394], [262, 394]],
+    [[556, 396], [450, 398], [330, 396], [150, 397]],
+  ],
+  chest: [
+    [[262, 394], [226, 330], [208, 262], [190, 190]],
+    [[150, 397], [140, 380], [140, 340], [130, 300]],
+  ],
+  haunch: [
+    [[352, 392], [362, 322], [418, 268], [482, 282], [516, 340], [512, 390]],
+    [[362, 395], [374, 342], [430, 308], [492, 320], [526, 360], [520, 394]],
+  ],
+  foot: [
+    [[262, 340], [232, 352], [196, 372], [184, 392], [262, 396]],
+    [[262, 378], [232, 382], [206, 388], [196, 396], [262, 398]],
+  ],
+  head: [
+    [[214, 96], [186, 62], [142, 62], [108, 100], [98, 136], [62, 156], [58, 182], [84, 198], [140, 204], [196, 208], [232, 186]],
+    [[150, 250], [124, 212], [82, 216], [50, 252], [40, 288], [6, 312], [4, 338], [30, 352], [86, 356], [140, 354], [176, 330]],
+  ],
+  jaw: [
+    [[176, 176], [120, 184], [74, 180], [70, 190], [92, 200], [140, 204], [184, 200]],
+    [[120, 326], [66, 338], [20, 334], [16, 344], [38, 354], [86, 357], [130, 350]],
+  ],
+  arm: [
+    [[300, 236], [240, 250], [170, 262], [118, 272], [98, 292], [112, 314], [170, 324], [250, 338], [318, 312]],
+    [[292, 318], [240, 338], [160, 344], [70, 346], [18, 358], [20, 388], [80, 398], [200, 398], [300, 378]],
+  ],
+  ear: [
+    [[176, 76], [166, 50], [184, 34], [208, 42], [214, 78]],
+    [[108, 224], [96, 200], [112, 182], [138, 190], [146, 226]],
+  ],
+  farEar: [
+    [[126, 80], [122, 58], [138, 46], [158, 62]],
+    [[62, 238], [56, 214], [72, 204], [94, 218]],
+  ],
 };
-const mix = (from: number, to: number, share: number) => from + (to - from) * share;
 
-/** The rod slips from the paw, its tip falls first and settles on the water. */
-function rodAt(pose: number): [number, number, number] {
-  const slip = ease(pose / 11);
-  const fall = clamp01((pose - 0.6) / 7.4);
-  const landed = Math.max(0, pose - 8);
-  const settle = pose > 8 ? 0.035 * Math.exp(-landed * 0.9) * Math.sin(landed * 2.4) : 0;
-  return [
-    mix(0.03, -0.615, fall * fall * (3 - 2 * fall)) + settle,
-    mix(474.6, 373.3, slip),
-    mix(278.1, 400.4, slip),
-  ];
-}
+/** Loops round a line, wide where the fur is dark: the gesture of the tangle. */
+type Patch = { on: LineName; way: Two; wide: number[]; turns: number; times: number; width: number };
 
-/** In quickly, out slowly, then a rest: from 0 to 1 and back. */
-function breathAt(seconds: number): number {
-  const t = (seconds % 4.8) / 4.8;
-  if (t < 0.38) return ease(t / 0.38);
-  if (t < 0.88) return 1 - ease((t - 0.38) / 0.5);
-  return 0;
-}
+const PATCHES: Patch[] = [
+  // Neck to belly: the dark side of the bear, in one sweep.
+  { on: "back", way: [[[214, 150], [250, 182], [256, 236]], [[150, 300], [196, 312], [228, 330]]], wide: [30, 38, 28], turns: 0.17, times: 2, width: 1.4 },
+  { on: "back", way: [[[336, 50], [314, 112], [288, 176], [264, 236]], [[366, 190], [312, 214], [270, 262], [236, 318]]], wide: [30, 42, 48, 36], turns: 0.13, times: 3, width: 1.5 },
+  { on: "back", way: [[[446, 122], [396, 84], [340, 52]], [[474, 218], [412, 198], [356, 186]]], wide: [7, 24, 30], turns: 0.11, times: 2, width: 1.4 },
+  { on: "back", way: [[[376, 258], [340, 310], [300, 364]], [[370, 330], [346, 350], [312, 374]]], wide: [22, 40, 36], turns: 0.14, times: 3, width: 1.5 },
+  { on: "foot", way: [[[200, 387], [250, 372]], [[208, 393], [250, 388]]], wide: [7, 16], turns: 0.16, times: 2, width: 1.3 },
+  { on: "head", way: [[[178, 192], [204, 174], [230, 158]], [[116, 344], [142, 324], [166, 304]]], wide: [6, 22, 36], turns: 0.12, times: 2, width: 1.3 },
+  { on: "ear", way: [[[190, 54], [196, 70]], [[118, 202], [126, 216]]], wide: [9, 10], turns: 0.4, times: 2, width: 1.3 },
+  { on: "arm", way: [[[110, 294], [134, 306], [168, 314]], [[28, 374], [56, 386], [104, 388]]], wide: [14, 13, 6], turns: 0.13, times: 2, width: 1.3 },
+];
 
-/** Two quick flicks of an ear, now and then. */
-function earAt(seconds: number): number {
-  const t = seconds % 11;
-  if (t < 7 || t > 7.7) return 0;
-  return Math.sin(((t - 7) / 0.7) * Math.PI * 2) ** 2 * (1 - (t - 7) / 0.9);
-}
+/** Loops worked out once: a share of the way, and a distance from it in widths. */
+const LOOPS = PATCHES.map((patch, index) => {
+  const long = patch.way[0].slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - patch.way[0][i][0], y - patch.way[0][i][1]), 0);
+  return Array.from({ length: patch.times }, (_, time) => {
+    const random = seeded(index * 97 + time * 31 + 7);
+    const steps = 14;
+    const count = Math.round(Math.max(3, long * patch.turns) * steps);
+    let angle = random() * TAU;
+    let [size, x, y] = [0.6, 0, 0];
+    let [nextSize, nextX, nextY] = [size, x, y];
+    return Array.from({ length: count + 1 }, (_, i) => {
+      if (i % steps === 0) {
+        nextSize = 0.3 + random() * 0.62;
+        nextX = (random() - 0.5) * 1.15;
+        nextY = (random() - 0.5) * 0.9;
+      }
+      size += (nextSize - size) * 0.1;
+      x += (nextX - x) * 0.1;
+      y += (nextY - y) * 0.1;
+      angle += TAU / steps;
+      const across = Math.cos(angle) * size;
+      const down = Math.sin(angle) * size * 1.25;
+      return [i / count, x + across * 0.85 - down * 0.4, y + across * 0.3 + down * 0.9] as const;
+    });
+  });
+});
 
-function load(src: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = src;
-  return image.decode().then(() => image);
-}
+/**
+ * The coat: short strokes that follow the fur. Each group fills a patch between
+ * four corners, given twice like the lines, and leans its own way.
+ */
+type Coat = { on: LineName; count: number; corners: Two; lean: number; long: [number, number]; width: number };
 
-type Uniform =
-  | "drawings" | "flows" | "fishing" | "map" | "pose" | "bridge" | "tile" | "rod"
-  | "asleep" | "breath" | "ear" | "night" | "time";
+const COAT: Coat[] = [
+  // Off the dark of the shoulder, down the back
+  { on: "back", count: 74, corners: [[[372, 74], [474, 146], [522, 330], [336, 228]], [[420, 200], [508, 246], [540, 350], [336, 300]]], lean: 1, long: [14, 34], width: 1.35 },
+  { on: "back", count: 20, corners: [[[262, 60], [326, 34], [300, 150], [250, 140]], [[204, 222], [300, 180], [280, 270], [190, 290]]], lean: 1.9, long: [14, 28], width: 1.3 },
+  { on: "haunch", count: 34, corners: [[[392, 300], [478, 300], [504, 376], [368, 376]], [[402, 334], [486, 334], [514, 382], [380, 384]]], lean: 1.9, long: [12, 28], width: 1.25 },
+  { on: "head", count: 18, corners: [[[126, 82], [190, 92], [196, 160], [122, 170]], [[70, 234], [128, 240], [130, 312], [66, 324]]], lean: 0.9, long: [7, 15], width: 1.15 },
+  { on: "arm", count: 26, corners: [[[150, 276], [290, 250], [300, 306], [160, 316]], [[90, 356], [280, 336], [290, 370], [100, 390]]], lean: 2.75, long: [12, 30], width: 1.25 },
+];
+
+const HAIRS = COAT.flatMap((coat, group) => {
+  const random = seeded(group * 41 + 3);
+  const inside = ([a, b, c, d]: Point[], u: number, v: number) => mixPoint(mixPoint(a, b, u), mixPoint(d, c, u), v);
+  return Array.from({ length: coat.count }, (_, i) => {
+    // Spread over the patch, but never in rows
+    const [u, v] = [(i * 0.618 + random() * 0.14) % 1, (i + random()) / coat.count];
+    const angle = coat.lean + (random() - 0.5) * 0.6;
+    const long = mix(...coat.long, random() ** 1.5);
+    const bend = (random() - 0.3) * 0.5;
+    return {
+      on: coat.on,
+      width: coat.width,
+      sitting: inside(coat.corners[0], u, v),
+      asleep: inside(coat.corners[1], u, v),
+      stroke: [0, 0.5, 1].map((t): Point => [Math.cos(angle + bend * t) * long * t, Math.sin(angle + bend * t) * long * t]),
+    };
+  });
+});
+
+/** Some parts set off before others. */
+const LAG: Partial<Record<LineName, number>> = { arm: 0.05, head: 0.16, jaw: 0.16, ear: 0.19, farEar: 0.19, foot: 0.3 };
+const onHead = (name: LineName) => name === "head" || name === "jaw" || name === "ear" || name === "farEar";
+
+export type Mood = {
+  /** From sitting (0) to asleep (1). */
+  sleep: number;
+  /** From falling asleep (0) to waking up (1): the two ways are not the same. */
+  waking: number;
+  breath: number;
+  ear: number;
+  /** How closed the eye is. */
+  lid: number;
+  story: Story;
+};
 
 export class Bear {
-  /** Seconds along the way, from 0 (fishing) to END (asleep). */
-  private along: number;
-  private speed = 0;
-  private night: number;
-  private tile = POSES;
-  private clock = 0;
-  private sleptAt = 0;
-  private breath = 0;
-  private ear = 0;
-  private readonly uniforms: Record<Uniform, WebGLUniformLocation | null>;
-  private readonly fishing: WebGLTexture;
+  constructor(private readonly mood: Mood) {}
 
-  private constructor(
-    private readonly gl: WebGLRenderingContext,
-    program: WebGLProgram,
-    private readonly shape: Shape,
-    dark: boolean,
-    drawings: HTMLImageElement,
-    flows: HTMLImageElement,
-    first: TexImageSource,
-  ) {
-    this.along = dark ? END : 0;
-    this.night = dark ? 1 : 0;
-    const at = (name: Uniform) => gl.getUniformLocation(program, name);
-    this.uniforms = {
-      drawings: at("drawings"), flows: at("flows"), fishing: at("fishing"), map: at("map"),
-      pose: at("pose"), bridge: at("bridge"), tile: at("tile"), rod: at("rod"),
-      asleep: at("asleep"), breath: at("breath"), ear: at("ear"), night: at("night"), time: at("time"),
-    };
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-    this.texture(0, drawings, true);
-    this.texture(1, flows, false);
-    this.fishing = this.texture(2, first, false);
-    gl.uniform1i(this.uniforms.drawings, 0);
-    gl.uniform1i(this.uniforms.flows, 1);
-    gl.uniform1i(this.uniforms.fishing, 2);
-    gl.uniform4fv(this.uniforms.map, VIDEO_MAP[shape]);
+  /** How far a part is on its way to sleep. */
+  private rest(name: LineName) {
+    const way = clamp01(this.mood.sleep * 1.5 - 0.22 - (LAG[name] ?? 0.1));
+    // The weight lands, gives a little and settles.
+    return ease(way) + bump(way, 0.8, 1) * 0.018;
   }
 
-  /** Null where WebGL or the drawings are not available: the two scenes then simply fade. */
-  static async create(canvas: HTMLCanvasElement, shape: Shape, dark: boolean): Promise<Bear | null> {
-    const [drawings, flows, first] = await Promise.all([
-      load("/hero/bear.webp"),
-      load(`/hero/flow-${shape}.webp`),
-      load(`/hero/pescar-${shape}-poster.webp`),
-    ]);
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return null;
-    const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-      const shader = gl.createShader(type);
-      if (!shader) return null;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
+  private place([x0, y0]: Point, name: LineName): Point {
+    let [x, y] = [x0, y0];
+    const { sleep, waking, breath, ear, story: { pose } } = this.mood;
+    const day = 1 - this.rest("back");
+    const above = clamp01((396 - y) / 220);
+
+    if (onHead(name)) {
+      if (name === "jaw") {
+        const yawn = bump(sleep, 0.2, 0.62) * waking;
+        const open = Math.max(0, Math.max(pose.jaw * day, yawn));
+        const hinge = mixPoint([172, 184], [114, 334], this.rest("head"));
+        const [cos, sin] = [Math.cos(-open * 0.42), Math.sin(-open * 0.42)];
+        const [dx, dy] = [x - hinge[0], y - hinge[1]];
+        [x, y] = [hinge[0] + dx * cos - dy * sin, hinge[1] + dx * sin + dy * cos - (1 - open) * 5];
+      }
+      if (name === "ear" && ear) {
+        const tip = clamp01((mix(84, 230, this.rest("ear")) - y) / 40);
+        x += ear * 8 * tip;
+        y += ear * 5 * tip;
+      }
+      // Falling asleep it nods, catches itself, and nods again. Waking, it lifts its nose and yawns.
+      const nod = (bump(sleep, 0.05, 0.19) * 0.09 + bump(sleep, 0.2, 0.33) * 0.15) * (1 - waking);
+      const stretch = bump(sleep, 0.18, 0.7) * waking;
+      const angle = pose.headTurn * day - nod + stretch * 0.2;
+      const neck = mixPoint([222, 150], [160, 300], this.rest("head"));
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      const [dx, dy] = [x - neck[0], y - neck[1]];
+      x = neck[0] + dx * cos - dy * sin + pose.headX * day;
+      y = neck[1] + dx * sin + dy * cos + pose.headY * day + nod * 40 - stretch * 10 - breath * 1.6;
+    } else if (name === "arm") {
+      const hand = clamp01((300 - x) / 200);
+      const stretch = bump(sleep, 0.3, 0.92) * waking;
+      x += pose.handX * day * hand - stretch * 24 * hand;
+      y += pose.handY * day * hand;
+    } else {
+      // Arching the back is how a bear gets up.
+      const stretch = bump(sleep, 0.35, 0.95) * waking;
+      y -= stretch * 24 * above * Math.exp(-(((x - 440) / 110) ** 2));
+      x += pose.lean * day * above * 6;
     }
-    gl.bindAttribLocation(program, 0, "corner");
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-    return new Bear(gl, program, shape, dark, drawings, flows, first);
+    if (name !== "arm" && !onHead(name)) {
+      x += breath * (x - 330) * 0.012 * above;
+      y -= breath * 7 * above * Math.exp(-(((x - 390) / 190) ** 2));
+    }
+    return [x, y];
   }
 
-  private texture(unit: number, source: TexImageSource, premultiply: boolean): WebGLTexture {
-    const { gl } = this;
-    const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiply);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-    for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
-    for (const size of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, size, gl.LINEAR);
-    return texture;
+  private points(name: LineName): Point[] {
+    const share = this.rest(name);
+    const [sitting, asleep] = LINES[name];
+    return curve(sitting.map((point, i) => this.place(mixPoint(point, asleep[i], share), name)));
   }
 
-  /** The bear leaves for the night from the frame of the video on screen. */
-  leaveFrom(video: HTMLVideoElement | null) {
-    if (this.along > 0 || !video || video.readyState < 2) return;
-    const { gl } = this;
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, this.fishing);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-    const frame = Math.round((video.currentTime * VIDEO_FPS) / FLOW_EVERY);
-    this.tile = POSES + Math.min(FLOW_FRAMES - 1, frame);
+  /** Something on a part, from its two places. */
+  private on(name: LineName, sitting: Point, asleep: Point): Point {
+    return this.place(mixPoint(sitting, asleep, this.rest(name)), name);
   }
 
-  /** Far enough from the video frame it left: the way back can end on the first frame. */
-  returnTo(first: TexImageSource) {
-    if (this.along < BRIDGE) return false;
-    const { gl } = this;
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, this.fishing);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, first);
-    this.tile = POSES;
-    return true;
+  get mouth(): Point {
+    return this.on("head", [70, 186], [14, 340]);
   }
 
-  get fishingAgain() {
-    return this.along <= 0;
+  /** The rod, from the butt to the tip. */
+  rod(): Point[] {
+    const { sleep, story: { pose } } = this.mood;
+    const fall = ease(clamp01(sleep * 1.7 - 0.45));
+    const day = 1 - fall;
+    const angle = pose.rod * day;
+    const [cos, sin] = [Math.cos(-angle), Math.sin(-angle)];
+    const held = ([x, y]: Point): Point => {
+      const [dx, dy] = [x - 112, y - 284];
+      return [112 + dx * cos - dy * sin + pose.handX * day, 284 + dx * sin + dy * cos + pose.handY * day];
+    };
+    // The tip falls first and lands on the water; the paw lets go last.
+    const butt = mixPoint(held([140, 308]), [40, 397], ease(fall * fall));
+    const tip = mixPoint(held([-118, 106]), [-230, 403], fall * fall);
+    const settle = bump(sleep, 0.84, 1) * -4 * (1 - this.mood.waking);
+    return Array.from({ length: 15 }, (_, i) => {
+      const u = i / 14;
+      const [x, y] = mixPoint(butt, tip, u);
+      const give = (Math.sin(u * Math.PI) * -9 + Math.sin(u * 17) * 2) * mix(1, 0.6, fall);
+      return [x + pose.bend * day * u * u * 0.35, y + give + pose.bend * day * u * u + settle * u];
+    });
   }
 
-  get resting() {
-    return this.along >= END;
+  private outline(pencil: Pencil, names: LineName[], seed: number) {
+    const lines = names.map((name) => this.points(name));
+    pencil.fill(lines.flat(), YELLOW);
+    lines.forEach((line, i) => {
+      pencil.line(line, 2.4, INK, seed + i * 7);
+      // Gone over twice more, never quite in the same place
+      pencil.line(line.slice(3, -4), 1.4, INK, seed + i * 7 + 1, { shake: 2.6 });
+      pencil.line(line.slice(6, -8), 1.2, INK, seed + i * 7 + 2, { shake: 3.8 });
+    });
   }
 
-  /** Puts the bear at the end of the way, for whoever asked for no motion. */
-  settle(dark: boolean) {
-    this.along = dark ? END : 0;
-    this.night = dark ? 1 : 0;
-    this.speed = 0;
+  private patches(pencil: Pencil, on: LineName) {
+    PATCHES.forEach((patch, index) => {
+      if (patch.on !== on) return;
+      const share = this.rest(on);
+      const way = patch.way[0].map((point, i) => mixPoint(point, patch.way[1][i], share));
+      LOOPS[index].forEach((loop, time) => {
+        // On a phone the lines are thicker for their size: one pass less, or the scribble closes up
+        if (time > 0 && time === patch.times - 1 && pencil.weight > 1.25) return;
+        const spread = 1 + time * 0.16;
+        const line = loop.map(([u, x, y]): Point => {
+          const [cx, cy] = along(way, u);
+          const at = u * (patch.wide.length - 1);
+          const i = Math.min(patch.wide.length - 2, Math.floor(at));
+          const wide = mix(patch.wide[i], patch.wide[i + 1], at - i);
+          return this.place([cx + x * wide * spread, cy + y * wide * spread], on);
+        });
+        pencil.line(line, patch.width, INK, index * 5 + 60 + time * 400, { shake: 0.7, run: 28 });
+      });
+    });
   }
 
-  step(seconds: number, dark: boolean) {
-    this.clock += seconds;
-    // Speed builds up and turns round gently, so a second click never jerks the bear.
-    const wanted = dark ? 1 : -1.15;
-    this.speed += (wanted - this.speed) * (1 - Math.exp(-seconds * 9));
-    this.along = Math.min(END, Math.max(0, this.along + this.speed * seconds));
-    this.night = clamp01(this.night + (dark ? seconds : -seconds) / 1.5);
-    if (!this.resting) this.sleptAt = this.clock;
-    // Followed, not set: waking up in the middle of a breath lets it out first.
-    const slept = this.clock - this.sleptAt;
-    const follow = 1 - Math.exp(-seconds * 14);
-    this.breath += (breathAt(slept) - this.breath) * follow;
-    this.ear += (earAt(slept) - this.ear) * follow;
+  private coat(pencil: Pencil, on: LineName) {
+    const share = this.rest(on);
+    HAIRS.forEach((hair, i) => {
+      if (hair.on !== on) return;
+      const [x, y] = mixPoint(hair.sitting, hair.asleep, share);
+      const line = hair.stroke.map(([dx, dy]) => this.place([x + dx, y + dy], on));
+      pencil.line(curve(line, 3), hair.width, INK, 600 + i, { shake: 0.7 });
+    });
   }
 
-  draw() {
-    const { gl, uniforms } = this;
-    const { canvas } = gl;
-    const pose = POSES * ease((this.along - LIE_FROM) / LIE_FOR);
-    const calm = ease((pose - 9) / 4);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1f(uniforms.pose, pose);
-    gl.uniform1f(uniforms.bridge, ease(this.along / BRIDGE));
-    gl.uniform1f(uniforms.tile, this.tile);
-    gl.uniform3fv(uniforms.rod, rodAt(pose));
-    gl.uniform1f(uniforms.asleep, calm);
-    gl.uniform1f(uniforms.breath, this.breath);
-    gl.uniform1f(uniforms.ear, this.ear);
-    gl.uniform1f(uniforms.night, ease(this.night));
-    gl.uniform1f(uniforms.time, this.clock);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  /** The other arm, that comes and goes behind the first. */
+  private farArm(pencil: Pencil) {
+    const { sleep, story: { pose } } = this.mood;
+    const gone = ease(sleep * 4);
+    const shoulder = mixPoint([232, 238], [180, 350], this.rest("back"));
+    const paw = mixPoint([pose.pawX, pose.pawY], mixPoint([112, 300], [60, 378], this.rest("arm")), gone);
+    const [dx, dy] = [paw[0] - shoulder[0], paw[1] - shoulder[1]];
+    const long = Math.hypot(dx, dy) || 1;
+    const [nx, ny] = [-dy / long, dx / long];
+    const elbow = Math.max(0, 190 - long) * 0.35;
+    const edge = (u: number, side: number): Point => {
+      const wide = mix(25, 15, u) * side;
+      const sag = Math.sin(u * Math.PI) * elbow;
+      return [shoulder[0] + dx * u - nx * (wide + sag), shoulder[1] + dy * u - ny * (wide + sag)];
+    };
+    const tip: Point = [paw[0] + (dx / long) * 15, paw[1] + (dy / long) * 15];
+    const line = curve([edge(0, 1), edge(0.4, 1), edge(0.75, 1), edge(0.97, 0.95), tip, edge(0.97, -0.95), edge(0.75, -1), edge(0.4, -1), edge(0, -1)]);
+    pencil.fill(line, YELLOW);
+    pencil.line(line, 2.2, INK, 110);
+    pencil.line(line.slice(5, -6), 1.2, INK, 111, { shake: 2.4 });
+    const fur = Array.from({ length: 60 }, (_, i): Point => {
+      const [x, y] = mixPoint(shoulder, paw, 0.72 + (i / 59) * 0.32);
+      const size = 8 + Math.sin(i * 0.9) * 4;
+      return [x + Math.cos(i * 0.62) * size, y + Math.sin(i * 0.62) * size];
+    });
+    pencil.line(fur, 1.3, INK, 112, { shake: 0.8, run: 28 });
   }
 
-  resize(width: number, ratio: number) {
-    const { canvas } = this.gl;
-    const wide = Math.min(1600, Math.round(width * ratio));
-    if (canvas.width === wide) return;
-    canvas.width = wide;
-    canvas.height = Math.round((wide * BOX.height) / BOX.width);
+  private face(pencil: Pencil) {
+    const { lid, story: { pose }, sleep } = this.mood;
+    const day = 1 - ease(sleep * 3);
+    const head = (sitting: Point, asleep: Point, [dx, dy]: Point) =>
+      this.on("head", [sitting[0] + dx, sitting[1] + dy], [asleep[0] + dx, asleep[1] + dy]);
+    const eye = (offset: Point) => head([124, 126], [64, 282], offset);
+    const open = 1 - lid;
+    if (open < 0.3) {
+      pencil.line(curve(([[-13, -3], [-5, 4], [5, 5], [13, -2]] as Point[]).map(eye)), 2.8, INK, 70, { shake: 0.8 });
+    } else {
+      const wide = 6.2 * (0.6 + 0.4 * Math.max(1, pose.eye * day));
+      const round = Array.from({ length: 16 }, (_, i): Point =>
+        eye([pose.lookX * 2 * day + Math.cos((i / 16) * TAU) * wide, pose.lookY * 1.6 * day + Math.sin((i / 16) * TAU) * wide * Math.min(1, open)]));
+      pencil.fill(round, INK);
+      pencil.line([...round, round[0]], 1.3, INK, 71, { shake: 0.8 });
+      // Eyebrow: it goes up when something bites
+      const up = (Math.max(0.6, pose.eye) - 1) * 16 * day;
+      pencil.line(curve(([[-11, -15 - up], [1, -20 - up], [12, -16 - up * 0.6]] as Point[]).map(eye)), 1.8, INK, 74, { shake: 0.8 });
+    }
+    const nose = Array.from({ length: 44 }, (_, i): Point =>
+      head([66, 163], [12, 319], [Math.cos(i * 1.1) * 12 * Math.sin(i * 0.4), Math.sin(i * 1.1) * 9 * Math.cos(i * 0.3)]));
+    pencil.line(nose, 2.6, INK, 72, { shake: 0.6 });
+    pencil.line(curve(([[2, 14], [16, 25], [40, 20]] as Point[]).map((d) => head([66, 163], [12, 319], d))), 2, INK, 73);
+  }
+
+  /** `inMouth` is drawn between the body and the head. */
+  draw(pencil: Pencil, rodInk: string, inMouth: () => void) {
+    this.outline(pencil, ["back", "base", "chest"], 1);
+    this.coat(pencil, "back");
+    this.patches(pencil, "back");
+    pencil.line(this.points("haunch"), 2, INK, 30);
+    this.coat(pencil, "haunch");
+    this.outline(pencil, ["foot"], 40);
+    this.patches(pencil, "foot");
+    this.outline(pencil, ["farEar"], 44);
+    if (this.mood.sleep < 0.9) this.farArm(pencil);
+    this.outline(pencil, ["jaw"], 46);
+    inMouth();
+    this.outline(pencil, ["head"], 48);
+    this.coat(pencil, "head");
+    this.patches(pencil, "head");
+    this.outline(pencil, ["ear"], 54);
+    this.patches(pencil, "ear");
+    this.face(pencil);
+    const rod = this.rod();
+    pencil.line(rod, 6, rodInk, 80, { shake: 0.9 });
+    if (rodInk === YELLOW) pencil.line(rod, 1.6, INK, 81);
+    this.outline(pencil, ["arm"], 58);
+    this.coat(pencil, "arm");
+    this.patches(pencil, "arm");
   }
 }
