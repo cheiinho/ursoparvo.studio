@@ -14,7 +14,7 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 - `src/content/dict` interface copy; `src/content/carpool`, `src/content/desks`, `src/content/intraday`, `src/content/gallery`, `src/content/kiosk` and `src/content/elo` case-study copy and data.
 - `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery`, `src/components/kiosk` and `src/components/elo` the case studies, each with its own stylesheet.
-- `src/components/hero` the bear on the home page, drawn line by line on one canvas: `pencil.ts` is the hand, `bear.ts` the bear sitting and asleep, `story.ts` what it does by day, `scene.ts` the river, the tangle and the stars it turns into, `Hero.tsx` the page. `public/hero` holds a still of each theme for before the canvas starts: after changing the drawing, make them again with `node scripts/hero-stills.mjs`.
+- `src/components/hero` the bear on the home page, always fishing. It is a film, one for each theme (`public/hero/pescar-{desktop,mobile}-{light,dark}`, AV1 with an H.264 copy, the first drawing as `-poster.webp`, and an animated image for phones that refuse films). The four are the same drawings at the same times, 24 a second: change one and the others have to be made again.
 - `src/fonts` Inter, served from here, with its licence.
 - `docs/` evidence audits and research notes behind the case studies.
 
