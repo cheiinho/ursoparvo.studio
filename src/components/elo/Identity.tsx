@@ -1,23 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import Icon from "@/components/case/Icon";
 import { fill } from "@/components/case/fill";
-import {
-  COLOURS,
-  contrast,
-  LETTERS,
-  LOGO_BOX,
-  verdict,
-  type ColourId,
-  type Letter,
-} from "@/content/elo/brand";
-import { decimal } from "@/content/elo/format";
+import { COLOURS } from "@/content/elo/brand";
 import type { EloContent } from "@/content/elo/types";
 import { review } from "@/content/elo/voice";
-import type { Lang } from "@/lib/i18n";
-import { Choice, Slider, Toggle } from "./controls";
+import { Choice } from "./controls";
 import { Drawn, Mark } from "./Mark";
 
 export function Meanings({ t }: { t: EloContent["name"]["lab"] }) {
@@ -53,214 +42,60 @@ export function Meanings({ t }: { t: EloContent["name"]["lab"] }) {
   );
 }
 
-const GROUNDS = { canvas: "ink", coral: "ink", espresso: "coral", soft: "ink" } as const;
-type Ground = keyof typeof GROUNDS;
-const GROUND_IDS: readonly Ground[] = ["canvas", "coral", "espresso", "soft"];
+const PARTS = ["coral", "cta", "canvas", "ink", "sage"] as const;
+type Part = (typeof PARTS)[number];
 
-export function LogoLab({ t }: { t: EloContent["logo"]["lab"] }) {
-  const [ground, setGround] = useState<Ground>("canvas");
-  const [size, setSize] = useState(200);
-  const [margin, setMargin] = useState(true);
-  const [letter, setLetter] = useState<Letter | "all">("all");
+/** A booking in the colours of elo. Choosing one leaves only the places it goes to. */
+export function ColourInPlace({ t }: { t: EloContent["look"] }) {
+  const [part, setPart] = useState<Part>();
+  const { lab } = t;
+  const off = (...uses: Part[]) => (part && !uses.includes(part)) || undefined;
   return (
     <div className="el-lab el-lab--split">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
-        <Choice
-          legend={t.background}
-          options={GROUND_IDS.map((id) => [id, t.backgrounds[id]] as const)}
-          value={ground}
-          onChange={setGround}
-        />
-        <Choice
-          legend={t.letters}
-          options={[["all", t.all], ["e", "e"], ["l", "l"], ["o", "o"]]}
-          value={letter}
-          onChange={setLetter}
-        />
-        <Slider label={t.size} value={size} shown={`${size} px`} min={16} max={240} step={4} onChange={setSize} />
-        <Toggle label={t.margin} on={margin} onChange={setMargin} />
-        <p className="type-nota" role="status">
-          {size < 32 ? t.small : t.fine}
-        </p>
-      </div>
-      <div
-        className="el-logo"
-        style={{ background: COLOURS[ground], color: COLOURS[GROUNDS[ground]], "--mark": `${size}px` } as React.CSSProperties}
-      >
-        <span data-margin={margin || undefined}>
-          <svg
-            viewBox={LOGO_BOX}
-            fill="currentColor"
-            role="img"
-            aria-label={fill(t.alt, { background: t.backgrounds[ground].toLowerCase() })}
-          >
-            {(Object.keys(LETTERS) as Letter[]).map((id) => (
-              <path key={id} d={LETTERS[id]} opacity={letter === "all" || letter === id ? 1 : 0.2} />
-            ))}
-          </svg>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-const PALETTE = ["coral", "cta", "soft", "canvas", "ink", "secondary", "espresso", "sage", "blue"] as const;
-const PAIRS = ["white", "canvas", "soft", "coral", "cta", "orange", "ink", "secondary", "espresso"] as const;
-
-export function Palette({ t }: { t: EloContent["colour"] }) {
-  const [copied, setCopied] = useState("");
-  const copy = async (hex: string) => {
-    try {
-      await navigator.clipboard.writeText(hex);
-      setCopied(hex);
-    } catch {
-      // No permission to copy: the value stays written on the swatch
-      setCopied("");
-    }
-  };
-  return (
-    <div className="case-group">
-      <ul className="el-palette">
-        {PALETTE.map((id) => {
-          const hex = COLOURS[id];
-          return (
-            <li key={id}>
-              <button
-                type="button"
-                style={{ background: hex }}
-                onClick={() => copy(hex)}
-              >
-                <span className="sr-only">{fill(t.copy, { hex })}</span>
-                <span aria-hidden="true">
-                  {copied === hex ? <Icon name="check" /> : <Icon name="copy" />}
-                  {hex}
-                </span>
+        <div className="el-field" role="group" aria-label={lab.label}>
+          <span className="case-label">{lab.label}</span>
+          <div className="el-inks">
+            <button type="button" aria-pressed={!part} onClick={() => setPart(undefined)}>
+              <span className="el-inks__all" aria-hidden="true">
+                {PARTS.map((id) => (
+                  <span key={id} style={{ background: COLOURS[id] }} />
+                ))}
+              </span>
+              {lab.all}
+            </button>
+            {PARTS.map((id) => (
+              <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>
+                <span style={{ background: COLOURS[id] }} aria-hidden="true" />
+                {t.names[id]}
               </button>
-              <p>{t.names[id]}</p>
-              <p className="type-nota text-secondary">{t.roles[id]}</p>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="sr-only" role="status">
-        {copied ? fill(t.copied, { hex: copied }) : ""}
-      </p>
-    </div>
-  );
-}
-
-function Swatches({
-  legend,
-  names,
-  value,
-  onChange,
-}: {
-  legend: string;
-  names: Record<ColourId, string>;
-  value: ColourId;
-  onChange: (value: ColourId) => void;
-}) {
-  return (
-    <div className="el-field" role="group" aria-label={legend}>
-      <span className="case-label">
-        {legend}: {names[value]}
-      </span>
-      <span className="el-swatches">
-        {PAIRS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === value}
-            aria-label={names[id]}
-            title={names[id]}
-            style={{ background: COLOURS[id] }}
-            onClick={() => onChange(id)}
-          />
-        ))}
-      </span>
-    </div>
-  );
-}
-
-export function ContrastLab({ t, lang }: { t: EloContent["colour"]; lang: Lang }) {
-  const [text, setText] = useState<ColourId>("white");
-  const [ground, setGround] = useState<ColourId>("coral");
-  const ratio = contrast(COLOURS[text], COLOURS[ground]);
-  const result = verdict(ratio);
-  return (
-    <div className="case-group">
-      <h3 className="type-h4">{t.lab.title}</h3>
-      <div className="el-lab el-lab--split">
-        <div className="el-lab__side">
-          <Swatches legend={t.lab.text} names={t.names} value={text} onChange={setText} />
-          <Swatches legend={t.lab.background} names={t.names} value={ground} onChange={setGround} />
-          <div role="status">
-            <p className="type-h3">{fill(t.lab.ratio, { ratio: decimal(ratio, 2, lang) })}</p>
-            <p className="el-verdict">
-              <Icon name={result === "text" ? "check" : result === "large" ? "alert" : "cross"} />
-              {t.lab.verdicts[result]}
-            </p>
+            ))}
           </div>
         </div>
-        <div className="el-sample" style={{ background: COLOURS[ground], color: COLOURS[text] }}>
+        <div role="status">
+          <p className="type-h4">{part ? lab.items[part] : lab.whole}</p>
+          {part ? <p className="type-nota text-secondary">{COLOURS[part]}</p> : null}
+        </div>
+      </div>
+      <div className="el-place" data-off={off("canvas")}>
+        <div className="el-place__band" data-off={off("coral")}>
           <Mark />
-          <p>{t.lab.sample}</p>
+        </div>
+        <div className="el-place__body">
+          <p className="el-place__state" data-off={off("sage")}>
+            <Icon name="check" />
+            {lab.state}
+          </p>
+          <p className="type-h3" data-off={off("ink")}>
+            {lab.service}
+          </p>
+          <p data-off={off("ink")}>{lab.detail}</p>
+          <p className="el-place__key" data-off={off("cta")}>
+            {lab.button}
+          </p>
         </div>
       </div>
-      <p className="case-measure">{t.finding}</p>
     </div>
-  );
-}
-
-export function TypeStory({ t }: { t: EloContent["type"]["timeline"] }) {
-  const [at, setAt] = useState(t.items.length - 1);
-  const item = t.items[at];
-  return (
-    <div className="case-group">
-      <h3 className="type-h4">{t.title}</h3>
-      <div className="el-lab">
-        <div className="el-stages" role="group" aria-label={t.label}>
-          {t.items.map(({ date, title }, index) => (
-            <button key={title} type="button" aria-pressed={index === at} onClick={() => setAt(index)}>
-              <span className="type-nota">{date}</span>
-              {title}
-            </button>
-          ))}
-        </div>
-        <p className="case-measure" role="status">
-          {item.detail}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export function Rewrites({ t }: { t: EloContent["voice"]["pairs"] }) {
-  const [open, setOpen] = useState<readonly number[]>([]);
-  return (
-    <ul className="el-rewrites" aria-label={t.label}>
-      {t.items.map(({ before, after }, index) => {
-        const shown = open.includes(index);
-        return (
-          <li key={before} data-after={shown || undefined}>
-            <div role="status">
-              <p className="case-label">{shown ? t.after : t.before}</p>
-              <p className="type-h4">{shown ? after : before}</p>
-            </div>
-            <button
-              type="button"
-              className="el-key"
-              onClick={() => setOpen(shown ? open.filter((other) => other !== index) : [...open, index])}
-            >
-              <Icon name={shown ? "undo" : "replace"} />
-              {shown ? t.hide : t.show}
-              <span className="sr-only">: {before}</span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 

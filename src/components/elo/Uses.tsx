@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import Icon from "@/components/case/Icon";
 import { ACCENTS, QR, QR_SIZE, type AccentId } from "@/content/elo/brand";
 import type { EloContent } from "@/content/elo/types";
@@ -36,7 +35,6 @@ export default function Uses({
   return (
     <div className="el-lab el-lab--split">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <Choice
           legend={t.where}
           options={PLACES.map((id) => [id, t.places[id]] as const)}

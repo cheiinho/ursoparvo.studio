@@ -1,30 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import { fill } from "@/components/case/fill";
 import { decimal, money } from "@/content/elo/format";
-import { deposit, FREE_LIMIT, monthlyCost, PLANS } from "@/content/elo/pricing";
+import { deposit, monthlyCost, PLANS } from "@/content/elo/pricing";
 import type { EloContent } from "@/content/elo/types";
 import type { Lang } from "@/lib/i18n";
 import { Choice, Slider } from "./controls";
+
+/** One client in five, as the note under the sums says. */
+const NEW_CLIENTS = 20;
 
 const MODELS = ["commission", "fee", "flat"] as const;
 
 export function PriceLab({ t, lang }: { t: EloContent["pricing"]["lab"]; lang: Lang }) {
   const [bookings, setBookings] = useState(80);
   const [ticket, setTicket] = useState(15);
-  const [newShare, setNewShare] = useState(20);
-  const { turnover, costs, shares } = monthlyCost({ bookings, ticket, newShare });
+  const { turnover, costs, shares } = monthlyCost({ bookings, ticket, newShare: NEW_CLIENTS });
   const most = Math.max(...MODELS.map((id) => costs[id]), 1);
 
   return (
     <div className="el-lab el-lab--split">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <Slider label={t.bookings} value={bookings} shown={String(bookings)} min={10} max={300} step={10} onChange={setBookings} />
         <Slider label={t.ticket} value={ticket} shown={money(ticket, lang)} min={5} max={100} step={5} onChange={setTicket} />
-        <Slider label={t.newShare} value={newShare} shown={`${newShare}%`} min={0} max={100} step={5} onChange={setNewShare} />
         <p>{fill(t.turnover, { total: money(turnover, lang) })}</p>
       </div>
       <div className="case-group">
@@ -43,7 +42,6 @@ export function PriceLab({ t, lang }: { t: EloContent["pricing"]["lab"]; lang: L
             </li>
           ))}
         </ul>
-        <p role="status">{bookings <= FREE_LIMIT ? t.free : t.paid}</p>
         <p className="type-nota text-secondary">{t.note}</p>
       </div>
     </div>
@@ -51,33 +49,19 @@ export function PriceLab({ t, lang }: { t: EloContent["pricing"]["lab"]; lang: L
 }
 
 export function Plans({ t, lang }: { t: EloContent["pricing"]; lang: Lang }) {
-  const [cycle, setCycle] = useState<"monthly" | "yearly">("monthly");
   return (
     <div className="case-group">
       <h3 className="type-h4">{t.plansTitle}</h3>
-      <Choice
-        legend={t.cycle}
-        options={[
-          ["monthly", t.cycles.monthly],
-          ["yearly", t.cycles.yearly],
-        ]}
-        value={cycle}
-        onChange={setCycle}
-      />
       <ul className="el-plans">
-        {PLANS.map(({ id, monthly, yearly }) => (
+        {PLANS.map(({ id, monthly }) => (
           <li key={id}>
             <div className="el-plans__head">
               <h4 className="type-h4">{t.plans[id].name}</h4>
               <span className="type-nota">{monthly ? t.waitlist : t.open}</span>
             </div>
             <p>
-              <span className="case-figure">
-                {money(cycle === "monthly" || !yearly ? monthly : Math.round((yearly / 12) * 100) / 100, lang)}
-              </span>
-              <span className="type-nota text-secondary">
-                {!monthly ? t.forever : cycle === "monthly" ? t.perMonth : `${t.perMonth}, ${fill(t.yearlyTotal, { total: money(yearly, lang) })}`}
-              </span>
+              <span className="case-figure">{money(monthly, lang)}</span>
+              <span className="type-nota text-secondary">{monthly ? t.perMonth : t.forever}</span>
             </p>
             <p>{t.plans[id].detail}</p>
           </li>

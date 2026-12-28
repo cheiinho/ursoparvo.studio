@@ -4,7 +4,7 @@ import { freeTimes, initial, reduce, SERVICES, type Action, type State } from ".
 import { ACCENTS, COLOURS, contrast, verdict } from "./brand";
 import { eloEn } from "./en";
 import { COMMITS, stageDays, sumOf, TESTS, TOTAL } from "./history";
-import { deposit, monthlyCost, PLANS, timeSpent } from "./pricing";
+import { deposit, FREE_LIMIT, monthlyCost, PLANS, timeSpent } from "./pricing";
 import { eloPt } from "./pt";
 import { review } from "./voice";
 
@@ -126,9 +126,15 @@ describe("the figures of the elo case", () => {
     const last = Date.parse(COMMITS[COMMITS.length - 1][0]);
     const weeks = Math.round((last - first) / 6048e5);
     for (const { cover, ai } of [eloPt, eloEn]) {
-      assert.deepEqual(cover.numbers.map(({ value }) => value), [String(weeks), String(TOTAL), String(TESTS), "0%"]);
+      assert.deepEqual(cover.numbers.map(({ value }) => value), ["0", "0%", String(FREE_LIMIT), String(weeks)]);
+      assert.ok(ai.steps.some(({ detail }) => detail.includes(String(TESTS))));
       assert.equal(ai.log.stages.length, stageDays.length);
     }
+  });
+
+  it("count the messages the title promises", () => {
+    // "Nove mensagens", "Nine messages"
+    for (const { need } of [eloPt, eloEn]) assert.equal(need.chat.before.length, 9);
   });
 
   it("say the same in both languages", () => {

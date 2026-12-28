@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import Icon from "@/components/case/Icon";
 import { fill } from "@/components/case/fill";
 import type { EloContent } from "@/content/elo/types";
@@ -10,7 +9,7 @@ import { Toggle } from "./controls";
 /** Barriers that come before the time is chosen; paying comes last. */
 const AT_THE_END = "card";
 
-export default function Barriers({ t }: { t: EloContent["hypothesis"]["lab"] }) {
+export default function Barriers({ t }: { t: EloContent["idea"]["lab"] }) {
   const [on, setOn] = useState<readonly string[]>(["app", "account"]);
   const active = t.barriers.filter(({ id }) => on.includes(id));
   const steps = [
@@ -24,7 +23,6 @@ export default function Barriers({ t }: { t: EloContent["hypothesis"]["lab"] }) 
   return (
     <div className="el-lab el-lab--split">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <fieldset className="el-toggles">
           <legend className="case-label">{t.barriersLabel}</legend>
           {t.barriers.map(({ id, label }) => (

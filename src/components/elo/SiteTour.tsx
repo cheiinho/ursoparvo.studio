@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import { fill } from "@/components/case/fill";
 import type { EloContent } from "@/content/elo/types";
 import type { Lang } from "@/lib/i18n";
@@ -45,7 +44,6 @@ export default function SiteTour({ t, lang }: { t: EloContent["site"]["lab"]; la
   return (
     <div className="el-tour">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <Choice
           legend={t.device}
           options={[

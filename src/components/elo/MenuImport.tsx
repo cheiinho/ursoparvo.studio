@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Icon from "@/components/case/Icon";
-import MockGuide from "@/components/case/MockGuide";
 import { fill } from "@/components/case/fill";
 import { money } from "@/content/elo/format";
 import type { EloContent } from "@/content/elo/types";
@@ -33,7 +32,6 @@ export default function MenuImport({ t, lang }: { t: Text; lang: Lang }) {
   return (
     <div className="el-lab el-lab--split el-import">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <div className="el-photo" role="img" aria-label={t.photo} data-reading={stage === "reading" || undefined}>
           <p>{t.board}</p>
           <ul>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import MockGuide from "@/components/case/MockGuide";
 import Icon from "@/components/case/Icon";
 import { Tag } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
@@ -23,7 +22,6 @@ export function Chat({ t }: { t: EloContent["need"]["chat"] }) {
   return (
     <div className="el-lab el-lab--split">
       <div className="el-lab__side">
-        <MockGuide title={t.guide} steps={t.steps} />
         <Choice
           legend={t.modeLabel}
           options={[

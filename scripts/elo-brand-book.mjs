@@ -16,37 +16,37 @@ const WORDS = {
   pt: {
     title: "Livro da marca",
     edition: "Edição de Dezembro de 2026",
-    logoUse: "Fundos",
-    never: "O que não fazer",
-    nevers: ["Deformar", "Contornar", "Rodar", "Juntar cores"],
-    contrast: "Contraste",
-    text: "Texto",
-    large: "Só texto grande",
-    accents: "Cores para a página do profissional",
-    words: "Palavras a evitar",
+    words: "Não se diz ao balcão",
     banned: "experiência, jornada, solução, plataforma, otimizar, gerir, transformar, ecossistema, intuitivo, poderoso, completo, robusto, eficiência, produtividade",
-    rules: ["Tratar por tu", "Frase curta, verbo cedo", "Dizer o que faz, não o que é", "Um pormenor concreto em vez de uma generalização", "Sem travessões"],
-    scale: "Hierarquia",
-    end: "O resto vê-se a funcionar",
-    endText: "O caso de estudo mostra o produto, o preço e o processo, com um protótipo para usar.",
+    how: "Como se escreve",
+    rules: ["Tratar por tu", "Frase curta, com o verbo logo no início", "Dizer o que faz, não o que é", "Um pormenor verdadeiro em vez de uma frase geral", "Sem travessões"],
+    letters: "Uma chama a atenção, a outra ajuda a marcar. Nunca trocam de lugar.",
+    designers: "Para quem desenha",
+    designersTitle: "Letra e fundo que se lêem bem juntos",
+    designersText: "O número diz quanto uma cor se destaca da outra. A partir de 4,5 serve para qualquer texto. Entre 3 e 4,5 só serve para letras grandes.",
+    text: "Qualquer texto",
+    large: "Só letras grandes",
+    white: "Branco",
+    accents: "Cores que o profissional pode escolher para a sua página",
+    end: "Ver a marca e o produto a funcionar",
     link: "ursoparvo.studio/pt/trabalho/elo",
   },
   en: {
     title: "Brand book",
     edition: "December 2026 edition",
-    logoUse: "Backgrounds",
-    never: "What not to do",
-    nevers: ["Stretch", "Outline", "Rotate", "Mix colours"],
-    contrast: "Contrast",
-    text: "Text",
-    large: "Large text only",
-    accents: "Colours for the professional’s page",
-    words: "Words to avoid, in Portuguese",
+    words: "Not said over the counter, in Portuguese",
     banned: "experiência, jornada, solução, plataforma, otimizar, gerir, transformar, ecossistema, intuitivo, poderoso, completo, robusto, eficiência, produtividade",
-    rules: ["Informal address, always", "Short sentence, early verb", "Say what it does, not what it is", "One concrete detail instead of a general claim", "No dashes"],
-    scale: "Hierarchy",
-    end: "See the rest at work",
-    endText: "The case study shows the product, the price and the process, with a prototype to use.",
+    how: "How to write",
+    rules: ["Speak informally", "Short sentence, with the verb early on", "Say what it does, not what it is", "One true detail instead of a general claim", "No dashes"],
+    letters: "One calls attention, the other helps with the booking. They never swap places.",
+    designers: "For designers",
+    designersTitle: "Letters and backgrounds that read well together",
+    designersText: "The number says how much one colour stands out from the other. From 4.5 it works for any text. Between 3 and 4.5 it only works for large letters.",
+    text: "Any text",
+    large: "Large letters only",
+    white: "White",
+    accents: "Colours the professional can choose for their page",
+    end: "See the brand and the product at work",
     link: "ursoparvo.studio/en/work/elo",
   },
 };
@@ -82,53 +82,60 @@ function pages(t, w, lang) {
   const head = (part) => `<h2>${part.kicker}</h2><h1>${part.title}</h1><p>${part.body}</p>`;
   const swatch = (id) => {
     const on = contrast(COLOURS.ink, COLOURS[id]) >= 4.5 ? COLOURS.ink : COLOURS.white;
-    return `<div><div class="box" style="background:${COLOURS[id]};color:${on};height:112px;place-items:end start;padding:12px">${COLOURS[id]}</div><p style="margin-top:6px"><b>${t.colour.names[id]}</b><br><span class="note">${t.colour.roles[id]}</span></p></div>`;
+    return `<div><div class="box" style="background:${COLOURS[id]};color:${on};height:112px;place-items:end start;padding:12px">${COLOURS[id]}</div><p style="margin-top:6px"><b>${t.look.names[id]}</b><br><span class="note">${t.look.roles[id]}</span></p></div>`;
   };
   const pair = (a, b) => {
     const ratio = contrast(COLOURS[a], COLOURS[b]);
     const shown = lang === "pt" ? ratio.toFixed(2).replace(".", ",") : ratio.toFixed(2);
-    return `<div class="box" style="background:${COLOURS[b]};color:${COLOURS[a]};height:120px;text-align:center"><div><b style="font-size:26px">${shown}:1</b><br>${t.colour.names[a]} / ${t.colour.names[b]}<br><span style="font-size:14px">${ratio >= 4.5 ? w.text : w.large}</span></div></div>`;
+    return `<div class="box" style="background:${COLOURS[b]};color:${COLOURS[a]};height:120px;text-align:center"><div><b style="font-size:26px">${shown}:1</b><br>${t.look.names[a] ?? w.white} / ${t.look.names[b] ?? w.white}<br><span style="font-size:14px">${ratio >= 4.5 ? w.text : w.large}</span></div></div>`;
   };
   const ground = (bg, fg) => `<div class="box" style="background:${COLOURS[bg]};color:${COLOURS[fg]}">${mark("width:120px")}</div>`;
   const wrong = [
-    mark("width:150px;height:60px", 'preserveAspectRatio="none"'),
-    `<svg viewBox="-8 -8 348 226" style="width:124px"><path fill="none" stroke="currentColor" stroke-width="6" d="${LOGO}"/></svg>`,
-    mark("width:120px;rotate:-20deg"),
-    `<svg viewBox="${LOGO_BOX}" style="width:120px"><defs><linearGradient id="g"><stop stop-color="${COLOURS.blue}"/><stop offset="1" stop-color="${COLOURS.coral}"/></linearGradient></defs><path fill="url(#g)" d="${LOGO}"/></svg>`,
+    mark("width:190px;height:52px", 'preserveAspectRatio="none"'),
+    mark("width:120px;rotate:-24deg"),
+    `<svg viewBox="-6 -6 344.62 221.34" style="width:124px"><path fill="none" stroke="currentColor" stroke-width="5" d="${LOGO}"/></svg>`,
   ];
+
+  const samples = (drawings, names) =>
+    `<div class="grid c3">${drawings.map((x, i) => `<div>${x}<p style="margin-top:6px">${names[i]}</p></div>`).join("")}</div>`;
+  const list = (items) => items.map((i) => `<p><b>${i.title}</b><br>${i.detail}</p>`).join("");
+  const { use } = t.name;
 
   return [
     `<section class="coral full"><div style="align-self:center;justify-self:center">${mark("width:560px")}</div><p style="position:absolute;left:64px;bottom:48px"><b>${w.title}</b><br>${w.edition}</p></section>`,
     page(
+      head(t.brand),
+      `<h2>${t.brand.taglineLabel}</h2>${drawn("tagline1", "height:88px")}${drawn("tagline2", "height:88px")}<p style="margin:12px 0 36px">${t.brand.taglineNote}</p><div class="grid c2" style="gap:24px 32px">${list(t.brand.answers)}</div>`,
+    ),
+    page(
       head(t.name),
-      `${drawn("tagline1", "height:110px")}${drawn("tagline2", "height:110px")}<p style="margin:16px 0 40px">${t.name.taglineNote}</p><div class="grid c3">${t.name.lab.items.map((i) => `<p><b>${i.title}</b><br>${i.detail}</p>`).join("")}</div>`,
+      `<div class="box" style="height:300px;border:0;background:${COLOURS.coral}">${mark("width:300px")}</div><div class="grid c3" style="margin-top:32px;gap:32px">${list(t.name.lab.items)}</div>`,
     ),
     page(
-      head(t.logo),
-      `<div style="display:grid;place-items:center"><div style="border:1px dashed currentColor;padding:132px">${mark("width:420px")}</div></div>`,
+      `<h2>${t.name.kicker}</h2><h1>${t.name.logoTitle}</h1><p>${t.name.logoBody}</p>`,
+      `<div style="display:grid;place-items:center"><div style="border:1px dashed currentColor;padding:101px">${mark("width:320px")}</div></div><div class="grid c2" style="margin-top:32px;gap:32px">${list(t.name.rules)}</div>`,
     ),
     page(
-      `<h2>${t.logo.kicker}</h2><ul>${t.logo.rules.map((r) => `<li><b>${r.title}</b><br>${r.detail}</li>`).join("")}</ul><p class="note" style="margin-top:24px">${t.logo.rulesNote}</p>`,
-      `<h2>${w.logoUse}</h2><div class="grid c4">${ground("canvas", "ink")}${ground("soft", "ink")}${ground("coral", "ink")}${ground("espresso", "coral")}</div><h2 style="margin-top:40px">${w.never}</h2><div class="grid c4">${wrong.map((x, i) => `<div><div class="box">${x}</div><p style="margin-top:6px">${w.nevers[i]}</p></div>`).join("")}</div>`,
+      `<h2>${t.name.kicker}</h2><h1>${use.right}. ${use.wrong}.</h1><p class="note">${t.name.rulesNote}</p>`,
+      `<h2>${use.right}</h2>${samples([ground("canvas", "ink"), ground("coral", "ink"), ground("espresso", "coral")], use.rights)}<h2 style="margin-top:40px">${use.wrong}</h2>${samples(wrong.map((x) => `<div class="box">${x}</div>`), use.wrongs)}`,
     ),
-    page(head(t.colour), `<div class="grid c3">${["coral", "cta", "soft", "canvas", "ink", "secondary", "espresso", "sage", "blue"].map(swatch).join("")}</div>`),
+    page(head(t.look), `<div class="grid c3">${["coral", "cta", "soft", "canvas", "ink", "secondary", "espresso", "sage", "blue"].map(swatch).join("")}</div>`),
     page(
-      `<h2>${w.contrast}</h2><p>${t.colour.finding}</p><h2 style="margin-top:40px">${w.accents}</h2><div style="display:flex;flex-wrap:wrap;gap:12px">${Object.values(ACCENTS).map((c) => `<span style="width:48px;height:48px;border-radius:50%;background:${c}"></span>`).join("")}</div>`,
-      `<div class="grid c2">${[["ink", "canvas"], ["secondary", "canvas"], ["white", "cta"], ["ink", "coral"], ["white", "coral"], ["coral", "espresso"]].map(([a, b]) => pair(a, b)).join("")}</div>`,
-    ),
-    page(
-      head(t.type),
-      `<div class="grid c2"><div><h2>${t.type.brand.name} · ${t.type.brand.role}</h2>${drawn("sfiziaAa", "height:230px")}</div><div><h2>${t.type.product.name} · ${t.type.product.role}</h2>${drawn("nudicaAa", "height:230px")}</div></div><h2 style="margin-top:32px">${w.scale}</h2>${drawn("titleSfizia", "width:660px")}${drawn("uiNudica", "width:260px;margin-top:16px")}${drawn("slotNudica", "width:300px;margin-top:4px")}`,
+      `<h2>${t.look.kicker}</h2><h1>${t.look.lettersTitle}</h1><p>${w.letters}</p>`,
+      `<div class="grid c2" style="gap:48px">${t.look.letters.map((l, i) => `<div><h2>${l.role}</h2>${drawn(i ? "nudicaAa" : "sfiziaAa", "height:210px")}<p><b>${l.name}</b><br>${l.detail}</p></div>`).join("")}</div><div style="border-top:1px solid #EAE5E1;margin-top:36px;padding-top:36px">${drawn("titleSfizia", "width:660px")}${drawn("uiNudica", "width:260px;margin-top:16px")}${drawn("slotNudica", "width:300px;margin-top:4px")}</div>`,
     ),
     page(
-      `${head(t.voice)}<ul style="margin-top:24px">${w.rules.map((r) => `<li style="margin-top:4px">${r}</li>`).join("")}</ul>`,
+      `${head(t.voice)}<h2 style="margin:32px 0 8px">${w.how}</h2><ul>${w.rules.map((r) => `<li style="margin-top:4px">${r}</li>`).join("")}</ul>`,
       `<div class="grid">${t.voice.pairs.items.map((i) => `<div class="grid c2" style="border-top:1px solid #EAE5E1;padding-top:16px"><p><span class="note">${t.voice.pairs.before}</span><br>${i.before}</p><p><span class="note">${t.voice.pairs.after}</span><br><b>${i.after}</b></p></div>`).join("")}</div><h2 style="margin-top:40px">${w.words}</h2><p lang="pt">${w.banned}</p>`,
     ),
     page(
       head(t.uses),
       `<div class="grid c2" style="align-items:center"><div style="border-radius:16px;border:1px solid #EAE5E1;border-top:12px solid ${COLOURS.cta};background:#fff;padding:28px;text-align:center"><b>${t.uses.lab.nameValue}</b><svg viewBox="-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}" shape-rendering="crispEdges" style="width:220px;margin:12px auto"><path fill="currentColor" d="${QR}"/></svg><b>${t.uses.lab.card.title}</b><p>${t.uses.lab.card.detail}</p>${mark("width:56px;margin:20px auto 0")}</div><div><div style="background:${COLOURS.soft};border-radius:12px 12px 2px 12px;padding:16px">${t.uses.lab.whatsapp.reply}<br><b style="color:${COLOURS.cta}">bookwithelo.com/p/marta</b></div><div style="margin-top:32px"><b>${t.uses.lab.nameValue}</b><br>${t.uses.lab.bio}<br><b style="color:${COLOURS.cta}">bookwithelo.com/p/marta</b></div></div></div>`,
     ),
-    `<section class="full" style="background:${COLOURS.espresso};color:${COLOURS.canvas}"><div style="align-self:center">${mark(`width:200px;color:${COLOURS.coral};margin-bottom:48px`)}<h1>${w.end}</h1><p style="max-width:560px">${w.endText}</p><p style="margin-top:24px"><a style="color:inherit" href="https://${w.link}">${w.link}</a></p></div></section>`,
+    page(
+      `<h2>${w.designers}</h2><h1>${w.designersTitle}</h1><p>${w.designersText}</p><p style="margin-top:32px">${w.end}:<br><a style="color:inherit" href="https://${w.link}">${w.link}</a></p>`,
+      `<div class="grid c3">${[["ink", "canvas"], ["secondary", "canvas"], ["white", "cta"], ["ink", "coral"], ["coral", "espresso"], ["white", "coral"]].map(([a, b]) => pair(a, b)).join("")}</div><h2 style="margin:40px 0 12px">${w.accents}</h2><div style="display:flex;flex-wrap:wrap;gap:12px">${Object.values(ACCENTS).map((c) => `<span style="width:48px;height:48px;border-radius:50%;background:${c}"></span>`).join("")}</div>`,
+    ),
   ].join("");
 }
 

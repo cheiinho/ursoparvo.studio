@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Icon from "@/components/case/Icon";
+import { More } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
 import { COMMITS, SIGNED_BY_AI, stageDays, sumOf, TOTAL } from "@/content/elo/history";
 import type { EloContent } from "@/content/elo/types";
@@ -23,9 +24,8 @@ export function Commits({ t, lang }: { t: EloContent["ai"]["log"]; lang: Lang })
     fill(commits === 1 ? t.dayOne : t.day, { day: format(date), n: commits });
 
   return (
-    <div className="case-group">
-      <h3 className="type-h4">{t.title}</h3>
-      <div className="el-lab">
+    <More title={t.title}>
+      <div className="el-lab el-lab--bare">
         <div className="el-stages" role="group" aria-label={t.label}>
           <button type="button" aria-pressed={stage === undefined} onClick={() => setStage(undefined)}>
             {t.all}
@@ -64,7 +64,7 @@ export function Commits({ t, lang }: { t: EloContent["ai"]["log"]; lang: Lang })
       <p className="type-nota text-secondary case-measure">
         {t.note} {fill(t.signed, { n: SIGNED_BY_AI, total: TOTAL })}
       </p>
-    </div>
+    </More>
   );
 }
 
