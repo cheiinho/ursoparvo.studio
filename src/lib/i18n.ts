@@ -57,6 +57,11 @@ export const INTRADAY_PATH: Record<Lang, string> = {
   en: "/en/work/intraday-reforecasting",
 };
 
+export const ELO_PATH: Record<Lang, string> = {
+  pt: "/pt/trabalho/elo",
+  en: "/en/work/elo",
+};
+
 export const KIOSK_PATH: Record<Lang, string> = {
   pt: "/pt/trabalho/quiosque",
   en: "/en/work/kiosk",

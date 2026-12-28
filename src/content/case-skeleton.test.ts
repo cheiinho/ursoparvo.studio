@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "vitest";
+import { eloEn } from "./elo/en";
+import { eloPt } from "./elo/pt";
 import { kioskEn } from "./kiosk/en";
 import { kioskPt } from "./kiosk/pt";
 import { carpoolEn } from "./carpool/en";
@@ -15,6 +17,7 @@ import { intradayPt } from "./intraday/pt";
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 const CASES = [
+  { page: "../components/elo/EloCaseStudy.tsx", contents: [eloPt, eloEn] },
   { page: "../components/gallery/GalleryCaseStudy.tsx", contents: [galleryPt, galleryEn] },
   { page: "../components/carpool/CarpoolCaseStudy.tsx", contents: [carpoolPt, carpoolEn] },
   { page: "../components/desks/DesksCaseStudy.tsx", contents: [desksPt, desksEn] },

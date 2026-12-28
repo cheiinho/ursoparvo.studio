@@ -71,7 +71,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
+              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler. No caso elo, a página inicial do produto aparece como imagem, e o texto dela não se pode ampliar à parte.",
           },
         ],
       },
@@ -89,7 +89,7 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 25 de Dezembro de 2026.",
+    reviewed: "Página revista em 28 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",

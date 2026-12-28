@@ -40,6 +40,10 @@
     --motion-place: 280ms;
   }
 
+  .work-table__row:nth-child(6) {
+    --motion-place: 350ms;
+  }
+
   /* Pictures and scenes: they open */
   .case-overview > .case-wide,
   .case-section

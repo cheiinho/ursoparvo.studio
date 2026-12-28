@@ -9,10 +9,13 @@ import { galleryEn } from "./gallery/en";
 import { galleryPt } from "./gallery/pt";
 import { intradayEn } from "./intraday/en";
 import { intradayPt } from "./intraday/pt";
+import { eloEn } from "./elo/en";
+import { eloPt } from "./elo/pt";
 import { kioskEn } from "./kiosk/en";
 import { kioskPt } from "./kiosk/pt";
 
 const CASES = [
+  { page: "elo/EloCaseStudy.tsx", contents: [eloPt, eloEn] },
   { page: "gallery/GalleryCaseStudy.tsx", contents: [galleryPt, galleryEn] },
   { page: "carpool/CarpoolCaseStudy.tsx", contents: [carpoolPt, carpoolEn] },
   { page: "desks/DesksCaseStudy.tsx", contents: [desksPt, desksEn] },

@@ -68,7 +68,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Known failures",
             detail:
-              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read.",
+              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read. In the elo case, the home page of the product appears as a picture, so its text cannot be enlarged on its own.",
           },
         ],
       },
@@ -86,7 +86,7 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 25 December 2026.",
+    reviewed: "Page reviewed on 28 December 2026.",
   },
   privacy: {
     title: "Privacy",

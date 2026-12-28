@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, it } from "vitest";
+import { eloEn } from "@/content/elo/en";
+import { eloPt } from "@/content/elo/pt";
 import { kioskEn } from "@/content/kiosk/en";
 import { kioskPt } from "@/content/kiosk/pt";
 import { carpoolEn } from "@/content/carpool/en";
@@ -58,7 +60,7 @@ describe("confidentiality", () => {
   });
 
   it("keeps case-study copy free of invented business metrics", () => {
-    const copy = [kioskEn, kioskPt, carpoolEn, carpoolPt, desksEn, desksPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
+    const copy = [eloEn, eloPt, kioskEn, kioskPt, carpoolEn, carpoolPt, desksEn, desksPt, galleryEn, galleryPt, intradayEn].flatMap(stringsOf);
     const found = copy.filter((text) => INVENTED.some((pattern) => pattern.test(text)));
     assert.deepEqual(found, []);
   });
