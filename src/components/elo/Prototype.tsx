@@ -57,7 +57,7 @@ export default function Prototype({ t, lang }: { t: Text; lang: Lang }) {
         </p>
       </div>
       <Client key={round} t={t} lang={lang} state={state} dispatch={dispatch} />
-      <Agenda t={t} lang={lang} state={state} dispatch={dispatch} />
+      <Agenda key={`agenda-${round}`} t={t} lang={lang} state={state} dispatch={dispatch} />
       <button
         type="button"
         className="el-key el-demo__reset"

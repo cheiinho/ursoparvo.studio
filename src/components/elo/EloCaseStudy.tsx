@@ -170,6 +170,10 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
         <Section id="site" kicker={c.site.kicker} title={c.site.title}>
           <p className="type-lede">{c.site.body}</p>
           <SiteTour t={c.site.lab} lang={lang} />
+          <a className="el-key el-key--strong" href="https://bookwithelo.com">
+            <Icon name="external" />
+            {c.site.visit}
+          </a>
         </Section>
       </Part>
 

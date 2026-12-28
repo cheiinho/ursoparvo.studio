@@ -35,7 +35,7 @@ export const galleryEn: GalleryContent = {
     resultLabel: "Outcome",
     result:
       "The component was validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content. The composition is set for each count.",
-    disclosure: "An anonymised case. The car is not the client’s. The component was rebuilt in code.",
+    disclosure: "An anonymised case, with no brand or model. The component was rebuilt in code.",
   },
   contents: {
     label: "Parts of the case",

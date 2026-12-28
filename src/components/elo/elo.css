@@ -177,7 +177,6 @@
 }
 
 .el-choice button,
-.el-example,
 .el-key {
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
@@ -190,7 +189,7 @@
   text-align: start;
 }
 
-.elo :is(.el-choice button, .el-inks button, .el-example, .el-stages button, .el-key, .el-tour__parts button)[aria-pressed="true"] {
+.elo :is(.el-choice button, .el-stages button, .el-key, .el-tour__parts button)[aria-pressed="true"] {
   border-color: var(--text);
   background: var(--text);
   color: var(--surface);

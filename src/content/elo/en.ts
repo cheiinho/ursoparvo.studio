@@ -225,7 +225,7 @@ export const eloEn: EloContent = {
       { trade: "Barber", gesture: "The brush takes away the last hairs." },
       { trade: "Car wash", gesture: "The sponge goes over the foam." },
       { trade: "Tattoo", gesture: "The gloves are on and the machine is in hand." },
-      { trade: "Nails", gesture: "One hand holds the other while the polish dries." },
+      { trade: "Nails", gesture: "One hand holds the other and the brush does the rest." },
       { trade: "Grooming", gesture: "The scissors trim the coat close to the ear." },
       { trade: "Garage", gesture: "The spanner gives one more turn." },
     ],
@@ -245,7 +245,7 @@ export const eloEn: EloContent = {
     },
     kicker: "Voice",
     title: "It talks like someone behind a counter",
-    body: "Short sentences, an informal tone, everyday words. The test is simple: a sixty-year-old in Castelo Branco has to understand it in five seconds. Each trade has its own line, and the line comes from the gesture in the photograph.",
+    body: "Short sentences, an informal tone, everyday words. The test is simple: a sixty-year-old in Castelo Branco has to understand it in five seconds. Each trade has its own line, and the line comes from the working day of the people in it.",
     choose: "Choose a trade",
     poster: "elo poster: {line}",
     pairs: [
@@ -384,6 +384,7 @@ export const eloEn: EloContent = {
     ],
   },
   site: {
+    visit: "Open bookwithelo.com",
     kicker: "Website",
     title: "The website that explains elo to people who never heard of it",
     body: "Seven parts, in the order of the doubts of someone who arrives. Each one answers a question and leads to the next.",
@@ -481,9 +482,9 @@ export const eloEn: EloContent = {
     stepsTitle: "Where AI was useful",
     steps: [
       { title: "Think", detail: "Argue against the idea, compare pricing models and walk through the cases that could go wrong." },
-      { title: "Plan", detail: "Settle on paper what gets done, what does not and why, before the first line of code." },
-      { title: "Build", detail: "Move in small steps, with 187 automated tests protecting every booking." },
-      { title: "Review", detail: "Audit accessibility, copy and booking rules before each version." },
+      { title: "Plan", detail: "Settle on paper what gets done, what does not and why, before moving to code." },
+      { title: "Build", detail: "Move in small steps, with 187 automated tests looking for mistakes." },
+      { title: "Review", detail: "Audit accessibility, copy and booking rules, and fix what fails." },
     ],
     game: {
       title: "Did it stay or go?",

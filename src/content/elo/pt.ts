@@ -224,7 +224,7 @@ export const eloPt = {
       { trade: "Barbeiro", gesture: "O pincel tira os últimos cabelos." },
       { trade: "Lavagem", gesture: "A esponja passa por cima da espuma." },
       { trade: "Tatuagem", gesture: "As luvas já estão calçadas e a máquina, na mão." },
-      { trade: "Unhas", gesture: "Uma mão segura a outra enquanto o verniz seca." },
+      { trade: "Unhas", gesture: "Uma mão segura a outra e o pincel faz o resto." },
       { trade: "Tosquia", gesture: "A tesoura acerta o pêlo junto à orelha." },
       { trade: "Oficina", gesture: "A chave aperta mais uma volta." },
     ],
@@ -244,7 +244,7 @@ export const eloPt = {
     },
     kicker: "Voz",
     title: "Fala como quem está ao balcão",
-    body: "Frases curtas, tratamento por tu, palavras de todos os dias. O teste é simples: uma pessoa de sessenta anos, em Castelo Branco, tem de perceber em cinco segundos. Cada ofício tem a sua frase, e a frase nasce do gesto que a fotografia mostra.",
+    body: "Frases curtas, tratamento por tu, palavras de todos os dias. O teste é simples: uma pessoa de sessenta anos, em Castelo Branco, tem de perceber em cinco segundos. Cada ofício tem a sua frase, e a frase nasce do dia de quem lá trabalha.",
     choose: "Escolha um ofício",
     poster: "Cartaz do elo: {line}",
     pairs: [
@@ -383,6 +383,7 @@ export const eloPt = {
     ],
   },
   site: {
+    visit: "Abrir bookwithelo.com",
     kicker: "Site",
     title: "O site que explica o elo a quem nunca ouviu falar dele",
     body: "Sete partes, pela ordem das dúvidas de quem chega. Cada uma responde a uma pergunta e abre caminho para a seguinte.",
@@ -480,9 +481,9 @@ export const eloPt = {
     stepsTitle: "Onde a IA foi útil",
     steps: [
       { title: "Pensar", detail: "Contrariar a ideia, comparar modelos de preço e percorrer os casos que podiam correr mal." },
-      { title: "Planear", detail: "Fechar no papel o que se faz, o que não se faz e porquê, antes da primeira linha de código." },
-      { title: "Construir", detail: "Avançar em passos pequenos, com 187 testes automáticos a proteger cada marcação." },
-      { title: "Rever", detail: "Auditar acessibilidade, textos e regras de marcação antes de cada versão." },
+      { title: "Planear", detail: "Fechar no papel o que se faz, o que não se faz e porquê, antes de passar ao código." },
+      { title: "Construir", detail: "Avançar em passos pequenos, com 187 testes automáticos à procura de erros." },
+      { title: "Rever", detail: "Auditar acessibilidade, textos e regras de marcação, e corrigir o que falha." },
     ],
     game: {
       title: "Ficou ou saiu?",

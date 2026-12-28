@@ -35,7 +35,7 @@ export const galleryPt: GalleryContent = {
     resultLabel: "Resultado",
     result:
       "O componente foi validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição está definida para cada quantidade.",
-    disclosure: "Caso anonimizado. O carro não é do cliente. O componente foi reconstruído em código.",
+    disclosure: "Caso anonimizado, sem marca nem modelo. O componente foi reconstruído em código.",
   },
   contents: {
     label: "Partes do caso",

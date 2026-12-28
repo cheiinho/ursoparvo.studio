@@ -53,7 +53,7 @@ export default function Uses({
           <div className="el-profile">
             <div className="el-profile__top">
               <span className="el-avatar" aria-hidden="true">
-                {shown[0]}
+                {[...shown][0]}
               </span>
               <p className="el-strong">{shown}</p>
             </div>
