@@ -3,20 +3,21 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { useDark } from "@/lib/useDark";
+import { createInk } from "./ink";
 import "./hero.css";
 
 /** Same query as hero.css */
 const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const STILL = "(prefers-reduced-motion: reduce)";
+/** The longest a change of theme takes in hero.css, and a little more. */
+const NIGHTFALL = 1700;
 
 type Shape = "desktop" | "mobile";
 type Theme = "light" | "dark";
 
-/** How long a film may cover for the one of the other theme while it loads. */
-const HANDOVER = 900;
-
-const film = (shape: Shape, theme: Theme) => `/hero/pescar-${shape}-${theme}`;
-const poster = (shape: Shape, theme: Theme) => `${film(shape, theme)}-poster.webp`;
+/** A new film needs a new name: browsers keep the files for days. */
+const film = (shape: Shape) => `/hero/urso-${shape}`;
+const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-poster.webp`;
 
 function useMedia(query: string): boolean | null {
   return useSyncExternalStore<boolean | null>(
@@ -37,9 +38,10 @@ type HeroProps = {
 
 /**
  * The bear on the home page, always fishing: it reels the river onto a stick,
- * catches a fish, eats it and casts the river back. One film for each theme,
- * drawing for drawing the same, so a change of theme goes on from where it was.
- * The server sends the first drawing, which is also where the film starts.
+ * catches a fish, eats it and casts the river back. There is one film, with
+ * neither colour nor background, painted on a canvas with the colours of the
+ * page, so the bear and the page change theme together. The server sends the
+ * first drawing, which is also where the film starts.
  */
 export default function Hero({ alt, labels }: HeroProps) {
   const dark = useDark();
@@ -47,74 +49,127 @@ export default function Hero({ alt, labels }: HeroProps) {
   const still = useMedia(STILL);
   const shape: Shape | null = portrait === null ? null : portrait ? "mobile" : "desktop";
   const theme: Theme | null = dark === null ? null : dark ? "dark" : "light";
-  const source = shape && theme ? film(shape, theme) : null;
 
   /** What the visitor chose; until then, what the system asks for. */
   const [choice, setChoice] = useState<boolean | null>(null);
   /** The browser does not start films by itself, as an iPhone in low power mode. */
   const [refused, setRefused] = useState(false);
-  /** The film on screen, in place of the first drawing. After a change of theme it
-      is still the old one, held where it was, until the new one has a picture. */
-  const [shown, setShown] = useState<string | null>(null);
-  const [failed, setFailed] = useState<string | null>(null);
-
   /** The first drawing has arrived, so the film no longer competes with it. */
   const [ready, setReady] = useState(false);
-  const [animationShown, setAnimationShown] = useState<string | null>(null);
+  /** The film on the canvas, in place of the first drawing. */
+  const [shown, setShown] = useState<Shape | null>(null);
+  /** It does not load, or there is no canvas to paint it on. */
+  const [failed, setFailed] = useState<Shape | "canvas" | null>(null);
+  /** Times the browser took the canvas away and gave it back. */
+  const [losses, setLosses] = useState(0);
+  const [animationShown, setAnimationShown] = useState<Theme | null>(null);
 
-  const broken = source !== null && failed === source;
+  const broken = failed === "canvas" || (shape !== null && failed === shape);
   // Phones have an animated image for when films are refused; wide screens keep the drawing.
   const animated = shape === "mobile" && (refused || broken);
   const paused = choice ?? (still || (refused && !animated) || false);
-  const showFilm = source !== null && ready && !broken && !animated && !(still && choice === null);
-  const leaving = showFilm && shown !== null && shown !== source && shape !== null && shown.includes(shape) ? shown : null;
-  const films = showFilm ? [...(leaving ? [leaving] : []), source] : [];
-  const showAnimation = animated && source !== null && !paused;
-  const covered = films.some((name) => name === shown) || (showAnimation && animationShown === source);
+  const showFilm = shape !== null && ready && !broken && !animated && !(still && choice === null);
+  const showAnimation = animated && theme !== null && !paused;
+  const covered = (showFilm && shown === shape) || (showAnimation && animationShown === theme);
 
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  /** Where the bear was, kept through a change of theme or of shape. */
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  /** Where the bear was, kept through a change of shape. */
   const time = useRef(0);
 
+  // From the film to the canvas.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !showFilm) return;
+    const canvas = canvasRef.current;
+    const frame = frameRef.current;
+    if (!video || !canvas || !frame || !showFilm) return;
     // React sets the property only; iOS looks for the attribute.
     video.muted = true;
     video.defaultMuted = true;
 
-    const resume = () => {
-      if (time.current > 0 && Math.abs(video.currentTime - time.current) > 0.2) video.currentTime = time.current;
+    const ink = createInk(canvas);
+    if (!ink) {
+      const timer = window.setTimeout(() => setFailed("canvas"));
+      return () => window.clearTimeout(timer);
+    }
+
+    // The colours come from the style sheet, on the same clock as the page.
+    const style = getComputedStyle(frame);
+    const line = () => Number.parseFloat(style.getPropertyValue("--night-line")) || 0;
+    const fill = () => Number.parseFloat(style.getPropertyValue("--night-fill")) || 0;
+
+    let first = true;
+    const paint = () => {
+      if (!ink.draw(video, line(), fill())) return;
+      time.current = video.currentTime;
+      if (first) setShown(shape);
+      first = false;
     };
-    const keep = () => {
-      if (!video.seeking && video.readyState >= 2) time.current = video.currentTime;
+
+    let stopped = false;
+    let call = 0;
+    const each = typeof video.requestVideoFrameCallback === "function";
+    const next = () => {
+      if (stopped) return;
+      call = each ? video.requestVideoFrameCallback(step) : requestAnimationFrame(step);
+    };
+    const step = () => {
+      if (each || !video.paused) paint();
+      next();
+    };
+    next();
+
+    let turning = 0;
+    const turn = () => {
+      cancelAnimationFrame(turning);
+      const start = performance.now();
+      const tick = (now: number) => {
+        ink.tint(line(), fill());
+        turning = now - start < NIGHTFALL ? requestAnimationFrame(tick) : 0;
+      };
+      turning = requestAnimationFrame(tick);
+    };
+    const themes = new MutationObserver(turn);
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    const resume = () => {
+      if (time.current > 0 && video.currentTime !== time.current) video.currentTime = time.current;
+      // The canvas is new and the film is not: a paused one has no new picture to announce.
+      else if (video.paused) paint();
     };
     if (video.readyState >= 1) resume();
     else video.addEventListener("loadedmetadata", resume, { once: true });
-    video.addEventListener("timeupdate", keep);
-    return () => {
-      keep();
-      video.removeEventListener("loadedmetadata", resume);
-      video.removeEventListener("timeupdate", keep);
+    // A film that does not play still has a picture to show.
+    for (const event of ["loadeddata", "seeked"]) video.addEventListener(event, paint);
+    // A computer that wakes up, or a phone short of memory: the drawing stands in until the canvas is back.
+    const lost = (event: Event) => {
+      event.preventDefault();
+      setShown(null);
+      if (losses >= 3) setFailed("canvas");
     };
-  }, [showFilm, source]);
+    const restored = () => setLosses((count) => count + 1);
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", restored);
+    return () => {
+      stopped = true;
+      if (each) video.cancelVideoFrameCallback(call);
+      else cancelAnimationFrame(call);
+      cancelAnimationFrame(turning);
+      themes.disconnect();
+      video.removeEventListener("loadedmetadata", resume);
+      for (const event of ["loadeddata", "seeked"]) video.removeEventListener(event, paint);
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
+      setShown(null);
+    };
+  }, [showFilm, shape, losses]);
 
-  // A film that leaves the page takes its picture with it.
-  useEffect(() => {
-    if (!showFilm) return;
-    return () => setShown(null);
-  }, [showFilm, shape]);
-
-  // A slow connection: the first drawing of the new theme, rather than nothing.
-  useEffect(() => {
-    if (!leaving) return;
-    const timer = window.setTimeout(() => setShown((now) => (now === leaving ? null : now)), HANDOVER);
-    return () => window.clearTimeout(timer);
-  }, [leaving]);
-
+  // Playing, while it is on screen.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !showFilm || paused) return;
+    const frame = frameRef.current;
+    if (!video || !frame || !showFilm || paused) return;
 
     let visible = false;
     let watchdog = 0;
@@ -142,7 +197,7 @@ export default function Hero({ alt, labels }: HeroProps) {
       if (visible) play();
       else video.pause();
     });
-    observer.observe(video);
+    observer.observe(frame);
     document.addEventListener("visibilitychange", play);
     return () => {
       visible = false;
@@ -151,14 +206,13 @@ export default function Hero({ alt, labels }: HeroProps) {
       document.removeEventListener("visibilitychange", play);
       video.pause();
     };
-  }, [showFilm, source, shape, paused]);
+  }, [showFilm, shape, paused]);
 
   const toggle = () => {
     // Safari only starts a film it refused before from inside the press itself.
     flushSync(() => setChoice(!paused));
     if (paused) videoRef.current?.play().catch(() => {});
   };
-
 
   return (
     <div className="home-hero">
@@ -176,12 +230,11 @@ export default function Hero({ alt, labels }: HeroProps) {
           />
         )),
       )}
-      <div className="home-hero__frame" role="img" aria-label={alt}>
+      <div ref={frameRef} className="home-hero__frame" role="img" aria-label={alt}>
         {(["light", "dark"] as const).map((each) => (
           <picture key={each} className={`home-hero__still home-hero__still--${each}`} hidden={covered}>
             <source media={PORTRAIT} srcSet={poster("mobile", each)} />
-            {/* Served as drawn: the image optimiser could shift the yellow. Lazy, so the
-                theme that hides it never asks for it. */}
+            {/* Lazy, so the theme that hides it never asks for it. */}
             <img
               ref={(node) => {
                 // It may have loaded before hydration.
@@ -196,35 +249,32 @@ export default function Hero({ alt, labels }: HeroProps) {
             />
           </picture>
         ))}
-        {films.map((name) => (
-          <video
-            key={name}
-            ref={name === source ? videoRef : undefined}
-            className={`home-hero__film home-hero__film--${name.endsWith("dark") ? "dark" : "light"}`}
-            data-shown={name === shown ? "" : undefined}
-            muted
-            loop
-            playsInline
-            disablePictureInPicture
-            preload="auto"
-            aria-hidden="true"
-            tabIndex={-1}
-            onPlaying={() => setShown(name)}
-            onSeeked={() => setShown(name)}
-          >
-            <source src={`${name}.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-            <source src={`${name}.mp4`} type="video/mp4" onError={() => setFailed(name)} />
-          </video>
-        ))}
+        {showFilm ? (
+          <div key={shape} data-shown={shown === shape ? "" : undefined} className="home-hero__film" aria-hidden="true">
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              preload="auto"
+              tabIndex={-1}
+            >
+              <source src={`${film(shape)}.av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
+              <source src={`${film(shape)}.mp4`} type="video/mp4" onError={() => setFailed(shape)} />
+            </video>
+            <canvas ref={canvasRef} />
+          </div>
+        ) : null}
         {showAnimation ? (
           // eslint-disable-next-line @next/next/no-img-element -- animated, and served as drawn
           <img
-            key={source}
-            src={`${source}.webp`}
+            key={theme}
+            src={`${film("mobile")}-${theme}.webp`}
             alt=""
-            className={`home-hero__film home-hero__film--${theme}`}
-            data-shown={animationShown === source ? "" : undefined}
-            onLoad={() => setAnimationShown(source)}
+            className="home-hero__film"
+            data-shown={animationShown === theme ? "" : undefined}
+            onLoad={() => setAnimationShown(theme)}
           />
         ) : null}
       </div>

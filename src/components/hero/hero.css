@@ -23,6 +23,18 @@
   initial-value: #e5e5e5;
 }
 
+@property --night-line {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --night-fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /*
  * Home hero: the bear fishes, in ink on yellow by day and in yellow on black by
  * night. The header sits on the empty top of the frame: the drawing starts at 16% of the
@@ -135,58 +147,74 @@ body:has(.shell--hero) {
 }
 
 /*
- * One drawing for each theme, and its film over it. Each carries its own page
- * colour, which darken and lighten turn into the colour of the page underneath:
- * no edge shows while a change of theme crosses from one to the other.
+ * The drawing has no background: what is behind the bear is the page. The film
+ * is painted by ink.ts, which reads two numbers from here on every frame of a
+ * change of theme: the lines turn over with the text, and the bear is yellow
+ * from the first moment of the night to the last.
  */
-.home-hero__still {
-  display: contents;
+.home-hero__frame {
+  --night-line: 0;
+  --night-fill: 0;
+
+  transition:
+    --night-line 160ms linear 500ms,
+    --night-fill 0s linear 1500ms;
+}
+
+.dark .home-hero__frame {
+  --night-line: 1;
+  --night-fill: 1;
+
+  transition: --night-line 160ms linear 500ms;
+}
+
+/* The film leaves out the empty yellow above and below: rows 60 to 780 of 900 */
+.home-hero__still img,
+.home-hero__film {
+  position: absolute;
+  top: calc(0.06667 * var(--frame-h));
+  left: 50%;
+  width: calc(var(--frame-h) * 16 / 9);
+  max-width: none;
+  height: calc(0.8 * var(--frame-h));
+  translate: -50% 0;
+}
+
+/* The tall frame: closer to the bear, with the river at 72% */
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__still img,
+  .home-hero__film {
+    top: calc(0.4009 * var(--frame-h));
+    width: calc(0.5625 * var(--frame-h));
+    height: calc(0.3375 * var(--frame-h));
+  }
+}
+
+/* Where the band is narrower than the screen, the river fades out instead of being cut */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .home-hero__still img,
+  .home-hero__film {
+    mask-image: linear-gradient(90deg, transparent, #000 9%);
+  }
+}
+
+.home-hero__film :is(canvas, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The video is only the source of the canvas */
+.home-hero__film video,
+.home-hero__film:not([data-shown]) {
+  opacity: 0;
 }
 
 .home-hero__still[hidden],
 .dark .home-hero__still--light,
 :root:not(.dark) .home-hero__still--dark {
   display: none;
-}
-
-.home-hero__frame :is(img, video) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.home-hero__still--light img,
-.home-hero__film--light {
-  mix-blend-mode: darken;
-}
-
-.home-hero__still--dark img,
-.home-hero__film--dark {
-  mix-blend-mode: lighten;
-}
-
-/* Until it plays, the drawing under it is what shows */
-.home-hero__film:not([data-shown]) {
-  opacity: 0;
-}
-
-/* The tall frame: only the band with the drawing, with the river at 72% */
-@media (max-aspect-ratio: 1/1) {
-  .home-hero__frame :is(img, video) {
-    inset: 42% 0 auto;
-    height: calc(0.32 * var(--frame-h));
-  }
-}
-
-/* Where the band is narrower than the screen, the river fades out instead of being cut */
-@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
-  .home-hero__frame :is(img, video) {
-    --edge: calc(50% - 0.28125 * var(--frame-h));
-
-    mask-image: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) + 0.05 * var(--frame-h)));
-  }
 }
 
 /* Whatever moves by itself can be stopped (WCAG 2.2.2) */
