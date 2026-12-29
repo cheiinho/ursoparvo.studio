@@ -16,7 +16,7 @@ type Shape = "desktop" | "mobile";
 type Theme = "light" | "dark";
 
 /** A new film needs a new name: browsers keep the files for days. */
-const film = (shape: Shape) => `/hero/urso-${shape}`;
+const film = (shape: Shape) => `/hero/pesca-${shape}`;
 const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-poster.webp`;
 
 function useMedia(query: string): boolean | null {
