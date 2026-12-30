@@ -95,7 +95,7 @@ describe("intraday dataset", () => {
     assert.equal(span, "10:00 to 11:00");
     assert.equal(
       affectedPeriodLabel(intradayEn.decisionThree.periodPrefix, dataset.affected.start, dataset.affected.end),
-      intradayEn.decisionThree.periodLabel,
+      "Affected period, 10:00 to 11:00",
     );
   });
 });

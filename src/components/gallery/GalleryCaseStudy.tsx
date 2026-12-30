@@ -223,50 +223,50 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
             </dl>
           </div>
           <div className="case-questions">
-          <More title={c.languages.changesTitle}>
-            <Points items={c.languages.changes} />
-          </More>
-          <More title={c.languages.tableTitle}>
-            <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
-              <table className="gg-table gg-table--ink">
-                <caption className="sr-only">{c.languages.tableTitle}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{c.languages.headers.language}</th>
-                    <th scope="col">{c.languages.headers.headline}</th>
-                    <th scope="col">{c.languages.headers.direction}</th>
-                    <th scope="col">{c.languages.headers.breaks}</th>
-                    <th scope="col">{c.languages.headers.type}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {LANGUAGE_LIST.map((language) => {
-                    const { name, tag: code, dir, size, leading } = LANGUAGES[language];
-                    return (
-                      <tr key={language}>
-                        <th scope="row" lang={code}>
-                          {name}
-                        </th>
-                        <td>
-                          <span className="gg-script" {...inLanguage(language)}>
-                            {TRANSLATIONS[language].library.display.headline}
-                          </span>
-                        </td>
-                        <td>{c.languages.direction[dir]}</td>
-                        <td>{c.languages.breaks[language]}</td>
-                        <td>
-                          {fill(c.languages.type, {
-                            size: Math.round(size * 100),
-                            leading: String(leading).replace(".", c.formats.decimal),
-                          })}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </More>
+            <More title={c.languages.changesTitle}>
+              <Points items={c.languages.changes} />
+            </More>
+            <More title={c.languages.tableTitle}>
+              <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
+                <table className="gg-table gg-table--ink">
+                  <caption className="sr-only">{c.languages.tableTitle}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{c.languages.headers.language}</th>
+                      <th scope="col">{c.languages.headers.headline}</th>
+                      <th scope="col">{c.languages.headers.direction}</th>
+                      <th scope="col">{c.languages.headers.breaks}</th>
+                      <th scope="col">{c.languages.headers.type}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {LANGUAGE_LIST.map((language) => {
+                      const { name, tag: code, dir, size, leading } = LANGUAGES[language];
+                      return (
+                        <tr key={language}>
+                          <th scope="row" lang={code}>
+                            {name}
+                          </th>
+                          <td>
+                            <span className="gg-script" {...inLanguage(language)}>
+                              {TRANSLATIONS[language].library.display.headline}
+                            </span>
+                          </td>
+                          <td>{c.languages.direction[dir]}</td>
+                          <td>{c.languages.breaks[language]}</td>
+                          <td>
+                            {fill(c.languages.type, {
+                              size: Math.round(size * 100),
+                              leading: String(leading).replace(".", c.formats.decimal),
+                            })}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </More>
           </div>
         </Section>
 
@@ -284,7 +284,7 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
           <GalleryBuilder ui={c.ui} translations={TRANSLATIONS} />
         </Section>
 
-        <Section id="behaviour" head={c.behaviour.head} evidence={c.labels.exploration}>
+        <Section id="behaviour" head={c.behaviour.head} lede={c.behaviour.lede} evidence={c.labels.exploration}>
           <Points items={c.behaviour.items} />
         </Section>
       </Part>

@@ -23,8 +23,6 @@ export const PLANS = [
   { id: "studio", monthly: 54.95, yearly: 527, agendas: 5 },
 ] as const;
 
-export type PlanId = (typeof PLANS)[number]["id"];
-
 export type Business = { bookings: number; ticket: number; newShare: number };
 
 const round = (value: number) => Math.round(value * 100) / 100;

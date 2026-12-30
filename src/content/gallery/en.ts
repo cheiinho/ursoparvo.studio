@@ -25,7 +25,7 @@ export const galleryEn: GalleryContent = {
       },
       {
         term: "Role",
-        detail: "Interface design, in 2025, with the Design System, Marketing and Development teams.",
+        detail: "Interface design, in an interface design team, in 2025. With Design System, Marketing and Development.",
       },
       {
         term: "What was done",
@@ -288,6 +288,7 @@ export const galleryEn: GalleryContent = {
   },
   behaviour: {
     head: { subject: "Rules.", detail: "How the component behaves." },
+    lede: "The rules describe the reconstruction, not the version the client developed.",
     items: [
       { title: "Three columns or one", detail: "The component's width decides, not the screen's." },
       { title: "Focal point for the crop", detail: "The chosen point is never left out." },
@@ -333,7 +334,6 @@ export const galleryEn: GalleryContent = {
     limitsTitle: "What is not known",
     limits: [
       "It is live, according to contacts in the team. Involvement ended before launch, and there is no data on which markets use it or with what results.",
-      "The rules describe the reconstruction, not the version the client developed.",
     ],
     delivered: {
       title: "Part of the delivery",

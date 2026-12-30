@@ -61,9 +61,6 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "label" | "statement" |
 };
 
 const en = intradayEn;
-const story =
-  "Como planeador de recursos, quero actualizar a minha previsão com base em mudanças inesperadas, para tomar decisões de dimensionamento informadas.";
-
 const constraintsPt = [
   "Só o próprio dia, no fuso horário da conta.",
   "Verificar ao longo do dia, pelo menos a cada 30 minutos. Uma verificação não é uma nova previsão.",
@@ -89,8 +86,6 @@ export const intradayPt: IntradayContent = {
     illustrative: "Ilustrativo",
   },
   caseUi: {
-    domain: "Domínio",
-    surfaces: "Superfícies",
     sessionsMore: "O que as sessões não resolveram",
     notDocumented: "O que não se sabe",
     briefMore: "O brief, as regras e o que o design não decidiu",
@@ -130,7 +125,8 @@ export const intradayPt: IntradayContent = {
       { title: "O pico é ao almoço", detail: "O volume sobe durante umas horas e depois cai." },
       { title: "Há gente a mais", detail: "Onde cabe uma formação sem baixar o nível de serviço?" },
     ],
-    story,
+    story:
+      "Como planeador de recursos, quero actualizar a minha previsão com base em mudanças inesperadas, para tomar decisões de dimensionamento informadas.",
     storySource: "A necessidade, como está nos requisitos.",
   },
   rules: {
@@ -180,18 +176,14 @@ export const intradayPt: IntradayContent = {
     ],
   },
   brief: {
-    heading: "O brief",
-    story,
     note: "Os requisitos tratam isto como mitigação. Nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha que a página não finge resolvida: automatizar por fila, ou deixar alguém decidir quando correr.",
-    constraints: constraintsPt.slice(0, en.brief.constraints.length).map((text) => ({ summary: text, body: text })),
+    constraints: constraintsPt,
   },
   target: {
     label: "Alvo",
     body: "Um alvo, não um resultado. O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original. Nada no material mostra que isso foi medido.",
   },
   system: {
-    back: "Anterior",
-    next: "Seguinte",
     steps: [
       { id: 1, clock: "Verificação das 09:30", stateName: "Em observação", },
       {
@@ -215,7 +207,6 @@ export const intradayPt: IntradayContent = {
         stateName: "Previsão actualizada",
       },
     ],
-    columns: { time: "Hora", forecast: "Previsão", actual: "Real" },
   },
   decisionOne: {
     message:
@@ -231,11 +222,6 @@ export const intradayPt: IntradayContent = {
     disclosure: "Configurações existentes da fila",
   },
   decisionTwo: {
-    states: [
-      { id: "watching", label: "Em observação", status: "Em observação. Sem anúncio." },
-      { id: "inProgress", label: "Em curso", status: "Reprevisão em curso." },
-      { id: "updated", label: "Actualizada", status: "Previsão actualizada." },
-    ],
     surfaces: [
       { id: "forecast", label: "Previsão" },
       { id: "teamSchedule", label: "Horário da equipa" },
@@ -272,7 +258,6 @@ export const intradayPt: IntradayContent = {
     showForecast: "Mostrar este período na previsão",
     showSchedule: "Mostrar este período no horário",
     periodPrefix: "Período afectado",
-    periodLabel: "Período afectado, 10:00 a 11:00",
     scheduleNote:
       "O período no horário. O que a simulação de horários mudou não está documentado.",
     chartRegion: "Previsão de Suporte",
@@ -346,7 +331,6 @@ export const intradayPt: IntradayContent = {
     forecast: "Previsão",
     actual: "Real",
     previous: "Anterior",
-    current: "Previsão actual",
     newForecast: "Nova previsão",
     contacts: "Contactos",
     pending: "Ainda sem valor",
@@ -413,7 +397,6 @@ export const intradayPt: IntradayContent = {
     explore: "Como explorar",
     region: "Produto reconstruído",
     product: "Gestão de força de trabalho",
-    reconstruction: "Interface reconstruída, textos revistos",
     sentence:
       "Reconstrução. A interacção segue o protótipo, com textos revistos. A interface não é uma captura de ecrã histórica, e os dados não são os da empresa.",
   },

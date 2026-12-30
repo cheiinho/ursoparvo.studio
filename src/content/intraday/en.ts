@@ -15,14 +15,6 @@ export const intradayEn: IntradayContent = {
     exploration: "Design exploration",
     illustrative: "Illustrative",
   },
-  legend: [
-    "requirement",
-    "context",
-    "inference",
-    "reconstruction",
-    "exploration",
-    "illustrative",
-  ],
   experience: {
     position: "Decision {n} of {total}",
     solutions: [
@@ -170,38 +162,14 @@ export const intradayEn: IntradayContent = {
     ],
   },
   brief: {
-    heading: "The brief",
-    story:
-      "As a resource planner, I want to update my forecast based on unexpected changes, so that I can make informed staffing decisions.",
     note: "The requirements treat this as mitigation. Not every customer wants it every day. They also say research was still needed on a choice the page does not pretend was settled: automate it per queue, or let someone decide when to run it.",
     constraints: [
-      {
-        summary: "Same day, in the account time zone.",
-        body: "Same day, in the account time zone.",
-      },
-      {
-        summary: "Check through the day, at least every 30 minutes. A check is not a new forecast.",
-        body: "Check through the day, at least every 30 minutes. A check is not a new forecast.",
-      },
-      {
-        summary:
-          "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
-        body: "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
-      },
-      {
-        summary: "Use a different method from the ordinary forecast. Keep the original as a baseline.",
-        body: "Use a different method from the ordinary forecast. Keep the original as a baseline.",
-      },
-      {
-        summary:
-          "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation's result is not in the design material.",
-        body: "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation's result is not in the design material.",
-      },
-      {
-        summary:
-          "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
-        body: "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
-      },
+      "Same day, in the account time zone.",
+      "Check through the day, at least every 30 minutes. A check is not a new forecast.",
+      "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
+      "Use a different method from the ordinary forecast. Keep the original as a baseline.",
+      "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation's result is not in the design material.",
+      "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
     ],
   },
   target: {
@@ -209,8 +177,6 @@ export const intradayEn: IntradayContent = {
     body: "Target, not a result. The brief asked for a 10% improvement in intraday accuracy over the original forecast. Nothing in the material shows that this was measured.",
   },
   system: {
-    back: "Back",
-    next: "Next",
     steps: [
       {
         id: 1,
@@ -238,7 +204,6 @@ export const intradayEn: IntradayContent = {
         stateName: "Forecast updated",
       },
     ],
-    columns: { time: "Time", forecast: "Forecast", actual: "Actual" },
   },
   decisionOne: {
     message:
@@ -254,11 +219,6 @@ export const intradayEn: IntradayContent = {
     disclosure: "Existing queue settings",
   },
   decisionTwo: {
-    states: [
-      { id: "watching", label: "Watching", status: "Watching. No announcement." },
-      { id: "inProgress", label: "In progress", status: "Reforecast in progress." },
-      { id: "updated", label: "Updated", status: "Forecast updated." },
-    ],
     surfaces: [
       { id: "forecast", label: "Forecast" },
       { id: "teamSchedule", label: "Team schedule" },
@@ -295,7 +255,6 @@ export const intradayEn: IntradayContent = {
     showForecast: "Show this period on the forecast",
     showSchedule: "Show this period on the schedule",
     periodPrefix: "Affected period",
-    periodLabel: "Affected period, 10:00 to 11:00",
     scheduleNote:
       "The period on the schedule. What the scheduling simulation changed is not documented.",
     chartRegion: "Support forecast",
@@ -369,7 +328,6 @@ export const intradayEn: IntradayContent = {
     forecast: "Forecast",
     actual: "Actual",
     previous: "Previous",
-    current: "Current forecast",
     newForecast: "New forecast",
     contacts: "Contacts",
     pending: "Not yet",
@@ -380,8 +338,6 @@ export const intradayEn: IntradayContent = {
     scenarioSummary: "Forecast and actual contacts up to 11:00, by quarter-hour.",
   },
   caseUi: {
-    domain: "Domain",
-    surfaces: "Surfaces",
     sessionsMore: "What the sessions did not settle",
     notDocumented: "What is not known",
     briefMore: "The brief, the rules and what design did not decide",
@@ -442,7 +398,6 @@ export const intradayEn: IntradayContent = {
     explore: "How to explore",
     region: "Reconstructed product",
     product: "Workforce management",
-    reconstruction: "Reconstructed interface, revised text",
     sentence:
       "Reconstruction. The interaction follows the prototype, with revised text. The interface is not a historical screenshot, and the data is not the company’s.",
   },

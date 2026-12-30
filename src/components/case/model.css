@@ -147,11 +147,7 @@
   min-height: 44px;
 }
 
-/* One radius, and no icons in the index */
-.case-model :is(.case-more, .case-checklist, .case-estimate, .case-bar__face, .case-index a) {
-  border-radius: var(--radius-ui);
-}
-
+/* No icons in the index */
 .case-model .case-index ul ul a {
   padding-inline-start: calc(var(--space-3) * 2);
 }

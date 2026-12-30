@@ -217,7 +217,7 @@ export type GalleryContent = {
     rules: Titled[];
   };
   demo: { head: TwoTone; body: string; steps: string[]; stepsTitle: string };
-  behaviour: { head: TwoTone; items: Titled[] };
+  behaviour: { head: TwoTone; lede: string; items: Titled[] };
   outcome: {
     head: TwoTone;
     body: string;

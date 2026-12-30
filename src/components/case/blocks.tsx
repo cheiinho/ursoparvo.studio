@@ -164,15 +164,12 @@ type CardItem = { title: string; detail?: string; points?: readonly string[] };
 export function Cards({
   items,
   icons,
-  strong = false,
 }: {
   items: readonly CardItem[];
   icons: readonly IconName[];
-  /** Ink background, for what has to stand out from the cards around it. */
-  strong?: boolean;
 }) {
   return (
-    <ul className={`case-cards ${strong ? "case-cards--strong" : ""}`} data-count={items.length}>
+    <ul className="case-cards" data-count={items.length}>
       {items.map((item, index) => (
         <li key={item.title}>
           <Icon name={icons[index]} />

@@ -57,15 +57,9 @@ export type Person = {
   shiftEnd: string;
 };
 
-export type Constraint = {
-  summary: string;
-  body: string;
-};
-
 export type IntradayContent = {
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
-  legend: EvidenceKind[];
   experience: {
     /** "Decision {n} of {total}" */
     position: string;
@@ -105,22 +99,14 @@ export type IntradayContent = {
     /** Spec sheet: the same fields as every case. Only what the case documents. */
     facts: Array<{ term: string; detail: string; tags?: boolean }>;
   };
-  brief: {
-    heading: string;
-    story: string;
-    note: string;
-    constraints: Constraint[];
-  };
+  brief: { note: string; constraints: string[] };
   target: { label: string; body: string };
   system: {
-    back: string;
-    next: string;
     steps: Array<{
       id: StepId;
       clock: string;
       stateName: string;
     }>;
-    columns: { time: string; forecast: string; actual: string };
   };
   decisionOne: {
     message: string;
@@ -134,7 +120,6 @@ export type IntradayContent = {
     disclosure: string;
   };
   decisionTwo: {
-    states: Array<{ id: ShellState; label: string; status: string }>;
     surfaces: Array<{ id: SurfaceId; label: string }>;
     start: string;
     completed: string;
@@ -166,7 +151,6 @@ export type IntradayContent = {
     showForecast: string;
     showSchedule: string;
     periodPrefix: string;
-    periodLabel: string;
     scheduleNote: string;
     chartRegion: string;
     columns: { time: string; previous: string; current: string; actual: string };
@@ -191,7 +175,6 @@ export type IntradayContent = {
     forecast: string;
     actual: string;
     previous: string;
-    current: string;
     newForecast: string;
     contacts: string;
     /** A quarter-hour that has not happened yet. */
@@ -203,8 +186,6 @@ export type IntradayContent = {
   };
   /** Fixed labels of the case-study page (not of the reconstructed product). */
   caseUi: {
-    domain: string;
-    surfaces: string;
     sessionsMore: string;
     notDocumented: string;
     briefMore: string;
@@ -237,7 +218,6 @@ export type IntradayContent = {
     explore: string;
     region: string;
     product: string;
-    reconstruction: string;
     sentence: string;
   };
 };

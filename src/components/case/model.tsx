@@ -84,7 +84,7 @@ export function CaseStudy({
 type SectionProps = {
   id: string;
   head: TwoTone;
-  lede?: string;
+  lede: string;
   /** What kind of evidence stands behind the section, in words. */
   evidence?: string;
   children?: React.ReactNode;
@@ -95,7 +95,7 @@ export function Section({ id, head, lede, evidence, children }: SectionProps) {
     <section id={id} className="case-chapter" aria-labelledby={`${id}-title`}>
       <Headline id={`${id}-title`} {...head} />
       <div className="case-chapter__intro">
-        {lede ? <p className="type-lede">{lede}</p> : null}
+        <p className="type-lede">{lede}</p>
         {evidence ? <p className="type-nota text-secondary">{evidence}</p> : null}
       </div>
       {children}

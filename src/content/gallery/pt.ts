@@ -26,7 +26,7 @@ export const galleryPt: GalleryContent = {
       {
         term: "Papel",
         detail:
-          "Design de interfaces, em 2025, com as equipas de Design System, Marketing e Desenvolvimento.",
+          "Design de interfaces, numa equipa de design de interface, em 2025. Com Design System, Marketing e Desenvolvimento.",
       },
       {
         term: "O que foi feito",
@@ -289,6 +289,7 @@ export const galleryPt: GalleryContent = {
   },
   behaviour: {
     head: { subject: "Regras.", detail: "Como o componente se comporta." },
+    lede: "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     items: [
       { title: "Três colunas ou uma", detail: "Decide a largura do componente, não a do ecrã." },
       { title: "Ponto de foco no corte", detail: "O ponto escolhido nunca fica de fora." },
@@ -334,7 +335,6 @@ export const galleryPt: GalleryContent = {
     limitsTitle: "O que não se sabe",
     limits: [
       "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
-      "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     ],
     delivered: {
       title: "Fez parte da entrega",

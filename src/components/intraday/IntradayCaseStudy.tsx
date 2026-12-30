@@ -89,7 +89,7 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
             <More title={caseUi.briefMore}>
               <ul className="case-limits case-measure">
                 {brief.constraints.map((item) => (
-                  <li key={item.summary}>{item.body}</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
               <p>{brief.note}</p>
