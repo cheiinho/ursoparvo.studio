@@ -100,7 +100,7 @@ export const pagesPt: InfoPages = {
       {
         title: "Se escrever um email",
         items: [
-          { term: "Quem recebe", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra." },
+          { term: "Quem recebe", detail: "João Leite, Urso-Parvo Studio, Coimbra." },
           { term: "Que dados", detail: "O seu endereço e o que escrever na mensagem." },
           { term: "Para quê", detail: "Para responder. A mensagem não passa pelo site." },
           { term: "Onde está o site", detail: "Alojado na Vercel." },

@@ -13,16 +13,6 @@ export type Project = {
     sector: { pt: string; en: string };
     role: { pt: string; en: string };
   };
-  /** Large picture and headline on the home page, for the three cases that lead it. */
-  featured?: {
-    cover: "elo" | "gallery" | "desks";
-    /** The wide picture is 2400 across. */
-    wideHeight: number;
-    detail: { pt: string; en: string };
-    alt: { pt: string; en: string };
-    /** Where the picture comes from. */
-    source: { pt: string; en: string };
-  };
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
   /** Set when the case study is written in one language only. */
@@ -47,16 +37,6 @@ const PROJECTS: readonly Project[] = [
       sector: { pt: "Serviços por marcação", en: "Services by appointment" },
       role: { pt: "Marca, Design de produto, Código", en: "Brand, Product design, Code" },
     },
-    featured: {
-      cover: "elo",
-      wideHeight: 1350,
-      detail: { pt: "Marcações para quem trabalha com as mãos.", en: "Bookings for people who work with their hands." },
-      alt: {
-        pt: "Página inicial do elo: o título «Agenda cheia. Cabeça livre.» ao lado de uma conversa que acaba numa marcação confirmada.",
-        en: "The elo home page: its title beside a conversation that ends in a confirmed booking.",
-      },
-      source: { pt: "Página inicial do produto, no ar.", en: "Home page of the live product." },
-    },
     href: ELO_PATH,
   },
   {
@@ -64,26 +44,13 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "Interface e design system · Componente de galeria para sites de automóveis",
-      en: "UI and design system · Gallery component for automotive websites",
+      pt: "Interface e design system · Componente de galeria desenhado para 79 países",
+      en: "UI and design system · Gallery component designed for 79 countries",
     },
     facts: {
       year: "2025",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
       role: { pt: "Design de interfaces, Design system", en: "UI design, Design system" },
-    },
-    featured: {
-      cover: "gallery",
-      wideHeight: 1268,
-      detail: { pt: "Um componente desenhado para 79 países.", en: "One component, designed for 79 countries." },
-      alt: {
-        pt: "Galeria de imagens de um carro, em três colunas que acabam na mesma linha.",
-        en: "Gallery of pictures of a car, in three columns that end on the same line.",
-      },
-      source: {
-        pt: "Interface reconstruída, com imagens geradas por IA.",
-        en: "Reconstructed interface, with AI-generated images.",
-      },
     },
     href: GALLERY_PATH,
   },
@@ -114,16 +81,6 @@ const PROJECTS: readonly Project[] = [
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
       role: { pt: "Pesquisa com utilizadores, Design de produto", en: "UX research, Product design" },
-    },
-    featured: {
-      cover: "desks",
-      wideHeight: 1350,
-      detail: { pt: "Usada todos os dias por milhares de pessoas.", en: "Used every day by thousands of people." },
-      alt: {
-        pt: "Cartões de dias seguidos: um livre para reservar, um já reservado, um cheio e um indisponível.",
-        en: "Cards for days in a row: one free to book, one already booked, one full and one unavailable.",
-      },
-      source: { pt: "Interface reconstruída.", en: "Reconstructed interface." },
     },
     href: DESKS_PATH,
   },
@@ -161,19 +118,6 @@ const PROJECTS: readonly Project[] = [
 
 export function projectsByKind(kind: ProjectKind): readonly Project[] {
   return PROJECTS.filter((project) => project.kind === kind);
-}
-
-/** The three cases that lead the home page, and the rest. */
-export type FeaturedProject = Project & Required<Pick<Project, "featured">>;
-export const featuredProjects: readonly FeaturedProject[] = PROJECTS.flatMap((project) =>
-  project.featured ? [{ ...project, featured: project.featured }] : [],
-);
-export const otherProjects = PROJECTS.filter((project) => !project.featured);
-
-export function projectBySlug(slug: string): Project {
-  const project = PROJECTS.find((each) => each.slug === slug);
-  if (!project) throw new Error(`No project called ${slug}`);
-  return project;
 }
 
 /** Roles as one plain phrase: only the first keeps its capital. */

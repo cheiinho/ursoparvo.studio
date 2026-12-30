@@ -97,7 +97,7 @@ export const pagesEn: InfoPages = {
       {
         title: "If you write an email",
         items: [
-          { term: "Who receives it", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra, Portugal." },
+          { term: "Who receives it", detail: "João Leite, Urso-Parvo Studio, Coimbra, Portugal." },
           { term: "What data", detail: "Your address and what you write in the message." },
           { term: "What for", detail: "To reply. The message does not pass through the site." },
           { term: "Where the site is", detail: "Hosted on Vercel." },

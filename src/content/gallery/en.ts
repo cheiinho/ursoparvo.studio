@@ -38,6 +38,7 @@ export const galleryEn: GalleryContent = {
           "Validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content.",
       },
     ],
+    pictureAlt: "Gallery of pictures of a car, in three columns that end on the same line.",
     disclosure:
       "An anonymised case, with no brand or model. Interface rebuilt in code, with AI-generated images.",
   },

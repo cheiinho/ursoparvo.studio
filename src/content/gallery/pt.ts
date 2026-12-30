@@ -39,6 +39,7 @@ export const galleryPt: GalleryContent = {
           "Validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo.",
       },
     ],
+    pictureAlt: "Galeria de imagens de um carro, em três colunas que acabam na mesma linha.",
     disclosure:
       "Caso anonimizado, sem marca nem modelo. Interface reconstruída em código, com imagens geradas por IA.",
   },

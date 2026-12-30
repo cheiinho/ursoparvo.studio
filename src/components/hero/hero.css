@@ -37,19 +37,14 @@
 
 /*
  * Home hero: the bear fishes, in ink on yellow by day and in yellow on black by
- * night. The rest of the page is neutral. Text and bear are both on the first screen.
+ * night. The header sits on the empty top of the frame: the drawing starts at 16% of the
+ * wide one and 43% of the tall one. Short screens get extra room above it.
  */
 .shell--hero {
   --header-h: calc(92px + env(safe-area-inset-top, 0px));
-}
-
-/* Nightfall: every colour of the page crosses over, and the bear goes on fishing */
-.shell--hero,
-.home-hero {
+  /* Nightfall: every colour of the page crosses over, and the bear goes on fishing */
   --nightfall: 1500ms cubic-bezier(0.5, 0, 0.3, 1);
 
-  background: var(--bg);
-  color: var(--ink);
   transition:
     --bg var(--nightfall),
     /* Text turns over at half way, quickly: it is never the colour of the page */
@@ -62,10 +57,6 @@ body:has(.shell--hero) {
   transition: background-color 1500ms cubic-bezier(0.5, 0, 0.3, 1);
 }
 
-.shell--hero {
-  position: relative;
-}
-
 /* Over the hero, whatever its own height, so no strip of page shows above the yellow */
 .shell--hero .site-header {
   position: absolute;
@@ -73,96 +64,85 @@ body:has(.shell--hero) {
   background: transparent;
 }
 
-:root:not(.dark) .home-hero {
+/* The whole page is the yellow of the film by day, and black by night. The body
+   takes it too: Safari paints its bars with that colour. */
+:root:not(.dark) body:has(.shell--hero) {
+  background-color: var(--yellow);
+}
+
+:root:not(.dark) .shell--hero {
   --bg: var(--yellow);
   --line: rgb(10 10 10 / 0.24);
+  --ink: #0a0a0a; /* 18.6:1 on the yellow */
   --ink-2: #5c5c1a; /* 6.6:1 */
+  --accent: #0a0a0a;
+  --focus-ring: #0a0a0a;
+}
+
+.shell--hero {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .home-hero {
+  --view-h: 100vh;
+  --frame-h: min(56.25vw, var(--view-h), (var(--view-h) - var(--header-h)) / 0.85);
+
+  margin-top: calc(-1 * var(--header-offset));
+  --hero-top: max(0px, var(--header-h) - var(--frame-h) * 0.15);
+  padding-top: var(--hero-top);
+  position: relative;
   overflow: hidden;
-  padding-top: var(--header-h);
+  background: var(--bg);
 }
 
-.home-hero__inner {
-  position: relative;
-  display: grid;
+/* Behind a query: an unknown unit inside a custom property has no fallback, and
+   the frame would lose its height, leaving only the table on older browsers. */
+@supports (height: 100svh) {
+  .home-hero {
+    --view-h: 100svh;
+  }
 }
 
-.home-hero__text {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
+/* On a wide screen the bear is a band, so the cases show under it. The
+   film keeps its shape, centred on its own yellow, and the empty yellow below
+   the river is trimmed. */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .home-hero {
+    --frame-h: min(56.25vw, 0.6 * var(--view-h));
+
+    margin-bottom: calc(-1 * var(--space-16));
+  }
+
+  .home-hero__frame {
+    margin-bottom: calc(-0.07 * var(--frame-h));
+  }
 }
 
-.home-hero__text p {
-  max-width: 34ch;
-  margin: 0;
-}
-
-.home-hero__links {
-  display: flex;
-  gap: var(--space-6);
-}
-
-.home-hero__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: var(--fw-semibold);
-}
-
-/* Stacked: the drawing is as wide as the screen, so the river reaches both edges */
-.home-hero__frame {
-  --frame-w: min(100vw, 1.2 * 100vh);
-
-  position: relative;
-  justify-self: center;
-  width: var(--frame-w);
-  aspect-ratio: 20 / 9;
-  margin-inline: calc(-1 * var(--container-gutter));
-}
-
-/* Same query as Hero.tsx: the tall film is closer to the bear */
+/* Same query as Hero.tsx */
 @media (max-aspect-ratio: 1/1) {
-  /* Over the back of the bear it would be lost among the lines */
-  .home-hero .home-hero__pause {
-    position: relative;
-    inset: auto;
-    grid-area: 2 / 1;
-    align-self: start;
-    justify-self: end;
-    margin-inline-end: -12px;
-  }
+  .home-hero {
+    /* As wide as the screen, so the drawing reaches both edges. The empty yellow
+       under the river is trimmed, and the cases start below it. */
+    --frame-h: min(177.78vw, var(--view-h) / 0.8);
 
-  .home-hero__frame {
-    --frame-w: min(100vw, 0.8 * 100vh);
-
-    grid-area: 2 / 1;
-
-    aspect-ratio: 5 / 3;
+    height: calc(0.8 * var(--frame-h));
+    margin-bottom: calc(-1 * var(--space-12));
+    padding-top: 0;
   }
 }
 
-/* Side by side: the bear keeps the right, and the empty left of the drawing goes
-   under the text. The stick starts at 31% of the drawing. */
-@media (min-width: 1024px) and (min-aspect-ratio: 1001/1000) {
-  .home-hero__text {
-    grid-area: 1 / 1;
-    z-index: 1;
-    width: calc(13.6 * var(--t-headline));
-    padding-top: var(--space-12);
+/* Tablets held upright: the top of the table stays in sight */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .home-hero {
+    --frame-h: min(177.78vw, 0.88 * var(--view-h) / 0.8);
   }
+}
 
-  .home-hero__frame {
-    --room: min(100vw, var(--stage) + 2 * var(--container-gutter)) - 2 * var(--container-gutter);
-    --frame-w: min((var(--room) - 13.6 * var(--t-headline)) / 0.69, 1.15 * 100vh);
-
-    grid-area: 1 / 1;
-    justify-self: end;
-    margin-inline: 0;
-  }
+.home-hero__frame {
+  position: relative;
+  height: var(--frame-h);
 }
 
 /*
@@ -187,12 +167,26 @@ body:has(.shell--hero) {
   transition: --night-line 160ms linear 500ms;
 }
 
+/* The film leaves out the empty yellow above and below: rows 60 to 780 of 900 */
 .home-hero__still img,
 .home-hero__film {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: calc(0.06667 * var(--frame-h));
+  left: 50%;
+  width: calc(var(--frame-h) * 16 / 9);
+  max-width: none;
+  height: calc(0.8 * var(--frame-h));
+  translate: -50% 0;
+}
+
+/* The tall frame: closer to the bear, with the river at 72% */
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__still img,
+  .home-hero__film {
+    top: calc(0.4009 * var(--frame-h));
+    width: calc(0.5625 * var(--frame-h));
+    height: calc(0.3375 * var(--frame-h));
+  }
 }
 
 /* Where the band is narrower than the screen, the river fades out instead of being cut */
@@ -225,7 +219,7 @@ body:has(.shell--hero) {
 /* Whatever moves by itself can be stopped (WCAG 2.2.2) */
 .home-hero__pause {
   position: absolute;
-  inset-block-end: 0;
+  inset-block-end: var(--space-4);
   inset-inline-end: calc(var(--container-gutter) - 12px);
   display: grid;
   place-items: center;
@@ -236,6 +230,12 @@ body:has(.shell--hero) {
   border-radius: 999px;
   background: none;
   color: var(--ink-2);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-hero__pause {
+    inset-block-end: 0;
+  }
 }
 
 .home-hero__pause[hidden] {

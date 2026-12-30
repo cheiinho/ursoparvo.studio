@@ -37,6 +37,8 @@ export type Estimate = {
 export type CaseOpening = TwoTone & {
   /** Problem, role, what was done and outcome, in this order. */
   summary: readonly { term: string; detail: string }[];
+  /** What the main picture shows. */
+  pictureAlt: string;
   /** Under the picture: anonymity, reconstruction and generated images. */
   disclosure: string;
 };

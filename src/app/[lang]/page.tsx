@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Contact from "@/components/contact/Contact";
-import Headline from "@/components/Headline";
 import Hero from "@/components/hero/Hero";
-import FeaturedCases from "@/components/home/FeaturedCases";
-import OtherCases from "@/components/home/OtherCases";
-import Services from "@/components/home/Services";
-import "@/components/home/home.css";
 import PublicShell from "@/components/PublicShell";
+import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
-import {
-  CONTACT_ID,
-  hasLang,
-  HOME_PATH,
-  LANGS,
-  OTHER_LANG,
-  SERVICES_ID,
-  STUDIO_ID,
-  WORK_ID,
-} from "@/lib/i18n";
+import { contactHref } from "@/content/site";
+import { hasLang, HOME_PATH, LANGS, OTHER_LANG, STUDIO_ID, WORK_ID } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -45,63 +32,44 @@ export async function generateMetadata({
 export default async function HomePage({ params }: PageParams) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
-  const { home, header, studio, skipLink, theme } = getDict(lang);
+  const dict = getDict(lang);
 
   return (
     <PublicShell
       lang={lang}
-      header={header}
-      skipLink={skipLink}
-      theme={theme}
+      header={dict.header}
+      skipLink={dict.skipLink}
+      theme={dict.theme}
       langHref={HOME_PATH[OTHER_LANG[lang]]}
       overHero
     >
-      <Hero alt={home.sceneAlt} labels={home.motion}>
-        <Headline as="h1" {...home.statement} />
-        <p className="type-corpo">{home.availability}</p>
-        <p className="home-hero__links">
-          <a href={`#${WORK_ID}`} className="text-link">
-            {home.allWork}
+      <Hero alt={dict.home.sceneAlt} labels={dict.home.motion} />
+      <h1 className="sr-only">{dict.home.statement}</h1>
+      <section className="site-container site-container--full work-bleed" aria-labelledby={WORK_ID}>
+        <h2 id={WORK_ID} className="work-title">
+          {dict.header.workNav}
+        </h2>
+        <ProductCards lang={lang} />
+      </section>
+      <section
+        id={STUDIO_ID}
+        className="site-container site-container--full home-studio"
+        aria-labelledby="studio-title"
+      >
+        <h2 id="studio-title" className="type-h2">
+          {dict.studio.title}
+        </h2>
+        <div>
+          {dict.studio.about.map((text) => (
+            <p key={text} className="type-lede">
+              {text}
+            </p>
+          ))}
+          <a href={contactHref(dict.header.contactSubject)} className="home-cta">
+            {dict.header.contactNav}
           </a>
-          <a href={`#${CONTACT_ID}`} className="text-link">
-            {header.contactNav}
-          </a>
-        </p>
-      </Hero>
-
-      <section id={WORK_ID} className="home-section" aria-labelledby="work-title">
-        <div className="site-container site-container--full">
-          <Headline id="work-title" {...home.work} />
-          <div className="home-section__body">
-            <FeaturedCases lang={lang} />
-            <OtherCases lang={lang} labels={home.others} />
-          </div>
         </div>
       </section>
-
-      <section id={SERVICES_ID} className="home-section" aria-labelledby="services-title">
-        <div className="site-container site-container--full">
-          <Headline id="services-title" subject={home.services.subject} detail={home.services.detail} />
-          <div className="home-section__body">
-            <Services lang={lang} content={home.services} />
-          </div>
-        </div>
-      </section>
-
-      <section id={STUDIO_ID} className="home-section" aria-labelledby="studio-title">
-        <div className="site-container site-container--full home-about">
-          <Headline id="studio-title" subject={studio.subject} detail={studio.detail} />
-          <div>
-            {studio.about.map((text) => (
-              <p key={text} className="type-lede">
-                {text}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Contact lang={lang} />
     </PublicShell>
   );
 }

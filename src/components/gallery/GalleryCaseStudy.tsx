@@ -1,7 +1,6 @@
 import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
-import ProjectPicture from "@/components/ProjectPicture";
-import { featuredProjects } from "@/data/projects";
+import CasePicture from "@/components/case/CasePicture";
 import type { Lang } from "@/lib/i18n";
 import { fill } from "@/components/case/fill";
 import "./gallery.css";
@@ -108,19 +107,24 @@ function Trio({
   );
 }
 
-const SLUG = "global-gallery";
-const project = featuredProjects.find(({ slug }) => slug === SLUG)!;
-
 export default function GalleryCaseStudy({ content: c, lang }: { content: GalleryContent; lang: Lang }) {
   const worst = Math.round(worstCase(TILE_FORMATS) * 100);
 
   return (
     <CaseStudy
       id="gg"
-      slug={SLUG}
+      slug="global-gallery"
       className="gg"
       opening={c.opening}
-      picture={<ProjectPicture project={project} lang={lang} caption={c.opening.disclosure} first />}
+      picture={
+        <CasePicture
+          name="gallery"
+          height={1268}
+          lang={lang}
+          alt={c.opening.pictureAlt}
+          caption={c.opening.disclosure}
+        />
+      }
       contents={c.contents}
       pieces={piecesOf(c.contents, "build", "languages")}
     >

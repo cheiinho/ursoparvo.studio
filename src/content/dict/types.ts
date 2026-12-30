@@ -2,8 +2,6 @@ export type HeaderDict = {
   /** Main navigation. */
   sectionsLabel: string;
   workNav: string;
-  servicesNav: string;
-  aboutNav: string;
   contactNav: string;
   /** Subject of the email the invitation opens. */
   contactSubject: string;
@@ -18,19 +16,6 @@ export type ThemeDict = {
   toDark: string;
 };
 
-export type ServicesDict = TwoTone & {
-  receiveLabel: string;
-  proofLabel: string;
-  items: readonly {
-    title: string;
-    what: string;
-    receive: string;
-    /** Slugs of the cases that show it. */
-    proof: readonly string[];
-  }[];
-  start: { title: string; steps: readonly { title: string; detail: string }[] };
-};
-
 /** A headline in two tones: the subject, then one fact. */
 export type TwoTone = { subject: string; detail: string };
 
@@ -40,16 +25,13 @@ export type Dict = {
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
-    statement: TwoTone;
-    availability: string;
+    /** Page heading for screen readers and search engines; not on screen. */
+    statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
     /** The button that stops whatever moves in the drawing. */
     motion: { pause: string; play: string };
-    work: TwoTone;
-    /** The table of the cases that are not featured. */
-    others: { caption: string; case: string; role: string; year: string };
-    services: ServicesDict;
+    /** The yellow end of a case. */
     contact: TwoTone & {
       sleepingAlt: string;
       copy: string;
@@ -64,7 +46,7 @@ export type Dict = {
     metaDescription: string;
   };
   /** Who is behind the work, after the cases. */
-  studio: TwoTone & { about: readonly string[] };
+  studio: { title: string; about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };
