@@ -50,7 +50,7 @@ export default function CompositionSets({
         <ul
           className={`gg-sets__list gg-sets__list--${device}`}
           tabIndex={0}
-          aria-label={c.kicker}
+          aria-label={c.head.subject}
         >
           {COUNTS.map((count) => {
             const slots = COMPOSITIONS[count];

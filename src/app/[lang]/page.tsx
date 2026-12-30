@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import Contact from "@/components/contact/Contact";
 import Headline from "@/components/Headline";
 import Hero from "@/components/hero/Hero";
-import CopyEmail from "@/components/home/CopyEmail";
 import FeaturedCases from "@/components/home/FeaturedCases";
 import OtherCases from "@/components/home/OtherCases";
 import Services from "@/components/home/Services";
 import "@/components/home/home.css";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
-import { contactHref, SITE } from "@/content/site";
 import {
   CONTACT_ID,
   hasLang,
@@ -103,15 +101,7 @@ export default async function HomePage({ params }: PageParams) {
         </div>
       </section>
 
-      <section id={CONTACT_ID} className="home-section on-yellow" aria-labelledby="contact-title">
-        <div className="site-container site-container--full home-contact">
-          <Image src="/hero/dormir.webp" alt={home.contact.sleepingAlt} width={1200} height={535} unoptimized />
-          <div>
-            <Headline id="contact-title" subject={home.contact.subject} detail={home.contact.detail} />
-            <CopyEmail email={SITE.email} href={contactHref(header.contactSubject)} labels={home.contact} />
-          </div>
-        </div>
-      </section>
+      <Contact lang={lang} />
     </PublicShell>
   );
 }

@@ -50,7 +50,7 @@ const PROJECTS: readonly Project[] = [
     featured: {
       cover: "elo",
       wideHeight: 1350,
-      detail: { pt: "Reservas para quem trabalha com as mãos.", en: "Bookings for people who work with their hands." },
+      detail: { pt: "Marcações para quem trabalha com as mãos.", en: "Bookings for people who work with their hands." },
       alt: {
         pt: "Página inicial do elo: o título «Agenda cheia. Cabeça livre.» ao lado de uma conversa que acaba numa marcação confirmada.",
         en: "The elo home page: its title beside a conversation that ends in a confirmed booking.",
@@ -64,7 +64,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "UI e design system · Componente de galeria para sites de automóveis",
+      pt: "Interface e design system · Componente de galeria para sites de automóveis",
       en: "UI and design system · Gallery component for automotive websites",
     },
     facts: {
@@ -92,7 +92,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Carpool", en: "Carpool" },
     meta: {
-      pt: "UX research · Reserva de carros da empresa",
+      pt: "Pesquisa com utilizadores · Reserva de carros da empresa",
       en: "UX research · Booking company cars",
     },
     facts: {
@@ -107,7 +107,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Reserva de secretárias", en: "Desk booking" },
     meta: {
-      pt: "Product design · Reserva de lugares no escritório",
+      pt: "Design de produto · Reserva de lugares no escritório",
       en: "Product design · Booking a place at the office",
     },
     facts: {
@@ -132,7 +132,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Intraday Reforecasting", en: "Intraday Reforecasting" },
     meta: {
-      pt: "Product design · Actualização automática da previsão",
+      pt: "Design de produto · Actualização automática da previsão",
       en: "Product design · Automatic forecast updates",
     },
     facts: {
@@ -147,7 +147,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Quiosque", en: "Kiosk" },
     meta: {
-      pt: "Marca e product design · Ecrã de compra para máquinas e restaurantes",
+      pt: "Marca e design de produto · Ecrã de compra para máquinas e restaurantes",
       en: "Brand and product design · Buying screen for machines and restaurants",
     },
     facts: {
@@ -164,7 +164,8 @@ export function projectsByKind(kind: ProjectKind): readonly Project[] {
 }
 
 /** The three cases that lead the home page, and the rest. */
-export const featuredProjects = PROJECTS.flatMap((project) =>
+export type FeaturedProject = Project & Required<Pick<Project, "featured">>;
+export const featuredProjects: readonly FeaturedProject[] = PROJECTS.flatMap((project) =>
   project.featured ? [{ ...project, featured: project.featured }] : [],
 );
 export const otherProjects = PROJECTS.filter((project) => !project.featured);

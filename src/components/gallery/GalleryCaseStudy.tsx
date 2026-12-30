@@ -1,15 +1,8 @@
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  EstimateBox,
-  Limits,
-  More,
-  Part,
-  piecesOf,
-  Section,
-  WhatIfList,
-} from "@/components/case/blocks";
+import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
+import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
+import ProjectPicture from "@/components/ProjectPicture";
+import { featuredProjects } from "@/data/projects";
+import type { Lang } from "@/lib/i18n";
 import { fill } from "@/components/case/fill";
 import "./gallery.css";
 
@@ -17,7 +10,6 @@ import MockGuide from "@/components/case/MockGuide";
 import {
   bestTile,
   CLOSINGS,
-  COMPOSITIONS,
   COUNTS,
   FORMAT_LIST,
   FORMATS,
@@ -30,7 +22,6 @@ import {
   LANGUAGE_LIST,
   LANGUAGES,
   type GalleryContent,
-  type GalleryTag,
 } from "@/content/gallery/types";
 import {
   IDENTIFIED_SITES,
@@ -40,7 +31,6 @@ import { STARTING_MEDIA } from "@/content/gallery/media";
 import { TRANSLATIONS } from "@/content/gallery/translations";
 import BuildScene from "./BuildScene";
 import CompositionSets from "./CompositionSets";
-import Gallery from "./Gallery";
 import GalleryBuilder from "./GalleryBuilder";
 import { inLanguage } from "./layout-style";
 import LanguageShowcase from "./LanguageShowcase";
@@ -118,61 +108,45 @@ function Trio({
   );
 }
 
-export default function GalleryCaseStudy({ content: c }: { content: GalleryContent }) {
+const SLUG = "global-gallery";
+const project = featuredProjects.find(({ slug }) => slug === SLUG)!;
+
+export default function GalleryCaseStudy({ content: c, lang }: { content: GalleryContent; lang: Lang }) {
   const worst = Math.round(worstCase(TILE_FORMATS) * 100);
-  const tag = (kind: GalleryTag) => ({ kind, label: c.labels[kind] });
 
   return (
     <CaseStudy
       id="gg"
-      slug="global-gallery"
+      slug={SLUG}
       className="gg"
-      cover={c.cover}
+      opening={c.opening}
+      picture={<ProjectPicture project={project} lang={lang} caption={c.opening.disclosure} first />}
       contents={c.contents}
       pieces={piecesOf(c.contents, "build", "languages")}
-      hero={
-        <div className="gg-preview gg-overture">
-          <Gallery
-            slots={COMPOSITIONS[6]}
-            items={STARTING_MEDIA[6].map((id) => ({ id, text: c.ui.library[id] }))}
-            ui={c.ui}
-            language={c.ui.language}
-          />
-        </div>
-      }
     >
       <Part>
-        <Section id="problem" kicker={c.problem.kicker} title={c.problem.title} tag={tag("research")}>
-          <p className="type-lede">{c.problem.body}</p>
-          <Reach content={c.problem.reach} />
+        <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={c.labels.research}>
           <ComponentsBySite content={c.problem.components} decimal={c.formats.decimal} />
           <More title={c.problem.methodTitle}>
+            <Reach content={c.problem.reach} />
             {c.problem.method.map((text) => (
               <p key={text}>{fill(text, { systems: SYSTEMS, sites: IDENTIFIED_SITES })}</p>
             ))}
           </More>
         </Section>
 
-        <Section id="unify" kicker={c.unify.kicker} title={c.unify.title} tag={tag("context")}>
-          <p className="type-lede">{c.unify.body}</p>
+        <Section id="unify" head={c.unify.head} lede={c.unify.body} evidence={c.labels.context}>
           <Unification content={c.unify} names={c.problem.components.names} />
-          <Cards items={c.unify.audiences} icons={["globe", "component", "code"]} />
+          <Points items={c.unify.audiences} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="build" kicker={c.build.kicker} title={c.build.title} tag={tag("reconstruction")}>
-          <p className="type-lede">{c.build.body}</p>
+        <Section id="build" head={c.build.head} lede={c.build.body} evidence={c.labels.reconstruction}>
           <BuildScene content={c.build} sample={c.ui.library[STARTING_MEDIA[7][2]]} />
         </Section>
 
-        <Section
-          id="formats"
-          kicker={c.formats.kicker}
-          title={c.formats.title}
-          tag={tag("reconstruction")}
-        >
-          <p className="type-lede">{c.formats.body}</p>
+        <Section id="formats" head={c.formats.head} lede={c.formats.body} evidence={c.labels.reconstruction}>
           <ul className="gg-sources" aria-label={c.formats.sourcesLabel}>
             {FORMAT_LIST.map((format) => {
               const tile = bestTile(format, TILE_FORMATS);
@@ -191,8 +165,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
             })}
           </ul>
 
-          <div className="case-group">
-            <h3 className="type-h3">{c.formats.compareTitle}</h3>
+          <More title={c.formats.compareTitle}>
             <ul className="gg-trios">
               <Trio
                 name={c.formats.original}
@@ -208,21 +181,19 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
                 chosen
               />
             </ul>
-            <More title={c.formats.methodTitle}>
-              {c.formats.method.map((line) => (
-                <p key={line}>{fill(line, { worst })}</p>
-              ))}
-            </More>
-          </div>
+            <h3 className="type-h5">{c.formats.methodTitle}</h3>
+            {c.formats.method.map((line) => (
+              <p key={line}>{fill(line, { worst })}</p>
+            ))}
+          </More>
         </Section>
 
         <Section
           id="compositions"
-          kicker={c.compositions.kicker}
-          title={c.compositions.title}
-          tag={tag("reconstruction")}
+          head={c.compositions.head}
+          lede={c.compositions.body}
+          evidence={c.labels.reconstruction}
         >
-          <p className="type-lede">{c.compositions.body}</p>
           <CompositionSets content={c.compositions} ui={c.ui} />
           <p className="type-corpo case-measure">{c.compositions.rule}</p>
         </Section>
@@ -231,27 +202,30 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
       <Part>
         <Section
           id="languages"
-          kicker={c.languages.kicker}
-          title={c.languages.title}
-          tag={tag("exploration")}
+          head={c.languages.head}
+          lede={c.languages.body}
+          evidence={c.labels.exploration}
         >
-          <p className="type-lede">{c.languages.body}</p>
           <LanguageShowcase
             content={c.languages}
             decimal={c.formats.decimal}
             translations={TRANSLATIONS}
           />
           <div className="case-group">
-            <h3 className="type-h3">{c.languages.changesTitle}</h3>
-            <Cards
-              items={c.languages.changes}
-              icons={["mirror", "swipe", "wrap", "type", "speech", "device"]}
-            />
+            <h3 className="type-h4">{c.languages.staysTitle}</h3>
+            <dl className="gg-stays">
+              {c.languages.stays.map((item) => (
+                <div key={item.title}>
+                  <dt className="type-h5">{item.title}</dt>
+                  <dd className="type-corpo text-secondary">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="case-group">
-            <h3 className="type-h3">{c.languages.staysTitle}</h3>
-            <Cards items={c.languages.stays} icons={["image", "grid", "lines"]} strong />
-          </div>
+          <div className="case-questions">
+          <More title={c.languages.changesTitle}>
+            <Points items={c.languages.changes} />
+          </More>
           <More title={c.languages.tableTitle}>
             <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
               <table className="gg-table gg-table--ink">
@@ -293,55 +267,43 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
               </table>
             </div>
           </More>
+          </div>
         </Section>
 
-        <Section id="lines" kicker={c.lines.kicker} title={c.lines.title} tag={tag("exploration")}>
-          <p className="type-lede">{c.lines.body}</p>
+        <Section id="lines" head={c.lines.head} lede={c.lines.body} evidence={c.labels.exploration}>
           <LineShowcase content={c.lines} ui={c.ui} />
-          <Cards items={c.lines.rules} icons={["brand", "type", "image", "text"]} />
+          <More title={c.lines.rulesTitle}>
+            <Points items={c.lines.rules} />
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section
-          id="component"
-          kicker={c.demo.kicker}
-          title={c.demo.title}
-          tag={tag("reconstruction")}
-        >
-          <p className="type-lede">{c.demo.body}</p>
-          <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
+        <Section id="component" head={c.demo.head} lede={c.demo.body} evidence={c.labels.reconstruction}>
+          <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} icon={false} />
           <GalleryBuilder ui={c.ui} translations={TRANSLATIONS} />
         </Section>
 
-        <Section
-          id="behaviour"
-          kicker={c.behaviour.kicker}
-          title={c.behaviour.title}
-          tag={tag("exploration")}
-        >
-          <Cards
-            items={c.behaviour.items}
-            icons={["columns", "focus", "pause", "text", "expand", "keyboard"]}
-          />
+        <Section id="behaviour" head={c.behaviour.head} evidence={c.labels.exploration}>
+          <Points items={c.behaviour.items} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
-          <p className="type-lede">{c.whatifs.lede}</p>
-          <WhatIfList content={c.whatifs} />
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
+          <Questions content={c.whatifs} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title} tag={tag("context")}>
-          <p className="type-lede">{c.outcome.body}</p>
+        <Section id="outcome" head={c.outcome.head} lede={c.outcome.body} evidence={c.labels.context}>
           <div className="case-outcome">
-            <Checklist {...c.outcome.delivered} icon="check" />
-            <Checklist {...c.outcome.added} icon="plus" />
+            <Checklist {...c.outcome.delivered} />
+            <Checklist {...c.outcome.added} />
           </div>
-          <EstimateBox content={c.estimate} />
+          <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
+            <EstimateSum content={c.estimate} />
+          </More>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

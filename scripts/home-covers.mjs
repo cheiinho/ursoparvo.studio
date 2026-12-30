@@ -33,8 +33,8 @@ const ELO_MOMENT = 6;
 /** The piece of the page that fills the picture, and what has to change for it to fit. */
 const PIECE = {
   gallery: {
-    selector: ".gg-overture .gg-grid",
-    css: `.gg-overture .gg-grid{position:fixed!important;inset:0;z-index:999;width:100vw;height:100vh;background:#fff;align-content:start}`,
+    selector: ".gg-builder .gg-grid",
+    css: `.gg-builder .gg-grid{position:fixed!important;inset:0;z-index:999;width:100vw;height:100vh;background:#fff;align-content:start}`,
   },
   desks: {
     selector: ".dk-hero__stage",
@@ -66,6 +66,8 @@ try {
       const url = PAGES[name][lang];
       await page.goto(url.startsWith("/") ? `http://localhost:${PORT}${url}` : url, { waitUntil: "load" });
       if (PIECE[name]) {
+        // The gallery of six, in the prototype of the case
+        if (name === "gallery") await page.locator(".gg-builder .gg-choice").first().getByRole("radio", { name: "6", exact: true }).check();
         await page.addStyleTag({ content: `${PIECE[name].css} html{scrollbar-gutter:auto!important}` });
         await page.locator(PIECE[name].selector).first().waitFor();
       }
@@ -83,7 +85,7 @@ try {
       }
       const png = join(temp, `${name}-${shape}-${lang}.png`);
       // The gallery is shorter than 16:9 and is shown whole, with nothing under its last line.
-      const tiles = name === "gallery" && shape === "wide" ? await page.locator(".gg-overture .gg-tile__button").all() : [];
+      const tiles = name === "gallery" && shape === "wide" ? await page.locator(".gg-builder .gg-tile__button").all() : [];
       const ends = await Promise.all(tiles.map(async (tile) => { const box = await tile.boundingBox(); return box.y + box.height; }));
       const end = ends.length ? Math.round(Math.max(...ends)) : height;
       await page.screenshot({ path: png, clip: { x: 0, y: 0, width, height: Math.min(end, height) } });

@@ -37,9 +37,10 @@ describe("size of the problem", () => {
     );
     assert.deepEqual(SITE_LIST.map((site) => inUse(SITES[site])), [6, 8, 9]);
     assert.deepEqual(SITE_LIST.map((site) => perPage(SITES[site]).toFixed(1)), ["1.6", "1.6", "1.6"]);
-    for (const { cover } of [galleryPt, galleryEn]) {
-      assert.deepEqual(cover.numbers.slice(0, 3).map(({ value }) => value), ["79", "15", "1"]);
-      assert.match(cover.lead, /\b79\b/);
+    for (const { opening, unify } of [galleryPt, galleryEn]) {
+      assert.match(opening.detail, /\b79\b/);
+      assert.match(opening.summary[0].detail, /\b79\b.*\b15\b/);
+      assert.deepEqual([unify.before.value, unify.after.value], ["15", "1"]);
     }
   });
 });

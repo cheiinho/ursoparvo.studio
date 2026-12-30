@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/case/Icon";
+import type { TwoTone } from "@/content/dict/types";
 
 export type CaseItem = { id: string; label: string; icon?: IconName };
 
@@ -30,6 +31,14 @@ export type Estimate = {
   assumptions: readonly { label: string; value: string }[];
   value: string;
   result: string;
+};
+
+/** The first screen of a case: its headline and a summary to read in 30 seconds. */
+export type CaseOpening = TwoTone & {
+  /** Problem, role, what was done and outcome, in this order. */
+  summary: readonly { term: string; detail: string }[];
+  /** Under the picture: anonymity, reconstruction and generated images. */
+  disclosure: string;
 };
 
 /** How a case is divided. Shared by every case, so they open and read alike. */

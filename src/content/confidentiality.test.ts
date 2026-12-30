@@ -79,7 +79,7 @@ describe("confidentiality", () => {
 
   it("discloses that the gallery is anonymised and rebuilt", () => {
     for (const content of [galleryEn, galleryPt]) {
-      assert.match(content.cover.disclosure, /anonymi[sz]|anonimiz/i);
+      assert.match(content.opening.disclosure, /anonymi[sz]|anonimiz/i);
       assert.ok(content.labels.reconstruction.length > 0);
       assert.ok(content.outcome.limits.length > 0);
     }

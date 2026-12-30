@@ -249,7 +249,7 @@ export function Checklist({
 }: {
   title: string;
   items: readonly string[];
-  icon: IconName;
+  icon?: IconName;
 }) {
   return (
     <div className="case-checklist">
@@ -257,7 +257,7 @@ export function Checklist({
       <ul>
         {items.map((item) => (
           <li key={item}>
-            <Icon name={icon} />
+            {icon ? <Icon name={icon} /> : null}
             {item}
           </li>
         ))}
@@ -315,6 +315,14 @@ export function EstimateBox({ content: c }: { content: Estimate }) {
         <h3 className="type-h4">{c.title}</h3>
         <Tag kind="estimate" label={c.tag} />
       </div>
+      <EstimateSum content={c} />
+    </div>
+  );
+}
+
+export function EstimateSum({ content: c }: { content: Estimate }) {
+  return (
+    <>
       <div className="case-estimate">
         <div>
           <p className="type-nota text-secondary">{c.assumptionsLabel}</p>
@@ -332,7 +340,7 @@ export function EstimateBox({ content: c }: { content: Estimate }) {
         </p>
       </div>
       <p className="type-nota text-secondary">{c.note}</p>
-    </div>
+    </>
   );
 }
 

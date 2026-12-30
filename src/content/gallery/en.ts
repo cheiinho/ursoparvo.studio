@@ -14,28 +14,32 @@ export const galleryEn: GalleryContent = {
     reconstruction: "Reconstructed interface",
     exploration: "Design exploration",
   },
-  cover: {
-    kicker: "Case study · Design system",
-    title: "Global Gallery",
-    subtitle: "A gallery component for a car manufacturer’s websites.",
-    lead: "A car manufacturer has its own sites in at least 79 countries, with no gallery in common. The work was to design one standard for every market and for every design and development team.",
-    facts: [
-      { term: "Sector", detail: "Automotive · public websites" },
-      { term: "Year", detail: "2025" },
-      { term: "Role", detail: "UI design, in an interface design team" },
-      { term: "With", detail: "Design System, Marketing, Development", tags: true },
-      { term: "Deliverables", detail: "A Figma component: the tile, the compositions and the behaviour" },
+  opening: {
+    subject: "Global Gallery.",
+    detail: "One component, designed for 79 countries.",
+    summary: [
+      {
+        term: "Problem",
+        detail:
+          "A car manufacturer has its own sites in at least 79 countries, with no gallery in common. Three of them alone add up to 15 components.",
+      },
+      {
+        term: "Role",
+        detail: "Interface design, in 2025, with the Design System, Marketing and Development teams.",
+      },
+      {
+        term: "What was done",
+        detail:
+          "A single Figma component for every market: the tile, the compositions and the behaviour.",
+      },
+      {
+        term: "Outcome",
+        detail:
+          "Validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content.",
+      },
     ],
-    numbers: [
-      { value: "79", label: "countries, at least, with their own site" },
-      { value: "15", label: "gallery components on three sites" },
-      { value: "1", label: "component for everyone" },
-      { value: "3 to 8", label: "tiles per gallery" },
-    ],
-    resultLabel: "Outcome",
-    result:
-      "The component was validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content. The composition is set for each count.",
-    disclosure: "An anonymised case, with no brand or model. The component was rebuilt in code.",
+    disclosure:
+      "An anonymised case, with no brand or model. Interface rebuilt in code, with AI-generated images.",
   },
   contents: {
     label: "Parts of the case",
@@ -63,9 +67,8 @@ export const galleryEn: GalleryContent = {
     ],
   },
   problem: {
-    kicker: "Problem",
-    title: "15 gallery components on three sites",
-    body: "The sites run on at least seven different systems. Three sites alone add up to 15 gallery components: 6 on the international one and 9 shared by two national sites.",
+    head: { subject: "Problem.", detail: "15 gallery components on three sites." },
+    body: "The sites run on at least seven different systems. The international one has 6 gallery components, and two national sites share another 9.",
     reach: {
       title: "Where the brand has its own site",
       regions: {
@@ -114,8 +117,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   unify: {
-    kicker: "Unification",
-    title: "One standard for every market",
+    head: { subject: "Unification.", detail: "One standard for every market." },
     body: "A single component, designed to replace every gallery and to fit what the existing CMS allowed.",
     before: { value: "15", label: "components, on three sites" },
     after: {
@@ -130,8 +132,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   build: {
-    kicker: "Construction",
-    title: "From tile to list, in five steps",
+    head: { subject: "Construction.", detail: "From tile to list, in five steps." },
     body: "Everything is the same tile, repeated with two rules: three columns on a wide screen, a list on a phone.",
     play: "Play the steps",
     pause: "Stop the steps",
@@ -144,8 +145,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   formats: {
-    kicker: "Formats",
-    title: "Six source formats, three on the grid",
+    head: { subject: "Formats.", detail: "Six at the source, three on the grid." },
     body: "Content could arrive in six proportions. Mixing all of them leaves gaps in the grid, so each one has a tile that receives it.",
     sourcesLabel: "Each source format and the tile that receives it",
     decimal: ".",
@@ -166,8 +166,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   compositions: {
-    kicker: "Compositions",
-    title: "Six compositions, from 3 to 8 tiles",
+    head: { subject: "Compositions.", detail: "One for each count, from 3 to 8 tiles." },
     body: "Each count has one composition ready. With fewer than 3 tiles, the three columns never close.",
     tiles: "{n} tiles",
     device: "View all on",
@@ -179,8 +178,7 @@ export const galleryEn: GalleryContent = {
     rule: "The numbers are the reading order: the same on the grid, in the list and from the keyboard.",
   },
   languages: {
-    kicker: "Languages and markets",
-    title: "Adapting to each language",
+    head: { subject: "Languages.", detail: "The same gallery, adapted to each one." },
     body: "It starts in Arabic, the most demanding case: the whole grid changes sides. Choose another language to compare.",
     choose: "See the gallery in",
     notes: {
@@ -231,8 +229,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   lines: {
-    kicker: "Sub-brands",
-    title: "Three themes, one component",
+    head: { subject: "Sub-brands.", detail: "Three themes, one component." },
     body: "One site can hold several sub-brands. These three themes were made for this case, each with its own colours, type, photography and texts. The component is always the same, and inherits the theme of the page.",
     themes: {
       core: {
@@ -269,6 +266,7 @@ export const galleryEn: GalleryContent = {
         ],
       },
     },
+    rulesTitle: "What each theme changes",
     rules: [
       { title: "Colour", detail: "Background, overline, buttons and open gallery follow the theme." },
       { title: "Typography", detail: "A single family, from extra bold italics to the thinnest letter." },
@@ -277,8 +275,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   demo: {
-    kicker: "Prototype",
-    title: "Build a gallery",
+    head: { subject: "Prototype.", detail: "Build a gallery." },
     body: "It works for whoever builds the page and for whoever visits it.",
     stepsTitle: "How to explore",
     steps: [
@@ -290,8 +287,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   behaviour: {
-    kicker: "Behaviour",
-    title: "Component rules",
+    head: { subject: "Rules.", detail: "How the component behaves." },
     items: [
       { title: "Three columns or one", detail: "The component's width decides, not the screen's." },
       { title: "Focal point for the crop", detail: "The chosen point is never left out." },
@@ -302,8 +298,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   whatifs: {
-    kicker: "Edge cases",
-    title: "Unresolved situations",
+    head: { subject: "Edge cases.", detail: "Four situations, and an answer to each." },
     lede: "A component used in many markets meets files, texts and connections nobody planned for. The answers belong to the reconstruction, not to the client’s version.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -333,9 +328,8 @@ export const galleryEn: GalleryContent = {
   },
   estimate: ESTIMATES.gallery.en,
   outcome: {
-    kicker: "Outcome",
-    title: "The component was validated and built",
-    body: "It was made inside the Design System team, which validated and built it. It settles what each market used to decide.",
+    head: { subject: "Outcome.", detail: "Validated and built by the Design System team." },
+    body: "The work was done inside that team, and settles what each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
       "It is live, according to contacts in the team. Involvement ended before launch, and there is no data on which markets use it or with what results.",

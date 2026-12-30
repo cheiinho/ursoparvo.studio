@@ -1,4 +1,5 @@
-import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { CaseOpening, CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { TwoTone } from "@/content/dict/types";
 import type { MediaId } from "./media";
 import type { GalleryComponent, Region, Site } from "./scale";
 
@@ -112,23 +113,12 @@ type Titled = { title: string; detail: string };
 export type GalleryContent = {
   meta: { title: string; description: string };
   labels: Record<GalleryTag, string>;
-  cover: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    lead: string;
-    facts: { term: string; detail: string; tags?: boolean }[];
-    numbers: { value: string; label: string }[];
-    resultLabel: string;
-    result: string;
-    disclosure: string;
-  };
+  opening: CaseOpening;
   contents: CaseContents;
-  whatifs: WhatIfs;
+  whatifs: Omit<WhatIfs, "kicker" | "title"> & { head: TwoTone };
   estimate: Estimate;
   problem: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     reach: { title: string; regions: Record<Region, string> };
     components: {
@@ -145,24 +135,21 @@ export type GalleryContent = {
     method: string[];
   };
   unify: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     before: { value: string; label: string };
     after: { value: string; label: string; points: string[] };
     audiences: Titled[];
   };
   build: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     play: string;
     pause: string;
     steps: Titled[];
   };
   formats: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     sourcesLabel: string;
     decimal: string;
@@ -182,8 +169,7 @@ export type GalleryContent = {
     method: string[];
   };
   compositions: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     tiles: string;
     device: string;
@@ -191,8 +177,7 @@ export type GalleryContent = {
     rule: string;
   };
   languages: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     choose: string;
     /** What to look for in each one. */
@@ -215,8 +200,7 @@ export type GalleryContent = {
     stays: Titled[];
   };
   lines: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     themes: Record<
       Line,
@@ -229,13 +213,13 @@ export type GalleryContent = {
         texts: Record<TilePart, string>[];
       }
     >;
+    rulesTitle: string;
     rules: Titled[];
   };
-  demo: { kicker: string; title: string; body: string; steps: string[]; stepsTitle: string };
-  behaviour: { kicker: string; title: string; items: Titled[] };
+  demo: { head: TwoTone; body: string; steps: string[]; stepsTitle: string };
+  behaviour: { head: TwoTone; items: Titled[] };
   outcome: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     limitsTitle: string;
     limits: string[];

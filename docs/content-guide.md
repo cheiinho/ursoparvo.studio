@@ -64,6 +64,18 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - O texto alternativo diz o que a imagem acrescenta. Uma imagem decorativa tem `alt=""`.
 - O nome acessível contém o texto visível, sem o repetir.
 
+## Página de caso
+
+O modelo está na Galeria global. Os outros casos passam para ele um a um.
+
+1. Título a dois tons e imagem principal. A legenda diz que o caso é anónimo, que a interface foi reconstruída e que imagens são geradas por IA.
+2. Resumo de quatro linhas: problema, papel, o que foi feito, resultado. No computador cabe no primeiro ecrã.
+3. O caso, em capítulos. Cada um abre com o assunto e um facto, uma ideia por texto e o tipo de evidência em palavras.
+4. Contas, método, tabelas, imprevistos e estimativas ficam em blocos que abrem.
+5. O que não se sabe, o caso seguinte e o contacto.
+
+Neste modelo os ícones são só para controlos: reproduzir, parar, abrir, fechar.
+
 ## Ícones
 
 - Um ícone acompanha o texto, nunca o substitui, e é sempre decorativo (`aria-hidden`). As excepções são os botões pequenos com nome acessível: tema, menu, mais e menos, subir, descer e eliminar.

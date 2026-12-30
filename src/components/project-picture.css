@@ -1,0 +1,14 @@
+.project-picture {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.project-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-ui);
+  background: var(--field);
+}
