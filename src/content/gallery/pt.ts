@@ -47,12 +47,12 @@ export const galleryPt: GalleryContent = {
     label: "Partes do caso",
     overview: "Resumo",
     parts: [
-      { id: "problem", label: "Problema", icon: "alert" },
-      { id: "build", label: "Design", icon: "component" },
-      { id: "languages", label: "Adaptação", icon: "globe" },
-      { id: "component", label: "Protótipo", icon: "touch" },
-      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
-      { id: "outcome", label: "Resultado", icon: "flag" },
+      { id: "problem", label: "Problema" },
+      { id: "build", label: "Design" },
+      { id: "languages", label: "Adaptação" },
+      { id: "component", label: "Protótipo" },
+      { id: "whatifs", label: "Imprevistos" },
+      { id: "outcome", label: "Resultado" },
     ],
     items: [
       { id: "problem", label: "Problema" },

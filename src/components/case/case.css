@@ -1,6 +1,6 @@
 /* ——— Shared by every case study ———
- * One skeleton: cover, overview (picture, result, figures, facts), then the
- * sections, all on one page, with an index that goes to each.
+ * One page with an index that goes to each chapter. The opening and the
+ * chapters are in model.css.
  * Each case adds only what is particular to it in its own stylesheet.
  */
 
@@ -40,46 +40,6 @@
   font-size: var(--t-small);
   font-weight: var(--fw-semibold);
   color: var(--ink-2);
-}
-
-/* ——— Cover and sections ——— */
-
-.case-cover {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding-block: var(--space-8) var(--space-16);
-}
-
-.case-cover__subtitle {
-  max-width: 24ch;
-  color: var(--ink-2);
-}
-
-.case-cover__lead {
-  display: grid;
-  gap: var(--space-6);
-}
-
-/* Wide screens: the case opens across the page, then each section puts its
-   title on the left and its opening text beside it. */
-@media (min-width: 1024px) {
-  .case-cover {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-    padding-bottom: var(--space-12);
-  }
-
-  .case-cover > :is(p:first-child, h1) {
-    grid-column: 1 / -1;
-  }
-}
-
-.case-result {
-  display: grid;
-  gap: var(--space-2);
-  max-width: 46rem;
 }
 
 /* ——— Index ———
@@ -237,8 +197,7 @@
 
   .case-index ul ul a {
     min-height: 36px;
-    /* Under the name of the part, past its icon */
-    padding-inline-start: calc(var(--space-3) * 2 + 1.25em);
+    padding-inline-start: calc(var(--space-3) * 2);
   }
 
   .case-index a:hover {
@@ -259,13 +218,11 @@
 }
 
 /* A topic starts under the bar. The page itself already leaves 48px */
-.case-overview,
-.case-section,
 .cp-finding {
   scroll-margin-top: calc(var(--bar) - var(--header-offset));
 }
 
-:is(.case-overview, .case-section, .cp-finding):focus {
+.cp-finding:focus {
   outline: none;
 }
 
@@ -277,66 +234,11 @@
   }
 }
 
-.case-overview {
-  padding-top: var(--space-6);
-}
-
 @media print {
   .case-index,
   .case-bar {
     display: none;
   }
-}
-
-.case-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-block: var(--space-12);
-}
-
-@media (min-width: 768px) {
-  .case-section {
-    padding-block: var(--space-16);
-  }
-}
-
-.case-section > h2 {
-  max-width: 22ch;
-  margin-top: calc(var(--space-4) * -1);
-}
-
-@media (min-width: 1024px) {
-  .case-section {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-  }
-
-  .case-section > * {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-
-  .case-section > h2:has(+ .type-lede, + .case-group > .type-lede:first-child) {
-    grid-column: 1;
-  }
-
-  .case-section > h2 + :is(.type-lede, .case-group:has(> .type-lede:first-child)) {
-    grid-column: 2;
-    margin-top: calc(var(--space-4) * -1 + 0.4rem);
-  }
-
-  .case-section > .type-nota {
-    max-width: var(--measure-body);
-  }
-}
-
-.case-section__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
 }
 
 .case-group {
@@ -345,8 +247,6 @@
   /* Lets a wide table scroll inside instead of stretching the page */
   grid-template-columns: minmax(0, 1fr);
 }
-
-/* ——— Cards: one idea each ——— */
 
 .case-icon {
   width: 24px;
@@ -357,54 +257,6 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-/* On a phone the icon sits beside the text, so a card is three lines tall */
-.case-cards {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.case-cards > li {
-  display: flex;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-ui);
-  background: var(--field);
-}
-
-.case-cards > li > div {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-}
-
-.case-cards p {
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
-@media (min-width: 768px) {
-  .case-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .case-cards[data-count="4"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .case-cards > li {
-    flex-direction: column;
-    gap: var(--space-6);
-    padding: var(--space-6);
-  }
-}
-
-@media (min-width: 1024px) {
-  .case-cards[data-count="4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 .case-points {
@@ -421,40 +273,6 @@
   line-height: 1.1;
   letter-spacing: var(--track-headline);
   font-variant-numeric: tabular-nums;
-}
-
-.case-summary {
-  display: grid;
-  gap: var(--space-8);
-  padding-block: var(--space-12);
-}
-
-.case-numbers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.case-numbers li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-radius: var(--radius-ui);
-  background: var(--field);
-  font-size: var(--t-small);
-  line-height: var(--lh-small);
-}
-
-@media (min-width: 768px) {
-  .case-numbers {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .case-numbers li {
-    padding: var(--space-6);
-  }
 }
 
 .case-more {
@@ -497,44 +315,12 @@
   max-width: var(--measure-lede);
 }
 
-.case-whatifs {
-  display: grid;
+.case-more .case-steps {
+  margin-block: var(--space-2) var(--space-4);
 }
 
-.case-whatifs > li {
-  display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
-}
-
-.case-whatifs dl {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.case-whatifs dt {
-  color: var(--ink-2);
-}
-
-.case-whatifs dd {
-  margin: 0;
-  max-width: 60ch;
-  line-height: 1.5;
-}
-
-.case-whatifs a {
-  justify-self: start;
-  padding-block: var(--space-1);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-@media (min-width: 768px) {
-  .case-whatifs dl {
-    grid-template-columns: 2fr 3fr;
-    gap: var(--space-8);
-  }
+.case-more li:not([data-marked]) > .case-steps__mark {
+  background: var(--bg);
 }
 
 .case-outcome {

@@ -391,75 +391,8 @@
 }
 
 /* ——— The website, whole, inside a frame ——— */
-
-.el-tour {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.el-tour > * {
-  min-width: 0;
-}
-
-.el-tour__parts {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.el-tour__parts button {
-  display: grid;
-  gap: 2px;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  text-align: start;
-}
-
-.el-tour__parts button:not([aria-pressed="true"]):hover {
-  background: var(--field);
-}
-
-.el-tour__frame {
-  height: min(70vh, 40rem);
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--elo-canvas);
-}
-
-.el-tour__frame[data-device="mobile"] {
-  justify-self: center;
-  width: min(100%, 22rem);
-  border: 8px solid var(--elo-espresso);
-  border-radius: 28px;
-}
-
-.el-tour__frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 899px) {
   /* The explanation of each part waits for the part to be chosen */
-  .el-tour__parts button:not([aria-pressed="true"]) .type-nota {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .el-tour {
-    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  .el-tour__frame {
-    height: 46rem;
-  }
 }
 
 /* ——— Price ——— */
@@ -605,23 +538,14 @@
   border-top: 1px solid var(--line);
 }
 
+.el-commits > p.type-nota {
+  max-width: none;
+}
+
 .el-commits__say {
   display: grid;
   gap: var(--space-2);
   min-height: 5rem;
-}
-
-.el-game__answers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.el-game__reply {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  min-height: 6.5rem;
 }
 
 /* ——— Price list read from a photo ——— */

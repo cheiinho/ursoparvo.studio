@@ -91,8 +91,7 @@
   color: var(--bg);
 }
 
-.dk-figure,
-.dk-hero {
+.dk-figure {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
@@ -102,21 +101,6 @@
   padding: var(--space-2);
   border-radius: 12px;
   background: var(--muted);
-}
-
-.dk-hero__stage {
-  overflow: hidden;
-  padding: var(--space-8) var(--space-4);
-  border-radius: 12px;
-  background: var(--primary-soft);
-}
-
-.dk-hero__cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  max-width: 60rem;
-  margin-inline: auto;
 }
 
 .dk-change {
@@ -139,12 +123,6 @@
   gap: var(--space-2);
 }
 
-@media (min-width: 640px) {
-  .dk-hero__cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 768px) {
   .dk-shift,
   .dk-tone-shift {
@@ -156,13 +134,6 @@
     padding: var(--space-6);
   }
 
-  .dk-hero__stage {
-    padding: var(--space-12) var(--space-8);
-  }
-
-  .dk-hero__cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 .dk-table {

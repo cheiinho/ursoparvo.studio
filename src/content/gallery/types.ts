@@ -115,7 +115,7 @@ export type GalleryContent = {
   labels: Record<GalleryTag, string>;
   opening: CaseOpening;
   contents: CaseContents;
-  whatifs: Omit<WhatIfs, "kicker" | "title"> & { head: TwoTone };
+  whatifs: WhatIfs;
   estimate: Estimate;
   problem: {
     head: TwoTone;

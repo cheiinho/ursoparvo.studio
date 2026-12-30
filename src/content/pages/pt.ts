@@ -71,7 +71,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler. No caso elo, a página inicial do produto aparece como imagem, e o texto dela não se pode ampliar à parte.",
+              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
           },
         ],
       },
@@ -79,7 +79,7 @@ export const pagesPt: InfoPages = {
         title: "Créditos",
         items: [
           { term: "Letra", detail: "Apfel Grotezk, do Collletttivo, e Inter nas interfaces dos casos. Ambas com licença SIL Open Font." },
-          { term: "Fotografia", detail: "Unsplash, nos casos Carpool e elo." },
+          { term: "Fotografia", detail: "Unsplash, no caso elo." },
           {
             term: "Imagens geradas por IA",
             detail: "As imagens e os vídeos da Galeria global.",

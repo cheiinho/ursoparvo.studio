@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import KioskCaseStudy from "@/components/kiosk/KioskCaseStudy";
-import CaseStudyNext from "@/components/CaseStudyNext";
+import NextCase from "@/components/case/NextCase";
 import PublicShell from "@/components/PublicShell";
 import { getKioskContent } from "@/content/kiosk";
 import { getDict } from "@/content/dict";
@@ -45,7 +45,7 @@ export default async function KioskWorkPage({ params }: PageParams) {
       langHref={KIOSK_PATH.pt}
     >
       <KioskCaseStudy content={content} lang={lang} />
-      <CaseStudyNext lang="en" current="kiosk" />
+      <NextCase lang="en" current="kiosk" />
     </PublicShell>
   );
 }

@@ -11,7 +11,7 @@
 
 - Every copy change goes in both `pt.ts` and `en.ts`. Portuguese and English routes have different slugs: use the `*_PATH` maps in `src/lib/i18n.ts`, never hardcoded links.
 - `docs/tipografia.md` is the type system: Apfel Grotezk, weights 400 and 600, six sizes through the `--t-*` tokens. Inter and weight 500 only inside the interfaces rebuilt in the cases. Section and page openings use `src/components/Headline.tsx`.
-- The case studies share one page skeleton (`src/components/case`). The global gallery is on the new model (`model.tsx`: headline, picture, a summary of four lines, chapters that open with `Headline`, detail in `More`); the other five still use `CaseStudy` and `Section` from `blocks.tsx` until they move. The ids in `contents.items` must match the order of the sections on the page. Each case is one continuous page with one index (`CaseIndex`): beside the text on wide screens, a fixed bar with the native picker on phones. One `<Part>` per entry in `contents.parts`, whose id is that of its first section. `pieces` lists the topics of the parts that have several.
+- The case studies share one page skeleton (`src/components/case`). `model.tsx` has the page: headline, picture, a summary of four lines and chapters that open with `Headline`. `blocks.tsx` has the pieces: steps, quotes, and `More` for the detail that opens. The ids in `contents.items` must match the order of the sections on the page. Each case is one continuous page with one index (`CaseIndex`): beside the text on wide screens, a fixed bar with the native picker on phones. One `<Part>` per entry in `contents.parts`, whose id is that of its first section. `pieces` lists the topics of the parts that have several.
 
 ## Which skill to use
 

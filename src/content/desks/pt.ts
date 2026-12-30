@@ -29,72 +29,65 @@ export const desksPt: DesksContent = {
     exploration: "Exploração de design",
   },
   guide: "Como explorar",
-  cover: {
-    kicker: "Caso de estudo · Product design",
-    title: "Wally",
-    subtitle: "Reserva de lugares no escritório, dia a dia.",
-    lead: "Um produto interno para quem alterna entre a casa e o escritório: reservar uma secretária, saber quem lá vai estar, receber convidados. Este caso mostra como foi pensado e como funciona, dos cenários aos relatórios.",
+  opening: {
+    subject: "Wally.",
+    detail: "Uma secretária para cada dia no escritório.",
+    summary: [
+      {
+        term: "Problema",
+        detail:
+          "Quem alternava entre a casa e o escritório reservava a entrada num piso, mas não tinha um lugar garantido.",
+      },
+      {
+        term: "Papel",
+        detail:
+          "Pesquisa com utilizadores e design de produto, em 2024.",
+      },
+      {
+        term: "O que foi feito",
+        detail:
+          "9 cenários de uso levaram a um cartão por dia, com 10 dias à vista e 15 variantes, e a 10 emails em quatro tons. Também convidados, definições e relatórios.",
+      },
+      {
+        term: "Resultado",
+        detail:
+          "Está a funcionar, e milhares de pessoas usam-no todos os dias.",
+      },
+    ],
+    pictureAlt:
+      "Quatro cartões, um por dia: hoje, com uma secretária por confirmar; terça, já reservada; quarta, com o piso cheio; e quinta, com o piso indisponível.",
     disclosure:
-      "Caso anonimizado. Wally é o nome da plataforma. Os outros nomes, os locais e os dados não são os da empresa. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
-    resultLabel: "Resultado",
-    result:
-      "Está a funcionar e é usado todos os dias por milhares de pessoas. Cada dia é um cartão que diz o que se pode fazer: reservar uma secretária, entrar sem lugar marcado, cancelar ou saber porque não é possível.",
-    numbers: [
-      { value: "9", label: "cenários de uso na origem do MVP" },
-      { value: "10", label: "dias à vista, em duas semanas" },
-      { value: "15", label: "variantes do cartão de um dia" },
-      { value: "10", label: "emails, em quatro tons" },
-    ],
-    facts: [
-      { term: "Sector", detail: "Indústria automóvel · produto interno" },
-      { term: "Ano", detail: "2024" },
-      { term: "Papel", detail: "UX research, Product design", tags: true },
-      { term: "Âmbito", detail: "Reservas, presença, definições, convidados, relatórios e emails" },
-      { term: "Entrega", detail: "Cenários, fluxos, ecrãs de computador e telemóvel, estados e mensagens" },
-      { term: "Utilizadores", detail: "Quem vai ao escritório, quem recebe convidados e quem gere o espaço" },
-    ],
-  },
-  hero: {
-    alt: "Quatro cartões, um por dia: hoje, com uma secretária por confirmar; terça, já reservada; quarta, com o piso cheio; e quinta, com o piso indisponível.",
-    caption: "Um cartão por dia, com as acções possíveis em cada situação.",
+      "Caso anonimizado. Wally é o nome da plataforma. Os outros nomes, os locais e os dados não são os da empresa. Ecrãs reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
   },
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
     parts: [
-      { id: "brief", label: "Problema", icon: "alert" },
-      { id: "process", label: "Processo", icon: "path" },
-      { id: "day", label: "Reservar", icon: "day" },
-      { id: "fixed", label: "Definições", icon: "target" },
-      { id: "messages", label: "Mensagens", icon: "mail" },
-      { id: "guests", label: "Gestão", icon: "people" },
-      { id: "standards", label: "Normas", icon: "shield" },
-      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
-      { id: "outcome", label: "Resultado", icon: "flag" },
+      { id: "brief", label: "Problema" },
+      { id: "process", label: "Processo" },
+      { id: "day", label: "Reservar" },
+      { id: "fixed", label: "Definições" },
+      { id: "messages", label: "Mensagens" },
+      { id: "guests", label: "Gestão" },
+      { id: "whatifs", label: "Imprevistos" },
+      { id: "outcome", label: "Resultado" },
     ],
     items: [
       { id: "brief", label: "Do piso à secretária" },
-      { id: "scenarios", label: "Cenários" },
-      { id: "requirements", label: "Requisitos" },
       { id: "process", label: "Como foi desenhado" },
-      { id: "flow", label: "Como funciona" },
       { id: "day", label: "Reservar um dia" },
       { id: "card", label: "O cartão" },
       { id: "presence", label: "Presença" },
       { id: "fixed", label: "Secretária fixa" },
-      { id: "vehicle", label: "Veículo" },
       { id: "messages", label: "Emails" },
-      { id: "notices", label: "Avisos" },
       { id: "guests", label: "Convidados" },
       { id: "reports", label: "Relatórios" },
-      { id: "standards", label: "Normas" },
       { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   brief: {
-    kicker: "O ponto de partida",
-    headline: "Da reserva do piso à reserva da secretária",
+    head: { subject: "Problema.", detail: "A entrada estava garantida, o lugar não." },
     body: "A versão anterior garantia a entrada num piso, mas não um lugar. Na nova versão reserva-se a secretária, e há um mapa para a encontrar.",
     beforeLabel: "Antes",
     before: "Posso ir a este piso?",
@@ -102,8 +95,7 @@ export const desksPt: DesksContent = {
     after: "Onde me sento, quem lá está, e o que faço se não houver lugar?",
   },
   scenarios: {
-    kicker: "Cenários",
-    headline: "Nove cenários de uso",
+    title: "Nove cenários de uso",
     body: "O trabalho começou pelos motivos das pessoas, antes da lista de funções. Os estados cheio, fechado e cancelado foram desenhados desde o início.",
     items: [
       { title: "Reservar para amanhã", detail: "Precisa de um lugar para trabalhar." },
@@ -118,9 +110,8 @@ export const desksPt: DesksContent = {
     ],
   },
   requirements: {
-    kicker: "Requisitos",
-    headline: "Regras do produto",
-    body: "São os requisitos que os ecrãs tinham de cumprir. Cada grupo leva à parte do caso onde se vêem a funcionar.",
+    title: "Regras do produto",
+    body: "São os requisitos que os ecrãs tinham de cumprir. Cada grupo leva à parte do caso onde se vêem a funcionar. As da secretária fixa estão na sua parte.",
     groups: [
       {
         title: "Reservar",
@@ -150,14 +141,13 @@ export const desksPt: DesksContent = {
         target: "fixed",
         link: "Fixar uma secretária",
         items: [
-          ...FIXED_RULES,
           { title: "Piso", detail: "Só no piso da unidade da pessoa." },
           { title: "Reservas", detail: "Com lugar fixo, não é preciso reservar." },
         ],
       },
       {
         title: "Veículo",
-        target: "vehicle",
+        target: "fixed",
         link: "Registar um veículo",
         items: [
           { title: "Dados", detail: "Tipo, motor e matrícula." },
@@ -188,8 +178,7 @@ export const desksPt: DesksContent = {
     ],
   },
   process: {
-    kicker: "Processo",
-    headline: "Dos cenários aos ajustes",
+    head: { subject: "Processo.", detail: "Cada cenário, do ecrã ao email." },
     body: "Cada cenário foi desenhado do princípio ao fim, incluindo o email que chega depois. O trabalho incluiu pesquisa e testes de usabilidade, e o desenho foi sendo ajustado com o feedback recebido. Dois desses ajustes ficaram documentados.",
     steps: [
       { title: "Cenários", detail: "Quem é a pessoa, o que precisa e o que pode correr mal." },
@@ -213,8 +202,7 @@ export const desksPt: DesksContent = {
     },
   },
   flow: {
-    kicker: "Como funciona",
-    headline: "Reserva e entrada no escritório",
+    title: "Reserva e entrada no escritório",
     body: "O produto cruza duas informações: o que a pessoa reservou e se entrou no escritório. A presença é calculada a partir das duas.",
     steps: [
       { title: "Primeira entrada", detail: "Autorização para usar os dados e uma apresentação do que mudou." },
@@ -229,16 +217,9 @@ export const desksPt: DesksContent = {
       { title: "Entrou sem reservar", detail: "Esteve lá, sem lugar marcado." },
       { title: "Não reservou nem entrou", detail: "Não há nada a mostrar." },
     ],
-    rolesTitle: "Para quem",
-    roles: [
-      { title: "Quem vai ao escritório", detail: "Reserva, cancela, encontra colegas e acompanha a sua presença." },
-      { title: "Quem recebe convidados", detail: "Reserva secretárias para outras pessoas, até dez." },
-      { title: "Quem gere o espaço", detail: "Vê as secretárias fixas, retira as que já não se usam e exporta a lista." },
-    ],
   },
   day: {
-    kicker: "Reservar",
-    headline: "Duas semanas, um cartão por dia",
+    head: { subject: "Reservar.", detail: "Duas semanas, um cartão por dia." },
     body: "O escritório e o piso escolhem-se uma vez. Depois, cada dia resolve-se no seu cartão: a ocupação, a secretária, quem vai estar e a confirmação.",
     guide: [
       "Confirme a reserva de hoje, ou desligue «Preciso de secretária».",
@@ -303,8 +284,7 @@ export const desksPt: DesksContent = {
     },
   },
   card: {
-    kicker: "O cartão",
-    headline: "Um componente para todos os estados do dia",
+    head: { subject: "O cartão.", detail: "Um componente para todos os dias." },
     body: "O cartão tem sempre a mesma ordem: o dia em cima, a situação ao meio, as acções em baixo. Quem percebe um, percebe os outros. No telemóvel ficam numa coluna, a começar por hoje.",
     anatomyTitle: "Como é feito",
     anatomy: [
@@ -338,8 +318,7 @@ export const desksPt: DesksContent = {
     ],
   },
   presence: {
-    kicker: "Presença",
-    headline: "Média de presença e como se calcula",
+    head: { subject: "Presença.", detail: "A média, e como se calcula." },
     body: "Cada pessoa vê quantos dias por semana vai ao escritório e o que entra nessa conta. Os dias com secretária fixa ficam de fora, e o ecrã diz isso.",
     caption: "Reconstrução do separador Presença, com valores de exemplo.",
     ui: {
@@ -363,8 +342,7 @@ export const desksPt: DesksContent = {
     },
   },
   fixed: {
-    kicker: "Definições · secretária fixa",
-    headline: "Regras para ter uma secretária fixa",
+    head: { subject: "Secretária fixa.", detail: "O lugar depende da presença." },
     body: "Quem vai muitas vezes pode ter a sua secretária e deixar de reservar. O lugar depende da presença, por isso o produto avisa antes de o retirar.",
     guide: [
       "Escolha uma secretária e fixe-a. Depois, retire-a.",
@@ -409,8 +387,7 @@ export const desksPt: DesksContent = {
     },
   },
   vehicle: {
-    kicker: "Definições · veículo",
-    headline: "Dados do veículo, com autorização da pessoa",
+    title: "Dados do veículo, com autorização da pessoa",
     body: "Quem leva veículo regista-o nas definições. A matrícula é um dado pessoal, por isso a autorização vem antes do botão.",
     guide: ["Escolha o tipo de veículo e veja que campos mudam.", "Preencha, autorize e adicione."],
     caption: "Reconstrução das definições de veículo. O comportamento da bicicleta, sem matrícula nem motor, é uma interpretação.",
@@ -433,8 +410,7 @@ export const desksPt: DesksContent = {
     },
   },
   messages: {
-    kicker: "Emails",
-    headline: "Dez emails, quatro tons",
+    head: { subject: "Emails.", detail: "Dez mensagens, quatro tons." },
     body: "Uma reserva pode mudar quando ninguém está a olhar para o ecrã. Cada email foi pensado pelo que faz sentir e pelo que pede: confirmar, avisar, dar uma má notícia ou informar quem gere.",
     guide: ["Escolha um email da lista. Estão agrupados por tom."],
     caption: "Reconstrução dos dez emails, com os textos traduzidos e revistos.",
@@ -502,8 +478,7 @@ export const desksPt: DesksContent = {
     ],
   },
   notices: {
-    kicker: "Avisos",
-    headline: "Estados vazios e de indisponibilidade",
+    title: "Estados vazios e de indisponibilidade",
     body: "Cada aviso diz o que se passa e, quando há saída, qual é.",
     items: [
       { tone: "info", when: "Piso sem lugares", title: "Não há secretárias disponíveis", detail: "Este piso está cheio, mas pode reservar noutro." },
@@ -515,8 +490,7 @@ export const desksPt: DesksContent = {
     ],
   },
   guests: {
-    kicker: "Convidados",
-    headline: "Reserva para convidados, com dados guardados",
+    head: { subject: "Convidados.", detail: "Uma reserva com os dados já guardados." },
     body: "Quem recebe visitas reserva em nome delas. Procura-se o convidado e o formulário preenche-se sozinho. Se for a primeira vez, preenche-se à mão.",
     guide: [
       "Escreva «Pe» e escolha um convidado, ou ligue «Preencher à mão».",
@@ -555,8 +529,7 @@ export const desksPt: DesksContent = {
     },
   },
   reports: {
-    kicker: "Relatórios",
-    headline: "Relatório de secretárias fixas",
+    head: { subject: "Relatórios.", detail: "Todas as secretárias fixas, numa lista." },
     body: "Quem gere o espaço precisa de ver todas as secretárias fixas, encontrar uma e retirá-la se for preciso. O relatório faz isso com filtros, pesquisa e uma lista que se pode exportar.",
     guide: [
       "Filtre por presença e retire uma secretária.",
@@ -564,12 +537,6 @@ export const desksPt: DesksContent = {
       "Procure um nome que não exista.",
     ],
     caption: "Reconstrução a partir da estrutura do ecrã: filtros, pesquisa, exportação, tabela e confirmação. As colunas e os dados são exemplos.",
-    steps: [
-      { title: "Filtrar", detail: "Quatro filtros e uma pesquisa por pessoa." },
-      { title: "Retirar", detail: "Pede confirmação antes de tirar o lugar a alguém." },
-      { title: "Rever", detail: "As canceladas continuam a poder ser consultadas." },
-      { title: "Exportar", detail: "Uma mensagem diz se correu bem." },
-    ],
     ui: {
       title: "Secretárias fixas",
       filters: { office: "Escritório", floor: "Piso", presence: "Presença", status: "Estado" },
@@ -604,8 +571,7 @@ export const desksPt: DesksContent = {
     },
   },
   standards: {
-    kicker: "Normas",
-    headline: "Verificação de acessibilidade",
+    title: "Verificação de acessibilidade",
     body: "Os ecrãs deste caso foram verificados com critérios das WCAG 2.2, nível AA, e ajustados onde era preciso.",
     criterion: "Critério",
     how: "Como se aplica",
@@ -622,9 +588,8 @@ export const desksPt: DesksContent = {
     note: "É uma verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto.",
   },
   whatifs: {
-    kicker: "Imprevistos",
-    title: "Situações por resolver",
-    lede: "Cinco situações que os ficheiros do projecto não resolvem. As respostas são propostas de design, por testar.",
+    head: { subject: "Imprevistos.", detail: "Cinco situações por resolver." },
+    lede: "Os ficheiros do projecto deixam-nas em aberto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -632,7 +597,7 @@ export const desksPt: DesksContent = {
         title: "E se a pessoa reservar e não aparecer?",
         risk: "O lugar fica vazio o dia inteiro, e o piso aparece cheio a quem precisava dele.",
         answer: "A meio da manhã, sem entrada registada, a pessoa recebe uma pergunta: ainda vem? Sem resposta, o lugar volta a ficar livre e quem encontrou o piso cheio é avisado.",
-        look: { label: "Ver o aviso de lugares livres", target: "notices" },
+        look: { label: "Ver o aviso de lugares livres", target: "messages" },
       },
       {
         title: "E se duas pessoas escolherem a mesma secretária?",
@@ -662,9 +627,8 @@ export const desksPt: DesksContent = {
   },
   estimate: ESTIMATES.desks.pt,
   outcome: {
-    kicker: "Resultado",
-    headline: "O produto está em uso",
-    body: "O produto está a funcionar e é usado todos os dias por milhares de pessoas. O desenho usa a mesma estrutura, a mesma ordem e o mesmo vocabulário, da reserva ao email.",
+    head: { subject: "Resultado.", detail: "Milhares de pessoas abrem o Wally todos os dias." },
+    body: "O desenho usa a mesma estrutura, a mesma ordem e o mesmo vocabulário, da reserva ao email.",
     delivered: {
       title: "O que foi desenhado",
       items: [

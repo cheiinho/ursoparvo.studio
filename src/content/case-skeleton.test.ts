@@ -43,11 +43,10 @@ describe("every case study is built on the same page", () => {
     }
   });
 
-  it("opens each case with four lines or four figures and the same way out", () => {
+  it("opens each case with four lines and the same way out", () => {
     for (const { contents } of CASES) {
       for (const content of contents) {
-        if ("opening" in content) assert.equal(content.opening.summary.length, 4);
-        else assert.equal(content.cover.numbers.length, 4);
+        assert.equal(content.opening.summary.length, 4);
         assert.equal(content.contents.items.at(-1)?.id, "outcome");
       }
     }

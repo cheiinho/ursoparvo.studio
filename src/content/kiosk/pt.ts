@@ -8,51 +8,49 @@ export const kioskPt: KioskContent = {
       "O que está por trás de uma máquina de vending: ecrã, gestão e publicidade. E o quiosque onde se compra, redesenhado, com um protótipo.",
   },
   labels: { context: "Contexto do projecto", exploration: "Exploração de design" },
-  cover: {
-    kicker: "Caso de estudo · Self-service",
-    title: "Quiosque",
-    subtitle: "Ecrã de compra para máquinas de vending e restaurantes.",
-    lead: "Quem compra uma bebida numa máquina vê um ecrã. Por trás há stock, preços, pagamentos, avarias e publicidade. Uma plataforma gere tudo isso com três produtos: ecrã, gestão e publicidade. Este caso mostra como se ligam e trata em pormenor o quiosque, a parte que o cliente usa.",
-    facts: [
-      { term: "Categoria", detail: "Plataforma de self-service (unattended retail)" },
-      { term: "Sector", detail: "Vending · pagamentos · digital signage" },
-      { term: "Ano", detail: "2020, revisto em 2026" },
-      { term: "Papel", detail: "Marca, quiosque e partes da plataforma, ao longo de cinco anos" },
-      { term: "Produtos", detail: "Ecrã, Gestão, Publicidade", tags: true },
-      { term: "Onde se usa", detail: "Vending, café, lavandarias, lavagem automóvel, estacionamento" },
+  opening: {
+    subject: "Quiosque.",
+    detail: "Vários produtos num cesto, um só pagamento.",
+    summary: [
+      {
+        term: "Problema",
+        detail:
+          "Numa máquina de vending, cada produto obrigava a repetir tudo: procurar moedas, marcar o código e esperar pelo troco.",
+      },
+      {
+        term: "Papel",
+        detail:
+          "Marca, quiosque e partes da plataforma, ao longo de cinco anos. O quiosque é de 2020 e foi revisto em 2026.",
+      },
+      {
+        term: "O que foi feito",
+        detail:
+          "Um ecrã de compra em 4 idiomas, na vertical e na horizontal, com 7 formas de o ajustar a cada pessoa. Está ligado à gestão e à publicidade.",
+      },
+      {
+        term: "Resultado",
+        detail:
+          "O quiosque original está no mercado, em máquinas de alguns operadores. A revisão mostrada aqui é uma exploração de design.",
+      },
     ],
-    numbers: [
-      { value: "3", label: "produtos ligados: ecrã, gestão e publicidade" },
-      { value: "2", label: "equipamentos, da máquina ao balcão" },
-      { value: "7", label: "formas de ajustar o ecrã a cada pessoa" },
-      { value: "4", label: "idiomas" },
-    ],
-    resultLabel: "Resultado",
-    result:
-      "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores.",
+    pictureAlt:
+      "Ecrã de compra com os produtos, um cesto que já tem dois e um só botão para pagar.",
     disclosure:
-      "Por confidencialidade, a empresa não é identificada e os produtos, os preços e os locais não são os dela. Os ecrãs foram desenhados de novo, em código.",
-  },
-  hero: {
-    vending:
-      "Ecrã vertical de uma máquina de vending, com um anúncio em cima e os produtos, o cesto e as categorias ao alcance da mão.",
-    restaurant:
-      "Ecrã horizontal de um quiosque de restaurante, com os pratos à esquerda e o cesto sempre à vista à direita.",
-    caption: "O quiosque nesta revisão, numa máquina de vending e num quiosque de restaurante.",
+      "Caso anonimizado: os produtos, os preços e os locais não são os da empresa. Os ecrãs foram desenhados de novo, em código.",
   },
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
     parts: [
-      { id: "ecosystem", label: "Problema", icon: "alert" },
-      { id: "process", label: "Design", icon: "component" },
-      { id: "prototype", label: "Protótipo", icon: "touch" },
-      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
-      { id: "outcome", label: "Resultado", icon: "flag" },
+      { id: "problem", label: "Problema" },
+      { id: "process", label: "Design" },
+      { id: "prototype", label: "Protótipo" },
+      { id: "whatifs", label: "Imprevistos" },
+      { id: "outcome", label: "Resultado" },
     ],
     items: [
-      { id: "ecosystem", label: "Ecossistema" },
       { id: "problem", label: "Problema" },
+      { id: "ecosystem", label: "Plataforma" },
       { id: "process", label: "Estrutura" },
       { id: "accessibility", label: "Acessibilidade" },
       { id: "prototype", label: "Simulador" },
@@ -64,8 +62,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   ecosystem: {
-    kicker: "Ecossistema",
-    title: "Três produtos ligados: ecrã, gestão e publicidade",
+    head: { subject: "Plataforma.", detail: "Três produtos por trás de um ecrã." },
     body: "Uma máquina sem pessoal precisa de três coisas: um ecrã sempre disponível, controlo do stock e uso para o ecrã quando ninguém compra. A plataforma tem um produto para cada uma, sob a mesma marca.",
     map: {
       alt: "Ecrã de compra com três marcas: 1 no ecrã inteiro, 2 nos produtos e preços, 3 no anúncio.",
@@ -107,15 +104,9 @@ export const kioskPt: KioskContent = {
       { title: "Leva o produto", does: ["Volta ao início, pronto para o seguinte", "Regista a venda e desconta no stock", "Retoma a campanha"] },
       { title: "No escritório", does: ["Avisa se o ecrã falhar", "Só manda visitar a máquina quando é preciso", "Conta as vezes que o anúncio passou"] },
     ],
-    kiosk: {
-      title: "O quiosque",
-      detail:
-        "É a parte que as pessoas usam: a aplicação para comprar pelo telemóvel e o ecrã de compra na máquina. Depende dos três produtos.",
-    },
   },
   problem: {
-    kicker: "Problema",
-    title: "Cada produto obrigava a um pagamento",
+    head: { subject: "Problema.", detail: "Cada produto obrigava a um pagamento." },
     body: "Quem compra numa máquina tradicional repete tudo a cada produto: procurar moedas, marcar o código, esperar pelo troco. Nos quiosques de restaurante o cesto já existe, mas o ecrã assume uma pessoa de pé, com boa visão e sem ninguém atrás.",
     goals: [
       { title: "Pagar sem trocos", detail: "Paga-se o valor exacto. Se sobrar, fica em saldo." },
@@ -132,8 +123,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   process: {
-    kicker: "Processo",
-    title: "Desenhado a partir do alcance da mão",
+    head: { subject: "Estrutura.", detail: "Os botões ficam ao alcance da mão." },
     body: "A referência é uma linha a 1,22 m do chão, o alcance de uma pessoa sentada. Acima fica o que é para ver. Abaixo ficam os botões. Arraste para tirar a cor ao ecrã e ver só a estrutura.",
     steps: [
       { title: "Começar", detail: "Um só botão, grande. O anúncio fica acima da linha." },
@@ -151,12 +141,10 @@ export const kioskPt: KioskContent = {
     decisions: [
       { title: "O cesto acompanha o formato", detail: "Na vertical, uma barra em baixo. Na horizontal há espaço para o manter aberto." },
       { title: "A ajuda está sempre no mesmo sítio", detail: "Acessibilidade, idioma, ajuda e início nunca mudam de lugar." },
-      { title: "Sem anúncios no cesto e no pagamento", detail: "A publicidade só aparece no início e no menu." },
     ],
   },
   access: {
-    kicker: "Acessibilidade",
-    title: "Ajudas disponíveis no próprio ecrã",
+    head: { subject: "Acessibilidade.", detail: "As ajudas estão no próprio ecrã." },
     body: "No telemóvel, cada pessoa escolhe o tamanho do texto e o leitor de ecrã. Num quiosque isso não é possível: as ajudas têm de estar incluídas e ao alcance.",
     reach: {
       title: "Zona de alcance",
@@ -243,8 +231,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   demo: {
-    kicker: "Simulador",
-    title: "Experimentar uma compra",
+    head: { subject: "Simulador.", detail: "Uma compra, do início à gaveta." },
     body: "Os três produtos funcionam aqui em conjunto: ecrã, leitor, moedas e avarias. Mude de equipamento ou de formato para ver o que se adapta.",
     stepsTitle: "Por onde começar",
     steps: [
@@ -256,8 +243,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   backoffice: {
-    kicker: "Back-office",
-    title: "Adicionar e publicar um produto",
+    head: { subject: "Back-office.", detail: "Um produto novo, publicado de uma vez." },
     body: "Quem gere as máquinas larga a imagem e escreve o nome e o preço. O sistema trata do recorte, das margens e do desconto. Experimente com um produto seu.",
     rules: [
       { title: "Verificação da imagem", detail: "Quadrada ou horizontal, e nítida. O que não serve é recusado na hora, com o motivo." },
@@ -266,8 +252,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   ads: {
-    kicker: "Publicidade",
-    title: "Verificação dos anúncios antes de publicar",
+    head: { subject: "Publicidade.", detail: "Só passa o anúncio que se consegue ler." },
     body: "O operador escolhe a mensagem, a cor, o local e a hora. Antes de publicar, o sistema confirma que toda a gente a consegue ler. Experimente o amarelo e veja o que acontece.",
     rules: [
       { title: "Texto real, não uma imagem", detail: "Pode ser ouvido, ampliado e traduzido." },
@@ -276,8 +261,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   anywhere: {
-    kicker: "No telemóvel",
-    title: "Comprar pelo telemóvel",
+    head: { subject: "No telemóvel.", detail: "O cesto passa para o ecrã grande." },
     body: "O telemóvel já tem as definições de acessibilidade de cada pessoa. A aplicação original já encontra máquinas por perto e paga com o telemóvel ou com cartão. Esta versão junta-lhe os restaurantes, as preferências de cada pessoa e um cesto que passa do telemóvel para o ecrã grande.",
     pathTitle: "Quatro passos",
     path: [
@@ -288,8 +272,7 @@ export const kioskPt: KioskContent = {
     ],
   },
   whatifs: {
-    kicker: "Imprevistos",
-    title: "Situações por resolver",
+    head: { subject: "Imprevistos.", detail: "Quatro falhas sem ninguém ao lado." },
     lede: "Uma máquina não tem ninguém ao lado para explicar. Estas falhas têm de se resolver no ecrã. As respostas fazem parte desta revisão e não foram testadas em máquinas.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
@@ -320,9 +303,8 @@ export const kioskPt: KioskContent = {
   },
   estimate: ESTIMATES.kiosk.pt,
   outcome: {
-    kicker: "Resultado",
-    title: "O quiosque original está no mercado",
-    body: "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Acrescenta os restaurantes, o formato horizontal e as ajudas de acessibilidade.",
+    head: { subject: "Resultado.", detail: "O quiosque original está no mercado." },
+    body: "Antes de chegar ao mercado, foi testado em feiras. Esta revisão guarda o que o tornava útil, um cesto e um só pagamento, e o lugar que ocupa entre o ecrã, a gestão e a publicidade. Acrescenta os restaurantes, o formato horizontal e as ajudas de acessibilidade.",
     delivered: {
       title: "Do projecto original",
       items: [

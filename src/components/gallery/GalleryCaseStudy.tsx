@@ -284,7 +284,7 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
 
       <Part>
         <Section id="component" head={c.demo.head} lede={c.demo.body} evidence={c.labels.reconstruction}>
-          <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} icon={false} />
+          <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
           <GalleryBuilder ui={c.ui} translations={TRANSLATIONS} />
         </Section>
 

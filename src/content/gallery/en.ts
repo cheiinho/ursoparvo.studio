@@ -46,12 +46,12 @@ export const galleryEn: GalleryContent = {
     label: "Parts of the case",
     overview: "Overview",
     parts: [
-      { id: "problem", label: "Problem", icon: "alert" },
-      { id: "build", label: "Design", icon: "component" },
-      { id: "languages", label: "Adaptation", icon: "globe" },
-      { id: "component", label: "Prototype", icon: "touch" },
-      { id: "whatifs", label: "Edge cases", icon: "unknown" },
-      { id: "outcome", label: "Outcome", icon: "flag" },
+      { id: "problem", label: "Problem" },
+      { id: "build", label: "Design" },
+      { id: "languages", label: "Adaptation" },
+      { id: "component", label: "Prototype" },
+      { id: "whatifs", label: "Edge cases" },
+      { id: "outcome", label: "Outcome" },
     ],
     items: [
       { id: "problem", label: "Problem" },

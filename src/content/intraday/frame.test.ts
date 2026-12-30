@@ -29,8 +29,8 @@ describe("intraday frame stylesheet", () => {
     // Every screen carries its own label, next to the title of its section.
     const scene = readFileSync(new URL("../../components/intraday/Scene.tsx", import.meta.url), "utf8");
     assert.equal(scene.includes("labels.reconstruction"), true);
-    assert.equal(source.includes("frame.sentence"), true);
-    assert.equal(intradayEn.frame.sentence.length > 0, true);
+    assert.equal(source.includes("opening={content.opening}"), true);
+    assert.match(intradayEn.opening.disclosure, /The screens are reconstructions/);
     assert.equal(intradayEn.labels.illustrative.length > 0, true);
   });
 });

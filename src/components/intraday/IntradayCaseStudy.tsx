@@ -1,87 +1,62 @@
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  EstimateBox,
-  More,
-  Part,
-  piecesOf,
-  Quote,
-  Section,
-  Steps,
-  Tag,
-  WhatIfList,
-} from "@/components/case/blocks";
+import { Checklist, EstimateSum, More, Part, piecesOf, Quote, Steps } from "@/components/case/blocks";
+import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import DayChart from "@/components/intraday/DayChart";
 import Scene from "@/components/intraday/Scene";
-import type { EvidenceKind, IntradayContent } from "@/content/intraday/types";
+import type { IntradayContent } from "@/content/intraday/types";
 import "./intraday.css";
 
 export default function IntradayCaseStudy({ content }: { content: IntradayContent }) {
-  const { labels, problem, rules, outcome, target, validation, brief, caseUi } = content;
-  const tag = (kind: EvidenceKind) => ({ kind, label: labels[kind] });
+  const { labels, problem, rules, outcome, target, validation, brief, caseUi, whatifs, estimate } = content;
 
   return (
     <CaseStudy
       id="ix"
       slug="intraday-reforecasting"
       className="intraday"
-      cover={content.cover}
+      opening={content.opening}
+      picture={<DayChart content={content} />}
       contents={content.contents}
       pieces={piecesOf(content.contents, "allow")}
-      hero={<DayChart content={content} />}
     >
       <Part>
-        <Section id="problem" kicker={problem.kicker} title={problem.title} tag={tag("context")}>
-          <p className="type-lede">{problem.lede}</p>
-          <Cards items={problem.situations} icons={["away", "peak", "more"]} />
-          <Quote text={problem.story}>
-            {problem.storySource} <Tag {...tag("requirement")} />
-          </Quote>
+        <Section id="problem" head={problem.head} lede={problem.lede} evidence={labels.context}>
+          <Points items={problem.situations} />
+          <Quote text={problem.story}>{problem.storySource}</Quote>
         </Section>
 
-        <Section id="rules" kicker={rules.kicker} title={rules.title} tag={tag("requirement")}>
-          <p className="type-lede">{rules.lede}</p>
-          <Cards items={rules.facts} icons={["day", "clock", "gap", "replace"]} />
-          <div className="case-group">
-            <h3 className="type-h3">{rules.morningTitle}</h3>
+        <Section id="rules" head={rules.head} lede={rules.lede} evidence={labels.requirement}>
+          <Points items={rules.facts} />
+          <More title={rules.morningTitle}>
             <Steps items={rules.morning} across={5} />
-          </div>
-          <p className="type-nota text-secondary case-measure">{content.frame.sentence}</p>
+          </More>
         </Section>
       </Part>
 
       <Part>
-        {content.experience.solutions.map((solution, index) => (
-          <Scene key={solution.id} content={content} solution={solution} index={index} />
+        {content.experience.solutions.map((solution) => (
+          <Scene key={solution.id} content={content} solution={solution} />
         ))}
       </Part>
 
       <Part>
-        <Section id="whatifs" kicker={content.whatifs.kicker} title={content.whatifs.title} tag={tag("exploration")}>
-          <p className="type-lede">{content.whatifs.lede}</p>
-          <WhatIfList content={content.whatifs} />
+        <Section id="whatifs" head={whatifs.head} lede={whatifs.lede} evidence={labels.exploration}>
+          <Questions content={whatifs} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="outcome" kicker={outcome.kicker} title={outcome.title} tag={tag("context")}>
-          <p className="type-lede">{outcome.lede}</p>
+        <Section id="outcome" head={outcome.head} lede={outcome.lede} evidence={labels.context}>
           <div className="case-outcome">
-            <Checklist {...outcome.delivered} icon="check" />
-            <Checklist title={caseUi.notDocumented} items={outcome.unknowns} icon="unknown" />
+            <Checklist {...outcome.delivered} />
+            <Checklist title={caseUi.notDocumented} items={outcome.unknowns} />
           </div>
-          <Cards
-            items={[
-              { title: target.label, detail: target.body },
-              { title: validation.heading, detail: validation.body },
-              { title: content.reflection.heading, detail: content.reflection.body },
-            ]}
-            icons={["target", "speech", "stop"]}
-          />
-          <EstimateBox content={content.estimate} />
-          <div>
+          <div className="case-group">
+            <h3 className="type-h4">{target.label}</h3>
+            <p className="case-measure">{target.body}</p>
+          </div>
+          <div className="case-questions">
             <More title={caseUi.sessionsMore}>
+              <p>{validation.body}</p>
               {validation.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -93,7 +68,9 @@ export default function IntradayCaseStudy({ content }: { content: IntradayConten
                 ))}
               </ul>
               <p>{brief.note}</p>
-              <p>{content.decisionOne.conflict}</p>
+            </More>
+            <More title={`${estimate.tag}. ${estimate.title}`}>
+              <EstimateSum content={estimate} />
             </More>
           </div>
         </Section>

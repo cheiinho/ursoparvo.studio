@@ -22,7 +22,6 @@ export type Project = {
   /** Editorial facts for the product index. Only what the case study documents. */
   facts?: {
     year: string;
-    sector: { pt: string; en: string };
     roles: readonly Role[];
   };
   /** Locale-aware path when the case study is published. */
@@ -46,7 +45,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2026",
-      sector: { pt: "Serviços por marcação", en: "Services by appointment" },
       roles: ["brand", "product", "code"],
     },
     href: ELO_PATH,
@@ -61,7 +59,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2025",
-      sector: { pt: "Indústria automóvel", en: "Automotive" },
       roles: ["interface", "system"],
     },
     href: GALLERY_PATH,
@@ -76,7 +73,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2024",
-      sector: { pt: "Indústria automóvel", en: "Automotive" },
       roles: ["research", "service"],
     },
     href: CARPOOL_PATH,
@@ -91,7 +87,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2024",
-      sector: { pt: "Indústria automóvel", en: "Automotive" },
       roles: ["research", "product"],
     },
     href: DESKS_PATH,
@@ -106,7 +101,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2023",
-      sector: { pt: "Software de contact centre", en: "Contact centre software" },
       roles: ["product"],
     },
     href: INTRADAY_PATH,
@@ -121,7 +115,6 @@ const PROJECTS: readonly Project[] = [
     },
     facts: {
       year: "2020",
-      sector: { pt: "Vending e self-service", en: "Vending and self-service" },
       roles: ["brand", "product"],
     },
     href: KIOSK_PATH,

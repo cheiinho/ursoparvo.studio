@@ -1,29 +1,26 @@
 /* ——— Picture at the top ——— */
 
-.by-hero {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.by-hero > div {
-  display: grid;
-  grid-template-columns: 81fr 256fr;
-  align-items: end;
-  gap: var(--space-3);
-}
-
-.by-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
+.by-picture img {
   border: 1px solid var(--line);
-  border-radius: 8px;
 }
 
-@media (min-width: 768px) {
-  .by-hero > div {
-    gap: var(--space-6);
-  }
+/* ——— Where it is used, four places ——— */
+
+.by-places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6);
+}
+
+.by-places > div,
+.by-places ul {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.by-places li {
+  color: var(--ink-2);
 }
 
 /* ——— Ecosystem: one screen, marked with the product behind each part ——— */

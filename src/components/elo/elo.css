@@ -189,7 +189,7 @@
   text-align: start;
 }
 
-.elo :is(.el-choice button, .el-stages button, .el-key, .el-tour__parts button)[aria-pressed="true"] {
+.elo :is(.el-choice button, .el-stages button, .el-key)[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);

@@ -1,19 +1,10 @@
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  Limits,
-  Part,
-  piecesOf,
-  Section,
-  Steps,
-  WhatIfList,
-} from "@/components/case/blocks";
+import { Checklist, Limits, More, Part, piecesOf, Steps } from "@/components/case/blocks";
 import Icon from "@/components/case/Icon";
 import MockGuide from "@/components/case/MockGuide";
+import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import type { EloContent } from "@/content/elo/types";
 import type { Lang } from "@/lib/i18n";
-import { Commits, StayOrGo } from "./AiLog";
+import { Commits, Decisions } from "./AiLog";
 import Barriers from "./Barriers";
 import { ColourField, LogoPlates, Plate, Posters, Tagline, WrittenMark } from "./Brand";
 import { Film, FilmScenes } from "./Film";
@@ -22,7 +13,6 @@ import MenuImport from "./MenuImport";
 import { DepositLab, Plans, PriceLab } from "./Money";
 import { Chat, TimeSpent } from "./Need";
 import Prototype from "./Prototype";
-import SiteTour from "./SiteTour";
 import Uses from "./Uses";
 import "./elo.css";
 import "./product.css";
@@ -33,44 +23,42 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       id="elo"
       slug="elo"
       className="elo"
-      cover={c.cover}
+      opening={c.opening}
+      picture={
+        <figure className="case-picture">
+          <div className="el-hero">
+            <Film t={c.hero} />
+            <WrittenMark />
+          </div>
+          <figcaption className="type-nota text-secondary">{c.opening.disclosure}</figcaption>
+        </figure>
+      }
       contents={c.contents}
       pieces={piecesOf(c.contents, "need", "brand", "start")}
-      hero={
-        <div className="el-hero case-wide">
-          <Film t={c.hero} />
-          <WrittenMark />
-        </div>
-      }
     >
       <Part>
-        <Section id="need" kicker={c.need.kicker} title={c.need.title}>
-          <p className="type-lede">{c.need.body}</p>
+        <Section id="need" head={c.need.head} lede={c.need.body}>
           <Chat t={c.need.chat} />
           <TimeSpent t={c.need.time} tag={c.labels.estimate} />
         </Section>
 
-        <Section id="idea" kicker={c.idea.kicker} title={c.idea.title}>
-          <p className="type-lede">{c.idea.body}</p>
+        <Section id="idea" head={c.idea.head} lede={c.idea.body}>
           <Barriers t={c.idea.lab} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="brand" kicker={c.brand.kicker} title={c.brand.title}>
-          <p className="type-lede">{c.brand.body}</p>
+        <Section id="brand" head={c.brand.head} lede={c.brand.body}>
           <Plate src="idea" alt={c.brand.plate} ratio={2} />
           <p className="el-words">{c.brand.system}</p>
           <Tagline note={c.brand.taglineNote} />
         </Section>
 
-        <Section id="name" kicker={c.name.kicker} title={c.name.title}>
-          <p className="type-lede">{c.name.body}</p>
+        <Section id="name" head={c.name.head} lede={c.name.body}>
           <LogoPlates logo={c.name.logo} crop={c.name.crop} />
         </Section>
 
-        <Section id="look" kicker={c.look.kicker} title={c.look.title}>
-          <p className="type-lede">{c.look.body}</p>
+        <Section id="look" head={c.look.head} lede={c.look.body}>
           <ColourField names={c.look.names} />
           <Plate src="type" alt={c.look.lettersPlate} ratio={2} />
           <dl className="el-notes">
@@ -83,8 +71,7 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           </dl>
         </Section>
 
-        <Section id="film" kicker={c.film.kicker} title={c.film.title}>
-          <p className="type-lede">{c.film.body}</p>
+        <Section id="film" head={c.film.head} lede={c.film.body}>
           <FilmScenes t={c.film} label={c.hero} />
           <dl className="el-notes">
             {c.film.notes.map(({ title, detail }) => (
@@ -96,13 +83,11 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           </dl>
         </Section>
 
-        <Section id="voice" kicker={c.voice.kicker} title={c.voice.title}>
-          <p className="type-lede">{c.voice.body}</p>
+        <Section id="voice" head={c.voice.head} lede={c.voice.body}>
           <Posters t={c.voice} lang={lang} />
         </Section>
 
-        <Section id="uses" kicker={c.uses.kicker} title={c.uses.title}>
-          <p className="type-lede">{c.uses.body}</p>
+        <Section id="uses" head={c.uses.head} lede={c.uses.body}>
           <Plate src={`window-${lang}`} alt={c.uses.windowAlt} ratio={16 / 9} />
           <Plate src={`cards-${lang}`} alt={c.uses.cardsAlt} ratio={16 / 9} />
           <div className="case-group">
@@ -125,8 +110,7 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       </Part>
 
       <Part>
-        <Section id="start" kicker={c.start.kicker} title={c.start.title}>
-          <p className="type-lede">{c.start.body}</p>
+        <Section id="start" head={c.start.head} lede={c.start.body}>
           <Steps items={c.start.steps} across={3} />
           <div className="case-group">
             <h3 className="type-h4">{c.start.importTitle}</h3>
@@ -135,20 +119,17 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           </div>
         </Section>
 
-        <Section id="prototype" kicker={c.prototype.kicker} title={c.prototype.title}>
-          <p className="type-lede">{c.prototype.body}</p>
+        <Section id="prototype" head={c.prototype.head} lede={c.prototype.body}>
           <MockGuide title={c.prototype.guide} steps={c.prototype.steps} />
           <Prototype t={c.prototype} lang={lang} />
-          <Cards items={c.prototype.rules} icons={["shield", "check", "brand"]} />
+          <p className="case-measure">{c.prototype.accentNote}</p>
         </Section>
 
-        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title}>
-          <p className="type-lede">{c.whatifs.lede}</p>
-          <WhatIfList content={c.whatifs} />
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede}>
+          <Questions content={c.whatifs} />
         </Section>
 
-        <Section id="pricing" kicker={c.pricing.kicker} title={c.pricing.title}>
-          <p className="type-lede">{c.pricing.body}</p>
+        <Section id="pricing" head={c.pricing.head} lede={c.pricing.body}>
           <PriceLab t={c.pricing.lab} lang={lang} />
           <Plans t={c.pricing} lang={lang} />
           <div className="case-group">
@@ -164,12 +145,13 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
               ))}
             </ul>
           </div>
-          <DepositLab t={c.payments.lab} lang={lang} />
+          <More title={c.payments.lab.title}>
+            <DepositLab t={c.payments.lab} lang={lang} />
+          </More>
         </Section>
 
-        <Section id="site" kicker={c.site.kicker} title={c.site.title}>
-          <p className="type-lede">{c.site.body}</p>
-          <SiteTour t={c.site.lab} lang={lang} />
+        <Section id="site" head={c.site.head} lede={c.site.body}>
+          <Points items={c.site.parts} />
           <a className="el-key el-key--strong" href="https://bookwithelo.com">
             <Icon name="external" />
             {c.site.visit}
@@ -178,23 +160,23 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       </Part>
 
       <Part>
-        <Section id="ai" kicker={c.ai.kicker} title={c.ai.title}>
-          <p className="type-lede">{c.ai.body}</p>
+        <Section id="ai" head={c.ai.head} lede={c.ai.body}>
           <div className="case-group">
             <h3 className="type-h4">{c.ai.stepsTitle}</h3>
             <Steps items={c.ai.steps} across={4} />
           </div>
-          <StayOrGo t={c.ai.game} />
-          <Commits t={c.ai.log} lang={lang} />
+          <div className="case-questions">
+            <Decisions t={c.ai.game} />
+            <Commits t={c.ai.log} lang={lang} />
+          </div>
         </Section>
       </Part>
 
       <Part>
-        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.title}>
-          <p className="type-lede">{c.outcome.body}</p>
+        <Section id="outcome" head={c.outcome.head} lede={c.outcome.body}>
           <div className="case-outcome">
-            <Checklist {...c.outcome.done} icon="check" />
-            <Checklist {...c.outcome.next} icon="plus" />
+            <Checklist {...c.outcome.done} />
+            <Checklist {...c.outcome.next} />
           </div>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
