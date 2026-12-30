@@ -77,7 +77,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - Inglês britânico.
 - Nenhuma das línguas é tradução da outra, mas os factos são os mesmos. Mudam no mesmo commit.
 - 1,6 em português e 1.6 em inglês. Horas em 24 horas. Algarismos para dados.
-- Maiúscula só no início. Títulos de secção sem ponto final.
+- Maiúscula só no início. Títulos sem ponto final, excepto no `Headline` a dois tons, que são duas frases.
 - Um título descreve o que a secção contém. Sem slogans, aforismos, jogos de palavras nem perguntas retóricas. Teste: lido sozinho, no índice, diz o que lá está.
 - Sem travessões, pontos de exclamação ou emojis.
 - O estúdio é uma pessoa: evitar «nós» e «a nossa equipa».

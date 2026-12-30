@@ -75,7 +75,7 @@ export const pagesEn: InfoPages = {
       {
         title: "Credits",
         items: [
-          { term: "Typeface", detail: "Inter, under the SIL Open Font License." },
+          { term: "Typeface", detail: "Apfel Grotezk, by Collletttivo, and Inter in the interfaces of the cases. Both under the SIL Open Font License." },
           { term: "Photography", detail: "Unsplash, in the Carpool and elo cases." },
           {
             term: "AI-generated images",
@@ -86,7 +86,7 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 28 December 2026.",
+    reviewed: "Page reviewed on 30 December 2026.",
   },
   privacy: {
     title: "Privacy",

@@ -15,7 +15,7 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 - `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery`, `src/components/kiosk` and `src/components/elo` the case studies, each with its own stylesheet.
 - `src/components/hero` the bear on the home page, always fishing. `Hero.tsx` plays a film without colour or background, one for each shape of screen (`public/hero/pesca-{desktop,mobile}`, AV1 with an H.264 copy): two thirds of its rows are the ink, the rest says where the bear, the rod and the fish are solid. `ink.ts` paints it with the colours of the page. The `-light-poster.webp` and `-dark-poster.webp` are its first drawing, and the animated `pesca-mobile-{light,dark}.webp` are for phones that refuse films: change the film and they have to be made again, all under a new name, because browsers keep them for days.
-- `src/fonts` Inter, served from here, with its licence.
+- `src/fonts` Apfel Grotezk for the site and Inter for the interfaces rebuilt inside the cases, served from here, with their licences.
 - `docs/` evidence audits and research notes behind the case studies.
 
 ## Commands

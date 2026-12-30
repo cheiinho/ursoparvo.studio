@@ -254,7 +254,7 @@ export default function GalleryCaseStudy({ content: c }: { content: GalleryConte
           </div>
           <More title={c.languages.tableTitle}>
             <div className="gg-scroll" role="region" aria-label={c.languages.tableTitle} tabIndex={0}>
-              <table className="gg-table gg-table--text">
+              <table className="gg-table gg-table--ink">
                 <caption className="sr-only">{c.languages.tableTitle}</caption>
                 <thead>
                   <tr>

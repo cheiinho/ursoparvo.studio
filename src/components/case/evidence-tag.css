@@ -4,9 +4,9 @@
 .evidence-tag {
   display: inline-flex;
   width: fit-content;
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
   line-height: 1.5;
   white-space: nowrap;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }

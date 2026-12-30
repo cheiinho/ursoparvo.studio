@@ -32,7 +32,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: #ffffff;
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
   font-weight: var(--fw-medium);
 }
 
@@ -252,7 +252,7 @@
 }
 
 .el-days button > span {
-  font-size: var(--t-caption);
+  font-size: var(--ui-label);
   font-weight: var(--fw-regular);
 }
 
@@ -275,7 +275,7 @@
   padding: var(--space-3);
   border-radius: 8px;
   background: var(--elo-soft);
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
 }
 
 .el-summary {
@@ -327,7 +327,7 @@
   padding: 2px var(--space-2);
   border-radius: 999px;
   background: var(--elo-border);
-  font-size: var(--t-caption);
+  font-size: var(--ui-label);
 }
 
 .el-agenda li[data-status="confirmed"] .el-status {
@@ -345,7 +345,7 @@
 
 .el-agenda__actions button {
   padding-inline: var(--space-3);
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
 }
 
 .el-agenda__actions button:disabled {
@@ -414,7 +414,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   text-align: start;
 }
@@ -485,7 +485,7 @@
   min-width: 2px;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--text-secondary);
+  background: var(--ink-2);
   transition: width 240ms var(--ease-standard);
 }
 
@@ -562,7 +562,7 @@
 }
 
 .el-receipt > div[data-total] {
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
   font-weight: var(--fw-medium);
 }
 
@@ -595,7 +595,7 @@
 }
 
 .el-commits li[data-picked] > span:first-child {
-  background: var(--text);
+  background: var(--ink);
 }
 
 .el-commits > p {
@@ -637,7 +637,7 @@
 
 .el-photo > p {
   margin-bottom: var(--space-4);
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
 }
 
 .el-photo li {
@@ -703,7 +703,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .el-rows .el-verdict,

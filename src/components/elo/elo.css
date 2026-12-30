@@ -157,10 +157,10 @@
   width: 100%;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--text-secondary);
+  border: 1px solid var(--ink-2);
   border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
   font: inherit;
   /* Under 16px the phone zooms the page in */
   font-size: 1rem;
@@ -182,17 +182,17 @@
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
   font: inherit;
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
   text-align: start;
 }
 
 .elo :is(.el-choice button, .el-stages button, .el-key, .el-tour__parts button)[aria-pressed="true"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--surface);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .el-key {
@@ -200,7 +200,7 @@
   align-items: center;
   justify-self: start;
   gap: var(--space-2);
-  border-color: var(--text-secondary);
+  border-color: var(--ink-2);
   font-weight: var(--fw-medium);
   text-decoration: none;
 }
@@ -211,15 +211,15 @@
 }
 
 .el-key--strong {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--surface);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .el-key:disabled {
   border-color: var(--line);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .el-toggles {
@@ -245,7 +245,7 @@
   flex: none;
   width: 20px;
   height: 20px;
-  accent-color: var(--text);
+  accent-color: var(--ink);
 }
 
 .el-slider__label {
@@ -263,7 +263,7 @@
   width: 100%;
   height: 44px;
   margin: 0;
-  accent-color: var(--text);
+  accent-color: var(--ink);
 }
 
 .el-swatches {
@@ -282,7 +282,7 @@
 .el-swatches button[aria-pressed="true"] {
   box-shadow:
     0 0 0 3px var(--field),
-    0 0 0 5px var(--text);
+    0 0 0 5px var(--ink);
 }
 
 /* ——— The chat ——— */
@@ -306,7 +306,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--elo-border);
   border-radius: 12px 12px 12px 2px;
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -331,7 +331,7 @@
 
 .el-chat__who {
   color: var(--elo-secondary);
-  font-size: var(--t-caption);
+  font-size: var(--ui-label);
 }
 
 /* ——— The path and its barriers ——— */
@@ -510,10 +510,10 @@
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
   font: inherit;
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
   text-align: start;
 }
 

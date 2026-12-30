@@ -87,8 +87,8 @@
 }
 
 .dk-shift div:last-child {
-  background: var(--text);
-  color: var(--surface);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .dk-figure,
@@ -168,8 +168,8 @@
 .dk-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--t-body-sm);
-  line-height: var(--lh-body-sm);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
 }
 
 .dk-table :is(th, td) {
@@ -185,7 +185,7 @@
 
 .dk-table thead th {
   border: 0;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 @media (max-width: 599px) {
@@ -969,8 +969,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--text);
-  color: var(--surface);
+  background: var(--ink);
+  color: var(--bg);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -1017,7 +1017,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--space-4);
-  color: var(--text);
+  color: var(--ink);
 }
 
 .dk-colours li {

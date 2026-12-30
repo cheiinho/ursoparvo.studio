@@ -10,7 +10,7 @@ export default function ThemeColor({ light }: { light: string }) {
     if (dark === null) return;
     const meta = document.createElement("meta");
     meta.name = "theme-color";
-    meta.content = dark ? "#000000" : light;
+    meta.content = dark ? "#0a0a0a" : light;
     document.head.append(meta);
     return () => meta.remove();
   }, [dark, light]);

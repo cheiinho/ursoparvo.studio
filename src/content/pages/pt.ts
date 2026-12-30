@@ -78,7 +78,7 @@ export const pagesPt: InfoPages = {
       {
         title: "Créditos",
         items: [
-          { term: "Letra", detail: "Inter, com licença SIL Open Font." },
+          { term: "Letra", detail: "Apfel Grotezk, do Collletttivo, e Inter nas interfaces dos casos. Ambas com licença SIL Open Font." },
           { term: "Fotografia", detail: "Unsplash, nos casos Carpool e elo." },
           {
             term: "Imagens geradas por IA",
@@ -89,7 +89,7 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 28 de Dezembro de 2026.",
+    reviewed: "Página revista em 30 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",
