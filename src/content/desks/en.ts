@@ -17,7 +17,7 @@ const FIXED_RULES = [
 export const desksEn: DesksContent = {
   locale: "en-GB",
   meta: {
-    title: "Desk booking · Product design case study · Urso-Parvo Studio",
+    title: "Wally, desk booking · Product design case study · Urso-Parvo Studio",
     description:
       "The design of an internal product for booking desks: from scenarios to the card for each day, with messages, settings, guests and reports.",
   },
@@ -31,11 +31,11 @@ export const desksEn: DesksContent = {
   guide: "How to explore",
   cover: {
     kicker: "Case study · Product design",
-    title: "Desk booking",
+    title: "Wally",
     subtitle: "Booking a place at the office, day by day.",
     lead: "An internal product for people who split their time between home and the office: book a desk, see who will be there, host guests. This case shows how it was thought through and how it works, from scenarios to reports.",
     disclosure:
-      "An anonymised case. The names, places and data are not the company’s. The screens were rebuilt from the design files, with text translated and revised.",
+      "An anonymised case. Wally is the name of the platform. The other names, places and data are not the company’s. The screens were rebuilt from the design files, with text translated and revised.",
     resultLabel: "Outcome",
     result:
       "It is live, and thousands of people use it every day. Each day is a card that says what can be done: book a desk, come in without one, cancel, or find out why it is not possible.",

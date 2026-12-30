@@ -17,7 +17,7 @@ const FIXED_RULES = [
 export const desksPt: DesksContent = {
   locale: "pt-PT",
   meta: {
-    title: "Reserva de secretárias · Caso de estudo de product design · Urso-Parvo Studio",
+    title: "Wally, reserva de secretárias · Caso de estudo de product design · Urso-Parvo Studio",
     description:
       "O desenho de um produto interno para reservar secretárias: dos cenários ao cartão de cada dia, com mensagens, definições, convidados e relatórios.",
   },
@@ -31,11 +31,11 @@ export const desksPt: DesksContent = {
   guide: "Como explorar",
   cover: {
     kicker: "Caso de estudo · Product design",
-    title: "Reserva de secretárias",
+    title: "Wally",
     subtitle: "Reserva de lugares no escritório, dia a dia.",
     lead: "Um produto interno para quem alterna entre a casa e o escritório: reservar uma secretária, saber quem lá vai estar, receber convidados. Este caso mostra como foi pensado e como funciona, dos cenários aos relatórios.",
     disclosure:
-      "Caso anonimizado. Os nomes, os locais e os dados não são os da empresa. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
+      "Caso anonimizado. Wally é o nome da plataforma. Os outros nomes, os locais e os dados não são os da empresa. Os ecrãs foram reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
     resultLabel: "Resultado",
     result:
       "Está a funcionar e é usado todos os dias por milhares de pessoas. Cada dia é um cartão que diz o que se pode fazer: reservar uma secretária, entrar sem lugar marcado, cancelar ou saber porque não é possível.",

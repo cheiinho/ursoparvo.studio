@@ -18,7 +18,8 @@ import { intradayEn } from "@/content/intraday/en";
 /**
  * The case studies describe client work under NDA. Client brands, the
  * company's internal name, internal team names and product codenames must
- * never reach the site, the source or the docs in this repository.
+ * never reach the site, the source or the docs in this repository. The author
+ * allows two platform names, Wally and Carpool: neither belongs on the list.
  *
  * The names are read from a file outside the repository: see blocklist.ts.
  */

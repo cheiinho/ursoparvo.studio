@@ -35,7 +35,7 @@ node --experimental-strip-types scripts/elo-brand-book.mjs   # brand book of elo
 
 Voices, glossary and interface rules: `docs/content-guide.md`.
 
-- elo is the author's own product and is named, brand and all. Client names, internal team names and codenames never appear in the repository, with one exception decided by the author: the career text in `src/content/dict/studio.ts`. It never says which case belongs to whom. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
+- elo is the author's own product and is named, brand and all. Client names, internal team names and codenames never appear in the repository, with two exceptions decided by the author: the names of the internal platforms Wally and Carpool, and the career text in `src/content/dict/studio.ts`. That text never says which case belongs to whom. `src/content/confidentiality.test.ts` enforces this against `../blocklist.txt`, a file kept outside the repository. Without it the check is skipped, not passed.
 - Portuguese copy is European Portuguese, pre-1990 spelling, no em dashes. `src/content/copy-audit.test.ts` enforces this.
 - Client case-study claims are labelled by evidence type. Demo content is never announced as invented or fictional: client cases say, once, that the case is anonymised and the data is not the client’s. No metric is published as a result unless the source documents it. Estimates live in `src/content/estimates.ts`: always labelled, with their assumptions shown.
 - Contact is an email link (`contactHref` in `src/content/site.ts`). The cases on the new model end with the address in full and a button that copies it. The site has no form and sends no mail.

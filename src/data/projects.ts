@@ -84,7 +84,7 @@ const PROJECTS: readonly Project[] = [
   {
     slug: "desk-booking",
     kind: "product",
-    title: { pt: "Reserva de secretárias", en: "Desk booking" },
+    title: { pt: "Wally", en: "Wally" },
     meta: {
       pt: "Design de produto · Reserva de lugares no escritório",
       en: "Product design · Booking a place at the office",
