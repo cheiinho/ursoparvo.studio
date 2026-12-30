@@ -2,6 +2,18 @@ import { ELO_PATH, KIOSK_PATH, CARPOOL_PATH, DESKS_PATH, GALLERY_PATH, INTRADAY_
 
 export type ProjectKind = "product" | "graphic";
 
+/** What the author did in a case. Each one has its colour in the table of the home page. */
+export const ROLES = {
+  brand: { pt: "Marca", en: "Brand" },
+  product: { pt: "Design de produto", en: "Product design" },
+  code: { pt: "Código", en: "Code" },
+  interface: { pt: "Design de interfaces", en: "UI design" },
+  system: { pt: "Design system", en: "Design system" },
+  research: { pt: "Pesquisa com utilizadores", en: "UX research" },
+  service: { pt: "Design de serviço", en: "Service design" },
+} as const;
+export type Role = keyof typeof ROLES;
+
 export type Project = {
   slug: string;
   kind: ProjectKind;
@@ -11,7 +23,7 @@ export type Project = {
   facts?: {
     year: string;
     sector: { pt: string; en: string };
-    role: { pt: string; en: string };
+    roles: readonly Role[];
   };
   /** Locale-aware path when the case study is published. */
   href?: Record<Lang, string>;
@@ -35,7 +47,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2026",
       sector: { pt: "Serviços por marcação", en: "Services by appointment" },
-      role: { pt: "Marca, Design de produto, Código", en: "Brand, Product design, Code" },
+      roles: ["brand", "product", "code"],
     },
     href: ELO_PATH,
   },
@@ -50,7 +62,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2025",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "Design de interfaces, Design system", en: "UI design, Design system" },
+      roles: ["interface", "system"],
     },
     href: GALLERY_PATH,
   },
@@ -65,7 +77,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "Pesquisa com utilizadores, Design de serviço", en: "UX research, Service design" },
+      roles: ["research", "service"],
     },
     href: CARPOOL_PATH,
   },
@@ -80,7 +92,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2024",
       sector: { pt: "Indústria automóvel", en: "Automotive" },
-      role: { pt: "Pesquisa com utilizadores, Design de produto", en: "UX research, Product design" },
+      roles: ["research", "product"],
     },
     href: DESKS_PATH,
   },
@@ -95,7 +107,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2023",
       sector: { pt: "Software de contact centre", en: "Contact centre software" },
-      role: { pt: "Design de produto", en: "Product design" },
+      roles: ["product"],
     },
     href: INTRADAY_PATH,
   },
@@ -110,7 +122,7 @@ const PROJECTS: readonly Project[] = [
     facts: {
       year: "2020",
       sector: { pt: "Vending e self-service", en: "Vending and self-service" },
-      role: { pt: "Marca, Design de produto", en: "Brand, Product design" },
+      roles: ["brand", "product"],
     },
     href: KIOSK_PATH,
   },
@@ -122,7 +134,7 @@ export function projectsByKind(kind: ProjectKind): readonly Project[] {
 
 /** Roles as one plain phrase: only the first keeps its capital. */
 export function roleText(project: Project, lang: Lang): string {
-  return project.facts ? project.facts.role[lang].split(", ").map(sentence).join(", ") : "";
+  return (project.facts?.roles ?? []).map((role, index) => sentence(ROLES[role][lang], index)).join(", ");
 }
 const sentence = (role: string, index: number) =>
   index === 0 || /^[A-Z]{2}/.test(role) ? role : role[0].toLowerCase() + role.slice(1);

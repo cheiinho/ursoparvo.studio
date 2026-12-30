@@ -11,6 +11,12 @@
   initial-value: #0a0a0a;
 }
 
+@property --on-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
 @property --ink-2 {
   syntax: "<color>";
   inherits: true;
@@ -50,6 +56,7 @@
     /* Text turns over at half way, quickly: it is never the colour of the page */
     --ink 160ms linear 500ms,
     --ink-2 160ms linear 500ms,
+    --on-ink 160ms linear 500ms,
     --line var(--nightfall);
 }
 

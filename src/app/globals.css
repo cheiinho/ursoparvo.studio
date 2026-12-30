@@ -49,6 +49,16 @@
   --accent: var(--ink);
   --yellow: #ffff50; /* the signature: hero and closing contact */
   --focus-ring: #0a0a0a;
+  --on-ink: var(--bg); /* text of the filled buttons */
+
+  /* Letters of the role tags, on white in both themes */
+  --role-brand: #b42318;
+  --role-product: #1d4ed8;
+  --role-code: #334155;
+  --role-interface: #0b6b75;
+  --role-system: #6d28d9;
+  --role-research: #166534;
+  --role-service: #8a4708;
 
   /* Project tile tones; every pair keeps AA against the opposing text color */
   --tone-clay: #d9b8a5;
@@ -135,6 +145,7 @@
   --ink-2: #5c5c1a; /* 6.6:1 */
   --line: rgb(10 10 10 / 0.24);
   --focus-ring: #0a0a0a;
+  --on-ink: #ffffff;
 
   background: var(--bg);
   color: var(--ink);
@@ -431,7 +442,7 @@ time {
   padding-inline: var(--space-4);
   border-radius: var(--radius-ui);
   background: var(--ink);
-  color: var(--bg);
+  color: var(--on-ink);
   font-size: var(--t-small);
   font-weight: var(--fw-semibold);
   text-decoration: none;
@@ -659,7 +670,7 @@ button.site-footer__item:hover {
   padding: var(--space-3) var(--space-8);
   border-radius: var(--radius-ui);
   background: var(--ink);
-  color: var(--bg);
+  color: var(--on-ink);
   font-weight: var(--fw-semibold);
   font-size: var(--t-body);
   text-decoration: none;
@@ -1120,8 +1131,35 @@ a.form-submit {
   white-space: nowrap;
 }
 
-/* On the yellow or the black of the home page: an outline, not another surface */
+/* In the table of the home page: white, with one colour of letter for each role */
 .work-table .tags__item {
-  border: 1px solid var(--line);
-  background: none;
+  background: #ffffff;
+}
+
+[data-role="brand"] {
+  color: var(--role-brand);
+}
+
+[data-role="product"] {
+  color: var(--role-product);
+}
+
+[data-role="code"] {
+  color: var(--role-code);
+}
+
+[data-role="interface"] {
+  color: var(--role-interface);
+}
+
+[data-role="system"] {
+  color: var(--role-system);
+}
+
+[data-role="research"] {
+  color: var(--role-research);
+}
+
+[data-role="service"] {
+  color: var(--role-service);
 }

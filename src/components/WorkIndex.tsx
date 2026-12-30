@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import Tags from "@/components/case/Tags";
-import { projectLink, projectsByKind } from "@/data/projects";
+import { projectLink, projectsByKind, ROLES } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 import { caseTitle } from "@/lib/motion";
 import Icon from "@/components/case/Icon";
@@ -49,7 +48,13 @@ export function ProductCards({ lang }: { lang: Lang }) {
               </th>
               <td role="cell" className="work-table__what">{project.meta[lang].split(" · ")[1]}</td>
               <td role="cell" className="work-table__role">
-                {project.facts ? <Tags items={project.facts.role[lang].split(", ")} /> : null}
+                <ul className="tags">
+                  {project.facts?.roles.map((role) => (
+                    <li key={role} className="tags__item" data-role={role}>
+                      {ROLES[role][lang]}
+                    </li>
+                  ))}
+                </ul>
               </td>
               <td role="cell" className="work-table__year">{project.facts?.year}</td>
             </tr>
