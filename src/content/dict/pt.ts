@@ -30,8 +30,6 @@ export const pt: Dict = {
     statement: "João Pedro Leite, designer de produto em Coimbra.",
     sceneAlt:
       "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
-    sceneNightAlt:
-      "Desenho a traço de um urso a dormir à noite junto ao rio, com a cabeça sobre a pata e a cana pousada na água, debaixo das estrelas.",
     motion: { pause: "Parar a animação", play: "Retomar a animação" },
     nextCase: "Próximo caso de estudo",
     allWork: "Ver o trabalho",

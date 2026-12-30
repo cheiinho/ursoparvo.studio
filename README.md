@@ -14,7 +14,7 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 - `src/content/dict` interface copy; `src/content/carpool`, `src/content/desks`, `src/content/intraday`, `src/content/gallery`, `src/content/kiosk` and `src/content/elo` case-study copy and data.
 - `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery`, `src/components/kiosk` and `src/components/elo` the case studies, each with its own stylesheet.
-- `src/components/hero` the bear on the home page: `Hero.tsx` puts the scenes together, `bear.ts` draws the way between day and night in WebGL, `sky.ts` the stars. The day is a video (`public/hero/pescar-*`, AV1 with an H.264 copy); `bear.webp` and `flow-*.webp` belong together and to that video: change one and the others have to be made again.
+- `src/components/hero` the bear on the home page, always fishing. `Hero.tsx` plays a film without colour or background, one for each shape of screen (`public/hero/pesca-{desktop,mobile}`, AV1 with an H.264 copy): two thirds of its rows are the ink, the rest says where the bear, the rod and the fish are solid. `ink.ts` paints it with the colours of the page. The `-light-poster.webp` and `-dark-poster.webp` are its first drawing, and the animated `pesca-mobile-{light,dark}.webp` are for phones that refuse films: change the film and they have to be made again, all under a new name, because browsers keep them for days.
 - `src/fonts` Inter, served from here, with its licence.
 - `docs/` evidence audits and research notes behind the case studies.
 

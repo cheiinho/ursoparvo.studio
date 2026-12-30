@@ -30,8 +30,6 @@ export const en: Dict = {
     statement: "João Pedro Leite, product designer in Coimbra, Portugal.",
     sceneAlt:
       "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
-    sceneNightAlt:
-      "Line drawing of a bear asleep by the river at night, its head on its paw and its rod lying on the water, under the stars.",
     motion: { pause: "Pause the animation", play: "Resume the animation" },
     nextCase: "Next case study",
     allWork: "See the work",

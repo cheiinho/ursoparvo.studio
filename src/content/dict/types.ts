@@ -26,7 +26,6 @@ export type Dict = {
     statement: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
-    sceneNightAlt: string;
     /** The button that stops whatever moves in the drawing. */
     motion: { pause: string; play: string };
     /** Closing links at the end of a case study. */

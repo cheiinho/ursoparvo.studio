@@ -43,7 +43,7 @@ export default async function HomePage({ params }: PageParams) {
       langHref={HOME_PATH[OTHER_LANG[lang]]}
       overHero
     >
-      <Hero alt={dict.home.sceneAlt} nightAlt={dict.home.sceneNightAlt} labels={dict.home.motion} />
+      <Hero alt={dict.home.sceneAlt} labels={dict.home.motion} />
       <h1 className="sr-only">{dict.home.statement}</h1>
       <section className="site-container site-container--full work-bleed" aria-labelledby={WORK_ID}>
         <h2 id={WORK_ID} className="work-title">
