@@ -2,7 +2,6 @@ import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
 import { PRIVACY_PATH, SITE_PATH, type Lang } from "@/lib/i18n";
 import Link from "next/link";
-import Icon from "@/components/case/Icon";
 
 export default function PublicFooter({ lang }: { lang: Lang }) {
   const { footer } = getDict(lang);
@@ -23,13 +22,6 @@ export default function PublicFooter({ lang }: { lang: Lang }) {
               {footer.privacy}
             </Link>
           </nav>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="site-footer__item"
-          >
-            <Icon name="mail" inline />
-            {SITE.email}
-          </a>
         </div>
       </div>
     </footer>

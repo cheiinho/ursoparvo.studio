@@ -223,7 +223,7 @@ button {
   text-wrap: balance;
 }
 
-.headline span {
+.headline__detail {
   color: var(--ink-2);
 }
 
@@ -306,8 +306,7 @@ time {
   max-width: 1080px;
 }
 
-/* Chrome that spans the viewport: shares the left gutter with the content
-   and puts its right-hand controls at the right gutter on every page. */
+/* As wide as the page, on every size of screen */
 .site-container--full {
   max-width: none;
 }
@@ -319,7 +318,7 @@ time {
 /* Desktop: pages sit in the centre and read across, with the title on the left
    and the text on the right, on the same two columns everywhere. */
 @media (min-width: 1024px) {
-  .site-container:not(.site-container--full) {
+  .site-container {
     max-width: calc(var(--stage) + 2 * var(--container-gutter));
     margin-inline: auto;
   }
@@ -396,12 +395,14 @@ time {
   }
 }
 
-/* Small phones: the bear is the way back, and the links stay large enough to touch */
-@media (max-width: 479px) {
-  .site-header__work {
+/* Small screens: the parts of the home page are a scroll away; language and contact stay */
+@media (max-width: 767px) {
+  .site-header__section {
     display: none;
   }
+}
 
+@media (max-width: 479px) {
   .site-header__link {
     padding-inline: 0;
   }
@@ -553,30 +554,9 @@ button.site-footer__item:hover {
   gap: var(--space-2);
 }
 
-.work-table__link .ui-icon {
-  width: 0.75em;
-  height: 0.75em;
-  margin-inline-start: 0.35em;
-  vertical-align: -0.05em;
-  color: var(--ink-2);
-  transition: translate 420ms var(--ease-out);
-}
-
 @media (hover: hover) {
-  .work-table__row:hover .ui-icon,
   .case-next__link:hover .ui-icon {
     translate: 0.35em 0;
-  }
-}
-
-/* Small rows: the arrow keeps the corner, so a long name never pushes it to a line of its own */
-@media (max-width: 719px) {
-  .work-table__link .ui-icon {
-    position: absolute;
-    inset-block-end: 24px;
-    inset-inline-end: 0;
-    width: 20px;
-    height: 20px;
   }
 }
 
@@ -603,36 +583,6 @@ button.site-footer__item:hover {
 
 .theme-link:disabled {
   cursor: not-allowed;
-}
-
-/* After the cases: who is behind them */
-.home-studio {
-  display: grid;
-  gap: var(--space-6);
-  padding-bottom: var(--space-16);
-  scroll-margin-top: var(--space-8);
-}
-
-.home-studio h2,
-.home-studio p {
-  margin: 0;
-}
-
-.home-studio > div {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-  max-width: 40rem;
-}
-
-@media (min-width: 1024px) {
-  .home-studio {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.home-studio .home-cta {
-  margin-top: var(--space-4);
 }
 
 .home-close__studio {
@@ -669,41 +619,6 @@ button.site-footer__item:hover {
 
 .home-cta:hover {
   opacity: 0.85;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-cta {
-    opacity: 0;
-    animation: cta-in var(--dur-reveal) var(--ease-out) forwards;
-    animation-delay: 420ms;
-  }
-
-  .home-cta:hover {
-    opacity: 0.85;
-  }
-
-  @keyframes cta-in {
-    to {
-      opacity: 1;
-    }
-  }
-}
-
-.hero-block {
-  padding-top: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.hero-block h1,
-.hero-block p {
-  margin: 0;
-}
-
-.work-bleed {
-  width: 100%;
-  padding-block: 0 var(--space-16);
 }
 
 /* This site, and privacy */
@@ -751,156 +666,9 @@ button.site-footer__item:hover {
   }
 }
 
-/* Small title over the list of cases */
-.work-title {
-  margin: 0 0 var(--space-3);
-  color: var(--ink);
-  font-size: var(--t-body);
-  font-weight: var(--fw-semibold);
-}
-
-/* The cases: one table straight on the page, rows separated by a single hairline */
-.work-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.work-table th,
-.work-table td {
-  padding: var(--space-4) var(--space-6);
-  vertical-align: baseline;
-  font-weight: inherit;
-}
-
-/* The text lines up with the page on both sides */
-.work-table :is(th, td):first-child {
-  padding-inline-start: 0;
-}
-
-.work-table :is(th, td):last-child {
-  padding-inline-end: 0;
-}
-
-.work-table__head th {
-  padding-block: var(--space-4) var(--space-3);
-  color: var(--ink-2);
-  font-size: var(--t-small);
-}
-
-.work-table__row {
-  position: relative;
-  border-top: 1px solid var(--line);
-}
-
-.work-table__case {
-  font-size: var(--t-title);
-  font-weight: var(--fw-semibold);
-}
-
-.work-table__row td {
-  color: var(--ink-2);
-}
-
-.work-table__year {
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.work-table__head th:last-child {
-  text-align: right;
-}
-
-.work-table__link {
-  color: inherit;
-  text-decoration: none;
-}
-
 /* One box, so the name can travel to the page of the case */
 .case-name {
   display: inline-block;
-}
-
-/* The case name is the link; its hit area covers the row */
-.work-table__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-@media (hover: hover) {
-  .work-table__row:hover .work-table__link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-  }
-}
-
-.work-table__row:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-
-.work-table__link:focus-visible {
-  outline: none;
-}
-
-/* Desktop: the names lead. Same row height, so the list stays short under the bear */
-@media (min-width: 1200px) {
-  .work-table__case {
-    font-size: var(--t-heading);
-    line-height: var(--lh-heading);
-    letter-spacing: var(--track-headline);
-  }
-}
-
-/* Small screens: each row restacks as case + year, then sector and role */
-@media (max-width: 719px) {
-  .work-table,
-  .work-table tbody {
-    display: block;
-  }
-
-  .work-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .work-table__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-4);
-    padding: 20px 0;
-  }
-
-  .work-table tbody .work-table__row:first-child {
-    border-top: 0;
-  }
-
-  .work-table .work-table__row > * {
-    padding: 0;
-  }
-
-  .work-table__case {
-    grid-column: 1;
-  }
-
-  .work-table__year {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .work-table__sector,
-  .work-table__role {
-    grid-column: 1 / -1;
-  }
-
-  .work-table .work-table__role {
-    padding-top: var(--space-2);
-  }
 }
 
 /* Editorial photographs inside the cases */
@@ -1118,10 +886,3 @@ a.form-submit {
   line-height: 1.4;
   white-space: nowrap;
 }
-
-/* On the yellow or the black of the home page: an outline, not another surface */
-.work-table .tags__item {
-  border: 1px solid var(--line);
-  background: none;
-}
-

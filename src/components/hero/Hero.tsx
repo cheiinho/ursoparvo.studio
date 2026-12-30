@@ -17,7 +17,7 @@ type Theme = "light" | "dark";
 
 /** A new film needs a new name: browsers keep the files for days. */
 const film = (shape: Shape) => `/hero/pesca-${shape}`;
-const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-poster.webp`;
+const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-still.webp`;
 
 function useMedia(query: string): boolean | null {
   return useSyncExternalStore<boolean | null>(
@@ -34,6 +34,8 @@ function useMedia(query: string): boolean | null {
 type HeroProps = {
   alt: string;
   labels: { pause: string; play: string };
+  /** Who this is, above the bear on phones and beside it on wide screens. */
+  children: React.ReactNode;
 };
 
 /**
@@ -43,7 +45,7 @@ type HeroProps = {
  * page, so the bear and the page change theme together. The server sends the
  * first drawing, which is also where the film starts.
  */
-export default function Hero({ alt, labels }: HeroProps) {
+export default function Hero({ alt, labels, children }: HeroProps) {
   const dark = useDark();
   const portrait = useMedia(PORTRAIT);
   const still = useMedia(STILL);
@@ -230,6 +232,8 @@ export default function Hero({ alt, labels }: HeroProps) {
           />
         )),
       )}
+      <div className="site-container site-container--full home-hero__inner">
+      <div className="home-hero__text">{children}</div>
       <div ref={frameRef} className="home-hero__frame" role="img" aria-label={alt}>
         {(["light", "dark"] as const).map((each) => (
           <picture key={each} className={`home-hero__still home-hero__still--${each}`} hidden={covered}>
@@ -289,6 +293,7 @@ export default function Hero({ alt, labels }: HeroProps) {
           <path d={paused ? "M8 5.5v13l10.5-6.5z" : "M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"} />
         </svg>
       </button>
+      </div>
     </div>
   );
 }

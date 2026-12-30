@@ -6,19 +6,19 @@
  */
 
 export const studioPt = {
-  title: "Sobre",
+  subject: "Sobre.",
+  detail: "Pesquisa, interfaces e identidade visual.",
   about: [
-    "Sou o João Pedro Leite, designer de produto em Coimbra. Faço pesquisa com utilizadores, design de interfaces e identidade visual.",
     "Trabalhei com o BMW Group, a Mercedes-Benz.io, a Segurança Social e a Talkdesk. Desenho também o elo, uma plataforma de reservas para pequenos negócios.",
-    "Estou disponível para novos projectos e para integrar equipas de produto.",
+    "Cada caso diz de onde vem o que afirma e o que ficou por provar.",
   ],
 };
 
 export const studioEn = {
-  title: "About",
+  subject: "About.",
+  detail: "Research, interfaces and visual identity.",
   about: [
-    "I’m João Pedro Leite, a product designer in Coimbra, Portugal. I do user research, interface design and visual identity.",
     "I have worked with BMW Group, Mercedes-Benz.io, Portugal’s Social Security and Talkdesk. I also design elo, a booking platform for small businesses.",
-    "I am available for new projects and to join product teams.",
+    "Each case says where its claims come from and what is still to be proved.",
   ],
 };

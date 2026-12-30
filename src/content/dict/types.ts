@@ -2,6 +2,8 @@ export type HeaderDict = {
   /** Main navigation. */
   sectionsLabel: string;
   workNav: string;
+  servicesNav: string;
+  aboutNav: string;
   contactNav: string;
   /** Subject of the email the invitation opens. */
   contactSubject: string;
@@ -16,18 +18,45 @@ export type ThemeDict = {
   toDark: string;
 };
 
+export type ServicesDict = TwoTone & {
+  receiveLabel: string;
+  proofLabel: string;
+  items: readonly {
+    title: string;
+    what: string;
+    receive: string;
+    /** Slugs of the cases that show it. */
+    proof: readonly string[];
+  }[];
+  start: { title: string; steps: readonly { title: string; detail: string }[] };
+};
+
+/** A headline in two tones: the subject, then one fact. */
+export type TwoTone = { subject: string; detail: string };
+
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
   footer: { label: string; site: string; privacy: string };
   skipLink: string;
   home: {
-    /** Page heading for screen readers and search engines; not on screen. */
-    statement: string;
+    statement: TwoTone;
+    availability: string;
     /** The bear animation, for those who do not see it. */
     sceneAlt: string;
     /** The button that stops whatever moves in the drawing. */
     motion: { pause: string; play: string };
+    work: TwoTone;
+    /** The table of the cases that are not featured. */
+    others: { caption: string; case: string; role: string; year: string };
+    services: ServicesDict;
+    contact: TwoTone & {
+      sleepingAlt: string;
+      copy: string;
+      copied: string;
+      /** When the browser does not let the page copy: the address is left selected. */
+      selected: string;
+    };
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;
@@ -35,7 +64,7 @@ export type Dict = {
     metaDescription: string;
   };
   /** Who is behind the work, after the cases. */
-  studio: { title: string; about: readonly string[] };
+  studio: TwoTone & { about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };

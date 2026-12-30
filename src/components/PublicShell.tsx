@@ -1,7 +1,7 @@
 import PublicFooter from "@/components/PublicFooter";
 import LangLink from "@/components/LangLink";
 import SkipLink from "@/components/SkipLink";
-import { contactHref, SITE } from "@/content/site";
+import { SITE } from "@/content/site";
 import type { HeaderDict, ThemeDict } from "@/content/dict/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { BEAR_LOGO } from "@/constants/bear";
 import Motion from "@/components/Motion";
 import ThemeColor from "@/components/ThemeColor";
-import { HOME_PATH, OTHER_LANG, WORK_ID, type Lang } from "@/lib/i18n";
+import { CONTACT_ID, HOME_PATH, OTHER_LANG, SERVICES_ID, STUDIO_ID, WORK_ID, type Lang } from "@/lib/i18n";
 
 type PublicShellProps = {
   lang: Lang;
@@ -20,7 +20,7 @@ type PublicShellProps = {
   langHref: string;
   /** When true, the page has no translation and the link goes to the other home. */
   untranslated?: boolean;
-  /** The header sits on the yellow hero of the home page, in both themes. */
+  /** The header sits on the hero of the home page. */
   overHero?: boolean;
   children: React.ReactNode;
 };
@@ -35,6 +35,13 @@ export default function PublicShell({
   overHero = false,
   children,
 }: PublicShellProps) {
+  const home = HOME_PATH[lang];
+  const sections = [
+    [WORK_ID, header.workNav],
+    [SERVICES_ID, header.servicesNav],
+    [STUDIO_ID, header.aboutNav],
+  ] as const;
+
   return (
     <div className={overHero ? "shell shell--hero" : "shell"}>
       <Motion />
@@ -42,7 +49,7 @@ export default function PublicShell({
       <SkipLink label={skipLink} />
       <header className="site-header">
         <div className="site-container site-container--full site-header__inner">
-          <Link href={HOME_PATH[lang]} className="site-header__home" aria-label={SITE.name}>
+          <Link href={home} className="site-header__home" aria-label={SITE.name}>
             <Image
               src={BEAR_LOGO.src}
               alt=""
@@ -53,12 +60,11 @@ export default function PublicShell({
             />
           </Link>
           <nav className="site-header__nav" aria-label={header.sectionsLabel}>
-            {/* The home page is the list of cases, so the link is for every other page */}
-            {overHero ? null : (
-              <Link href={`${HOME_PATH[lang]}#${WORK_ID}`} className="site-header__link site-header__work">
-                {header.workNav}
+            {sections.map(([id, label]) => (
+              <Link key={id} href={`${home}#${id}`} className="site-header__link site-header__section">
+                {label}
               </Link>
-            )}
+            ))}
             <LangLink
               href={langHref}
               hrefLang={header.langHrefLang}
@@ -68,9 +74,9 @@ export default function PublicShell({
               {OTHER_LANG[lang].toUpperCase()}
             </LangLink>
             <ThemeToggle labels={theme} />
-            <a href={contactHref(header.contactSubject)} className="site-header__cta">
+            <Link href={`${home}#${CONTACT_ID}`} className="site-header__cta">
               {header.contactNav}
-            </a>
+            </Link>
           </nav>
         </div>
       </header>

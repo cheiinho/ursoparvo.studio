@@ -32,7 +32,7 @@ describe("typography", () => {
   });
 
   it("keeps the site to six sizes and two weights, all from tokens", () => {
-    const SITE = /app\/|components\/case\//;
+    const SITE = /app\/|components\/(case|home|hero)\//;
     const root = files.find(({ path }) => path.endsWith("globals.css"))!.css;
     assert.equal([...root.matchAll(/^  --t-[\w-]+:/gm)].length, 6);
     for (const { path, css } of files.filter((file) => SITE.test(file.path))) {

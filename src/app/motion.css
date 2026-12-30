@@ -7,13 +7,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Titles: uncovered from the first line down */
-  :is(.home-studio h2, .case-section > h2) {
+  .case-section > h2 {
     animation: motion-uncover 720ms var(--ease-out) var(--motion-delay, 0ms) backwards;
   }
 
   /* Lists: one after the other. The delay on load follows the place in the list */
   :is(
-      .work-table__row,
       .case-numbers > li,
       .case-cards > li,
       .case-steps > li,
@@ -24,24 +23,16 @@
       backwards;
   }
 
-  :is(.work-table__row, .case-numbers > li):nth-child(2) {
+  .case-numbers > li:nth-child(2) {
     --motion-place: 70ms;
   }
 
-  :is(.work-table__row, .case-numbers > li):nth-child(3) {
+  .case-numbers > li:nth-child(3) {
     --motion-place: 140ms;
   }
 
-  :is(.work-table__row, .case-numbers > li):nth-child(4) {
+  .case-numbers > li:nth-child(4) {
     --motion-place: 210ms;
-  }
-
-  .work-table__row:nth-child(5) {
-    --motion-place: 280ms;
-  }
-
-  .work-table__row:nth-child(6) {
-    --motion-place: 350ms;
   }
 
   /* Pictures and scenes: they open */
