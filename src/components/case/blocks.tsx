@@ -139,20 +139,3 @@ export function EstimateSum({ content: c }: { content: Estimate }) {
     </>
   );
 }
-
-export function Limits({ title, items }: { title: string; items: readonly string[] }) {
-  return (
-    <div className="case-group">
-      <h3 className="type-h4">{title}</h3>
-      <ul className="case-limits case-measure">
-        {items.map((item) => (
-          <li key={item}>
-            <span>
-              <Rich text={item} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

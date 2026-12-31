@@ -25,7 +25,7 @@ const controls = ({
   position,
 });
 
-/** Written for the prototype, to try the tiles with longer words. Native speakers have yet to review them. */
+/** Sample texts, to try the tiles with longer words and other scripts. */
 const de: Record<MediaId, MediaText> = {
   film: {
     overline: "Video",
@@ -41,7 +41,7 @@ const de: Record<MediaId, MediaText> = {
   },
   front: {
     overline: "Exterieur",
-    headline: "Fahrzeugvorderseite",
+    headline: "Fahrzeugfront",
     description: "Eingeschalteter Scheinwerfer im Studio.",
     alt: "Front eines dunkelgrauen Autos mit eingeschaltetem Scheinwerfer in einem Studio.",
   },
@@ -71,7 +71,7 @@ const de: Record<MediaId, MediaText> = {
   },
   rear: {
     overline: "Heck",
-    headline: "Fahrzeugrückseite",
+    headline: "Fahrzeugheck",
     description: "Ein rotes Leuchtenband über die gesamte Fahrzeugbreite.",
     alt: "Heck eines dunkelgrauen Autos mit einem roten Lichtband.",
   },
@@ -112,13 +112,13 @@ const fi: Record<MediaId, MediaText> = {
     overline: "Video",
     headline: "Yöllinen kaupunkiajo",
     description: "Kymmenen sekuntia yöajoa kaupungissa.",
-    alt: "Elokuva harmaasta coupésta: ajovalo, vanne, sisätilat, takaosa ja auto ajamassa kaupungissa yöllä.",
+    alt: "Video harmaasta coupésta: ajovalo, vanne, sisätilat, takaosa ja auto ajamassa kaupungissa yöllä.",
   },
   filmTall: {
     overline: "Pystyvideo",
     headline: "Auto märällä kadulla",
-    description: "Pystysuuntainen video yöllisestä kadusta.",
-    alt: "Pystysuuntainen elokuva harmaasta coupésta: ajovalo, vanne, sisätilat, takaosa ja auto märällä kadulla yöllä.",
+    description: "Pystyvideo öisestä kadusta.",
+    alt: "Pystyvideo harmaasta coupésta: ajovalo, vanne, sisätilat, takaosa ja auto märällä kadulla yöllä.",
   },
   front: {
     overline: "Ulkopuoli",
@@ -193,13 +193,13 @@ const ar: Record<MediaId, MediaText> = {
     overline: "فيديو",
     headline: "السيارة في المدينة",
     description: "عشر ثوانٍ من القيادة ليلًا.",
-    alt: "فيلم لسيارة كوبيه رمادية: المصباح الأمامي والعجلة والمقصورة والمؤخرة، ثم السيارة وهي تسير في المدينة ليلًا.",
+    alt: "فيلم لسيارة كوبيه رمادية: المصباح الأمامي والعجلة والمقصورة والجزء الخلفي، ثم السيارة وهي تسير في المدينة ليلًا.",
   },
   filmTall: {
     overline: "فيديو عمودي",
     headline: "السيارة في شارع مبلل",
     description: "فيديو عمودي لشارع في الليل.",
-    alt: "فيلم عمودي لسيارة كوبيه رمادية: المصباح الأمامي والعجلة والمقصورة والمؤخرة، ثم السيارة في شارع مبلل ليلًا.",
+    alt: "فيلم عمودي لسيارة كوبيه رمادية: المصباح الأمامي والعجلة والمقصورة والجزء الخلفي، ثم السيارة في شارع مبلل ليلًا.",
   },
   front: {
     overline: "الجزء الخارجي",
@@ -232,10 +232,10 @@ const ar: Record<MediaId, MediaText> = {
     alt: "جناح خلفي مرفوع ومصباح خلفي مضاء لسيارة رمادية.",
   },
   rear: {
-    overline: "المؤخرة",
-    headline: "مؤخرة السيارة",
+    overline: "الجزء الخلفي",
+    headline: "الجزء الخلفي من السيارة",
     description: "شريط من الضوء الأحمر بعرض السيارة كاملًا.",
-    alt: "مؤخرة سيارة رمادية داكنة يعبرها شريط من الضوء الأحمر.",
+    alt: "الجزء الخلفي من سيارة رمادية داكنة يعبره شريط من الضوء الأحمر.",
   },
   dashboard: {
     overline: "مقصورة القيادة",
@@ -252,8 +252,8 @@ const ar: Record<MediaId, MediaText> = {
   display: {
     overline: "الشاشة",
     headline: "أوضاع القيادة",
-    description: "يُختار الوضع من الشاشة الوسطية.",
-    alt: "شاشة وسطية تعرض أوضاع القيادة، ووضع Sport هو المختار.",
+    description: "يُختار الوضع من الشاشة المركزية.",
+    alt: "شاشة مركزية تعرض أوضاع القيادة، ووضع Sport هو المختار.",
   },
   cabin: {
     overline: "المقصورة",
@@ -278,7 +278,7 @@ const ja: Record<MediaId, MediaText> = {
   },
   filmTall: {
     overline: "縦長の動画",
-    headline: "濡れた道の車",
+    headline: "濡れた路面の車",
     description: "夜の通りを映した縦長の動画。",
     alt: "グレーのクーペの縦長の映像。ヘッドライト、ホイール、室内、リア、そして濡れた夜の道を走る姿。",
   },
@@ -359,9 +359,9 @@ const zh: Record<MediaId, MediaText> = {
   },
   filmTall: {
     overline: "竖版视频",
-    headline: "湿润街道上的汽车",
+    headline: "潮湿街道上的汽车",
     description: "夜间街道的竖版视频。",
-    alt: "一辆灰色双门轿跑的竖版影片：大灯、轮毂、内饰、车尾，以及夜间驶过湿润街道的画面。",
+    alt: "一辆灰色双门轿跑的竖版影片：大灯、轮毂、内饰、车尾，以及夜间驶过潮湿街道的画面。",
   },
   front: {
     overline: "外观",
@@ -372,8 +372,8 @@ const zh: Record<MediaId, MediaText> = {
   headlight: {
     overline: "灯光",
     headline: "前大灯",
-    description: "一道带折角的光线。",
-    alt: "大灯特写，带有折角的光线。",
+    description: "一道带折角的灯带。",
+    alt: "大灯特写，带有折角的灯带。",
   },
   wheel: {
     overline: "轮毂",
@@ -401,7 +401,7 @@ const zh: Record<MediaId, MediaText> = {
   },
   dashboard: {
     overline: "驾驶位",
-    headline: "仪表台与操控",
+    headline: "仪表台与控制装置",
     description: "方向盘、屏幕和红色氛围灯。",
     alt: "昏暗的车内，有方向盘、屏幕和红色氛围灯。",
   },

@@ -54,7 +54,6 @@ export default function IntradayCaseStudy({ content, lang }: { content: Intraday
         <Section id="outcome" head={outcome.head} lede={outcome.lede} evidence={labels.context}>
           <div className="case-outcome">
             <Checklist {...outcome.delivered} />
-            <Checklist title={caseUi.notDocumented} items={outcome.unknowns} />
           </div>
           <div className="case-group">
             <h3 className="type-h4">{target.label}</h3>

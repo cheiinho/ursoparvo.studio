@@ -68,7 +68,5 @@ export type KioskContent = {
   outcome: Chapter & {
     delivered: Check;
     added: Check;
-    limitsTitle: string;
-    limits: string[];
   };
 };

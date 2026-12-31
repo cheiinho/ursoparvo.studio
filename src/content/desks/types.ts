@@ -245,8 +245,5 @@ export type DesksContent = {
   estimate: Estimate;
   outcome: Head & {
     delivered: { title: string; items: readonly string[] };
-    learned: { title: string; items: readonly string[] };
-    limitsTitle: string;
-    limits: readonly string[];
   };
 };

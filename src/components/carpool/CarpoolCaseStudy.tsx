@@ -1,4 +1,4 @@
-import { Checklist, EstimateSum, Limits, More, Part, Quote, Steps } from "@/components/case/blocks";
+import { Checklist, EstimateSum, More, Part, Quote, Steps } from "@/components/case/blocks";
 import CasePicture from "@/components/case/CasePicture";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import Notes from "@/components/case/Notes";
@@ -130,7 +130,6 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
           <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
             <EstimateSum content={c.estimate} />
           </More>
-          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
           <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>

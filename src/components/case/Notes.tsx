@@ -6,7 +6,7 @@ const TEXT = {
   en: { title: "Notes", back: "Back to the text", from: "note" },
 };
 
-/** Where the numbers of the case come from and what limits them. Closes the last section. */
+/** Where the numbers of the case come from. Closes the last section. */
 export default function Notes({ items, lang }: { items: readonly CaseNote[]; lang: Lang }) {
   const t = TEXT[lang];
   return (

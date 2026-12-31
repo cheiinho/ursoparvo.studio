@@ -222,8 +222,6 @@ export type GalleryContent = {
   outcome: {
     head: TwoTone;
     body: string;
-    limitsTitle: string;
-    limits: string[];
     delivered: { title: string; items: string[] };
     added: { title: string; items: string[] };
   };

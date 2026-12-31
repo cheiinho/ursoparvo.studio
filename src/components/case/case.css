@@ -328,6 +328,11 @@
   gap: var(--space-2);
 }
 
+/* A list on its own takes the whole row */
+.case-outcome > :only-child {
+  grid-column: 1 / -1;
+}
+
 .case-checklist {
   display: grid;
   align-content: start;

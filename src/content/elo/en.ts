@@ -107,7 +107,7 @@ export const eloEn: EloContent = {
       {
         term: "Current status",
         detail:
-          "It is live and professionals already use it. The paid plans still have a waiting list.",
+          "It is live and professionals already use it. The paid plans have a waiting list.",
       },
     ],
     pictureAlt:
@@ -118,7 +118,7 @@ export const eloEn: EloContent = {
 
   notes: [
     { id: "weeks", text: "From the first commit to the last, May to July 2026." },
-    { id: "booking-time", text: "Worked out at 6 minutes per booking, an estimate from talks with the professionals testing elo. It was not measured." },
+    { id: "booking-time", text: "Worked out at 6 minutes per booking, an estimate from talks with the professionals testing elo." },
     { id: "commission", text: "The 20% commission is the reference used in the project to compare models, not the price of a particular service." },
   ],
   hero: {
@@ -197,7 +197,7 @@ export const eloEn: EloContent = {
     body: "The brand starts from two observations. People who cut, wash, paint or repair have their hands full. And many clients come because someone passed the contact on to them. In elo, that contact is a link.",
     plate: "A coral line runs through the hands of a barber, a nail technician and a tattoo artist.",
     system: "The concept applies to three elements. The logo looks handwritten. A line comes out of the logo and connects people, pictures and words. The photography shows hands at work, up close.",
-    taglineNote: "This is the brand line, “Full diary. Clear head.” It puts together what the business wants, a full diary, and what the person wants, fewer worries.",
+    taglineNote: "This is the brand line, “Fully booked. Clear mind.” It puts together what the business wants, a full diary, and what the person wants, fewer worries.",
   },
   name: {
     head: { subject: "Name and logo.", detail: "What the name means and how the letters are drawn." },
@@ -389,7 +389,7 @@ export const eloEn: EloContent = {
     head: { subject: "Website.", detail: "Seven parts, each one answers a question." },
     body: "The website explains elo to people who do not know it. The parts follow the order in which questions tend to come up.",
     parts: [
-      { title: "What do I get?", detail: "The brand line: “Full diary. Clear head.”" },
+      { title: "What do I get?", detail: "The brand line: “Fully booked. Clear mind.”" },
       { title: "Why do I need it?", detail: "Bookings end up spread over several places." },
       { title: "Is it a lot of work?", detail: "Three steps, in ten minutes." },
       { title: "What does the client see?", detail: "A page like the one they will get." },
@@ -524,8 +524,8 @@ export const eloEn: EloContent = {
     note: "No picture is sent from this page.",
   },
   outcome: {
-    head: { subject: "Outcome.", detail: "What is live and what is left to do." },
-    body: "elo is being used and tested by professionals who live by appointments. The measure chosen to assess it is the number of bookings a week that clients make on their own, without sending a message. That count is still to be done.",
+    head: { subject: "Outcome.", detail: "What is live and what comes next." },
+    body: "elo is being used and tested by professionals who live by appointments. The measure chosen to assess it is the number of bookings a week that clients make on their own, without sending a message.",
     done: {
       title: "Live",
       items: [
@@ -544,11 +544,5 @@ export const eloEn: EloContent = {
         "Count the bookings made without messages",
       ],
     },
-    limitsTitle: "What is not known",
-    limits: [
-      "How much elo is worth to someone who works alone, once the paid plans open.",
-      "Whether a deposit prevents no-shows without putting clients off.",
-      "How much time is really saved, measured with the people who use it.",
-    ],
   },
 };

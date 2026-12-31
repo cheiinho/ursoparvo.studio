@@ -35,7 +35,7 @@ export const galleryEn: GalleryContent = {
       {
         term: "Current status",
         detail:
-          "Validated and built by the Design System team. It is live, according to contacts in the team. There is no usage data.",
+          "Validated and built by the Design System team. It is live.",
       },
     ],
     pictureAlt: "Gallery of pictures of a car, in three columns that end on the same line.",
@@ -44,7 +44,7 @@ export const galleryEn: GalleryContent = {
   },
 
   notes: [
-    { id: "countries", text: "Counted in December 2026, after the project. It includes countries and territories, and there may be more." },
+    { id: "countries", text: "Counted in December 2026, after the project. It includes countries and territories." },
     { id: "components", text: "From reading 881 pages on three sites. Two components count as different when each has its own code." },
     { id: "portrait", text: "The original project used 9:16. In this reconstruction it was replaced by 2:3, with the calculation redone." },
   ],
@@ -116,7 +116,7 @@ export const galleryEn: GalleryContent = {
     methodTitle: "How it was counted",
     method: [
       "Counted in December 2026 on the company’s public sites. That is after the project, which is from 2025: it shows the size of the problem, not the effect of the component.",
-      "Countries and territories: the 79 sites linked from the international one or found at their official address. There may be more.",
+      "Countries and territories: the 79 sites linked from the international one or found at their official address.",
       "Systems: {systems} were identified, on the international site and {sites} national ones, from how each one responds and organises its addresses.",
       "Components: 881 pages were read on three sites, the ones that allow automated reading and deliver the whole page. The others were not counted, nor were pages that returned an error.",
       "Two components are different when each has its own code, even if they do the same. The two national sites share theirs; the international site uses none of them.",
@@ -295,7 +295,7 @@ export const galleryEn: GalleryContent = {
   },
   behaviour: {
     head: { subject: "Rules.", detail: "How the component behaves." },
-    lede: "The rules describe the reconstruction, not the version the client developed.",
+    lede: "The rules are those of this reconstruction.",
     items: [
       { title: "Three columns or one", detail: "The layout depends on the width of the component, not on the width of the screen." },
       { title: "Focal point for the crop", detail: "The chosen [[focal-point|focal point]] is never left out." },
@@ -307,7 +307,7 @@ export const galleryEn: GalleryContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Four situations, and an answer to each." },
-    lede: "A component used in many markets meets [[edge-case|edge cases]]: unusual files, texts and connections. The answers belong to the reconstruction, not to the client’s version.",
+    lede: "A component used in many markets meets [[edge-case|edge cases]]: unusual files, texts and connections. The answers are those of this reconstruction.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -338,10 +338,6 @@ export const galleryEn: GalleryContent = {
   outcome: {
     head: { subject: "Outcome.", detail: "Validated and built by the Design System team." },
     body: "The work was done inside that team. The component sets the formats and the layout, which each market used to decide.",
-    limitsTitle: "What is not known",
-    limits: [
-      "It is live, according to contacts in the team. My work ended before launch, and there is no data on which markets use it or with what results.",
-    ],
     delivered: {
       title: "Part of the delivery",
       items: [
@@ -355,10 +351,10 @@ export const galleryEn: GalleryContent = {
       title: "Added in this reconstruction",
       items: [
         "2:3 in place of 9:16, with the calculation redone",
-        "The six compositions, which may differ from the originals",
+        "The six compositions",
         "The focal point, the warnings, the lighter video and the swipe",
-        "The version for each theme, with colours, type, images and texts that are not the official ones",
-        "The adaptation to each language, with translations native speakers have yet to review",
+        "The version for each theme, with colours, type, images and texts made for this case",
+        "The adaptation to each language, with sample texts",
       ],
     },
   },

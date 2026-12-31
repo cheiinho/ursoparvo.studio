@@ -33,10 +33,10 @@ const RUNNING = [
   /^\w+\.(body|lede)$/,
   /^(research|findings|review)\.intro$/,
   /^whatifs\.items\.\d+\.(risk|answer)$/,
-  // Points, Steps, Checklist and Limits
+  // Points, Steps and Checklist
   /^(behaviour|site|start|build)\.(items|parts|steps)\.\d+\.detail$/,
   /^(rules|lines)\.(facts|morning|rules)\.\d+\.detail$/,
-  /^outcome\.(\w+\.items|limits|unknowns)\.\d+$/,
+  /^outcome\.\w+\.items\.\d+$/,
   // Text and notes beside one drawing
   /^elo\.need\.time\.note$/,
   /^elo\.pricing\.lab\.note$/,

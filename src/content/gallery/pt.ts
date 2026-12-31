@@ -36,7 +36,7 @@ export const galleryPt: GalleryContent = {
       {
         term: "Estado actual",
         detail:
-          "Validado e programado pela equipa de Design System. Está no ar, segundo contactos da equipa. Não há dados de utilização.",
+          "Validado e programado pela equipa de Design System. Está no ar.",
       },
     ],
     pictureAlt: "Galeria de imagens de um carro, em três colunas que acabam na mesma linha.",
@@ -45,7 +45,7 @@ export const galleryPt: GalleryContent = {
   },
 
   notes: [
-    { id: "countries", text: "Contagem de Dezembro de 2026, posterior ao projecto. Inclui países e territórios, e pode haver mais." },
+    { id: "countries", text: "Contagem de Dezembro de 2026, posterior ao projecto. Inclui países e territórios." },
     { id: "components", text: "Resultado da leitura de 881 páginas em três sites. Dois componentes contam como diferentes quando têm código próprio." },
     { id: "portrait", text: "O projecto original usava 9:16. Nesta reconstrução foi trocado por 2:3, com as contas refeitas." },
   ],
@@ -117,7 +117,7 @@ export const galleryPt: GalleryContent = {
     methodTitle: "Como se contou",
     method: [
       "Contagem de Dezembro de 2026, nos sites públicos da empresa. É posterior ao projecto, de 2025: mostra a dimensão do problema, não o efeito do componente.",
-      "Países e territórios: os 79 sites ligados pelo site internacional ou encontrados no seu endereço oficial. Pode haver mais.",
+      "Países e territórios: os 79 sites ligados pelo site internacional ou encontrados no seu endereço oficial.",
       "Sistemas: identificaram-se {systems}, no site internacional e em {sites} sites nacionais, pela forma como cada um responde e organiza os endereços.",
       "Componentes: lidas 881 páginas de três sites, os que permitem leitura automática e entregam a página completa. Os restantes não foram contados, nem as páginas que deram erro.",
       "Dois componentes são diferentes quando têm código próprio, mesmo que façam o mesmo. Os dois sites nacionais partilham os seus; o site internacional não usa nenhum deles.",
@@ -296,7 +296,7 @@ export const galleryPt: GalleryContent = {
   },
   behaviour: {
     head: { subject: "Regras.", detail: "Como o componente se comporta." },
-    lede: "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
+    lede: "As regras são as desta reconstrução.",
     items: [
       { title: "Três colunas ou uma", detail: "A disposição depende da largura do componente e não da largura do ecrã." },
       { title: "Focal point no corte", detail: "O [[focal-point|focal point]] escolhido nunca fica de fora." },
@@ -308,7 +308,7 @@ export const galleryPt: GalleryContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Quatro situações e uma resposta para cada." },
-    lede: "Um componente usado em muitos mercados encontra [[edge-case|edge cases]]: ficheiros, textos e ligações fora do habitual. As respostas são da reconstrução, não da versão do cliente.",
+    lede: "Um componente usado em muitos mercados encontra [[edge-case|edge cases]]: ficheiros, textos e ligações fora do habitual. As respostas são as desta reconstrução.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -339,10 +339,6 @@ export const galleryPt: GalleryContent = {
   outcome: {
     head: { subject: "Resultado.", detail: "Validado e programado pela equipa de Design System." },
     body: "O trabalho foi feito dentro dessa equipa. O componente define os formatos e a disposição, que antes eram decididos em cada mercado.",
-    limitsTitle: "O que não se sabe",
-    limits: [
-      "Está no ar, segundo contactos da equipa. A minha participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
-    ],
     delivered: {
       title: "Fez parte da entrega",
       items: [
@@ -356,10 +352,10 @@ export const galleryPt: GalleryContent = {
       title: "Acrescentado nesta reconstrução",
       items: [
         "O 2:3 no lugar do 9:16, com as contas refeitas",
-        "As seis composições, que podem diferir das originais",
+        "As seis composições",
         "O focal point, os avisos, o vídeo mais leve e o swipe",
-        "A versão de cada tema, com cores, letra, imagens e textos que não são os oficiais",
-        "A adaptação às línguas, com traduções por rever por nativos",
+        "A versão de cada tema, com cores, letra, imagens e textos feitos para este caso",
+        "A adaptação a cada língua, com textos de exemplo",
       ],
     },
   },

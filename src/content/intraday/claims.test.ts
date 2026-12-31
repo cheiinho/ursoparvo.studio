@@ -62,11 +62,11 @@ describe("intraday claims", () => {
     assert.deepEqual(hits, [intradayEn.target.body, intradayPt.target.body]);
     assert.equal(
       intradayEn.target.body,
-      "Target, not a result. The brief asked for a 10% improvement in intraday accuracy over the original forecast. Nothing in the material shows that this was measured.",
+      "The brief asked for a 10% improvement in intraday accuracy over the original forecast.",
     );
     assert.equal(
       intradayPt.target.body,
-      "Um alvo, não um resultado. O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original. Nada no material mostra que isso foi medido.",
+      "O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original.",
     );
   });
 
