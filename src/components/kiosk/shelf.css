@@ -108,18 +108,6 @@
   transform-origin: bottom;
 }
 
-.by-frame[data-venue="vending"] .by-lit > .by-photo--behind-1:not([data-cover]) {
-  transform: translate(7%, -3%) scale(0.93);
-}
-
-.by-frame[data-venue="vending"] .by-lit > .by-photo--behind-2:not([data-cover]) {
-  transform: translate(13%, -6%) scale(0.87);
-}
-
-.by-lit > .by-photo[class*="behind"][data-cover] {
-  display: none;
-}
-
 /* A cup is not as tall as a can */
 .by-frame[data-venue="vending"] :is(.by-row--main, .by-product__photo) .by-lit:has(+ .by-ledge:empty) > .by-photo:not([data-cover]) {
   height: 58%;
@@ -324,10 +312,6 @@
   padding: 16px 28px 28px var(--edge);
 }
 
-.by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-tile__detail {
-  display: none;
-}
-
 /* A long name never moves its shelf */
 .by-screen[data-format="landscape"] .by-frame[data-venue="vending"] .by-popular .by-tile__open {
   min-height: 2.4em;
@@ -411,4 +395,9 @@
   height: 100%;
   margin: 0;
   padding: 0;
+}
+
+/* Lying down, all of them stand on one shelf: no line for the first one alone */
+.by-screen[data-format="landscape"]:not([data-theme="contrast"]) .by-frame[data-venue="vending"] .by-row--main .by-tile--lead {
+  box-shadow: none !important;
 }

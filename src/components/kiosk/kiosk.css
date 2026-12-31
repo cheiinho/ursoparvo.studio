@@ -113,76 +113,78 @@
   box-shadow: var(--hold);
 }
 
-/* ——— The drawings ——— */
+/* ——— Placeholders ——— A box and its diagonals, in the colours of the screen they are on */
 
-.by-sketch {
+.by-holder {
   display: block;
   overflow: visible;
 }
 
-.by-sketch path {
+.by-holder path {
+  fill: none;
   stroke: var(--s-line);
   stroke-width: var(--s-stroke, 1.25px);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.by-stage .by-sketch {
-  --s-stroke: 4px;
-}
-
-.by-sketch [data-fill="body"] {
+.by-holder [data-part="box"] {
   fill: var(--s-body);
 }
 
-.by-sketch [data-fill="tone"] {
-  fill: var(--s-tone);
+.by-holder [data-part="cross"] {
+  stroke: var(--s-mark);
 }
 
-.by-sketch [data-fill="mark"] {
-  fill: var(--s-mark);
+.by-stage .by-holder {
+  --s-stroke: 4px;
 }
 
-.by-sketch [data-fill="line"] {
-  fill: none;
+/* First the box, then its diagonals */
+.by-stage .by-lit > .by-holder [data-part="cross"],
+.by-stage .by-ad .by-holder [data-part="cross"] {
+  stroke-dasharray: 1600;
+  animation: by-draw 700ms var(--ease-standard) backwards;
 }
 
-/* A drawing arrives the way it was made: the line first, then the tones */
-.by-stage .by-lit > .by-sketch path,
-.by-stage .by-ad .by-sketch path {
-  animation: by-draw 1100ms var(--ease-standard) backwards;
+/* What can be opened answers before it is touched */
+.by-stage .by-tile .by-holder {
+  transition: translate 220ms var(--ease-out);
 }
 
-/* The stock behind it comes after, so lines never cross */
-.by-stage .by-lit > .by-photo[class*="behind"] path {
-  animation: none;
-}
-
-.by-stage .by-lit > .by-photo[class*="behind"] {
-  animation: by-behind 320ms var(--ease-out) 900ms backwards;
-}
-
-@keyframes by-behind {
-  from {
-    opacity: 0;
+@media (hover: hover) {
+  .by-stage .by-tile:hover .by-holder {
+    translate: 0 -5%;
   }
+}
+
+.by-stage :is(button, .by-buy):not(:disabled) {
+  transition: scale 140ms var(--ease-out);
+}
+
+/* Two buttons are touched well outside their own box. Scaling them would pull that area away
+   from the finger, so there it is the pill or the picture that gives way */
+.by-stage button:active:not(:disabled, .by-tile__open, .by-buy__add),
+.by-stage .by-buy:has(.by-buy__add:active:not(:disabled)) {
+  scale: 0.97;
+}
+
+.by-stage .by-tile:has(.by-tile__open:active) .by-holder {
+  translate: 0 0;
+}
+
+/* A copy on its way to the basket */
+.by-flight {
+  --s-stroke: 1.5px;
+
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
 }
 
 @keyframes by-draw {
   from {
-    fill-opacity: 0;
-    stroke-dasharray: 1600;
     stroke-dashoffset: 1600;
-  }
-
-  70% {
-    fill-opacity: 0;
-  }
-
-  to {
-    fill-opacity: 1;
-    stroke-dasharray: 1600;
-    stroke-dashoffset: 0;
   }
 }
 
@@ -557,14 +559,6 @@
   text-wrap: balance;
 }
 
-.by-tile__detail {
-  margin-top: 8px !important;
-  color: var(--k-soft);
-  font-size: 30px;
-  font-weight: 400;
-  text-wrap: balance;
-}
-
 .by-tile--lead .by-tile__text small {
   font-size: 30px;
 }
@@ -740,11 +734,6 @@
 .by-option .by-icon {
   width: 48px;
   height: 48px;
-}
-
-.by-option .by-sketch {
-  width: 76px;
-  height: 70px;
 }
 
 .by-sugar {
@@ -1712,7 +1701,7 @@
   padding: 0 4cqmin 6cqmin;
 }
 
-.by-ad__pictures .by-sketch {
+.by-ad__pictures .by-holder {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 50%;
@@ -1725,11 +1714,11 @@
   padding: 12cqh 3cqw;
 }
 
-.by-ad[data-motion="short"] .by-ad__pictures .by-sketch {
+.by-ad[data-motion="short"] .by-ad__pictures .by-holder {
   animation: by-arrive 900ms var(--ease-out);
 }
 
-.by-ad[data-motion="loop"] .by-ad__pictures .by-sketch {
+.by-ad[data-motion="loop"] .by-ad__pictures .by-holder {
   animation: by-sway 1.4s ease-in-out infinite alternate;
 }
 
@@ -2173,9 +2162,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .by-screen *,
-  .by-hatch :is(img, .by-sketch),
-  .by-ad .by-sketch,
-  .by-coil path {
+  .by-hatch :is(img, .by-holder),
+  .by-ad .by-holder {
     animation: none !important;
   }
 }

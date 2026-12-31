@@ -3,7 +3,7 @@ import { AD_COLOURS, type Campaign, type Spot } from "@/content/kiosk/campaigns"
 import type { KioskText } from "@/content/kiosk/kiosk";
 import { PRODUCTS } from "@/content/kiosk/machine";
 import KioskIcon from "./KioskIcon";
-import Sketch from "./Sketch";
+import Placeholder from "./Placeholder";
 
 /** A campaign, or a plain mark when there is none. Text never sits over a picture. */
 export default function Ad({
@@ -35,7 +35,7 @@ export default function Ad({
       </div>
       <div className="by-ad__pictures" aria-hidden="true">
         {c.pictures.map((id) => (
-          <Sketch key={id} id={PRODUCTS[id].sketch} />
+          <Placeholder key={id} shelf={PRODUCTS[id].category} />
         ))}
       </div>
     </div>

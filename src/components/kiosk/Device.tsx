@@ -5,6 +5,7 @@ import { KIOSK_TEXT, textOf } from "@/content/kiosk/kiosk";
 import { PRODUCT_IDS, PRODUCTS, type Format } from "@/content/kiosk/machine";
 import Kiosk from "./Kiosk";
 import Photo from "./Photo";
+import { remember } from "./motion";
 import { useStore } from "./store";
 import KioskIcon from "./KioskIcon";
 
@@ -12,36 +13,37 @@ const SHELVED = PRODUCT_IDS.filter((id) => PRODUCTS[id].slot).sort((a, b) =>
   (PRODUCTS[a].slot ?? "").localeCompare(PRODUCTS[b].slot ?? ""),
 );
 
-/** The spring that holds a row of products and pushes the first one out. */
-const COILS = Array.from({ length: 19 }, (_, i) => `M${i * 6 - 8} 15C${i * 6 - 12} -3 ${i * 6 + 3} -3 ${i * 6 - 1} 15`).join("");
-
-function Coil() {
-  return (
-    <svg className="by-coil" viewBox="0 0 100 16" preserveAspectRatio="none">
-      <path d={COILS} vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-
-/** What is left behind the glass. The stock column of the operator says the same in numbers. */
+/** What is left behind the glass. Touching a product there opens it on the screen. */
 function Glass() {
-  const { machine: m } = useStore();
-  const next = m.screen.name === "dispense" ? m.units.find((unit) => unit.status === "waiting")?.id : null;
+  const { machine: m, dispatch, lang } = useStore();
+  const delivering = m.screen.name === "dispense";
+  const next = delivering ? m.units.find((unit) => unit.status === "waiting")?.id : null;
   return (
-    <ul className="by-glass" aria-hidden="true">
+    <ul className="by-glass">
       {SHELVED.filter((id) => m.config.products[id].on).map((id) => (
         <li
           key={id}
           data-turning={id === next || undefined}
           data-chosen={m.lines.some((line) => line.id === id) || id === next || undefined}
         >
-          <div>
-            {Array.from({ length: Math.min(3, m.stock[id]) }, (_, i) => (
-              <Photo key={i} config={m.config} id={id} className="" />
-            ))}
-          </div>
-          <Coil />
-          <span>{PRODUCTS[id].slot}</span>
+          <button
+            type="button"
+            data-shelf
+            aria-label={`${PRODUCTS[id].slot}, ${textOf(m.config, KIOSK_TEXT[lang], id).name}`}
+            disabled={delivering || !m.config.service || m.payment !== null}
+            onClick={({ currentTarget }) => {
+              remember(currentTarget);
+              dispatch({ type: "go", screen: { name: "product", id } });
+            }}
+          >
+            {/* A new row after each one that leaves, so the next push starts from its place */}
+            <span key={m.stock[id]} className="by-glass__row">
+              {Array.from({ length: Math.min(3, m.stock[id]) }, (_, i) => (
+                <Photo key={i} config={m.config} id={id} className="" />
+              ))}
+            </span>
+            <span className="by-glass__code">{PRODUCTS[id].slot}</span>
+          </button>
         </li>
       ))}
     </ul>

@@ -32,7 +32,6 @@ import Ad from "./Ad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
 import Cabinet from "./Cabinet";
 import Photo, { Ledge, Lit, litBy } from "./Photo";
-import Sketch from "./Sketch";
 
 const LOW_STOCK = 3;
 
@@ -129,11 +128,8 @@ function Buy({ c, id, price }: { c: Ctx; id: ProductId; price: string }) {
   );
 }
 
-/** What is still on the shelf. The last one stays in sight, even once it is in the basket. */
-const behindGlass = (c: Ctx, id: ProductId) => (PRODUCTS[id].slot ? Math.max(1, available(c.m, id)) : 1);
-
 export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: ProductId; wide?: boolean; lead?: boolean }) {
-  const { name, detail } = textOf(c.m.config, c.t, id);
+  const { name } = textOf(c.m.config, c.t, id);
   const price = useId();
   const left = c.m.stock[id];
   const chosen = c.m.lines.some((l) => l.id === id);
@@ -154,7 +150,7 @@ export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: Produc
       data-out={left === 0 || undefined}
       style={litBy(c.m.config, id)}
     >
-      <Lit config={c.m.config} id={id} left={shelved ? behindGlass(c, id) : 1} />
+      <Lit config={c.m.config} id={id} />
       {shelved ? <Ledge id={id} /> : null}
       <div className="by-tile__text">
         <button
@@ -165,7 +161,6 @@ export function Tile({ c, id, wide = false, lead = false }: { c: Ctx; id: Produc
         >
           {name}
         </button>
-        {lead ? <p className="by-tile__detail">{detail}</p> : null}
         {/* This line keeps its place, so nothing moves under the finger */}
         <small id={chosen ? price : undefined}>
           {left === 0 ? null : chosen ? (
@@ -353,7 +348,7 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
       </div>
       <div className="by-product">
         <div className="by-product__photo">
-          <Lit config={c.m.config} id={id} left={c.m.venue === "vending" ? behindGlass(c, id) : 1} />
+          <Lit config={c.m.config} id={id} />
           {c.m.venue === "vending" ? <Ledge id={id} /> : null}
           {c.m.config.products[id].offer ? <span className="by-badge">{offerText(c, id)}</span> : null}
         </div>
@@ -400,7 +395,7 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
             aria-pressed={extras.cream}
             onClick={() => setExtras((e) => ({ ...e, cream: !e.cream }))}
           >
-            <Sketch id="cream" />
+            <KioskIcon name="coffee" />
             <span>{c.t.cream}</span>
             <span>+ {c.money(CREAM_PRICE)}</span>
             <Switch on={extras.cream} />

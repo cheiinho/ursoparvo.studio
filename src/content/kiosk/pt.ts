@@ -38,7 +38,7 @@ export const kioskPt: KioskContent = {
       "Esquema do ecrã vertical de uma máquina de vending, ao longo de uma compra.",
     restaurant:
       "Esquema do ecrã horizontal de um quiosque de restaurante, ao longo da mesma compra.",
-    caption: "A mesma compra em cinco momentos, numa máquina de vending e num quiosque de restaurante.",
+    caption: "A mesma compra em cinco momentos, numa máquina de vending e num quiosque de restaurante. Toque num produto para continuar a partir daí.",
     play: "Reproduzir",
     pause: "Pausar",
   },

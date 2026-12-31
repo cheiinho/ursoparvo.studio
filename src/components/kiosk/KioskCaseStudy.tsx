@@ -39,7 +39,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       cover={c.cover}
       contents={c.contents}
       pieces={piecesOf(c.contents, "process", "prototype")}
-      hero={<Showcase text={c.hero} steps={c.process.steps} lang={lang} />}
+      hero={<Showcase text={c.hero} steps={c.process.steps} />}
     >
       <Part>
         <Section id="ecosystem" kicker={c.ecosystem.kicker} title={c.ecosystem.title} tag={tag("context")}>

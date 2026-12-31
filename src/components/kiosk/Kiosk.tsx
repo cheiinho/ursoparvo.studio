@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { fill } from "@/components/case/fill";
 import {
   euros,
@@ -14,6 +14,7 @@ import Keypad, { type Key } from "./Keypad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
 import Frame, { type Tool } from "./Frame";
 import { countText, Switch, Title, type Ctx } from "./screens";
+import { fly, grow, remember } from "./motion";
 import { useStore } from "./store";
 import { describe, reveal, stopsIn, useVoice } from "./voice";
 
@@ -200,6 +201,12 @@ export default function Kiosk() {
   const c: Ctx = { m, dispatch, t, lang, money: (cents) => euros(cents, lang) };
   const [panel, setPanel] = useState<Panel>(null);
   const [called, setCalled] = useState(false);
+  // Someone chose behind the glass while a panel was open: they are here, and done with it
+  const [covering, setCovering] = useState(screen);
+  if (covering !== screen) {
+    setCovering(screen);
+    setPanel(null);
+  }
   const root = useRef<HTMLElement>(null);
   const cursor = useRef<HTMLElement | null>(null);
   const { say, caption } = useVoice(prefs.voice, lang);
@@ -219,6 +226,18 @@ export default function Kiosk() {
       ?.querySelector<HTMLElement>("[data-screen-title]")
       ?.focus({ preventScroll: true });
   }, [place]);
+
+  // What was pressed carries on: it grows into its own page, or goes to the basket
+  useLayoutEffect(() => {
+    if (place.startsWith("product")) grow(root.current?.querySelector(".by-product__photo .by-photo") ?? null);
+  }, [place]);
+  const before = useRef(count);
+  useLayoutEffect(() => {
+    const more = count > before.current;
+    before.current = count;
+    if (!more || !root.current) return;
+    fly(root.current, root.current.querySelector(".by-thumbs > :last-child, .by-rail__lines > :last-child .by-photo"));
+  }, [count]);
 
   // Nobody there: ask first, then clear the basket and the settings for the next person.
   const [touched, setTouched] = useState(0);
@@ -331,6 +350,7 @@ export default function Kiosk() {
         aria-label={t.name}
         data-format={format}
         data-theme={prefs.contrast ? "contrast" : config.theme}
+        onClickCapture={(event) => remember(event.target as Element)}
         onPointerDown={() => setTouched((n) => n + 1)}
         onKeyDown={() => setTouched((n) => n + 1)}
         onFocus={(event) => {

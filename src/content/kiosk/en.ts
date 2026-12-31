@@ -38,7 +38,7 @@ export const kioskEn: KioskContent = {
       "Wireframe of the portrait screen of a vending machine, through one purchase.",
     restaurant:
       "Wireframe of the landscape screen of a restaurant kiosk, through the same purchase.",
-    caption: "The same purchase in five moments, on a vending machine and on a restaurant kiosk.",
+    caption: "The same purchase in five moments, on a vending machine and on a restaurant kiosk. Touch a product to carry on from there.",
     play: "Play",
     pause: "Pause",
   },

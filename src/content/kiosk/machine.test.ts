@@ -17,7 +17,7 @@ import {
 } from "./machine";
 import { centsOf, checkPicture, complete, drawnArea, fits, missing } from "./catalogue";
 import { NO_PREFS } from "./prefs";
-import { SKETCHES } from "./sketches";
+import { FRAME, placeholder } from "./placeholders";
 
 const COMBO_DISCOUNT = VENUE.vending.combo.discount;
 const run = (actions: Action[], from: Machine = initialMachine()) => actions.reduce(reduce, from);
@@ -81,9 +81,11 @@ describe("kiosk machine", () => {
     for (const text of ["", "abc", "0", "1,234", "-1", "999"]) assert.equal(centsOf(text), null, text);
   });
 
-  it("has a drawing for every product", () => {
-    for (const { sketch } of Object.values(PRODUCTS)) {
-      assert.ok(SKETCHES[sketch].length > 0, sketch);
+  it("has a placeholder that fits its frame for every product", () => {
+    for (const { category } of Object.values(PRODUCTS)) {
+      const { box, cross } = placeholder(category);
+      const numbers = `${box}${cross}`.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+      assert.ok(numbers.length > 0 && numbers.every((n) => n >= 0 && n <= FRAME.height), category);
     }
   });
 

@@ -2,7 +2,6 @@
 import { INITIAL_CAMPAIGNS, type Campaign, type Daypart } from "./campaigns";
 import type { Picture } from "./catalogue";
 import { NO_PREFS, type Prefs } from "./prefs";
-import type { SketchId } from "./sketches";
 
 export const VENUES = ["vending", "restaurant"] as const;
 export type Venue = (typeof VENUES)[number];
@@ -55,7 +54,6 @@ export type Shelf = Exclude<CategoryId, "offers">;
 type Product = {
   venues: readonly Venue[];
   category: Shelf;
-  sketch: SketchId;
   /** Where it sits behind the glass. What is made on the spot has no place. */
   slot: string | null;
   stock: number;
@@ -64,40 +62,38 @@ type Product = {
 
 const food = (
   category: Product["category"],
-  sketch: SketchId,
   stock: number,
   tags: Product["tags"],
-): Product => ({ venues: ["restaurant"], category, sketch, slot: null, stock, tags });
+): Product => ({ venues: ["restaurant"], category, slot: null, stock, tags });
 
 const packed = (
   category: Product["category"],
-  sketch: SketchId,
   slot: string | null,
   stock: number,
   tags: Product["tags"],
   venues: readonly Venue[] = ["vending"],
-): Product => ({ venues, category, sketch, slot, stock, tags });
+): Product => ({ venues, category, slot, stock, tags });
 
 const PLANT = ["vegetarian", "noGluten", "noMilk"] as const;
 
 export const PRODUCTS: Record<ProductId, Product> = {
-  fresh: packed("drinks", "empty", "C1", 6, [], VENUES),
-  burger: food("meals", "burger", 20, []),
-  veggie: food("meals", "veggie", 12, ["vegetarian"]),
-  bowl: food("meals", "bowl", 9, PLANT),
-  fries: food("sides", "fries", 30, PLANT),
-  soup: food("sides", "soup", 14, ["vegetarian", "noGluten"]),
-  cola: packed("drinks", "cola", "B1", 6, PLANT, VENUES),
-  water: packed("drinks", "water", "B2", 8, ["noSugar", "noCaffeine", ...PLANT], VENUES),
-  iceTea: packed("drinks", "iceTea", "B3", 2, PLANT, VENUES),
-  vinegar: packed("snacks", "vinegar", "A1", 5, ["noCaffeine"]),
-  cheese: packed("snacks", "cheese", "A2", 4, ["noCaffeine"]),
-  ketchup: packed("snacks", "ketchup", "A3", 3, ["noCaffeine"]),
-  espresso: packed("coffee", "espresso", null, 40, ["noSugar"]),
-  double: packed("coffee", "double", null, 40, ["noSugar"]),
-  decaf: packed("coffee", "decaf", null, 40, ["noSugar"]),
-  cake: food("desserts", "cake", 8, ["vegetarian"]),
-  fruit: food("desserts", "fruit", 10, PLANT),
+  fresh: packed("drinks", "C1", 6, [], VENUES),
+  burger: food("meals", 20, []),
+  veggie: food("meals", 12, ["vegetarian"]),
+  bowl: food("meals", 9, PLANT),
+  fries: food("sides", 30, PLANT),
+  soup: food("sides", 14, ["vegetarian", "noGluten"]),
+  cola: packed("drinks", "B1", 6, PLANT, VENUES),
+  water: packed("drinks", "B2", 8, ["noSugar", "noCaffeine", ...PLANT], VENUES),
+  iceTea: packed("drinks", "B3", 2, PLANT, VENUES),
+  vinegar: packed("snacks", "A1", 5, ["noCaffeine"]),
+  cheese: packed("snacks", "A2", 4, ["noCaffeine"]),
+  ketchup: packed("snacks", "A3", 3, ["noCaffeine"]),
+  espresso: packed("coffee", null, 40, ["noSugar"]),
+  double: packed("coffee", null, 40, ["noSugar"]),
+  decaf: packed("coffee", null, 40, ["noSugar"]),
+  cake: food("desserts", 8, ["vegetarian"]),
+  fruit: food("desserts", 10, PLANT),
 };
 
 type VenueSpec = {
