@@ -64,9 +64,9 @@ const en = intradayEn;
 const constraintsPt = [
   "Só o próprio dia, no fuso horário da conta.",
   "Verificar ao longo do dia, pelo menos a cada 30 minutos. Uma verificação não é uma nova previsão.",
-  "Só fazer um reforecast quando os valores reais divergem da previsão, durante vários períodos, e não numa fila de baixo volume. O limiar, o número de períodos e o mínimo de volume ficaram por definir.",
+  "Só fazer um reforecast quando os valores reais divergem da previsão, durante vários períodos, e não numa fila de baixo volume.",
   "Usar um método diferente da previsão normal. Manter a original como baseline.",
-  "Pôr a nova previsão em Previsão, no horário e em Indicadores, e enviá-la para os relatórios. Desencadear uma simulação de horários. O resultado da simulação não está no material de design.",
+  "Pôr a nova previsão em Previsão, no horário e em Indicadores, e enviá-la para os relatórios. Desencadear uma simulação de horários.",
   "Sem configuração da detecção pelo cliente no lançamento. Uma [[feature-flag|flag]] para clientes seleccionados. Self-service mais tarde.",
 ];
 
@@ -86,9 +86,8 @@ export const intradayPt: IntradayContent = {
     illustrative: "Ilustrativo",
   },
   caseUi: {
-    sessionsMore: "O que as sessões não resolveram",
-    notDocumented: "O que não se sabe, e o que ficou de fora",
-    briefMore: "O brief, as regras e o que o design não decidiu",
+    sessionsMore: "O que se mostrou aos clientes",
+    briefMore: "O brief e as regras",
   },
   experience: {
     ...en.experience,
@@ -167,7 +166,7 @@ export const intradayPt: IntradayContent = {
       {
         term: "Estado actual",
         detail:
-          "A funcionalidade foi lançada. A precisão da nova previsão não está documentada.",
+          "A funcionalidade foi lançada.",
       },
     ],
     pictureAlt:
@@ -177,16 +176,16 @@ export const intradayPt: IntradayContent = {
   },
 
   notes: [
-    { id: "checks", text: "Intervalo máximo indicado nos requisitos. O limiar que activa um reforecast ficou por definir." },
-    { id: "companies", text: "Uma nota posterior refere três empresas. As conversas não estão documentadas." },
+    { id: "checks", text: "Intervalo máximo indicado nos requisitos." },
+    { id: "companies", text: "Uma nota do projecto refere três empresas." },
   ],
   brief: {
-    note: "Os requisitos tratam isto como mitigação: nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha: automatizar por fila, ou deixar alguém decidir quando correr.",
+    note: "Os requisitos tratam isto como mitigação: nem todos os clientes o querem todos os dias. Também pedem para investigar uma escolha: automatizar por fila, ou deixar alguém decidir quando correr.",
     constraints: constraintsPt,
   },
   target: {
     label: "Alvo",
-    body: "Um alvo, não um resultado. O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original. Nada no material mostra que isso foi medido.",
+    body: "O brief pedia uma melhoria de 10% na precisão intradiária face à previsão original.",
   },
   system: {
     steps: [
@@ -239,7 +238,7 @@ export const intradayPt: IntradayContent = {
     ordersNote: "Sem números. Não faz parte deste dia.",
     filterOff: "Filtro desligado. Encomendas volta a aparecer, ainda sem números.",
     preview: "Pré-visualizar",
-    previewReason: "O que a pré-visualização mostrava não está documentado.",
+    previewReason: "A pré-visualização não faz parte desta reconstrução.",
     checkInsights: "Ver indicadores",
     viewIssues: "Ver problemas de previsão",
     unread: "Notificações, 1 por ler",
@@ -247,7 +246,7 @@ export const intradayPt: IntradayContent = {
     panelHeading: "Notificações",
     close: "Fechar notificações",
     insightsBody:
-      "Os Indicadores recebiam a previsão actualizada com os restantes números da conta. Os gráficos dessa página não estão especificados.",
+      "Os Indicadores recebiam a previsão actualizada com os restantes números da conta.",
     present: "No período das 10:00 às 11:00",
     absent: "Fora do período das 10:00 às 11:00",
   },
@@ -257,25 +256,25 @@ export const intradayPt: IntradayContent = {
     delta: "A partir das 11:00, a previsão ilustrada está 20 contactos acima da linha anterior em cada quarto de hora.",
     issue: "Suporte, das 10:00 às 11:00. Contactos cerca de 30% acima do previsto. Veja quem está no turno.",
     severity:
-      "O protótipo mostrava também uma palavra de gravidade: Crítico, Maior, Menor. Como era escolhida não está documentado, por isso não é mostrada.",
+      "O protótipo mostrava também uma palavra de gravidade: Crítico, Maior, Menor.",
     showForecast: "Mostrar este período na previsão",
     showSchedule: "Mostrar este período no horário",
     periodPrefix: "Período afectado",
     scheduleNote:
-      "O período no horário. O que a simulação de horários mudou não está documentado.",
+      "O período no horário.",
     chartRegion: "Previsão de Suporte",
     columns: { time: "Hora", previous: "Anterior", current: "Actual", actual: "Real" },
   },
   validation: {
     body: "O protótipo foi high-fidelity desde cedo, para mostrar a empresas clientes antes da construção.[^companies]",
     paragraphs: [
-      "A equipa trabalhou directamente com empresas clientes para ter esse feedback cedo. Não há número de sessões, citações nem lista do que mudou.",
-      "Às pessoas foi mostrado o fluxo desta página: um controlo na fila, um aviso, uma comparação, um problema e um período. Ficou por saber se os planeadores sabiam dizer porque tinha começado um reforecast e se reparavam no banner. Também ficou por saber se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação e se a precisão se aproximou do alvo.",
+      "A equipa trabalhou directamente com empresas clientes para ter esse feedback cedo.",
+      "Às pessoas foi mostrado o fluxo desta página: um controlo na fila, um aviso, uma comparação, um problema e um período.",
     ],
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
-    lede: "O material do projecto deixa estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar com planeadores.",
+    head: { subject: "Edge cases.", detail: "Quatro situações e uma resposta para cada." },
+    lede: "Um dia real encontra [[edge-case|edge cases]]. As respostas são propostas de design.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -316,13 +315,6 @@ export const intradayPt: IntradayContent = {
         "O período afectado, na previsão e no horário",
       ],
     },
-    unknowns: [
-      "Quando foi lançada, e o que mudou entre este design e a versão final.",
-      "A precisão medida face ao alvo do brief.",
-      "O que a simulação de horários mudou nos turnos.",
-      "Que feedback dos clientes mudou o design.",
-      "O algoritmo e a mudança dos turnos não fazem parte deste design. Os turnos continuam a ser decisão do planeador.",
-    ],
   },
   chart: {
     forecast: "Previsão",

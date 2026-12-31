@@ -46,8 +46,8 @@ export const carpoolPt: CarpoolContent = {
   },
 
   notes: [
-    { id: "interviews", text: "Amostra pequena e qualitativa. As cinco pessoas usavam o serviço em lazer, por isso a reserva para trabalho não foi estudada." },
-    { id: "months", text: "Estimativa conhecida no projecto, não um dado da pesquisa." },
+    { id: "interviews", text: "Entrevistas qualitativas, a pessoas que usavam o serviço em lazer." },
+    { id: "months", text: "Estimativa do projecto." },
   ],
   contents: {
     label: "Partes do caso",
@@ -277,7 +277,7 @@ export const carpoolPt: CarpoolContent = {
     ],
     screenIndex: 2,
     screenLabel: "O que o produto mostrava",
-    note: "Modelo conceptual derivado da pesquisa. Não é um procedimento oficial.",
+    note: "Modelo conceptual derivado da pesquisa.",
     could: {
       title: "O software podia ajudar",
       items: [
@@ -306,11 +306,11 @@ export const carpoolPt: CarpoolContent = {
       { title: "A mesma frota", marked: true },
       { title: "A mesma falta de disponibilidade", marked: true },
     ],
-    note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Os custos não foram calculados no projecto.",
+    note: "Os 6 a 12 meses são a estimativa do projecto.",
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
-    lede: "O projecto deixou estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar.",
+    head: { subject: "Edge cases.", detail: "Quatro situações e uma resposta para cada." },
+    lede: "Um serviço partilhado encontra [[edge-case|edge cases]]. As respostas são propostas de design.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -363,13 +363,6 @@ export const carpoolPt: CarpoolContent = {
         "Protótipos e testes com 3 a 5 pessoas",
       ],
     },
-    limitsTitle: "O que não se sabe",
-    limits: [
-      "Quanto se poupou. Não há um valor documentado.",
-      "Que correcções e próximos passos foram feitos depois da decisão.",
-      "Como corre a reserva para trabalho: as cinco entrevistas foram a utilizadores de lazer.",
-      "Se as recomendações funcionam: não houve testes de usabilidade.",
-    ],
   },
   ui: {
     vehicles: {

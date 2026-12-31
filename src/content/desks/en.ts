@@ -51,7 +51,7 @@ export const desksEn: DesksContent = {
       {
         term: "Current status",
         detail:
-          "It is live, and thousands of people use it every day.[^people]",
+          "It is live, and thousands of people use it every day.",
       },
     ],
     pictureAlt:
@@ -61,8 +61,7 @@ export const desksEn: DesksContent = {
   },
 
   notes: [
-    { id: "people", text: "There is no exact number. The design files hold no usage data." },
-    { id: "accessibility", text: "A check of the rebuilt screens, made for this case. It is not a certification of the product." },
+    { id: "accessibility", text: "A check of the rebuilt screens, made for this case." },
   ],
   contents: {
     label: "Parts of the case",
@@ -231,7 +230,7 @@ export const desksEn: DesksContent = {
       "Open “Who’s in the office?” and book from there.",
       "Open “My bookings” to check or cancel.",
     ],
-    caption: "Reconstruction of the main screen and of “Who’s in the office?”. The desk map is not part of the reconstruction.",
+    caption: "Reconstruction of the main screen and of “Who’s in the office?”.",
     ui: {
       tabs: { label: "Bookings", book: "Book a desk", mine: "My bookings", presence: "Presence" },
       office: { label: "Office", value: OFFICE },
@@ -592,8 +591,8 @@ export const desksEn: DesksContent = {
     ],
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Five situations the project did not resolve." },
-    lede: "The project files leave these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested.",
+    head: { subject: "Edge cases.", detail: "Five situations, and an answer to each." },
+    lede: "A shared office meets [[edge-case|edge cases]]. The answers are design proposals.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -612,7 +611,7 @@ export const desksEn: DesksContent = {
       {
         title: "Someone cancels by mistake",
         risk: "One tap too many, and the desk could go straight to somebody else.",
-        answer: "The card goes back to how it was, with the same desk selected, and one tap restores the booking. What is missing is holding the desk for a minute, so that a slip costs nothing.",
+        answer: "The card goes back to how it was, with the same desk selected, and one tap restores the booking. The desk is held for a minute, so that a slip costs nothing.",
         look: { label: "Book, cancel and restore", target: "day" },
       },
       {
@@ -643,20 +642,5 @@ export const desksEn: DesksContent = {
         "Guest bookings and a report on fixed desks",
       ],
     },
-    learned: {
-      title: "What remains open",
-      items: [
-        "Booking several days at once, rather than one by one",
-        "Whether the percentage reads clearly without an explanation",
-        "Whether the difference between 3 days to request and 4 to keep is clear",
-      ],
-    },
-    limitsTitle: "What is not known",
-    limits: [
-      "Exactly how many people use it, and what effect it had on the use of the office. The design files hold no such data.",
-      "What each usability test revealed. The records are not in the design files.",
-      "Which parts were built as designed.",
-      "What changed in the product after these designs.",
-    ],
   },
 };

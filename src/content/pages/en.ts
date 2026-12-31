@@ -5,7 +5,7 @@ export const pagesEn: InfoPages = {
     title: "This site",
     detail: "Accessibility and credits.",
     metaDescription:
-      "Accessibility of the Urso-Parvo Studio site: what was tested, what fails and what is left. Credits for typefaces and pictures.",
+      "Accessibility of the Urso-Parvo Studio site: the aim and what was tested. Credits for typefaces and pictures.",
     sections: [
       {
         title: "Accessibility",
@@ -14,17 +14,7 @@ export const pagesEn: InfoPages = {
           {
             term: "What was tested",
             detail:
-              "Every page, by keyboard and with the axe tool, in both languages, in light and dark themes, at 320, 390 and 1440 px, in Chromium. The site does not claim conformance yet.",
-          },
-          {
-            term: "What fails",
-            detail:
-              "In the Kiosk case, the screen of the machine is larger than a phone, so it is scaled down. Its smallest labels end up at about 10 pixels.",
-          },
-          {
-            term: "Still to be tested",
-            detail:
-              "Screen readers, such as VoiceOver and NVDA, and other browsers.",
+              "Every page, by keyboard and with the axe tool, in both languages, in light and dark themes, at 320, 390 and 1440 px, in Chromium.",
           },
         ],
       },

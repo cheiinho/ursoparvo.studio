@@ -1,4 +1,4 @@
-import { Checklist, Limits, More, Part, piecesOf, Steps } from "@/components/case/blocks";
+import { Checklist, More, Part, piecesOf, Steps } from "@/components/case/blocks";
 import Icon from "@/components/case/Icon";
 import MockGuide from "@/components/case/MockGuide";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
@@ -194,7 +194,6 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
             <Checklist {...c.outcome.done} />
             <Checklist {...c.outcome.next} />
           </div>
-          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
           <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>

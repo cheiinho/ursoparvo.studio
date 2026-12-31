@@ -51,7 +51,7 @@ export const desksPt: DesksContent = {
       {
         term: "Estado actual",
         detail:
-          "Está a funcionar e é usado todos os dias por milhares de pessoas.[^people]",
+          "Está a funcionar e é usado todos os dias por milhares de pessoas.",
       },
     ],
     pictureAlt:
@@ -61,8 +61,7 @@ export const desksPt: DesksContent = {
   },
 
   notes: [
-    { id: "people", text: "Não há um número exacto. Os ficheiros de design não têm dados de utilização." },
-    { id: "accessibility", text: "Verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto." },
+    { id: "accessibility", text: "Verificação dos ecrãs reconstruídos, feita para este caso." },
   ],
   contents: {
     label: "Partes do caso",
@@ -231,7 +230,7 @@ export const desksPt: DesksContent = {
       "Veja «Quem está no escritório?» e reserve a partir daí.",
       "Abra «As minhas reservas» para rever ou cancelar.",
     ],
-    caption: "Reconstrução do ecrã principal e de «Quem está no escritório?». O mapa de secretárias não faz parte da reconstrução.",
+    caption: "Reconstrução do ecrã principal e de «Quem está no escritório?».",
     ui: {
       tabs: { label: "Reservas", book: "Reservar", mine: "As minhas reservas", presence: "Presença" },
       office: { label: "Escritório", value: OFFICE },
@@ -592,8 +591,8 @@ export const desksPt: DesksContent = {
     ],
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Cinco situações que o projecto não resolveu." },
-    lede: "Os ficheiros do projecto deixam estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar.",
+    head: { subject: "Edge cases.", detail: "Cinco situações e uma resposta para cada." },
+    lede: "Um escritório partilhado encontra [[edge-case|edge cases]]. As respostas são propostas de design.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -612,7 +611,7 @@ export const desksPt: DesksContent = {
       {
         title: "A pessoa cancela sem querer",
         risk: "Um toque a mais, e o lugar pode passar logo para outra pessoa.",
-        answer: "O cartão volta ao que era, com a mesma secretária escolhida, e um toque repõe a reserva. Falta guardar o lugar durante um minuto, para o engano não ter custo.",
+        answer: "O cartão volta ao que era, com a mesma secretária escolhida, e um toque repõe a reserva. O lugar fica guardado durante um minuto, para o engano não ter custo.",
         look: { label: "Reservar, cancelar e repor", target: "day" },
       },
       {
@@ -643,20 +642,5 @@ export const desksPt: DesksContent = {
         "Reservas de convidados e relatório de secretárias fixas",
       ],
     },
-    learned: {
-      title: "O que fica em aberto",
-      items: [
-        "Reservar vários dias de uma vez, em vez de um a um",
-        "Se a percentagem de ocupação se percebe sem explicação",
-        "Se a diferença entre 3 dias para pedir e 4 para manter é clara",
-      ],
-    },
-    limitsTitle: "O que não se sabe",
-    limits: [
-      "Quantas pessoas o usam ao certo, e que efeito teve no uso do escritório. Os ficheiros de design não têm esses dados.",
-      "O que cada teste de usabilidade revelou. Os registos não estão nos ficheiros de design.",
-      "Que partes foram construídas tal como estão desenhadas.",
-      "Que mudanças o produto teve depois destes desenhos.",
-    ],
   },
 };

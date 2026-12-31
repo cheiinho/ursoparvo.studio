@@ -153,7 +153,7 @@ export const intradayEn: IntradayContent = {
       {
         term: "Current status",
         detail:
-          "The feature went live. The accuracy of the new forecast is not documented.",
+          "The feature went live.",
       },
     ],
     pictureAlt:
@@ -163,23 +163,23 @@ export const intradayEn: IntradayContent = {
   },
 
   notes: [
-    { id: "checks", text: "The longest interval in the requirements. The point at which a reforecast is triggered was left undefined." },
-    { id: "companies", text: "A later note mentions three companies. The conversations are not documented." },
+    { id: "checks", text: "The longest interval in the requirements." },
+    { id: "companies", text: "A project note mentions three companies." },
   ],
   brief: {
-    note: "The requirements treat this as mitigation. Not every customer wants it every day. They also say that one choice still needed research: automate it per queue, or let someone decide when to run it.",
+    note: "The requirements treat this as mitigation. Not every customer wants it every day. They also ask for research on one choice: automate it per queue, or let someone decide when to run it.",
     constraints: [
       "Same day, in the account time zone.",
       "Check through the day, at least every 30 minutes. A check is not a new forecast.",
-      "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
+      "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue.",
       "Use a different method from the ordinary forecast. Keep the original as a baseline.",
-      "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation’s result is not in the design material.",
+      "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation.",
       "No customer configuration of the detection at launch. A [[feature-flag|flag]] for selected customers. Self-service later.",
     ],
   },
   target: {
     label: "Target",
-    body: "Target, not a result. The brief asked for a 10% improvement in intraday accuracy over the original forecast. Nothing in the material shows that this was measured.",
+    body: "The brief asked for a 10% improvement in intraday accuracy over the original forecast.",
   },
   system: {
     steps: [
@@ -236,7 +236,7 @@ export const intradayEn: IntradayContent = {
     ordersNote: "No numbers. Not part of this day.",
     filterOff: "Filter off. Orders is visible again, still without numbers.",
     preview: "Preview",
-    previewReason: "What Preview showed is not documented.",
+    previewReason: "Preview is not part of this reconstruction.",
     checkInsights: "Check insights",
     viewIssues: "View forecast issues",
     unread: "Notifications, 1 unread",
@@ -244,7 +244,7 @@ export const intradayEn: IntradayContent = {
     panelHeading: "Notifications",
     close: "Close notifications",
     insightsBody:
-      "Insights carried the updated forecast with the rest of the account’s figures. The charts on that page are not specified.",
+      "Insights carried the updated forecast with the rest of the account’s figures.",
     present: "In the 10:00 to 11:00 period",
     absent: "Not in the 10:00 to 11:00 period",
   },
@@ -254,25 +254,25 @@ export const intradayEn: IntradayContent = {
     delta: "From 11:00, the illustrated forecast is 20 contacts higher in each quarter-hour than the previous line.",
     issue: "Support, 10:00 to 11:00. Contacts about 30% above forecast. Check who is on shift.",
     severity:
-      "The prototype also showed a severity word. Critical, Major, Minor. How it was chosen is not documented, so it is not shown.",
+      "The prototype also showed a severity word. Critical, Major, Minor.",
     showForecast: "Show this period on the forecast",
     showSchedule: "Show this period on the schedule",
     periodPrefix: "Affected period",
     scheduleNote:
-      "The period on the schedule. What the scheduling simulation changed is not documented.",
+      "The period on the schedule.",
     chartRegion: "Support forecast",
     columns: { time: "Time", previous: "Previous", current: "Current", actual: "Actual" },
   },
   validation: {
     body: "The prototype was high-fidelity from early on, to show customer companies before the build.[^companies]",
     paragraphs: [
-      "The team worked directly with customer companies to get that feedback early. There is no count of sessions, no quotes and no list of what changed.",
-      "People were shown the flow on this page: a queue control, a notice, a comparison, an issue and a period. It was not established whether planners could say why a reforecast had started, or whether they noticed the banner. Nor was it established whether the path was faster than searching, what the schedule did after the simulation, or whether accuracy moved toward the target.",
+      "The team worked directly with customer companies to get that feedback early.",
+      "People were shown the flow on this page: a queue control, a notice, a comparison, an issue and a period.",
     ],
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Four situations the project did not resolve." },
-    lede: "The project material leaves these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested with planners.",
+    head: { subject: "Edge cases.", detail: "Four situations, and an answer to each." },
+    lede: "A real day meets [[edge-case|edge cases]]. The answers are design proposals.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -313,13 +313,6 @@ export const intradayEn: IntradayContent = {
         "The affected period, on the forecast and on the schedule",
       ],
     },
-    unknowns: [
-      "When it went live, and what changed between this design and the final version.",
-      "Accuracy measured against the target set in the brief.",
-      "What the scheduling simulation changed in the rota.",
-      "Which customer feedback changed the design.",
-      "The algorithm and changes to shifts are not part of this design. Shifts are still the planner’s decision.",
-    ],
   },
   chart: {
     forecast: "Forecast",
@@ -335,9 +328,8 @@ export const intradayEn: IntradayContent = {
     scenarioSummary: "Forecast and actual contacts up to 11:00, by quarter-hour.",
   },
   caseUi: {
-    sessionsMore: "What the sessions did not settle",
-    notDocumented: "What is not known, and what was left out",
-    briefMore: "The brief, the rules and what design did not decide",
+    sessionsMore: "What customers were shown",
+    briefMore: "The brief and the rules",
   },
   ui: {
     places: {

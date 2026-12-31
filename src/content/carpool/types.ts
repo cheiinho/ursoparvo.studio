@@ -126,8 +126,6 @@ export type CarpoolContent = {
     body: string;
     delivered: { title: string; items: readonly string[] };
     next: { title: string; items: readonly string[] };
-    limitsTitle: string;
-    limits: readonly string[];
   };
   ui: SceneCopy;
 };

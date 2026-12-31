@@ -106,7 +106,7 @@ export const eloPt = {
       {
         term: "Estado actual",
         detail:
-          "Está no ar e já é usado por profissionais. Os planos pagos ainda têm lista de espera.",
+          "Está no ar e já é usado por profissionais. Os planos pagos têm lista de espera.",
       },
     ],
     pictureAlt:
@@ -117,7 +117,7 @@ export const eloPt = {
 
   notes: [
     { id: "weeks", text: "Do primeiro ao último commit, de Maio a Julho de 2026." },
-    { id: "booking-time", text: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo. Não foi medido." },
+    { id: "booking-time", text: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo." },
     { id: "commission", text: "Os 20% de comissão são a referência usada no projecto para comparar modelos, não o preço de um serviço em particular." },
   ],
   hero: {
@@ -523,8 +523,8 @@ export const eloPt = {
     note: "Nesta página, nenhuma imagem é enviada.",
   },
   outcome: {
-    head: { subject: "Resultado.", detail: "O que está no ar e o que falta fazer." },
-    body: "O elo está a ser usado e testado por profissionais que vivem de marcações. O indicador escolhido para o avaliar é o número de marcações por semana que o cliente faz sozinho, sem enviar mensagens. Essa contagem ainda está por fazer.",
+    head: { subject: "Resultado.", detail: "O que está no ar e o que vem a seguir." },
+    body: "O elo está a ser usado e testado por profissionais que vivem de marcações. O indicador escolhido para o avaliar é o número de marcações por semana que o cliente faz sozinho, sem enviar mensagens.",
     done: {
       title: "No ar",
       items: [
@@ -543,11 +543,5 @@ export const eloPt = {
         "Contar as marcações feitas sem mensagens",
       ],
     },
-    limitsTitle: "O que não se sabe",
-    limits: [
-      "Quanto vale o elo para quem trabalha sozinho, quando os planos pagos abrirem.",
-      "Se um sinal evita faltas sem afastar clientes.",
-      "Quanto tempo se poupa de facto, medido com quem usa.",
-    ],
   },
 };

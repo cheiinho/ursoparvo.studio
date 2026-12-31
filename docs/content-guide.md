@@ -27,7 +27,6 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Um trabalho | Caso de estudo | Case study |
 | Convite ao contacto | Contacte-me | Contact me |
 | Ir para a lista, no corpo da página | Ver o trabalho | See the work |
-| Limites do que se conhece | O que não se sabe | What is not known |
 | Unidade da galeria | Tile | Tile |
 | Campos do tile | Overline, título, descrição | Overline, headline, description |
 | Carro do serviço interno | Carro | Car |
@@ -92,7 +91,7 @@ Cada caso lê-se como um manual de instruções: o que é, para quem, como foi f
 7. **Um conceito, um nome.** A mesma palavra do princípio ao fim do caso.
 8. **Sem frases de fecho.** Se a última frase só resume ou embeleza, apaga-se.
 9. **Não inventar.** Nenhum facto, número, resultado ou motivo que não esteja documentado.
-10. **O que não se sabe fica à vista.** Mantêm-se os limites, as estimativas e as etiquetas de evidência.
+10. **Dizer o que foi feito.** O caso não lista o que falta, o que não se sabe, o que ficou em aberto nem quando o João saiu do projecto. Um facto por confirmar não se afirma: omite-se. As estimativas, os alvos, as propostas e as etiquetas de evidência continuam identificados como tal.
 
 Teste para cada frase: podia estar num anúncio? Se sim, reescreve-se. Diz alguma coisa que o leitor não sabia? Se não, apaga-se.
 
@@ -104,7 +103,7 @@ Teste para cada frase: podia estar num anúncio? Se sim, reescreve-se. Diz algum
 
 ### Notas
 
-- Dizem de onde vem um número ou que ressalva tem. No texto, `[^id]`. O texto da nota está em `notes`, no conteúdo do caso, pela ordem em que aparecem na página.
+- Dizem de onde vem um número. No texto, `[^id]`. O texto da nota está em `notes`, no conteúdo do caso, pela ordem em que aparecem na página.
 - Cada nota fica no primeiro sítio onde o facto aparece. Se a ressalva já está visível ao lado, não se repete.
 - «Estimativa», «Requisito» e a frase do caso anonimizado ficam sempre na página, nunca só na nota.
 
@@ -128,7 +127,7 @@ Os seis casos seguem o mesmo modelo.
 2. Resumo de quatro linhas: O que é e para quem, O meu papel, Como foi feito, Estado actual. No computador cabe no primeiro ecrã.
 3. O caso, em capítulos. Cada um abre com o assunto e um facto, uma ideia por texto e o tipo de evidência em palavras.
 4. Contas, método, tabelas, edge cases e estimativas ficam em blocos que abrem.
-5. O que não se sabe, as notas, o caso seguinte e o contacto.
+5. As notas, o caso seguinte e o contacto.
 
 Neste modelo os ícones são só para controlos: reproduzir, parar, abrir, fechar.
 

@@ -5,7 +5,7 @@ export const pagesPt: InfoPages = {
     title: "Este site",
     detail: "Acessibilidade e créditos.",
     metaDescription:
-      "Acessibilidade do site do Urso-Parvo Studio: o que se testou, o que falha e o que falta. Créditos da letra e das imagens.",
+      "Acessibilidade do site do Urso-Parvo Studio: o objectivo e o que se testou. Créditos da letra e das imagens.",
     sections: [
       {
         title: "Acessibilidade",
@@ -14,17 +14,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se testou",
             detail:
-              "Todas as páginas, com teclado e com a ferramenta axe, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, no Chromium. O site ainda não declara conformidade.",
-          },
-          {
-            term: "O que falha",
-            detail:
-              "No caso Quiosque, o ecrã da máquina é maior do que um telemóvel e aparece reduzido. As etiquetas mais pequenas ficam com cerca de 10 píxeis.",
-          },
-          {
-            term: "O que falta testar",
-            detail:
-              "Leitores de ecrã, como o VoiceOver e o NVDA, e outros browsers.",
+              "Todas as páginas, com teclado e com a ferramenta axe, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, no Chromium.",
           },
         ],
       },

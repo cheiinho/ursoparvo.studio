@@ -40,9 +40,9 @@ export const kioskPt: KioskContent = {
   },
 
   notes: [
-    { id: "step-times", text: "Os segundos de cada gesto são hipóteses, não medições." },
+    { id: "step-times", text: "Os segundos de cada gesto são uma estimativa." },
     { id: "reach", text: "Limite de alcance da norma EN 301 549, ponto 8.3." },
-    { id: "standards", text: "O ecrã foi desenhado segundo as normas, mas não foi certificado nem testado com pessoas com deficiência." },
+    { id: "standards", text: "A tabela desta secção mostra cada norma e como o desenho lhe responde." },
   ],
   play: { play: "Reproduzir", pause: "Pausar" },
   hero: {
@@ -120,7 +120,7 @@ export const kioskPt: KioskContent = {
   },
   access: {
     head: { subject: "Acessibilidade.", detail: "Sete ajudas, no próprio ecrã." },
-    body: "No telemóvel, cada pessoa já tem as suas definições. Num quiosque isso não é possível, por isso as ajudas vêm incluídas. O ecrã segue normas de acessibilidade.[^standards] Ligue uma ajuda e veja o que muda.",
+    body: "No telemóvel, cada pessoa já tem as suas definições. Num quiosque isso não é possível, por isso as ajudas vêm incluídas. O ecrã foi desenhado segundo normas de acessibilidade.[^standards] Ligue uma ajuda e veja o que muda.",
     drawing: {
       aids: {
         low: { title: "Baixar ecrã", detail: "Os botões descem até à mão de quem está sentado." },
@@ -258,12 +258,5 @@ export const kioskPt: KioskContent = {
         "Uma interface nova, e um cesto que passa do telemóvel para a máquina",
       ],
     },
-    limitsTitle: "O que não se sabe",
-    limits: [
-      "A plataforma é trabalho de uma equipa. A minha parte foi a marca, o quiosque e partes da plataforma, não tudo o que aqui se descreve.",
-      "A interface foi desenhada segundo as normas, mas não foi certificada nem testada com pessoas com deficiência. É o próximo passo.",
-      "As medidas partem de um ecrã de 32 polegadas à altura indicada. Outros equipamentos pedem novos cálculos.",
-      "A lei europeia abrange terminais de pagamento e de self-service. A forma como se aplica a cada máquina de vending tem de ser avaliada caso a caso.",
-    ],
   },
 };

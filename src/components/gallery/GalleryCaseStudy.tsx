@@ -1,4 +1,4 @@
-import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
+import { Checklist, EstimateSum, More, Part, piecesOf } from "@/components/case/blocks";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import Notes from "@/components/case/Notes";
 import Rich from "@/components/case/Rich";
@@ -321,7 +321,6 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
           <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
             <EstimateSum content={c.estimate} />
           </More>
-          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
           <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>

@@ -46,8 +46,8 @@ export const carpoolEn: CarpoolContent = {
   },
 
   notes: [
-    { id: "interviews", text: "A small, qualitative sample. All five people used the service for leisure, so booking for work was not studied." },
-    { id: "months", text: "An estimate known within the project, not a research figure." },
+    { id: "interviews", text: "Qualitative interviews, with people who used the service for leisure." },
+    { id: "months", text: "The project’s estimate." },
   ],
   contents: {
     label: "Parts of the case",
@@ -273,7 +273,7 @@ export const carpoolEn: CarpoolContent = {
     ],
     screenIndex: 2,
     screenLabel: "What the product showed",
-    note: "Conceptual model derived from the research. Not an official procedure.",
+    note: "Conceptual model derived from the research.",
     could: {
       title: "Software could help",
       items: [
@@ -302,11 +302,11 @@ export const carpoolEn: CarpoolContent = {
       { title: "Same fleet", marked: true },
       { title: "Same lack of availability", marked: true },
     ],
-    note: "The 6 to 12 month estimate is project context, not a research figure. Costs were not calculated in the project.",
+    note: "The 6 to 12 months are the project’s estimate.",
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Four situations the project did not resolve." },
-    lede: "The project left these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested.",
+    head: { subject: "Edge cases.", detail: "Four situations, and an answer to each." },
+    lede: "A shared service meets [[edge-case|edge cases]]. The answers are design proposals.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
@@ -359,13 +359,6 @@ export const carpoolEn: CarpoolContent = {
         "Prototypes and tests with 3 to 5 people",
       ],
     },
-    limitsTitle: "What is not known",
-    limits: [
-      "How much was saved. No figure is documented.",
-      "Which fixes and next steps followed the decision.",
-      "How booking for work goes: all five interviews were with leisure users.",
-      "Whether the recommendations work: no usability tests were run.",
-    ],
   },
   ui: {
     vehicles: {

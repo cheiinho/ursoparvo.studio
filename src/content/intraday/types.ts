@@ -148,7 +148,6 @@ export type IntradayContent = {
     head: TwoTone;
     lede: string;
     delivered: { title: string; items: string[] };
-    unknowns: string[];
   };
   chart: {
     forecast: string;
@@ -166,7 +165,6 @@ export type IntradayContent = {
   /** Fixed labels of the case-study page (not of the reconstructed product). */
   caseUi: {
     sessionsMore: string;
-    notDocumented: string;
     briefMore: string;
   };
   /** Fixed labels of the reconstructed product, in the page language. */

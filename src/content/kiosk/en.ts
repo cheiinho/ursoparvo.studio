@@ -40,9 +40,9 @@ export const kioskEn: KioskContent = {
   },
 
   notes: [
-    { id: "step-times", text: "The seconds given to each step are assumptions, not measurements." },
+    { id: "step-times", text: "The seconds given to each step are an estimate." },
     { id: "reach", text: "The reach limit in standard EN 301 549, clause 8.3." },
-    { id: "standards", text: "The screen was designed to the standards, but it has not been certified or tested with disabled people." },
+    { id: "standards", text: "The table in this section shows each standard and how the design answers it." },
   ],
   play: { play: "Play", pause: "Pause" },
   hero: {
@@ -120,7 +120,7 @@ export const kioskEn: KioskContent = {
   },
   access: {
     head: { subject: "Accessibility.", detail: "Seven aids, on the screen itself." },
-    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. The screen follows accessibility standards.[^standards] Turn an aid on and see what changes.",
+    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. The screen was designed to accessibility standards.[^standards] Turn an aid on and see what changes.",
     drawing: {
       aids: {
         low: { title: "Lower screen", detail: "The buttons come down to a seated person’s hand." },
@@ -258,12 +258,5 @@ export const kioskEn: KioskContent = {
         "A new interface, and a basket that moves from phone to machine",
       ],
     },
-    limitsTitle: "What is not known",
-    limits: [
-      "The platform is the work of a team. My part was the brand, the kiosk and parts of the platform, not everything described here.",
-      "The interface was designed to the standards, but it has not been certified or tested with disabled people. That is the next step.",
-      "Measurements assume a 32-inch screen at the height shown. Other equipment needs new calculations.",
-      "European law covers payment and self-service terminals. How it applies to each vending machine has to be assessed case by case.",
-    ],
   },
 };

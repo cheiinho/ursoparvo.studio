@@ -50,5 +50,5 @@ export type CaseContents = {
   items: readonly CaseItem[];
 };
 
-/** Where a number comes from, or what limits it. The text calls it with `[^id]`, in this order. */
+/** Where a number comes from. The text calls it with `[^id]`, in this order. */
 export type CaseNote = { id: string; text: string };

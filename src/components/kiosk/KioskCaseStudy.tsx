@@ -1,4 +1,4 @@
-import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
+import { Checklist, EstimateSum, More, Part, piecesOf } from "@/components/case/blocks";
 import { CaseStudy, Section } from "@/components/case/model";
 import Notes from "@/components/case/Notes";
 import Rich from "@/components/case/Rich";
@@ -120,7 +120,6 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
             <Checklist {...c.outcome.delivered} />
             <Checklist {...c.outcome.added} />
           </div>
-          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
           <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>

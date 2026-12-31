@@ -1,4 +1,4 @@
-import { Checklist, EstimateSum, Limits, More, Part, piecesOf, Steps } from "@/components/case/blocks";
+import { Checklist, EstimateSum, More, Part, piecesOf, Steps } from "@/components/case/blocks";
 import CasePicture from "@/components/case/CasePicture";
 import Icon from "@/components/case/Icon";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
@@ -265,7 +265,6 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
         <Section id="outcome" head={c.outcome.head} lede={c.outcome.body} evidence={c.labels.context}>
           <div className="case-outcome">
             <Checklist {...c.outcome.delivered} />
-            <Checklist {...c.outcome.learned} />
           </div>
           <div className="case-questions">
             <More title={c.standards.title}>
@@ -295,7 +294,6 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
               <EstimateSum content={c.estimate} />
             </More>
           </div>
-          <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
           <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
