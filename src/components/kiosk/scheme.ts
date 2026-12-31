@@ -1,15 +1,17 @@
 /**
  * The two pieces of equipment as blocks. Each block says where it is in the five
  * moments of a purchase: start, choose, look, pay, collect. `null` is not there.
+ * The last scheme is a phone that hands its basket over, in four moments.
  */
 
 export type Box = readonly [x: number, y: number, width: number, height: number];
 type Five = readonly [Box | null, Box | null, Box | null, Box | null, Box | null];
+type Four = readonly [Box | null, Box | null, Box | null, Box | null];
 
 export type Block = {
   id: string;
   kind: "picture" | "main" | "button" | "title" | "text" | "soft" | "edge" | "hatch";
-  at: Five;
+  at: Five | Four;
   /** Touching it chooses this product. */
   product?: number;
   /** It drops instead of sliding. */
@@ -17,12 +19,12 @@ export type Block = {
 };
 
 export type Scheme = {
-  id: "machine" | "counter";
+  id: "machine" | "counter" | "handover";
   size: readonly [width: number, height: number];
   products: number;
   blocks: (chosen: number) => Block[];
   /** What a finger goes for at each moment. */
-  touch: (chosen: number) => readonly [Box, Box, Box, Box, Box];
+  touch: (chosen: number) => readonly Box[];
 };
 
 const always = (box: Box): Five => [box, box, box, box, box];
@@ -125,3 +127,52 @@ export const COUNTER: Scheme = {
     return [[103, 31, 27, 34], [3 + x, 3 + y, w, h], [85, 61, 23, 13], [103, 31, 52, 28], [87, 47, 30, 32]];
   },
 };
+
+// ——— Phone and machine: what is chosen on one lands on the other ———
+
+const still = (box: Box): Four => [box, box, box, box];
+const phone = (x: number, y: number, w: number, h: number): Box => [12 + x, 14 + y, w, h];
+const panel = (x: number, y: number, w: number, h: number): Box => [106 + x, 12 + y, w, h];
+const tile = (i: number): Box => phone((i % 2) * 20, 12 + Math.floor(i / 2) * 24, 18, 21);
+const PINS: readonly Box[] = [phone(6, 18, 7, 7), phone(24, 26, 7, 7), phone(12, 42, 7, 7)];
+const stock = (i: number): Box => [82 + (i % 2) * 9, 15 + Math.floor(i / 2) * 20, 7, 14];
+
+export const HANDOVER: Scheme = {
+  id: "handover",
+  size: [158, 112],
+  products: 4,
+  blocks: (chosen) => {
+    // The one that was chosen, and the one beside it
+    const pair = [chosen, (chosen + 1) % 4];
+    return [
+      { id: "phone", kind: "edge", at: still([8, 6, 46, 100]) },
+      { id: "cabinet", kind: "edge", at: still([74, 6, 76, 100]) },
+      { id: "glass", kind: "edge", at: still([79, 11, 22, 66]) },
+      { id: "screen", kind: "edge", at: still([106, 11, 39, 66]) },
+      { id: "hatch", kind: "hatch", at: still([79, 82, 66, 19]) },
+      ...range(3).map((row): Block => ({ id: `shelf-${row}`, kind: "text", at: still([81, 30 + row * 20, 18, 0.8]) })),
+      ...range(6).map((i): Block => {
+        const falls = i < 2;
+        const landed: Box = [94 + i * 20, 84, 7, 14];
+        return { id: `stock-${i}`, kind: "picture", at: [stock(i), stock(i), stock(i), falls ? landed : stock(i)], falls };
+      }),
+      { id: "ad", kind: "picture", at: [panel(0, -1, 39, 66), panel(0, -1, 39, 66), null, null] },
+      { id: "title", kind: "title", at: [phone(0, 2, 24, 4), phone(0, 2, 24, 4), phone(0, 2, 24, 4), phone(0, 2, 24, 4)] },
+      { id: "map", kind: "soft", at: [phone(0, 12, 38, 45), null, null, null] },
+      ...PINS.map((box, i): Block => ({ id: `pin-${i}`, kind: i === 1 ? "main" : "button", at: [box, null, null, null] })),
+      ...range(4).map((i): Block => {
+        const seat = pair.indexOf(i);
+        const there = seat < 0 ? null : panel(5 + seat * 15, 12, 13, 15);
+        return { id: `product-${i}`, kind: "picture", at: [null, tile(i), there, null], product: i };
+      }),
+      { id: "asked", kind: "title", at: [null, null, panel(5, 5, 20, 3), panel(5, 47, 20, 3)] },
+      { id: "line-1", kind: "text", at: [phone(0, 62, 30, 2.5), null, phone(0, 12, 34, 2.5), phone(0, 12, 34, 2.5)] },
+      { id: "line-2", kind: "text", at: [phone(0, 67, 18, 2.5), null, phone(0, 17, 22, 2.5), phone(0, 17, 22, 2.5)] },
+      { id: "go", kind: "main", at: [null, phone(0, 68, 38, 14), panel(5, 33, 28, 26), panel(5, 6, 28, 36)] },
+      { id: "keep", kind: "button", at: [phone(0, 74, 38, 8), null, phone(0, 26, 38, 56), phone(0, 74, 38, 8)] },
+    ];
+  },
+  touch: (chosen) => [PINS[1], tile(chosen), panel(5, 33, 28, 26), [94, 82, 34, 19]],
+};
+
+export const SCHEMES: Record<Scheme["id"], Scheme> = { machine: MACHINE, counter: COUNTER, handover: HANDOVER };

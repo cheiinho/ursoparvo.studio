@@ -1,22 +1,19 @@
-import { Checklist, EstimateSum, Limits, More, Part, piecesOf, Steps } from "@/components/case/blocks";
-import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
-import MockGuide from "@/components/case/MockGuide";
+import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
+import { CaseStudy, Section } from "@/components/case/model";
 import type { KioskContent } from "@/content/kiosk/types";
 import type { Lang } from "@/lib/i18n";
-import AdManager from "./AdManager";
-import Phone from "./Phone";
-import Process from "./Process";
-import ProductEditor from "./ProductEditor";
-import Showcase from "./Showcase";
-import Simulator from "./Simulator";
-import KioskProvider from "./store";
-import Reach from "./Reach";
-import Ecosystem from "./Ecosystem";
+import Aids from "./Aids";
+import Dress from "./Dress";
+import Elevation from "./Elevation";
+import Film from "./Film";
+import Office from "./Office";
+import Purchase from "./Purchase";
+import Timeline from "./Timeline";
 import "./case.css";
-import "./kiosk.css";
-import "./shelf.css";
+import "./screen.css";
 import "./brands.css";
 
+/** One idea, one drawing and at most one thing to open in each chapter. */
 export default function KioskCaseStudy({ content: c, lang }: { content: KioskContent; lang: Lang }) {
   return (
     <CaseStudy
@@ -24,128 +21,85 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       slug="kiosk"
       className="by"
       opening={c.opening}
-      picture={<Showcase text={c.hero} steps={c.process.steps} alt={c.opening.pictureAlt} note={c.opening.disclosure} />}
+      picture={
+        <Film
+          className="case-picture"
+          schemes={["machine", "counter"]}
+          steps={c.hero.steps}
+          look={2}
+          alt={c.opening.pictureAlt}
+          text={c.play}
+          caption={`${c.hero.caption} ${c.opening.disclosure}`}
+        />
+      }
       contents={c.contents}
-      pieces={piecesOf(c.contents, "problem", "process", "prototype")}
+      pieces={piecesOf(c.contents, "process", "platform")}
     >
       <Part>
         <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={c.labels.context}>
-          <Points items={c.problem.goals} />
-          <p className="case-measure">{c.problem.origin}</p>
-          <div className="case-group">
-            <h3 className="type-h4">{c.problem.compareTitle}</h3>
-            <Points items={c.problem.changes} />
-          </div>
+          <Timeline text={c.problem.drawing} play={c.play} />
+          <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
+            <EstimateSum content={c.estimate} />
+          </More>
         </Section>
+      </Part>
 
-        <Section id="ecosystem" head={c.ecosystem.head} lede={c.ecosystem.body} evidence={c.labels.context}>
-          <Ecosystem text={c.ecosystem} lang={lang} />
+      <Part>
+        <Section id="prototype" head={c.demo.head} lede={c.demo.body} evidence={c.labels.exploration}>
+          <Purchase text={c.demo} play={c.play} lang={lang} />
         </Section>
       </Part>
 
       <Part>
         <Section id="process" head={c.process.head} lede={c.process.body} evidence={c.labels.exploration}>
-          <Process text={c.process} formats={c.ui.formats} lang={lang} />
-          <div className="case-group">
-            <h3 className="type-h4">{c.process.tailored.title}</h3>
-            <p className="case-measure">{c.process.tailored.body}</p>
-            <div className="case-outcome">
-              <Checklist {...c.process.tailored.fixed} />
-              <Checklist {...c.process.tailored.open} />
-            </div>
-          </div>
-          <div className="case-group">
-            <h3 className="type-h4">{c.process.decisionsTitle}</h3>
-            <Points items={c.process.decisions} />
-          </div>
+          <Elevation text={c.process.drawing} play={c.play} lang={lang} />
         </Section>
 
         <Section id="accessibility" head={c.access.head} lede={c.access.body} evidence={c.labels.exploration}>
-          <div className="by-reachable">
-            <div className="case-group">
-              <h3 className="type-h4">{c.access.reach.title}</h3>
-              <p>{c.access.reach.detail}</p>
-            </div>
-            <Reach names={c.ui.formats} {...c.access.reach} />
-          </div>
-          <div className="case-questions">
-            <More title={c.access.placesTitle}>
-              <div className="by-places">
-                {c.access.places.map((place) => (
-                  <div key={place.title}>
-                    <h3 className="type-h5">{place.title}</h3>
-                    <ul>
-                      {place.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </More>
-            <More title={c.access.normsTitle}>
-              <table className="by-norms">
-                <thead>
-                  <tr>
-                    <th scope="col">{c.access.columns.norm}</th>
-                    <th scope="col">{c.access.columns.asks}</th>
-                    <th scope="col">{c.access.columns.does}</th>
+          <Aids text={c.access.drawing} play={c.play} lang={lang} />
+          <More title={c.access.normsTitle}>
+            <table className="by-norms">
+              <thead>
+                <tr>
+                  <th scope="col">{c.access.columns.norm}</th>
+                  <th scope="col">{c.access.columns.asks}</th>
+                  <th scope="col">{c.access.columns.does}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.access.norms.map((norm) => (
+                  <tr key={norm.name}>
+                    <th scope="row">
+                      <a href={norm.href}>{norm.name}</a>
+                    </th>
+                    <td>{norm.asks}</td>
+                    <td>{norm.does}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {c.access.norms.map((norm) => (
-                    <tr key={norm.name}>
-                      <th scope="row">
-                        <a href={norm.href}>
-                          {norm.name}
-                        </a>
-                      </th>
-                      <td>{norm.asks}</td>
-                      <td>{norm.does}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </More>
-            <More title={c.access.beyondTitle}>
-              <Points items={c.access.beyond} />
-            </More>
+                ))}
+              </tbody>
+            </table>
+          </More>
+        </Section>
+
+        <Section id="brand" head={c.brand.head} lede={c.brand.body} evidence={c.labels.exploration}>
+          <Dress text={c.brand.drawing} play={c.play} />
+          <div className="case-outcome">
+            <Checklist {...c.brand.fixed} />
+            <Checklist {...c.brand.open} />
           </div>
         </Section>
       </Part>
 
       <Part>
-        <KioskProvider t={c.ui} lang={lang}>
-          <Section id="prototype" head={c.demo.head} lede={c.demo.body} evidence={c.labels.exploration}>
-            <MockGuide title={c.demo.stepsTitle} steps={c.demo.steps} />
-            <Simulator />
-          </Section>
+        <Section id="platform" head={c.platform.head} lede={c.platform.body} evidence={c.labels.exploration}>
+          <Office text={c.platform.drawing} play={c.play} lang={lang} />
+        </Section>
 
-          <Section id="backoffice" head={c.backoffice.head} lede={c.backoffice.body} evidence={c.labels.exploration}>
-            <ProductEditor />
-            <Points items={c.backoffice.rules} />
-          </Section>
-
-          <Section id="ads" head={c.ads.head} lede={c.ads.body} evidence={c.labels.exploration}>
-            <AdManager />
-            <Points items={c.ads.rules} />
-          </Section>
-
-          <Section id="anywhere" head={c.anywhere.head} lede={c.anywhere.body} evidence={c.labels.exploration}>
-            <div className="by-anywhere">
-              <Phone />
-              <div className="case-group">
-                <h3 className="type-h4">{c.anywhere.pathTitle}</h3>
-                <Steps items={c.anywhere.path} across={1} />
-              </div>
-            </div>
-          </Section>
-        </KioskProvider>
-      </Part>
-
-      <Part>
-        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
-          <Questions content={c.whatifs} />
+        <Section id="anywhere" head={c.anywhere.head} lede={c.anywhere.body} evidence={c.labels.exploration}>
+          <Film schemes={["handover"]} steps={c.anywhere.steps} look={2} alt={c.anywhere.alt} text={c.play} />
+          <More title={c.anywhere.question.title}>
+            <p>{c.anywhere.question.detail}</p>
+          </More>
         </Section>
       </Part>
 
@@ -155,9 +109,6 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
             <Checklist {...c.outcome.delivered} />
             <Checklist {...c.outcome.added} />
           </div>
-          <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
-            <EstimateSum content={c.estimate} />
-          </More>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

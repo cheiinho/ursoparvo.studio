@@ -22,7 +22,7 @@ const PAGES = {
   "desk-booking": { pt: "/trabalho/reserva-de-secretarias", en: "/work/desk-booking", picture: (lang) => `/images/cases/desks-wide-${lang}.webp`, focus: "50% 50%" },
   "global-gallery": { pt: "/trabalho/galeria-global", en: "/work/global-gallery", picture: (lang) => `/images/cases/gallery-wide-${lang}.webp` },
   "intraday-reforecasting": { pt: "/trabalho/intraday-reforecasting", en: "/work/intraday-reforecasting", chart: ".case-picture svg" },
-  kiosk: { pt: "/trabalho/quiosque", en: "/work/kiosk", scheme: ".by-hero__scene" },
+  kiosk: { pt: "/trabalho/quiosque", en: "/work/kiosk", scheme: ".case-picture .by-scene" },
 };
 
 const CSS = `

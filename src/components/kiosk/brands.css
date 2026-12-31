@@ -1,96 +1,82 @@
-/* ——— The same screen, dressed by an operator ———
- * Only tokens change: colours, corners and the colours of the placeholders.
- * No position, no size and no word is touched. `brands.test.ts` keeps the contrast.
+/* ——— How each operator dresses the scheme ———
+ * The blocks never move. A brand sets paper, ink, the main button, the pictures and the corners.
  */
 
-.by-screen[data-brand] {
-  --rule: 0px;
-  --fill: var(--k-well);
-  --on-well: var(--k-bg);
+.by {
+  --w-main: var(--ink);
+  --w-on-main: var(--bg);
 }
 
-.by-screen[data-brand] .by-holder {
-  --s-stroke: 3px;
+.by-dress .by-wire,
+.by-dress .by-wire__block {
+  transition-property: left, top, width, height, opacity, scale, background-color, border-color, border-radius;
+  transition-duration: 620ms;
 }
 
-.by-screen[data-brand="care"] {
-  --s-line: #0a4a37;
-  --s-body: #cfe8dc;
-  --s-mark: #7dbb9f;
-  --k-bg: #ffffff;
-  --k-card: #ffffff;
-  --k-well: #e9f3ee;
-  --k-line: #b9d6c9;
-  --k-ink: #06261c;
-  --k-soft: #2c473d;
-  --k-blue: #0a4a37;
-  --k-on-blue: #ffffff;
-  --k-tint: #cfe8dc;
-  --k-tint-ink: #06261c;
-  --k-good: #0a4a37;
-  --k-good-bg: #e1f2ea;
-  --k-warn: #7a1f06;
-  --k-warn-bg: #ffece5;
-  --k-ledge: #cfe8dc;
-  --k-ledge-lip: #cfe8dc;
-  --pill: 80px;
-  --corner: 40px;
+[data-brand="care"] {
+  --w-paper: #ffffff;
+  --w-ink: #06261c;
+  --w-main: #0a4a37;
+  --w-on-main: #ffffff;
+  --w-tint: #cfe8dc;
+  --w-corner: 14px;
 }
 
-.by-screen[data-brand="gym"] {
-  --s-line: #d2ff3c;
-  --s-body: #333333;
-  --s-mark: #8aa62f;
-  --k-bg: #0b0b0b;
-  --k-card: #0b0b0b;
-  --k-well: #1d1d1d;
-  --k-line: #3a3a3a;
-  --k-ink: #ffffff;
-  --k-soft: #c9c9c9;
-  --k-blue: #d2ff3c;
-  --k-on-blue: #0b0b0b;
-  --k-tint: #333333;
-  --k-tint-ink: #ffffff;
-  --k-good: #d2ff3c;
-  --k-good-bg: #1d1d1d;
-  --k-warn: #ffc9ae;
-  --k-warn-bg: #3d1a08;
-  --k-ledge: #333333;
-  --k-ledge-lip: #d2ff3c;
-  --pill: 0px;
-  --corner: 0px;
+[data-brand="gym"] {
+  --w-paper: #0b0b0b;
+  --w-ink: #ffffff;
+  --w-main: #d2ff3c;
+  --w-on-main: #0b0b0b;
+  --w-tint: #333333;
+  --w-corner: 0px;
 }
 
-.by-screen[data-brand="gym"] .by-title {
-  text-transform: uppercase;
+[data-brand="office"] {
+  --w-paper: #fffaf2;
+  --w-ink: #2b140c;
+  --w-main: #7a2312;
+  --w-on-main: #fffaf2;
+  --w-tint: #eed6b4;
+  --w-corner: 7px;
 }
 
-.by-screen[data-brand="office"] {
-  --s-line: #7a2312;
-  --s-body: #f2c987;
-  --s-mark: #c98a4a;
-  --k-bg: #fffaf2;
-  --k-card: #fffaf2;
-  --k-well: #f6e9d6;
-  --k-line: #dcc6a6;
-  --k-ink: #2b140c;
-  --k-soft: #573426;
-  --k-blue: #7a2312;
-  --k-on-blue: #fffaf2;
-  --k-tint: #eed6b4;
-  --k-tint-ink: #2b140c;
-  --k-good: #573000;
-  --k-good-bg: #f6e9d6;
-  --k-warn: #7a1a08;
-  --k-warn-bg: #ffe9e0;
-  --k-ledge: #e7c999;
-  --k-ledge-lip: #e7c999;
-  --pill: 24px;
-  --corner: 28px;
+[data-brand] .by-wire {
+  --bg: var(--w-paper);
+  --ink: var(--w-ink);
+  --line: color-mix(in srgb, var(--w-ink) 24%, var(--w-paper));
 }
 
-/* The colours of a campaign are set on the element. Here the operator is the advertiser */
-.by-screen[data-brand] .by-ad {
-  --paper: var(--k-blue) !important;
-  --ink: var(--k-on-blue) !important;
+[data-brand] .by-wire__block:is([data-kind="picture"], [data-kind="soft"]) {
+  background: var(--w-tint);
+}
+
+[data-brand] .by-wire__block:is([data-kind="picture"], [data-kind="soft"], [data-kind="main"], [data-kind="button"]) {
+  border-radius: var(--w-corner);
+}
+
+[data-brand] .by-wire__block[data-kind="picture"] {
+  border-color: transparent;
+}
+
+/* The phone and the machine, side by side on the sheet */
+.by-scene[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.by-wire--handover {
+  width: min(100%, 46rem);
+  border: 0;
+  background: none;
+}
+
+.by-wire--handover .by-wire__block[data-kind="edge"] {
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .by-dress :is(.by-wire, .by-wire__block) {
+    transition: none;
+  }
 }
