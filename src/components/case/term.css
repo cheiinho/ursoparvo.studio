@@ -61,7 +61,10 @@
   white-space: nowrap;
 }
 
-.note-ref a {
+.note-ref a[href] {
+  /* Inside a block that opens, links are taller */
+  display: inline;
+  min-height: 0;
   /* A wider place to touch, with no change to the line or to the space around the number */
   margin-inline: -0.4em;
   padding: 0.6em 0.5em;
