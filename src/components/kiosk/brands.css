@@ -1,0 +1,82 @@
+/* ——— How each operator dresses the scheme ———
+ * The blocks never move. A brand sets paper, ink, the main button, the pictures and the corners.
+ */
+
+.by {
+  --w-main: var(--ink);
+  --w-on-main: var(--bg);
+}
+
+.by-dress .by-wire,
+.by-dress .by-wire__block {
+  transition-property: left, top, width, height, opacity, scale, background-color, border-color, border-radius;
+  transition-duration: 620ms;
+}
+
+[data-brand="care"] {
+  --w-paper: #ffffff;
+  --w-ink: #06261c;
+  --w-main: #0a4a37;
+  --w-on-main: #ffffff;
+  --w-tint: #cfe8dc;
+  --w-corner: 14px;
+}
+
+[data-brand="gym"] {
+  --w-paper: #0b0b0b;
+  --w-ink: #ffffff;
+  --w-main: #d2ff3c;
+  --w-on-main: #0b0b0b;
+  --w-tint: #333333;
+  --w-corner: 0px;
+}
+
+[data-brand="office"] {
+  --w-paper: #fffaf2;
+  --w-ink: #2b140c;
+  --w-main: #7a2312;
+  --w-on-main: #fffaf2;
+  --w-tint: #eed6b4;
+  --w-corner: 7px;
+}
+
+[data-brand] .by-wire {
+  --bg: var(--w-paper);
+  --ink: var(--w-ink);
+  --line: color-mix(in srgb, var(--w-ink) 24%, var(--w-paper));
+}
+
+[data-brand] .by-wire__block:is([data-kind="picture"], [data-kind="soft"]) {
+  background: var(--w-tint);
+}
+
+[data-brand] .by-wire__block:is([data-kind="picture"], [data-kind="soft"], [data-kind="main"], [data-kind="button"]) {
+  border-radius: var(--w-corner);
+}
+
+[data-brand] .by-wire__block[data-kind="picture"] {
+  border-color: transparent;
+}
+
+/* The phone and the machine, side by side on the sheet */
+.by-scene[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.by-wire--handover {
+  width: min(100%, 46rem);
+  border: 0;
+  background: none;
+}
+
+.by-wire--handover .by-wire__block[data-kind="edge"] {
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .by-dress :is(.by-wire, .by-wire__block) {
+    transition: none;
+  }
+}

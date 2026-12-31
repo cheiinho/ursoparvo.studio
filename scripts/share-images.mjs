@@ -22,7 +22,7 @@ const PAGES = {
   "desk-booking": { pt: "/trabalho/reserva-de-secretarias", en: "/work/desk-booking", picture: (lang) => `/images/cases/desks-wide-${lang}.webp`, focus: "50% 50%" },
   "global-gallery": { pt: "/trabalho/galeria-global", en: "/work/global-gallery", picture: (lang) => `/images/cases/gallery-wide-${lang}.webp` },
   "intraday-reforecasting": { pt: "/trabalho/intraday-reforecasting", en: "/work/intraday-reforecasting", chart: ".case-picture svg" },
-  kiosk: { pt: "/trabalho/quiosque", en: "/work/kiosk", picture: (lang) => `/images/kiosk/kiosk-restaurant-${lang}.webp` },
+  kiosk: { pt: "/trabalho/quiosque", en: "/work/kiosk", scheme: ".case-picture .by-scene" },
 };
 
 const CSS = `
@@ -46,10 +46,10 @@ try {
   await Promise.all(
     ["pt", "en"].map(async (lang) => {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: "light", javaScriptEnabled: false });
-      for (const [name, { picture, chart, focus, ...address }] of Object.entries(PAGES)) {
+      for (const [name, { picture, chart, scheme, focus, ...address }] of Object.entries(PAGES)) {
         await page.goto(`http://localhost:${PORT}/${lang}${address[lang]}`, { waitUntil: "load" });
         await page.evaluate(
-          ({ name, src, chart, focus, css }) => {
+          ({ name, src, chart, scheme, focus, css }) => {
             document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
             /** A chart takes its colours from the page around it, so the copy carries them written on each part. */
             const drawing = (svg) => {
@@ -71,10 +71,13 @@ try {
               title.className = "headline";
               title.innerHTML = `${who}. <span class="headline__detail">${role[0].toUpperCase()}${role.slice(1)}</span>`;
             }
-            if (src || chart) {
+            if (src || chart || scheme) {
               const box = document.createElement("div");
               box.className = "share__picture";
-              box.append(src ? Object.assign(new Image(), { src }) : drawing(document.querySelector(chart)));
+              if (scheme) box.classList.add("by");
+              box.append(
+                src ? Object.assign(new Image(), { src }) : scheme ? document.querySelector(scheme).cloneNode(true) : drawing(document.querySelector(chart)),
+              );
               box.firstChild.style.objectPosition = focus ?? "50% 0";
               const bear = Object.assign(new Image(), { src: "/assets/bear-logo.png", className: "share__bear" });
               card.append(box, bear);
@@ -90,7 +93,7 @@ try {
             document.body.replaceChildren(card);
             return Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode())]).then(() => undefined);
           },
-          { name, src: picture?.(lang), chart, focus, css: CSS },
+          { name, src: picture?.(lang), chart, scheme, focus, css: CSS },
         );
         await page.screenshot({ path: `${OUT}/${name}-${lang}.jpg`, type: "jpeg", quality: 86 });
       }
