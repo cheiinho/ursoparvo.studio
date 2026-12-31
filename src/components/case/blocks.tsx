@@ -3,6 +3,7 @@ import "./case.css";
 
 import type { CaseContents, Estimate } from "@/content/case";
 import Icon from "./Icon";
+import Rich from "./Rich";
 
 /** Pieces the chapters of every case are made of. The page itself is in `model.tsx`. */
 
@@ -41,7 +42,11 @@ export function Steps({ items, across }: { items: readonly Step[]; across: numbe
           </span>
           <div className="case-steps__text">
             <p className="case-steps__title">{step.title}</p>
-            {step.detail ? <p>{step.detail}</p> : null}
+            {step.detail ? (
+              <p>
+                <Rich text={step.detail} />
+              </p>
+            ) : null}
           </div>
         </li>
       ))}
@@ -84,7 +89,11 @@ export function Checklist({
       <h3 className="type-h4">{title}</h3>
       <ul>
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <span>
+              <Rich text={item} />
+            </span>
+          </li>
         ))}
       </ul>
     </div>
@@ -124,7 +133,9 @@ export function EstimateSum({ content: c }: { content: Estimate }) {
           <span className="case-figure">{c.value}</span> {c.result}
         </p>
       </div>
-      <p className="type-nota text-secondary">{c.note}</p>
+      <p className="type-nota text-secondary">
+        <Rich text={c.note} />
+      </p>
     </>
   );
 }
@@ -135,7 +146,11 @@ export function Limits({ title, items }: { title: string; items: readonly string
       <h3 className="type-h4">{title}</h3>
       <ul className="case-limits case-measure">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <span>
+              <Rich text={item} />
+            </span>
+          </li>
         ))}
       </ul>
     </div>

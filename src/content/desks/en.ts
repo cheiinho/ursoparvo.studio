@@ -19,7 +19,7 @@ export const desksEn: DesksContent = {
   meta: {
     title: "Wally, desk booking · Product design case study · Urso-Parvo Studio",
     description:
-      "How an internal platform lets thousands of people book a desk: one card for each day, with emails, guests and reports designed around it.",
+      "Wally is an internal platform for booking a desk at the office. This case explains the scenarios, the rules, the screens and the emails, and how they were designed.",
   },
   labels: {
     context: "Project context",
@@ -31,27 +31,27 @@ export const desksEn: DesksContent = {
   guide: "How to explore",
   opening: {
     subject: "Wally.",
-    detail: "A desk for each day at the office.",
+    detail: "An internal platform for booking a desk at the office.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "People who split their week between home and the office could book access to a floor, but had no guaranteed place on it.",
+          "An internal platform for people who split their week between home and the office, and for those who run the space. The previous version booked access to a floor, but did not guarantee a place.",
       },
       {
-        term: "Role",
+        term: "My role",
         detail:
-          "User research and product design, in 2024.",
+          "[[ux-research|UX research]] and [[product-design|product design]], in 2024.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "9 use scenarios led to one card per day, with 10 days in view and 15 variants, and to 10 emails in four tones. Guests, settings and reports too.",
+          "9 use scenarios defined the main screen: one card per day, with 10 days in view and 15 variants. The work also covered 10 emails, guests, settings and reports.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
-          "It is live, and thousands of people use it every day.",
+          "It is live, and thousands of people use it every day.[^people]",
       },
     ],
     pictureAlt:
@@ -59,6 +59,11 @@ export const desksEn: DesksContent = {
     disclosure:
       "Anonymised case. Wally is the name of the platform. The other names, places and data are not the company’s. Screens rebuilt from the design files, with text translated and revised.",
   },
+
+  notes: [
+    { id: "people", text: "There is no exact number. The design files hold no usage data." },
+    { id: "accessibility", text: "A check of the rebuilt screens, made for this case. It is not a certification of the product." },
+  ],
   contents: {
     label: "Parts of the case",
     overview: "Overview",
@@ -87,7 +92,7 @@ export const desksEn: DesksContent = {
     ],
   },
   brief: {
-    head: { subject: "Problem.", detail: "Access was guaranteed, a desk was not." },
+    head: { subject: "Problem.", detail: "People booked access, but not a place." },
     body: "The previous version gave people access to a floor, but not a place on it. In the new version you book the desk, and there is a map to find it.",
     beforeLabel: "Before",
     before: "Can I go to this floor?",
@@ -105,7 +110,7 @@ export const desksEn: DesksContent = {
       { title: "Check bookings", detail: "Cannot remember if next week is booked." },
       { title: "Full floor", detail: "Has to come in on Monday and no desk is left." },
       { title: "Floor unavailable", detail: "The days they need are closed." },
-      { title: "Fix a desk", detail: "Wants the same place every day." },
+      { title: "Get a fixed desk", detail: "Wants the same place every day." },
       { title: "Travel with a fixed desk", detail: "Has a desk in one office and is going to another." },
     ],
   },
@@ -139,7 +144,7 @@ export const desksEn: DesksContent = {
       {
         title: "Fixed desk",
         target: "fixed",
-        link: "Fix a desk",
+        link: "Request a fixed desk",
         items: [
           { title: "Floor", detail: "Only on the floor of the person’s unit." },
           { title: "Bookings", detail: "With a fixed desk, there is no need to book." },
@@ -178,7 +183,7 @@ export const desksEn: DesksContent = {
     ],
   },
   process: {
-    head: { subject: "Process.", detail: "Each scenario, from screen to email." },
+    head: { subject: "Process.", detail: "How each scenario was designed." },
     body: "Each scenario was designed from start to finish, including the email that arrives afterwards. The work included research and usability testing, and the design was adjusted along the way with the feedback received. Two of those adjustments were documented.",
     steps: [
       { title: "Scenarios", detail: "Who the person is, what they need and what can go wrong." },
@@ -213,7 +218,7 @@ export const desksEn: DesksContent = {
     crossTitle: "Booking and check-in: four cases",
     cross: [
       { title: "Booked and checked in", detail: "The place was used." },
-      { title: "Booked, not checked in", detail: "The place stayed empty. Presence points it out." },
+      { title: "Booked, not checked in", detail: "The place stayed empty. The Presence tab shows it." },
       { title: "Checked in, not booked", detail: "They were there, with no assigned place." },
       { title: "Neither", detail: "There is nothing to show." },
     ],
@@ -285,24 +290,24 @@ export const desksEn: DesksContent = {
   },
   card: {
     head: { subject: "The card.", detail: "One component for every day." },
-    body: "The card always keeps the same order: the day at the top, the situation in the middle, the actions at the bottom. Once you understand one, you understand the others. On a phone they form one column, starting with today.",
+    body: "The card always keeps the same order: the day at the top, the situation in the middle, the actions at the bottom. On a phone, the cards form one column, starting with today.",
     anatomyTitle: "How it is made",
     anatomy: [
       { title: "How full it is", detail: "How much of the floor is already booked, as a circle and a number." },
-      { title: "Day", detail: "Today stands out by its colour, its line and its word." },
+      { title: "Day", detail: "Today stands out by its colour, its line and the word “Today”." },
       { title: "I need a desk", detail: "On by default. Off, it books access only." },
       { title: "Desk", detail: "A free one is already selected, to confirm in one step." },
       { title: "Who’s in?", detail: "Opens the list of colleagues for that day." },
       { title: "Main action", detail: "One for each card. Its name says what will happen." },
     ],
     anatomyCaption: "Reconstruction of the card, with its six parts numbered.",
-    colourTitle: "Colour with a job, always with words",
+    colourTitle: "What each colour means",
     colours: [
       { role: "action", title: "Blue", detail: "What can be done, and today." },
       { role: "booked", title: "Green", detail: "It is booked." },
       { role: "warning", title: "Yellow", detail: "Worth reading before going on." },
       { role: "danger", title: "Red", detail: "Cancel or remove." },
-      { role: "off", title: "Grey", detail: "Not possible that day, and it says why." },
+      { role: "off", title: "Grey", detail: "Booking is not possible that day. The card says why." },
     ],
     statesTitle: "Eight situations, 15 variants",
     caption: "Seven of the eight situations have two variants: one for today and one for later days.",
@@ -342,10 +347,10 @@ export const desksEn: DesksContent = {
     },
   },
   fixed: {
-    head: { subject: "Fixed desk.", detail: "Keeping it depends on presence." },
+    head: { subject: "Fixed desk.", detail: "The rules for requesting and keeping a desk." },
     body: "People who go in often can have their own desk and stop booking. The desk depends on presence, so the product gives notice before removing it.",
     guide: [
-      "Select a desk and fix it. Then remove it.",
+      "Select a desk and press “Assign fixed desk”. Then remove it.",
       "Change the situation to see the screen’s other answers.",
     ],
     caption: "Reconstruction of the fixed desk settings and of what changes on the main screen.",
@@ -354,7 +359,7 @@ export const desksEn: DesksContent = {
       situation: "Situation",
       situations: { can: "Can request", none: "No desks", low: "Low presence", removed: "Removed" },
       title: "Fixed desk",
-      text: "Before you fix a desk, read the presence policy.",
+      text: "Before you request a fixed desk, read the presence policy.",
       office: "Office",
       floor: "Floor",
       floorNote: "A fixed desk has to be on your unit’s floor.",
@@ -411,7 +416,7 @@ export const desksEn: DesksContent = {
   },
   messages: {
     head: { subject: "Emails.", detail: "Ten messages, four tones." },
-    body: "A booking can change while nobody is looking at the screen. Each email was designed around how it will feel to read and what it has to do: confirm, warn, break bad news or inform the people who run the space.",
+    body: "A booking can change when the person is not looking at the screen, which is why there are emails. The tone of each one depends on what it is for: confirm, warn, give bad news or inform the people who run the space.",
     guide: ["Choose an email from the list. They are grouped by tone."],
     caption: "Reconstruction of the ten emails, with revised text.",
     list: "Emails",
@@ -490,7 +495,7 @@ export const desksEn: DesksContent = {
     ],
   },
   guests: {
-    head: { subject: "Guests.", detail: "A booking with details already saved." },
+    head: { subject: "Guests.", detail: "Booking on behalf of a visitor." },
     body: "People who host visitors book on their behalf. They search for the guest and the form fills itself in. For a first visit, they fill it in by hand.",
     guide: [
       "Type “Pe” and choose a guest, or switch on “Fill in by hand”.",
@@ -572,7 +577,7 @@ export const desksEn: DesksContent = {
   },
   standards: {
     title: "Accessibility check",
-    body: "The screens in this case were checked against WCAG 2.2 criteria, level AA, and adjusted where needed.",
+    body: "The screens in this case were checked against [[wcag|WCAG]] 2.2 criteria, level AA, and adjusted where needed.[^accessibility]",
     criterion: "Criterion",
     how: "How it applies",
     items: [
@@ -585,40 +590,39 @@ export const desksEn: DesksContent = {
       { ref: "2.5.8", title: "Target size", detail: "Each target, with its label, is at least 24 pixels high." },
       { ref: "4.1.3", title: "Status messages", detail: "Screen readers announce when a booking is confirmed or cancelled." },
     ],
-    note: "This is a check of the rebuilt screens, made for this case. It is not a certification of the product.",
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Five unresolved situations." },
-    lede: "The project files leave them open. The answers are design proposals, still to be tested.",
+    head: { subject: "Edge cases.", detail: "Five situations the project did not resolve." },
+    lede: "The project files leave these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
       {
-        title: "What if someone books and does not turn up?",
+        title: "Someone books and does not turn up",
         risk: "The desk stays empty all day, and the floor looks full to anyone who needed it.",
         answer: "By mid-morning, with no check-in, the person is asked whether they are still coming. Without a reply, the desk is free again, and people who found the floor full are told.",
         look: { label: "See the notice about free desks", target: "messages" },
       },
       {
-        title: "What if two people pick the same desk?",
+        title: "Two people pick the same desk",
         risk: "Both see 021 as free and confirm at almost the same moment. One of them arrives to find it taken.",
         answer: "Whoever confirmed first keeps it. The other gets the answer on the card itself, with the reason and another free desk already selected.",
         look: { label: "See the parts of the card", target: "card" },
       },
       {
-        title: "What if someone cancels by mistake?",
+        title: "Someone cancels by mistake",
         risk: "One tap too many, and the desk could go straight to somebody else.",
         answer: "The card goes back to how it was, with the same desk selected, and one tap restores the booking. What is missing is holding the desk for a minute, so that a slip costs nothing.",
         look: { label: "Book, cancel and restore", target: "day" },
       },
       {
-        title: "What if someone is on holiday or off sick?",
+        title: "Someone is on holiday or off sick",
         risk: "Their average falls although they missed nothing. They get the warning, and could lose their fixed desk while away.",
         answer: "Recorded absence stays out of the average, and the 30 days to recover only start on their return. The email says which days were left out.",
         look: { label: "See the email about presence", target: "messages" },
       },
       {
-        title: "What if someone with a fixed desk never books?",
+        title: "Someone with a fixed desk never books",
         risk: "With no booking to compare, nobody knows if they meet the 4 days a week, and the desk may be taken away by mistake.",
         answer: "To keep the desk, only entries to the building count: a day with an entry is a day of presence. Anyone who came in and was not recorded asks for a correction before the 30 days end.",
         look: { label: "See the fixed desk rules", target: "fixed" },
@@ -627,7 +631,7 @@ export const desksEn: DesksContent = {
   },
   estimate: ESTIMATES.desks.en,
   outcome: {
-    head: { subject: "Outcome.", detail: "Thousands of people use it every day." },
+    head: { subject: "Outcome.", detail: "It is live and used every day." },
     body: "The design uses the same structure, the same order and the same vocabulary, from the booking to the email.",
     delivered: {
       title: "What was designed",

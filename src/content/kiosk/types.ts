@@ -1,4 +1,4 @@
-import type { CaseContents, CaseOpening, Estimate } from "@/content/case";
+import type { CaseContents, CaseNote, CaseOpening, Estimate } from "@/content/case";
 import type { TwoTone } from "@/content/dict/types";
 import type { PrefId } from "./prefs";
 
@@ -14,6 +14,7 @@ export type KioskContent = {
   labels: Record<KioskTag, string>;
   play: { play: string; pause: string };
   opening: CaseOpening;
+  notes: readonly CaseNote[];
   /** The five moments of a purchase. */
   hero: { caption: string; steps: { title: string }[] };
   contents: CaseContents;

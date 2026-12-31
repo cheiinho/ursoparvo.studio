@@ -17,9 +17,9 @@ const FIXED_RULES = [
 export const desksPt: DesksContent = {
   locale: "pt-PT",
   meta: {
-    title: "Wally, reserva de secretárias · Caso de estudo de design de produto · Urso-Parvo Studio",
+    title: "Wally, reserva de secretárias · Caso de estudo de product design · Urso-Parvo Studio",
     description:
-      "Como milhares de pessoas reservam secretária numa plataforma interna: um cartão por dia, com emails, convidados e relatórios à volta dele.",
+      "Wally é uma plataforma interna para reservar secretária no escritório. Este caso explica os cenários, as regras, os ecrãs e os emails, e como foram desenhados.",
   },
   labels: {
     context: "Contexto do projecto",
@@ -31,27 +31,27 @@ export const desksPt: DesksContent = {
   guide: "Como explorar",
   opening: {
     subject: "Wally.",
-    detail: "Uma secretária para cada dia no escritório.",
+    detail: "Plataforma interna para reservar secretária no escritório.",
     summary: [
       {
-        term: "Problema",
+        term: "O que é e para quem",
         detail:
-          "Quem alternava entre a casa e o escritório reservava a entrada num piso, mas não tinha um lugar garantido.",
+          "Uma plataforma interna para quem alterna entre a casa e o escritório, e para quem gere o espaço. A versão anterior reservava a entrada num piso, mas não garantia um lugar.",
       },
       {
-        term: "Papel",
+        term: "O meu papel",
         detail:
-          "Pesquisa com utilizadores e design de produto, em 2024.",
+          "[[ux-research|UX research]] e [[product-design|product design]], em 2024.",
       },
       {
-        term: "O que foi feito",
+        term: "Como foi feito",
         detail:
-          "9 cenários de uso levaram a um cartão por dia, com 10 dias à vista e 15 variantes, e a 10 emails em quatro tons. Também convidados, definições e relatórios.",
+          "9 cenários de uso definiram o ecrã principal: um cartão por dia, com 10 dias à vista e 15 variantes. Desenharam-se também 10 emails, os convidados, as definições e os relatórios.",
       },
       {
-        term: "Resultado",
+        term: "Estado actual",
         detail:
-          "Está a funcionar, e milhares de pessoas usam-no todos os dias.",
+          "Está a funcionar e é usado todos os dias por milhares de pessoas.[^people]",
       },
     ],
     pictureAlt:
@@ -59,6 +59,11 @@ export const desksPt: DesksContent = {
     disclosure:
       "Caso anonimizado. Wally é o nome da plataforma. Os outros nomes, os locais e os dados não são os da empresa. Ecrãs reconstruídos a partir dos ficheiros de design, com textos traduzidos e revistos.",
   },
+
+  notes: [
+    { id: "people", text: "Não há um número exacto. Os ficheiros de design não têm dados de utilização." },
+    { id: "accessibility", text: "Verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto." },
+  ],
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
@@ -69,7 +74,7 @@ export const desksPt: DesksContent = {
       { id: "fixed", label: "Definições" },
       { id: "messages", label: "Mensagens" },
       { id: "guests", label: "Gestão" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
     items: [
@@ -82,12 +87,12 @@ export const desksPt: DesksContent = {
       { id: "messages", label: "Emails" },
       { id: "guests", label: "Convidados" },
       { id: "reports", label: "Relatórios" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   brief: {
-    head: { subject: "Problema.", detail: "A entrada estava garantida, o lugar não." },
+    head: { subject: "Problema.", detail: "Reservava-se a entrada, mas não o lugar." },
     body: "A versão anterior garantia a entrada num piso, mas não um lugar. Na nova versão reserva-se a secretária, e há um mapa para a encontrar.",
     beforeLabel: "Antes",
     before: "Posso ir a este piso?",
@@ -178,7 +183,7 @@ export const desksPt: DesksContent = {
     ],
   },
   process: {
-    head: { subject: "Processo.", detail: "Cada cenário, do ecrã ao email." },
+    head: { subject: "Processo.", detail: "Como cada cenário foi desenhado." },
     body: "Cada cenário foi desenhado do princípio ao fim, incluindo o email que chega depois. O trabalho incluiu pesquisa e testes de usabilidade, e o desenho foi sendo ajustado com o feedback recebido. Dois desses ajustes ficaram documentados.",
     steps: [
       { title: "Cenários", detail: "Quem é a pessoa, o que precisa e o que pode correr mal." },
@@ -213,7 +218,7 @@ export const desksPt: DesksContent = {
     crossTitle: "Reserva e entrada: quatro casos",
     cross: [
       { title: "Reservou e entrou", detail: "O lugar foi usado." },
-      { title: "Reservou e não entrou", detail: "O lugar ficou vazio. A presença assinala-o." },
+      { title: "Reservou e não entrou", detail: "O lugar ficou vazio. O separador Presença mostra-o." },
       { title: "Entrou sem reservar", detail: "Esteve lá, sem lugar marcado." },
       { title: "Não reservou nem entrou", detail: "Não há nada a mostrar." },
     ],
@@ -285,24 +290,24 @@ export const desksPt: DesksContent = {
   },
   card: {
     head: { subject: "O cartão.", detail: "Um componente para todos os dias." },
-    body: "O cartão tem sempre a mesma ordem: o dia em cima, a situação ao meio, as acções em baixo. Quem percebe um, percebe os outros. No telemóvel ficam numa coluna, a começar por hoje.",
+    body: "O cartão tem sempre a mesma ordem: o dia em cima, a situação ao meio, as acções em baixo. No telemóvel, os cartões ficam numa coluna, a começar por hoje.",
     anatomyTitle: "Como é feito",
     anatomy: [
       { title: "Ocupação", detail: "Quanto do piso já está reservado, em círculo e em número." },
-      { title: "Dia", detail: "O dia de hoje destaca-se pela cor, pelo traço e pela palavra." },
+      { title: "Dia", detail: "O dia de hoje destaca-se pela cor, pelo traço e pela palavra «Hoje»." },
       { title: "Preciso de secretária", detail: "Ligado por omissão. Desligado, reserva só a entrada." },
-      { title: "Secretária", detail: "Já traz uma livre escolhida, para confirmar num gesto." },
+      { title: "Secretária", detail: "Já vem uma secretária livre escolhida. Basta confirmar." },
       { title: "Quem está?", detail: "Abre a lista de colegas desse dia." },
       { title: "Acção principal", detail: "Uma por cartão. O nome diz o que vai acontecer." },
     ],
     anatomyCaption: "Reconstrução do cartão, com as suas seis partes numeradas.",
-    colourTitle: "Cor com função, sempre com texto",
+    colourTitle: "O que significa cada cor",
     colours: [
       { role: "action", title: "Azul", detail: "O que se pode fazer, e o dia de hoje." },
       { role: "booked", title: "Verde", detail: "Está reservado." },
       { role: "warning", title: "Amarelo", detail: "Convém ler antes de continuar." },
       { role: "danger", title: "Vermelho", detail: "Cancelar ou retirar." },
-      { role: "off", title: "Cinzento", detail: "Nesse dia não dá, e diz porquê." },
+      { role: "off", title: "Cinzento", detail: "Não é possível reservar nesse dia. O cartão diz porquê." },
     ],
     statesTitle: "Oito situações, 15 variantes",
     caption: "Sete das oito situações têm duas variantes: uma para hoje e outra para os dias seguintes.",
@@ -342,7 +347,7 @@ export const desksPt: DesksContent = {
     },
   },
   fixed: {
-    head: { subject: "Secretária fixa.", detail: "O lugar depende da presença." },
+    head: { subject: "Secretária fixa.", detail: "As regras para pedir e manter um lugar." },
     body: "Quem vai muitas vezes pode ter a sua secretária e deixar de reservar. O lugar depende da presença, por isso o produto avisa antes de o retirar.",
     guide: [
       "Escolha uma secretária e fixe-a. Depois, retire-a.",
@@ -411,7 +416,7 @@ export const desksPt: DesksContent = {
   },
   messages: {
     head: { subject: "Emails.", detail: "Dez mensagens, quatro tons." },
-    body: "Uma reserva pode mudar quando ninguém está a olhar para o ecrã. Cada email foi pensado pelo que faz sentir e pelo que pede: confirmar, avisar, dar uma má notícia ou informar quem gere.",
+    body: "Uma reserva pode mudar quando a pessoa não está a ver o ecrã, e é por isso que há emails. O tom de cada um depende da sua função: confirmar, avisar, dar uma má notícia ou informar quem gere.",
     guide: ["Escolha um email da lista. Estão agrupados por tom."],
     caption: "Reconstrução dos dez emails, com os textos traduzidos e revistos.",
     list: "Emails",
@@ -490,7 +495,7 @@ export const desksPt: DesksContent = {
     ],
   },
   guests: {
-    head: { subject: "Convidados.", detail: "Uma reserva com os dados já guardados." },
+    head: { subject: "Convidados.", detail: "Reservar em nome de uma visita." },
     body: "Quem recebe visitas reserva em nome delas. Procura-se o convidado e o formulário preenche-se sozinho. Se for a primeira vez, preenche-se à mão.",
     guide: [
       "Escreva «Pe» e escolha um convidado, ou ligue «Preencher à mão».",
@@ -572,7 +577,7 @@ export const desksPt: DesksContent = {
   },
   standards: {
     title: "Verificação de acessibilidade",
-    body: "Os ecrãs deste caso foram verificados com critérios das WCAG 2.2, nível AA, e ajustados onde era preciso.",
+    body: "Os ecrãs deste caso foram verificados com critérios das [[wcag|WCAG]] 2.2, nível AA, e ajustados onde era preciso.[^accessibility]",
     criterion: "Critério",
     how: "Como se aplica",
     items: [
@@ -585,40 +590,39 @@ export const desksPt: DesksContent = {
       { ref: "2.5.8", title: "Tamanho dos alvos", detail: "Cada alvo, com a sua etiqueta, tem pelo menos 24 píxeis de altura." },
       { ref: "4.1.3", title: "Mensagens de estado", detail: "A confirmação e o cancelamento são anunciados ao leitor de ecrã." },
     ],
-    note: "É uma verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto.",
   },
   whatifs: {
-    head: { subject: "Imprevistos.", detail: "Cinco situações por resolver." },
-    lede: "Os ficheiros do projecto deixam-nas em aberto. As respostas são propostas de design, por testar.",
+    head: { subject: "Edge cases.", detail: "Cinco situações que o projecto não resolveu." },
+    lede: "Os ficheiros do projecto deixam estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
-        title: "E se a pessoa reservar e não aparecer?",
+        title: "A pessoa reserva e não aparece",
         risk: "O lugar fica vazio o dia inteiro, e o piso aparece cheio a quem precisava dele.",
         answer: "A meio da manhã, sem entrada registada, a pessoa recebe uma pergunta: ainda vem? Sem resposta, o lugar volta a ficar livre e quem encontrou o piso cheio é avisado.",
         look: { label: "Ver o aviso de lugares livres", target: "messages" },
       },
       {
-        title: "E se duas pessoas escolherem a mesma secretária?",
+        title: "Duas pessoas escolhem a mesma secretária",
         risk: "As duas vêem a 021 livre e confirmam quase ao mesmo tempo. Uma delas chega e encontra o lugar ocupado.",
         answer: "Fica com o lugar quem confirmou primeiro. A outra recebe a resposta no próprio cartão, com o motivo e outra secretária livre já escolhida.",
         look: { label: "Ver as partes do cartão", target: "card" },
       },
       {
-        title: "E se cancelar sem querer?",
+        title: "A pessoa cancela sem querer",
         risk: "Um toque a mais, e o lugar pode passar logo para outra pessoa.",
         answer: "O cartão volta ao que era, com a mesma secretária escolhida, e um toque repõe a reserva. Falta guardar o lugar durante um minuto, para o engano não ter custo.",
         look: { label: "Reservar, cancelar e repor", target: "day" },
       },
       {
-        title: "E se a pessoa estiver de férias ou de baixa?",
+        title: "A pessoa está de férias ou de baixa",
         risk: "A média desce sem que tenha faltado. Recebe o aviso, e pode perder a secretária fixa enquanto está fora.",
         answer: "Os dias de ausência registada não entram na média, e os 30 dias para recuperar só contam a partir do regresso. O email diz que dias ficaram de fora.",
         look: { label: "Ver o email de presença", target: "messages" },
       },
       {
-        title: "E se quem tem lugar fixo nunca reservar?",
+        title: "Quem tem lugar fixo nunca reserva",
         risk: "Sem reserva para comparar, não se sabe se cumpre os 4 dias por semana, e o lugar pode ser retirado por engano.",
         answer: "Para manter o lugar contam só as entradas no edifício: um dia com entrada é um dia de presença. Quem entrou e não ficou registado pede a correcção antes do fim dos 30 dias.",
         look: { label: "Ver as regras do lugar fixo", target: "fixed" },
@@ -627,7 +631,7 @@ export const desksPt: DesksContent = {
   },
   estimate: ESTIMATES.desks.pt,
   outcome: {
-    head: { subject: "Resultado.", detail: "Milhares de pessoas abrem o Wally todos os dias." },
+    head: { subject: "Resultado.", detail: "Está a funcionar e é usado todos os dias." },
     body: "O desenho usa a mesma estrutura, a mesma ordem e o mesmo vocabulário, da reserva ao email.",
     delivered: {
       title: "O que foi desenhado",

@@ -15,10 +15,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 
 ### Vozes de produto
 
-- **Galeria global.** Frases curtas, sem superlativos, pessoas antes da tecnologia, um pormenor concreto. O título diz o assunto e um facto, a descrição fala do que se vê. O carro não é do cliente: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
-  - Comum: serena, frases inteiras.
-  - Desportiva: tensa, muito curta, verbos.
-  - Luxo: baixa, táctil, poucas palavras.
+- **Galeria global.** A legenda descreve o que se vê na imagem, nas três linhas. O carro não é do cliente: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
 - **Carpool.** Cuida da pessoa, como uma boa recepção de hotel. Primeiro o que se pode fazer, depois a regra. Uma má notícia traz o facto, o motivo e as alternativas. «Disponível» quer dizer que o carro pode sair.
 - **Intraday.** Para quem planeia sob pressão. Um aviso diz o que mudou, onde, desde quando e o que fazer. Fila e hora antes da explicação. O sistema assume o que faz. Nunca prometer precisão.
 
@@ -32,11 +29,13 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Ir para a lista, no corpo da página | Ver o trabalho | See the work |
 | Limites do que se conhece | O que não se sabe | What is not known |
 | Unidade da galeria | Tile | Tile |
-| Campos do tile | Antetítulo, título, descrição | Overline, headline, description |
+| Campos do tile | Overline, título, descrição | Overline, headline, description |
 | Carro do serviço interno | Carro | Car |
 | Reserva | Reserva | Booking |
 | O sistema olha para os dados | Verificação | Check |
-| O sistema substitui a previsão | Reprevisão | Reforecast |
+| O sistema substitui a previsão | Reforecast (o) | Reforecast |
+| Previsão original, guardada para comparar | Baseline | Baseline |
+| O que pode correr mal | Edge cases | Edge cases |
 | Quem trabalha e quando | Horário | Schedule |
 
 ### Etiquetas de evidência
@@ -54,6 +53,63 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Ilustrativo | Illustrative |
 | Estimativa | Estimate |
 
+### Termos de UX
+
+Os termos correntes ficam em inglês nos dois idiomas, com a explicação num tooltip na primeira vez. O texto de cada tooltip está em `src/content/glossary.ts`.
+
+| Usar em português | Não usar |
+|---|---|
+| product design, product designer | design de produto, designer de produto |
+| UX research | pesquisa com utilizadores |
+| UI design | design de interfaces |
+| service design | design de serviço |
+| contextual inquiry | inquérito contextual |
+| heuristic evaluation | avaliação heurística |
+| edge cases | imprevistos |
+| UX writing | escrita de interface |
+| mental model | modelo mental |
+| reforecast (masculino: «o reforecast») | reprevisão, reprever |
+| baseline | referência, quando se fala da previsão original |
+| overline | antetítulo |
+| focal point | ponto de foco |
+| swipe | deslize |
+| wireframe | esquema, quando se fala dos ecrãs |
+
+Mantêm-se em português as palavras correntes: cartão, ecrã, botão, protótipo, componente, entrevista, testes de usabilidade.
+
+Com tooltip: UX research, Product design, Service design, UI design, Design system, Contextual inquiry, Heuristic evaluation, Persona, Mental model, Edge case, High-fidelity, Wireframe, Tile, Overline, Focal point, CMS, Contact centre, Fila / Queue, Reforecast, Baseline, Flag, Back-office / Back office, WCAG, MB WAY, Commit, e as etiquetas de evidência dos casos.
+
+## Como escrever um caso
+
+Cada caso lê-se como um manual de instruções: o que é, para quem, como foi feito e em que estado está. Quem não é designer tem de perceber tudo.
+
+1. **O título diz o que está na secção.** Sem slogans, contrastes de efeito («X, não Y»), jogos de palavras, metáforas nem perguntas retóricas.
+2. **O mais importante vem primeiro.** Depois a explicação, depois o pormenor.
+3. **Uma ideia por frase.** Em regra, até 20 palavras. Voz activa e sujeito claro.
+4. **Factos em vez de adjectivos.** Se a frase continua verdadeira sem o adjectivo, corta-se o adjectivo.
+5. **Diz quem fez.** Primeira pessoa do singular para o trabalho do João. Se foi uma equipa, diz equipa. Nunca «nós» nem «o autor».
+6. **Diz porquê.** Numa decisão de design, a razão vem na mesma frase ou na seguinte.
+7. **Um conceito, um nome.** A mesma palavra do princípio ao fim do caso.
+8. **Sem frases de fecho.** Se a última frase só resume ou embeleza, apaga-se.
+9. **Não inventar.** Nenhum facto, número, resultado ou motivo que não esteja documentado.
+10. **O que não se sabe fica à vista.** Mantêm-se os limites, as estimativas e as etiquetas de evidência.
+
+Teste para cada frase: podia estar num anúncio? Se sim, reescreve-se. Diz alguma coisa que o leitor não sabia? Se não, apaga-se.
+
+### Tooltips
+
+- Explicam palavras. No texto, `[[id|texto visível]]`, com o `id` de `glossary.ts`.
+- Cada termo marca-se uma vez por caso, na primeira vez que aparece em texto corrido. Nunca em títulos, botões, links, `alt`, `meta` nem dentro das interfaces reconstruídas.
+- Só têm informação complementar. O que é preciso para perceber a frase fica na frase.
+
+### Notas
+
+- Dizem de onde vem um número ou que ressalva tem. No texto, `[^id]`. O texto da nota está em `notes`, no conteúdo do caso, pela ordem em que aparecem na página.
+- Cada nota fica no primeiro sítio onde o facto aparece. Se a ressalva já está visível ao lado, não se repete.
+- «Estimativa», «Requisito» e a frase do caso anonimizado ficam sempre na página, nunca só na nota.
+
+`marks.test.ts` verifica as marcas, as notas e as palavras retiradas.
+
 ## Regras de interface
 
 - Um destino tem um nome, e um nome tem um destino.
@@ -69,10 +125,10 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 Os seis casos seguem o mesmo modelo.
 
 1. Título a dois tons e imagem principal. A legenda diz que o caso é anónimo, que a interface foi reconstruída e que imagens são geradas por IA.
-2. Resumo de quatro linhas: problema, papel, o que foi feito, resultado. No computador cabe no primeiro ecrã.
+2. Resumo de quatro linhas: O que é e para quem, O meu papel, Como foi feito, Estado actual. No computador cabe no primeiro ecrã.
 3. O caso, em capítulos. Cada um abre com o assunto e um facto, uma ideia por texto e o tipo de evidência em palavras.
-4. Contas, método, tabelas, imprevistos e estimativas ficam em blocos que abrem.
-5. O que não se sabe, o caso seguinte e o contacto.
+4. Contas, método, tabelas, edge cases e estimativas ficam em blocos que abrem.
+5. O que não se sabe, as notas, o caso seguinte e o contacto.
 
 Neste modelo os ícones são só para controlos: reproduzir, parar, abrir, fechar.
 
@@ -86,7 +142,7 @@ Neste modelo os ícones são só para controlos: reproduzir, parar, abrir, fecha
 ## Língua
 
 - Português europeu, ortografia anterior a 1990, meses com maiúscula. Tratamento por «você» implícito: Escolha, Carregue.
-- Inglês britânico.
+- Inglês britânico, também no vocabulário: rota, biscuits, car park, mobile, diary.
 - Nenhuma das línguas é tradução da outra, mas os factos são os mesmos. Mudam no mesmo commit.
 - 1,6 em português e 1.6 em inglês. Horas em 24 horas. Algarismos para dados.
 - Maiúscula só no início. Títulos sem ponto final, excepto no `Headline` a dois tons, que são duas frases.

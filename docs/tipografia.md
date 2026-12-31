@@ -37,7 +37,7 @@ Fluidos entre 360 e 1440 px, em `src/app/globals.css`. `typography.test.ts` impe
 
 - Usa-se na abertura e nas secções de cada caso, no caso seguinte, no contacto, em «Este site» e em «Privacidade».
 - Não se usa em H3, tabelas, botões, legendas nem texto corrido.
-- O assunto tem 1 a 3 palavras. O contexto é um facto concreto, até cerca de 10 palavras. A frase lê-se bem sem a cor.
+- O assunto tem 1 a 3 palavras. O contexto descreve o que a secção contém, até cerca de 12 palavras. A frase lê-se bem sem a cor.
 
 ## Cor do texto
 

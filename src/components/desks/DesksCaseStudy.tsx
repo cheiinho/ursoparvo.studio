@@ -2,6 +2,9 @@ import { Checklist, EstimateSum, Limits, More, Part, piecesOf, Steps } from "@/c
 import CasePicture from "@/components/case/CasePicture";
 import Icon from "@/components/case/Icon";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
+import Notes from "@/components/case/Notes";
+import Rich from "@/components/case/Rich";
+import { term } from "@/content/marks";
 import { mockClass } from "@/components/mock/frame";
 import type { DesksContent } from "@/content/desks/types";
 import type { Lang } from "@/lib/i18n";
@@ -28,6 +31,8 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
       id="dk"
       slug="desk-booking"
       className="dk"
+      lang={lang}
+      notes={c.notes}
       opening={c.opening}
       picture={
         <CasePicture
@@ -42,7 +47,7 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
       pieces={piecesOf(c.contents, "day", "guests")}
     >
       <Part>
-        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={c.labels.context}>
+        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={term("ev-context", c.labels.context)}>
           <dl className="dk-shift">
             <div>
               <dt className="type-nota">{c.brief.beforeLabel}</dt>
@@ -55,11 +60,15 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
           </dl>
           <div className="case-questions">
             <More title={c.scenarios.title}>
-              <p>{c.scenarios.body}</p>
+              <p>
+                <Rich text={c.scenarios.body} />
+              </p>
               <Points items={c.scenarios.items} />
             </More>
             <More title={c.requirements.title}>
-              <p>{c.requirements.body}</p>
+              <p>
+                <Rich text={c.requirements.body} />
+              </p>
               <div className="dk-rules">
                 {c.requirements.groups.map((group) => (
                   <div key={group.title}>
@@ -88,7 +97,9 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
           <Steps items={c.process.steps} across={4} />
           <div className="dk-change">
             <h3 className="type-h4">{c.process.tone.title}</h3>
-            <p>{c.process.tone.detail}</p>
+            <p>
+              <Rich text={c.process.tone.detail} />
+            </p>
             <dl className={`dk-stage dk-tone-shift ${mockClass("desks")}`}>
               <div>
                 <dt className="dk-hint">{c.process.tone.before}</dt>
@@ -102,13 +113,17 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
           </div>
           <div className="dk-change">
             <h3 className="type-h4">{c.process.presenceCard.title}</h3>
-            <p>{c.process.presenceCard.detail}</p>
+            <p>
+              <Rich text={c.process.presenceCard.detail} />
+            </p>
             <div className={`dk-stage ${mockClass("desks")}`}>
               <CardVersions t={c.process.presenceCard} />
             </div>
           </div>
           <More title={c.flow.title}>
-            <p>{c.flow.body}</p>
+            <p>
+              <Rich text={c.flow.body} />
+            </p>
             <Steps items={c.flow.steps} across={4} />
             <h3 className="type-h5">{c.flow.crossTitle}</h3>
             <Points items={c.flow.cross} />
@@ -118,7 +133,7 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
 
       <Part>
         <Section id="day" head={c.day.head} lede={c.day.body} evidence={c.labels.context}>
-          <Figure guide={guide(c.day.guide)} label={c.labels.reconstruction} caption={c.day.caption}>
+          <Figure guide={guide(c.day.guide)} label={term("ev-reconstruction", c.labels.reconstruction)} caption={c.day.caption}>
             <Booking t={c.day.ui} presence={c.presence.ui} />
           </Figure>
         </Section>
@@ -185,13 +200,15 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
       </Part>
 
       <Part>
-        <Section id="fixed" head={c.fixed.head} lede={c.fixed.body} evidence={c.labels.requirement}>
+        <Section id="fixed" head={c.fixed.head} lede={c.fixed.body} evidence={term("ev-requirement", c.labels.requirement)}>
           <Steps items={c.fixed.rules} across={4} />
           <Figure guide={guide(c.fixed.guide)} label={c.labels.reconstruction} caption={c.fixed.caption}>
             <FixedDesk t={c.fixed.ui} office={office.value} floor={floor.value} />
           </Figure>
           <More title={c.vehicle.title}>
-            <p>{c.vehicle.body}</p>
+            <p>
+              <Rich text={c.vehicle.body} />
+            </p>
             <Figure guide={guide(c.vehicle.guide)} label={c.labels.reconstruction} caption={c.vehicle.caption}>
               <Vehicle t={c.vehicle.ui} />
             </Figure>
@@ -205,7 +222,9 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
             <Emails t={c.messages} />
           </Figure>
           <More title={c.notices.title}>
-            <p>{c.notices.body}</p>
+            <p>
+              <Rich text={c.notices.body} />
+            </p>
             <ul className={`dk-stage dk-notices ${mockClass("desks")}`}>
               {c.notices.items.map((item) => (
                 <li key={item.title}>
@@ -237,7 +256,7 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
       </Part>
 
       <Part>
-        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={term("ev-exploration", c.labels.exploration)}>
           <Questions content={c.whatifs} />
         </Section>
       </Part>
@@ -250,7 +269,9 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
           </div>
           <div className="case-questions">
             <More title={c.standards.title}>
-              <p>{c.standards.body}</p>
+              <p>
+                <Rich text={c.standards.body} />
+              </p>
               <table className="dk-table">
                 <thead>
                   <tr>
@@ -269,13 +290,13 @@ export default function DesksCaseStudy({ content: c, lang }: { content: DesksCon
                   ))}
                 </tbody>
               </table>
-              <p className="type-nota text-secondary">{c.standards.note}</p>
             </More>
             <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
               <EstimateSum content={c.estimate} />
             </More>
           </div>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+          <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
     </CaseStudy>

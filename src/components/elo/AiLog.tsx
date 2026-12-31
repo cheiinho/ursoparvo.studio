@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { More } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
+import Rich from "@/components/case/Rich";
 import { Points } from "@/components/case/model";
 import { COMMITS, stageDays, sumOf, TOTAL } from "@/content/elo/history";
 import type { EloContent } from "@/content/elo/types";
@@ -58,11 +59,15 @@ export function Commits({ t, lang }: { t: EloContent["ai"]["log"]; lang: Lang })
         </div>
         <div role="status" className="el-commits__say">
           <p className="type-h3">{picked ? describe(picked) : fill(t.total, { n: total })}</p>
-          {stage === undefined ? null : <p className="case-measure">{t.stages[stage].detail}</p>}
+          {stage === undefined ? null : (
+            <p className="case-measure">
+              <Rich text={t.stages[stage].detail} />
+            </p>
+          )}
         </div>
       </div>
       <p className="type-nota text-secondary case-measure">
-        {t.note}
+        <Rich text={t.note} />
       </p>
     </More>
   );

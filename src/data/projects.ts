@@ -5,12 +5,12 @@ export type ProjectKind = "product" | "graphic";
 /** What the author did in a case. Each one has its colour in the table of the home page. */
 export const ROLES = {
   brand: { pt: "Marca", en: "Brand" },
-  product: { pt: "Design de produto", en: "Product design" },
+  product: { pt: "Product design", en: "Product design" },
   code: { pt: "Código", en: "Code" },
-  interface: { pt: "Design de interfaces", en: "UI design" },
+  interface: { pt: "UI design", en: "UI design" },
   system: { pt: "Design system", en: "Design system" },
-  research: { pt: "Pesquisa com utilizadores", en: "UX research" },
-  service: { pt: "Design de serviço", en: "Service design" },
+  research: { pt: "UX research", en: "UX research" },
+  service: { pt: "Service design", en: "Service design" },
 } as const;
 export type Role = keyof typeof ROLES;
 
@@ -40,8 +40,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "elo", en: "elo" },
     meta: {
-      pt: "Marca, produto e código · Marcações para quem trabalha por conta própria",
-      en: "Brand, product and code · Bookings for people who work for themselves",
+      pt: "Marca, product design e código · Marcações para quem trabalha por conta própria",
+      en: "Brand, product design and code · Bookings for people who work for themselves",
     },
     facts: {
       year: "2026",
@@ -54,8 +54,8 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Galeria global", en: "Global Gallery" },
     meta: {
-      pt: "Interface e design system · Componente de galeria desenhado para 79 países",
-      en: "UI and design system · Gallery component designed for 79 countries",
+      pt: "UI design e design system · Componente de galeria desenhado para 79 países",
+      en: "UI design and design system · Gallery component designed for 79 countries",
     },
     facts: {
       year: "2025",
@@ -68,7 +68,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Carpool", en: "Carpool" },
     meta: {
-      pt: "Pesquisa com utilizadores · Reserva de carros da empresa",
+      pt: "UX research · Reserva de carros da empresa",
       en: "UX research · Booking company cars",
     },
     facts: {
@@ -82,7 +82,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Wally", en: "Wally" },
     meta: {
-      pt: "Design de produto · Reserva de lugares no escritório",
+      pt: "Product design · Reserva de lugares no escritório",
       en: "Product design · Booking a place at the office",
     },
     facts: {
@@ -96,7 +96,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Intraday Reforecasting", en: "Intraday Reforecasting" },
     meta: {
-      pt: "Design de produto · Actualização automática da previsão",
+      pt: "Product design · Actualização automática da previsão",
       en: "Product design · Automatic forecast updates",
     },
     facts: {
@@ -110,7 +110,7 @@ const PROJECTS: readonly Project[] = [
     kind: "product",
     title: { pt: "Quiosque", en: "Kiosk" },
     meta: {
-      pt: "Marca e design de produto · Ecrã de compra para máquinas e restaurantes",
+      pt: "Marca e product design · Ecrã de compra para máquinas e restaurantes",
       en: "Brand and product design · Buying screen for machines and restaurants",
     },
     facts: {

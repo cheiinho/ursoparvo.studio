@@ -1,5 +1,8 @@
 import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
+import Notes from "@/components/case/Notes";
+import Rich from "@/components/case/Rich";
+import { term } from "@/content/marks";
 import CasePicture from "@/components/case/CasePicture";
 import type { Lang } from "@/lib/i18n";
 import { fill } from "@/components/case/fill";
@@ -115,10 +118,12 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
       id="gg"
       slug="global-gallery"
       className="gg"
+      lang={lang}
+      notes={c.notes}
       opening={c.opening}
       picture={
         <CasePicture
-          name="gallery"
+          name="gallery-2"
           height={1268}
           lang={lang}
           alt={c.opening.pictureAlt}
@@ -129,24 +134,26 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
       pieces={piecesOf(c.contents, "build", "languages")}
     >
       <Part>
-        <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={c.labels.research}>
+        <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={term("ev-measured", c.labels.research)}>
           <ComponentsBySite content={c.problem.components} decimal={c.formats.decimal} />
           <More title={c.problem.methodTitle}>
             <Reach content={c.problem.reach} />
             {c.problem.method.map((text) => (
-              <p key={text}>{fill(text, { systems: SYSTEMS, sites: IDENTIFIED_SITES })}</p>
+              <p key={text}>
+                <Rich text={fill(text, { systems: SYSTEMS, sites: IDENTIFIED_SITES })} />
+              </p>
             ))}
           </More>
         </Section>
 
-        <Section id="unify" head={c.unify.head} lede={c.unify.body} evidence={c.labels.context}>
+        <Section id="unify" head={c.unify.head} lede={c.unify.body} evidence={term("ev-context", c.labels.context)}>
           <Unification content={c.unify} names={c.problem.components.names} />
           <Points items={c.unify.audiences} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="build" head={c.build.head} lede={c.build.body} evidence={c.labels.reconstruction}>
+        <Section id="build" head={c.build.head} lede={c.build.body} evidence={term("ev-reconstruction", c.labels.reconstruction)}>
           <BuildScene content={c.build} sample={c.ui.library[STARTING_MEDIA[7][2]]} />
         </Section>
 
@@ -187,7 +194,9 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
             </ul>
             <h3 className="type-h5">{c.formats.methodTitle}</h3>
             {c.formats.method.map((line) => (
-              <p key={line}>{fill(line, { worst })}</p>
+              <p key={line}>
+                <Rich text={fill(line, { worst })} />
+              </p>
             ))}
           </More>
         </Section>
@@ -199,7 +208,9 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
           evidence={c.labels.reconstruction}
         >
           <CompositionSets content={c.compositions} ui={c.ui} />
-          <p className="type-corpo case-measure">{c.compositions.rule}</p>
+          <p className="type-corpo case-measure">
+            <Rich text={c.compositions.rule} />
+          </p>
         </Section>
       </Part>
 
@@ -208,7 +219,7 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
           id="languages"
           head={c.languages.head}
           lede={c.languages.body}
-          evidence={c.labels.exploration}
+          evidence={term("ev-exploration", c.labels.exploration)}
         >
           <LanguageShowcase
             content={c.languages}
@@ -221,7 +232,9 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
               {c.languages.stays.map((item) => (
                 <div key={item.title}>
                   <dt className="type-h5">{item.title}</dt>
-                  <dd className="type-corpo text-secondary">{item.detail}</dd>
+                  <dd className="type-corpo text-secondary">
+                    <Rich text={item.detail} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -309,6 +322,7 @@ export default function GalleryCaseStudy({ content: c, lang }: { content: Galler
             <EstimateSum content={c.estimate} />
           </More>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+          <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
     </CaseStudy>

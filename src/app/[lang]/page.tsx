@@ -42,7 +42,7 @@ function person(lang: Lang) {
     worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
 }
-const ROLE: Record<Lang, string> = { pt: "Designer de produto", en: "Product designer" };
+const ROLE: Record<Lang, string> = { pt: "Product designer", en: "Product designer" };
 
 export default async function HomePage({ params }: PageParams) {
   const { lang } = await params;

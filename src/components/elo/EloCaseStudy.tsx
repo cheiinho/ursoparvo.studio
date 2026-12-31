@@ -2,6 +2,8 @@ import { Checklist, Limits, More, Part, piecesOf, Steps } from "@/components/cas
 import Icon from "@/components/case/Icon";
 import MockGuide from "@/components/case/MockGuide";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
+import Notes from "@/components/case/Notes";
+import Rich from "@/components/case/Rich";
 import type { EloContent } from "@/content/elo/types";
 import type { Lang } from "@/lib/i18n";
 import { Commits, Decisions } from "./AiLog";
@@ -23,6 +25,8 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       id="elo"
       slug="elo"
       className="elo"
+      lang={lang}
+      notes={c.notes}
       opening={c.opening}
       picture={
         <figure className="case-picture">
@@ -30,7 +34,9 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
             <Film t={c.hero} />
             <WrittenMark />
           </div>
-          <figcaption className="type-nota text-secondary">{c.opening.disclosure}</figcaption>
+          <figcaption className="type-nota text-secondary">
+            <Rich text={c.opening.disclosure} />
+          </figcaption>
         </figure>
       }
       contents={c.contents}
@@ -50,7 +56,9 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
       <Part>
         <Section id="brand" head={c.brand.head} lede={c.brand.body}>
           <Plate src="idea" alt={c.brand.plate} ratio={2} />
-          <p className="el-words">{c.brand.system}</p>
+          <p className="el-words">
+            <Rich text={c.brand.system} />
+          </p>
           <Tagline note={c.brand.taglineNote} />
         </Section>
 
@@ -114,7 +122,9 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           <Steps items={c.start.steps} across={3} />
           <div className="case-group">
             <h3 className="type-h4">{c.start.importTitle}</h3>
-            <p className="case-measure">{c.start.importBody}</p>
+            <p className="case-measure">
+              <Rich text={c.start.importBody} />
+            </p>
             <MenuImport t={c.import} lang={lang} />
           </div>
         </Section>
@@ -122,7 +132,9 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
         <Section id="prototype" head={c.prototype.head} lede={c.prototype.body}>
           <MockGuide title={c.prototype.guide} steps={c.prototype.steps} />
           <Prototype t={c.prototype} lang={lang} />
-          <p className="case-measure">{c.prototype.accentNote}</p>
+          <p className="case-measure">
+            <Rich text={c.prototype.accentNote} />
+          </p>
         </Section>
 
         <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede}>
@@ -134,12 +146,16 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
           <Plans t={c.pricing} lang={lang} />
           <div className="case-group">
             <h3 className="type-h4">{c.payments.title}</h3>
-            <p className="case-measure">{c.payments.body}</p>
+            <p className="case-measure">
+              <Rich text={c.payments.body} />
+            </p>
             <ul className="el-states">
               {c.payments.states.map(({ title, detail, state }) => (
                 <li key={title}>
                   <p className="el-strong">{title}</p>
-                  <p>{detail}</p>
+                  <p>
+                    <Rich text={detail} />
+                  </p>
                   <span className="type-nota">{state}</span>
                 </li>
               ))}
@@ -179,6 +195,7 @@ export default function EloCaseStudy({ content: c, lang }: { content: EloContent
             <Checklist {...c.outcome.next} />
           </div>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+          <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
     </CaseStudy>

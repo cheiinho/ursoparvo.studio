@@ -1,5 +1,5 @@
 import type { TwoTone } from "@/content/dict/types";
-import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseNote, CaseOpening, Estimate, WhatIfs } from "@/content/case";
 import type { Day, Place } from "./rules";
 
 export type DesksEvidence = "context" | "requirement" | "inference" | "reconstruction" | "exploration";
@@ -61,6 +61,7 @@ export type DesksContent = {
   labels: Record<DesksEvidence, string>;
   guide: string;
   opening: CaseOpening;
+  notes: readonly CaseNote[];
   contents: CaseContents;
   brief: Head & { beforeLabel: string; before: string; afterLabel: string; after: string };
   scenarios: Detail & { items: readonly Titled[] };
@@ -239,7 +240,7 @@ export type DesksContent = {
         rows: readonly { desk: string; person: string; office: string; floor: string; presence: number; cancelled?: boolean }[];
       };
     };
-  standards: Detail & { criterion: string; how: string; items: readonly (Titled & { ref: string })[]; note: string };
+  standards: Detail & { criterion: string; how: string; items: readonly (Titled & { ref: string })[] };
   whatifs: WhatIfs;
   estimate: Estimate;
   outcome: Head & {

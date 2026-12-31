@@ -12,8 +12,8 @@ const contents: CaseContents = {
   ],
   items: [
     { id: "need", label: "Necessidade" },
-    { id: "idea", label: "Oportunidade" },
-    { id: "brand", label: "A ideia" },
+    { id: "idea", label: "Abordagem" },
+    { id: "brand", label: "Conceito" },
     { id: "name", label: "Nome e logótipo" },
     { id: "look", label: "Cor, letra e imagem" },
     { id: "film", label: "Filme" },
@@ -21,7 +21,7 @@ const contents: CaseContents = {
     { id: "uses", label: "Em uso" },
     { id: "start", label: "Como funciona" },
     { id: "prototype", label: "Marcar uma hora" },
-    { id: "whatifs", label: "Imprevistos" },
+    { id: "whatifs", label: "Edge cases" },
     { id: "pricing", label: "Preço e pagamento" },
     { id: "site", label: "Site" },
     { id: "ai", label: "Processo" },
@@ -33,8 +33,8 @@ const FILM =
   "Filme da marca: um barbeiro, uma lavagem de carros, uma tatuadora, uma manicura, uma tosquia e um mecânico, sempre com as mãos a trabalhar.";
 
 const whatifs: WhatIfs = {
-  head: { subject: "Imprevistos.", detail: "Atrasos, enganos e mudanças de ideias." },
-  lede: "As quatro primeiras respostas já estão no produto. As duas últimas estão desenhadas, à espera de lançamento.",
+  head: { subject: "Edge cases.", detail: "Seis situações e o que o elo faz em cada uma." },
+  lede: "O produto já responde aos quatro primeiros [[edge-case|edge cases]]. As respostas aos dois últimos estão desenhadas, à espera de lançamento.",
   riskLabel: "O que pode correr mal",
   answerLabel: "O que o elo faz",
   items: [
@@ -65,7 +65,7 @@ const whatifs: WhatIfs = {
     },
     {
       title: "O cliente marca e não aparece",
-      risk: "A hora ficou presa e já não se vende.",
+      risk: "A hora ficou reservada e já não pode ser dada a outra pessoa.",
       answer: "Hoje o profissional regista a falta. A proposta é um sinal, escolhido por quem trabalha, que fica do lado dele se o cliente faltar.",
       look: { label: "Fazer as contas ao sinal", target: "pricing" },
     },
@@ -81,32 +81,32 @@ export const eloPt = {
   meta: {
     title: "elo · Caso de estudo de marca e produto · Urso-Parvo Studio",
     description:
-      "A marca, o produto e o código do elo, uma página de marcações para quem trabalha com as mãos. O cliente abre o link e marca a hora.",
+      "elo é uma página de marcações para quem trabalha por conta própria. Este caso explica a marca, o produto e o código: como foram feitos e porquê.",
   },
   labels: { estimate: "Estimativa" },
   opening: {
     subject: "elo.",
-    detail: "O cliente abre o link e marca a hora.",
+    detail: "Página de marcações para quem trabalha por conta própria.",
     summary: [
       {
-        term: "Problema",
+        term: "O que é e para quem",
         detail:
-          "Quem trabalha com as mãos tem de parar a meio para responder a mensagens e combinar horas.",
+          "Uma página onde o cliente marca a hora sem trocar mensagens. É para profissionais que trabalham com hora marcada, como barbeiros, manicuras e tatuadores.",
       },
       {
-        term: "Papel",
+        term: "O meu papel",
         detail:
-          "Direcção, marca, produto, design e código, em 2026.",
+          "Projecto próprio, de 2026. Fiz a marca, o [[product-design|product design]] e o código.",
       },
       {
-        term: "O que foi feito",
+        term: "Como foi feito",
         detail:
-          "Marca, site e página de marcações, em 10 semanas. O cliente não cria conta e o profissional tem 30 marcações grátis por mês, com 0% de comissão.",
+          "Marca, site e página de marcações, em 10 semanas.[^weeks] O cliente marca sem criar conta. O plano grátis inclui 30 marcações por mês, com 0% de comissão.",
       },
       {
-        term: "Resultado",
+        term: "Estado actual",
         detail:
-          "Está no ar, e os primeiros profissionais já o usam.",
+          "Está no ar e já é usado por profissionais. Os planos pagos ainda têm lista de espera.",
       },
     ],
     pictureAlt:
@@ -114,6 +114,12 @@ export const eloPt = {
     disclosure:
       "Projecto próprio, no ar em bookwithelo.com.",
   },
+
+  notes: [
+    { id: "weeks", text: "Do primeiro ao último commit, de Maio a Julho de 2026." },
+    { id: "booking-time", text: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo. Não foi medido." },
+    { id: "commission", text: "Os 20% de comissão são a referência usada no projecto para comparar modelos, não o preço de um serviço em particular." },
+  ],
   hero: {
     film: FILM,
     pause: "Parar o filme",
@@ -122,8 +128,8 @@ export const eloPt = {
   contents,
   whatifs,
   need: {
-    head: { subject: "Problema.", detail: "Nove mensagens para marcar uma manicura." },
-    body: "O cliente pergunta se há vaga. O profissional pára o que está a fazer, vê a agenda, responde e espera. Depois repete tudo com a pessoa seguinte.",
+    head: { subject: "Problema.", detail: "Marcar por mensagem interrompe o trabalho." },
+    body: "O cliente pergunta se há vaga. O profissional pára o que está a fazer, vê a agenda, responde e espera. No exemplo em baixo, são precisas nove mensagens para marcar uma manicura.",
     chat: {
       modes: { before: "Por mensagem", after: "Com o elo" },
       next: "Mostrar a mensagem seguinte",
@@ -160,12 +166,12 @@ export const eloPt = {
       result: "por mês a combinar horas, ou {afternoons} tardes de trabalho.",
       resultOne: "por mês a combinar horas, ou uma tarde de trabalho.",
       resultNone: "por mês a combinar horas, menos de uma tarde.",
-      note: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo.",
+      note: "Conta a 6 minutos por marcação.[^booking-time]",
     },
   },
   idea: {
-    head: { subject: "Oportunidade.", detail: "Um link onde os clientes já estão." },
-    body: "Os clientes já estão no Instagram e no WhatsApp. O elo não lhes pede para irem a outro lado: põe lá um link. Mas um link só ajuda se o caminho a seguir for curto. Cada passo a mais é uma razão para desistir.",
+    head: { subject: "Abordagem.", detail: "Um link, em vez de mais uma aplicação." },
+    body: "Os clientes já usam o Instagram e o WhatsApp, por isso o elo é um link que se partilha aí. O objectivo foi pedir o mínimo de passos depois de o abrir. Junte em baixo o que outros serviços costumam pedir e compare.",
     lab: {
       barriersLabel: "Junte o que outros serviços costumam pedir",
       barriers: [
@@ -186,21 +192,21 @@ export const eloPt = {
     },
   },
   brand: {
-    head: { subject: "A ideia.", detail: "De mão em mão." },
-    body: "Quem corta, lava, pinta ou conserta tem as mãos ocupadas. E o negócio sempre cresceu da mesma maneira: um cliente satisfeito passa o contacto a outro. O elo leva esse gesto para o telemóvel, num link que passa de mão em mão.",
+    head: { subject: "Conceito.", detail: "Mãos a trabalhar e um contacto que se partilha." },
+    body: "A marca parte de duas observações. Quem corta, lava, pinta ou conserta tem as mãos ocupadas. E muitos clientes chegam porque alguém lhes passou o contacto. No elo, esse contacto é um link.",
     plate: "Um traço coral passa pelas mãos de um barbeiro, de uma manicura e de um tatuador.",
-    system: "A ideia deu forma a tudo. O logótipo parece escrito à mão. O traço sai dele e liga pessoas, imagens e palavras. A fotografia mostra mãos a trabalhar, de perto.",
-    taglineNote: "O que o negócio quer e o que a pessoa quer, em quatro palavras.",
+    system: "O conceito aplica-se a três elementos. O logótipo parece escrito à mão. Um traço sai do logótipo e liga pessoas, imagens e palavras. A fotografia mostra mãos a trabalhar, de perto.",
+    taglineNote: "Esta é a frase da marca. Junta o que o negócio procura, uma agenda cheia, e o que a pessoa procura, menos preocupações.",
   },
   name: {
-    head: { subject: "Nome e logótipo.", detail: "Três letras, três gestos." },
-    body: "Um elo é a argola que segura as outras duas. Dito em voz alta, soa também a um cumprimento, e é com «Elo!» que começa a mensagem de quem partilha o seu link.",
-    logo: "O logótipo tem um gesto por letra, com a espessura constante de um marcador. As letras não se tocam, mas encaixam: o pé do «l» passa por baixo do «o» e segura-o.",
-    crop: "Ampliado, o traço sai da moldura e passa a ilustração. É a peça que liga a marca à fotografia.",
+    head: { subject: "Nome e logótipo.", detail: "O significado do nome e o desenho das letras." },
+    body: "Um elo é uma argola de uma corrente, a que liga as outras duas. A palavra também soa a um cumprimento, por isso a mensagem que o profissional envia com o link começa por «Elo!».",
+    logo: "Cada letra do logótipo é desenhada num só gesto, com a espessura constante de um marcador. As letras não se tocam. O pé do «l» passa por baixo do «o».",
+    crop: "Ampliado, o traço do logótipo serve de ilustração e liga a marca às fotografias.",
   },
   look: {
-    head: { subject: "Cor e letra.", detail: "Um coral que se vê do outro lado da rua." },
-    body: "O coral é a voz da marca. À volta, papel e tinta: um branco quente e um castanho quase preto, que deixam a cor fazer o trabalho. O verde aparece uma única vez, quando a hora está marcada.",
+    head: { subject: "Cor e letra.", detail: "As cores, os tipos de letra e a função de cada um." },
+    body: "O coral é a cor principal. O fundo é um branco quente e o texto é um castanho quase preto, para o coral se destacar. O verde só aparece quando a hora está marcada.",
     names: {
       coral: "Coral",
       cta: "Coral de botão",
@@ -214,27 +220,27 @@ export const eloPt = {
     },
     lettersPlate: "À esquerda, um A e um C de cedilha em Sfizia, sobre coral. À direita, 10:30 e 15€ em Nudica, sobre papel.",
     letters: [
-      { title: "Sfizia, para chamar", detail: "Tem a presença de um letreiro pintado. Fica com os títulos." },
-      { title: "Nudica, para marcar", detail: "Clara em tamanhos pequenos. Fica com o que não pode falhar: horas, preços e botões." },
-      { title: "Mãos, sempre de perto", detail: "Luz do próprio sítio e gestos a meio. O assunto é o ofício, não o telemóvel." },
+      { title: "Sfizia, nos títulos", detail: "Foi escolhida por lembrar um letreiro pintado." },
+      { title: "Nudica, na informação prática", detail: "Lê-se bem em tamanhos pequenos. É usada nas horas, nos preços e nos botões." },
+      { title: "Fotografias de mãos", detail: "Planos próximos, com a luz do próprio sítio, a meio de um gesto. Mostram o ofício e não o telemóvel." },
     ],
   },
   film: {
-    head: { subject: "Filme.", detail: "Seis ofícios, nenhum telemóvel à vista." },
-    body: "O filme foi feito para esta ideia. Em meio minuto passa por seis ofícios, e em todos há um par de mãos ocupadas a meio de um gesto. Explica porque é que o elo existe antes de se ler uma palavra.",
+    head: { subject: "Filme.", detail: "Seis ofícios, em meio minuto." },
+    body: "Em cada cena há um profissional com as mãos ocupadas. O filme mostra a situação em que é difícil responder a mensagens, que é o problema que o elo trata.",
     choose: "Saltar para uma cena",
     scenes: [
       { trade: "Barbeiro", gesture: "O pincel tira os últimos cabelos." },
       { trade: "Lavagem", gesture: "A esponja passa por cima da espuma." },
       { trade: "Tatuagem", gesture: "As luvas já estão calçadas e a máquina, na mão." },
-      { trade: "Unhas", gesture: "Uma mão segura a outra e o pincel faz o resto." },
+      { trade: "Unhas", gesture: "Uma mão segura a outra enquanto o pincel pinta a unha." },
       { trade: "Tosquia", gesture: "A tesoura acerta o pêlo junto à orelha." },
       { trade: "Oficina", gesture: "A chave aperta mais uma volta." },
     ],
     notes: [
-      { title: "Sem som", detail: "O gesto conta tudo. Quem abre a página no meio do trabalho não precisa de baixar o volume." },
-      { title: "Sem fim", detail: "Volta ao início e continua, como um dia de trabalho." },
-      { title: "À entrada", detail: "É o que se vê primeiro no site do elo, atrás do título." },
+      { title: "Sem som", detail: "O filme percebe-se sem som, e assim não incomoda quem abre a página no trabalho." },
+      { title: "Em ciclo", detail: "Quando acaba, volta ao início." },
+      { title: "Onde aparece", detail: "No topo do site do elo, atrás do título." },
     ],
   },
   voice: {
@@ -245,15 +251,15 @@ export const eloPt = {
       cars: { trade: "Lavagem", lines: ["Lava carros.", "Não responde", "a mensagens."] },
       garage: { trade: "Oficina", lines: ["Larga o telefone.", "Pega na chave."] },
     },
-    head: { subject: "Voz.", detail: "Fala como quem está ao balcão." },
-    body: "Frases curtas, tratamento por tu, palavras de todos os dias. O teste é simples: uma pessoa de sessenta anos, em Castelo Branco, tem de perceber em cinco segundos. Cada ofício tem a sua frase, e a frase nasce do dia de quem lá trabalha.",
+    head: { subject: "Voz.", detail: "As regras de escrita da marca." },
+    body: "Frases curtas, tratamento por tu e palavras de todos os dias. Cada texto tem de passar um teste: uma pessoa de sessenta anos, em Castelo Branco, percebe-o em cinco segundos. Os cartazes são exemplos dessa escrita, um por ofício.",
     choose: "Escolha um ofício",
     poster: "Cartaz do elo: {line}",
     pairs: [
       { before: "Ferramenta de marcações para pequenos negócios", after: "A tua página de marcações" },
       { before: "Começas em poucos minutos", after: "Em dez minutos tens uma página tua." },
     ],
-    pairsLabel: "Da primeira versão à voz final",
+    pairsLabel: "Primeira versão e versão final de cada frase",
   },
   uses: {
     window: { lines: ["Fechado.", "Mas podes", "marcar."], detail: "Aponta a câmara e escolhe a hora." },
@@ -268,11 +274,11 @@ export const eloPt = {
       { name: "Tinta\nda China", trade: "Tatuagem em Setúbal" },
       { name: "Lava\nRápido", trade: "Lavagem em Faro" },
     ],
-    head: { subject: "Em uso.", detail: "Na rua chama, na página recua." },
-    body: "Na montra e no cartaz, o elo dá a cara. Na página de cada profissional passa para trás: o nome e a cor são de quem trabalha, e o logótipo fica no fim, pequeno.",
+    head: { subject: "Em uso.", detail: "Onde se destaca o elo e onde se destaca o negócio." },
+    body: "Na montra e no cartaz, o destaque é a marca elo. Na página de cada profissional, o destaque é o nome e a cor do negócio. O logótipo do elo fica no fim, pequeno.",
     windowAlt: "Porta de vidro de um estúdio com a frase «Fechado. Mas podes marcar.», um QR code e um autocolante coral com o logótipo.",
     cardsAlt: "Nove cartões de negócios diferentes, cada um com a sua cor, o seu nome e um QR code.",
-    labTitle: "O mesmo elo, com outro nome à porta",
+    labTitle: "Experimente com outro nome e outra cor",
     lab: {
       where: "Onde o cliente encontra o link",
       places: { instagram: "Instagram", whatsapp: "WhatsApp", card: "Cartão ao balcão" },
@@ -286,7 +292,7 @@ export const eloPt = {
     },
     book: {
       title: "Livro da marca",
-      detail: "A ideia, o sistema e as regras de utilização.",
+      detail: "O conceito, o sistema e as regras de utilização.",
       action: "Abrir o livro da marca",
       format: "PDF, 14 páginas",
       href: "/elo/elo-livro-da-marca.pdf",
@@ -300,12 +306,12 @@ export const eloPt = {
       { title: "Enviar o link", detail: "No perfil do Instagram, no WhatsApp ou num cartão." },
       { title: "Receber marcações", detail: "Cada uma chega com o nome, o serviço e a hora." },
     ],
-    importTitle: "Da tabela na parede para a página",
+    importTitle: "Ler a tabela de preços a partir de uma fotografia",
     importBody: "A IA lê a fotografia e avisa quando não tem a certeza. Nada aparece na página antes de o profissional confirmar.",
   },
   prototype: {
-    head: { subject: "Marcação.", detail: "O cliente marca e a agenda actualiza-se." },
-    body: "O telemóvel é de quem marca, a agenda é de quem trabalha. O cliente só vê horas em que o serviço cabe, por isso não há nada para negociar.",
+    head: { subject: "Marcação.", detail: "A marcação do cliente aparece na agenda." },
+    body: "Um ecrã é o telemóvel de quem marca e o outro é a agenda de quem trabalha. O cliente só vê horas em que o serviço cabe, por isso não é preciso combinar a hora por mensagem.",
     guide: "Como usar",
     steps: [
       "Marque um serviço no telemóvel e veja-o aparecer na agenda.",
@@ -379,11 +385,11 @@ export const eloPt = {
   },
   site: {
     visit: "Abrir bookwithelo.com",
-    head: { subject: "Site.", detail: "Sete partes, pela ordem das dúvidas." },
-    body: "Explica o elo a quem nunca ouviu falar dele. Cada parte responde a uma pergunta e abre caminho para a seguinte.",
+    head: { subject: "Site.", detail: "Sete partes, cada uma responde a uma pergunta." },
+    body: "O site explica o elo a quem não o conhece. As partes seguem a ordem em que as dúvidas costumam surgir.",
     parts: [
-      { title: "O que ganho com isto?", detail: "Agenda cheia, cabeça livre." },
-      { title: "Porque preciso?", detail: "As marcações andam em dez sítios ao mesmo tempo." },
+      { title: "O que ganho com isto?", detail: "A frase da marca: «Agenda cheia, cabeça livre.»" },
+      { title: "Porque preciso?", detail: "As marcações ficam espalhadas por vários sítios." },
       { title: "Dá muito trabalho?", detail: "Três passos, em dez minutos." },
       { title: "O que vê o cliente?", detail: "Uma página como a que vai receber." },
       { title: "Quanto tempo poupo?", detail: "Uma calculadora, com a conta à vista." },
@@ -392,8 +398,8 @@ export const eloPt = {
     ],
   },
   pricing: {
-    head: { subject: "Preço.", detail: "Uma mensalidade certa, sem comissões." },
-    body: "A primeira versão cobrava uma mensalidade e mais uma parte de cada pagamento. Feitas as contas, pesava mais a quem ganhava menos. Essa parte saiu. Hoje é grátis até 30 marcações por mês e depois o preço é sempre o mesmo.",
+    head: { subject: "Preço.", detail: "Porque é uma mensalidade fixa, sem comissão." },
+    body: "A primeira versão cobrava uma mensalidade e uma parte de cada pagamento. As contas mostraram que esse modelo pesava mais a quem ganhava menos, por isso essa parte foi retirada. Até 30 marcações por mês é grátis. Acima disso, o preço é fixo.",
     lab: {
       bookings: "Marcações por mês",
       ticket: "Preço médio de cada uma",
@@ -404,7 +410,7 @@ export const eloPt = {
         flat: { title: "O elo hoje", detail: "Grátis até 30 marcações, depois 14,95€ por mês" },
       },
       share: "{share}% do que entra",
-      note: "Exemplo para uma pessoa, em que um em cada cinco clientes é novo. Os 20% são a referência usada no projecto. A primeira ideia cobrava 0,9% e 0,05€ por pagamento.",
+      note: "Exemplo para uma pessoa, em que um em cada cinco clientes é novo e a comissão é de 20%.[^commission] A primeira ideia do elo cobrava 0,9% e 0,05€ por pagamento.",
     },
     plansTitle: "Planos",
     perMonth: "por mês",
@@ -421,11 +427,11 @@ export const eloPt = {
   },
   payments: {
     title: "Como paga o cliente",
-    body: "O normal é pagar no fim, no local. Pedir dinheiro antes afasta pessoas. Mas quando alguém marca uma hora comprida e não aparece, o prejuízo é grande. Para esses casos foi pensado um sinal, que cada profissional pode pedir ou não.",
+    body: "O normal é pagar no fim, no local, porque pedir dinheiro antes pode afastar clientes. Mas quando alguém marca uma hora comprida e não aparece, o prejuízo é grande. Para esses casos foi desenhado um sinal, que cada profissional pode pedir ou não.",
     states: [
       { title: "Pagar no local", detail: "O dinheiro passa do cliente para o profissional. O elo não mexe nele.", state: "A funcionar" },
       { title: "Mensalidade por Stripe", detail: "O serviço que cobra o cartão, renova e passa factura ao profissional.", state: "Construído" },
-      { title: "Sinal por MB WAY", detail: "O cliente aprova no telemóvel, como já faz noutras compras. No site aparece como «em breve».", state: "Desenhado" },
+      { title: "Sinal por MB WAY", detail: "O cliente aprova o pagamento na aplicação [[mb-way|MB WAY]]. No site aparece como «em breve».", state: "Desenhado" },
     ],
     lab: {
       title: "O que muda com um sinal",
@@ -445,8 +451,8 @@ export const eloPt = {
     },
   },
   ai: {
-    head: { subject: "Processo.", detail: "Da ideia ao código, em dez semanas." },
-    body: "O elo foi pensado, desenhado e construído por uma pessoa. A IA entrou como ferramenta de estúdio: para pôr ideias à prova, acelerar o código e procurar falhas. A direcção e o critério ficaram sempre do mesmo lado.",
+    head: { subject: "Processo.", detail: "Como o elo foi feito, em dez semanas." },
+    body: "Fiz o elo sozinho, do conceito ao código. Usei IA para pôr ideias à prova, acelerar o código e procurar falhas. As decisões foram minhas.",
     log: {
       title: "O trabalho, dia a dia",
       label: "Fase",
@@ -454,19 +460,19 @@ export const eloPt = {
       total: "{n} commits",
       day: "{day}: {n} commits",
       dayOne: "{day}: 1 commit",
-      note: "Um commit é uma alteração guardada no código. Só aparecem os dias com alterações.",
+      note: "Só aparecem os dias com [[commit|commits]].",
       stages: [
         { title: "Protótipo", when: "5 a 7 de Maio", detail: "O Lovable gera a primeira versão a partir de pedidos escritos. Ao terceiro dia o código passa para um repositório próprio, com base de dados própria." },
         { title: "Marca e preço", when: "8 a 18 de Maio", detail: "Letra, cor e textos mudam várias vezes. Entra e sai um ecrã de abertura, no mesmo dia." },
-        { title: "Regras escritas", when: "19 a 24 de Maio", detail: "A voz, o sistema de design e a regra da tipografia ficam em ficheiros que a IA lê antes de trabalhar." },
+        { title: "Regras escritas", when: "19 a 24 de Maio", detail: "A voz, o [[design-system|design system]] e a regra da tipografia ficam em ficheiros que a IA lê antes de trabalhar." },
         { title: "Revisão e simplificação", when: "25 de Maio a 7 de Junho", detail: "Auditorias ao telemóvel, painel mais simples e leitura de tabelas de preços por fotografia." },
         { title: "Afinação", when: "12 de Junho a 14 de Julho", detail: "Poucas alterações. A página inicial fica com sete partes." },
       ],
     },
-    stepsTitle: "Onde a IA foi útil",
+    stepsTitle: "Onde usei IA",
     steps: [
       { title: "Pensar", detail: "Contrariar a ideia, comparar modelos de preço e percorrer os casos que podiam correr mal." },
-      { title: "Planear", detail: "Fechar no papel o que se faz, o que não se faz e porquê, antes de passar ao código." },
+      { title: "Planear", detail: "Escrever o que se faz, o que não se faz e porquê, antes de passar ao código." },
       { title: "Construir", detail: "Avançar em passos pequenos, com 187 testes automáticos à procura de erros." },
       { title: "Rever", detail: "Auditar acessibilidade, textos e regras de marcação, e corrigir o que falha." },
     ],
@@ -476,7 +482,7 @@ export const eloPt = {
       leave: "Saiu",
       items: [
         { idea: "Um ecrã de abertura com o logótipo animado", stays: false, when: "8 de Maio", why: "Era mais uma espera antes de ver a página. Entrou e saiu no mesmo dia." },
-        { idea: "Marcar sem criar conta", stays: true, when: "Desde o início", why: "É a ideia de partida. Com conta, o elo seria mais um serviço igual aos outros." },
+        { idea: "Marcar sem criar conta", stays: true, when: "Desde o início", why: "É a ideia de partida. Criar uma conta era um dos passos a evitar." },
         { idea: "Uma taxa por cada pagamento", stays: false, when: "20 de Maio", why: "Pesava mais a quem ganhava menos: 2,3% do que um barbeiro recebe, contra 0,6% num salão grande." },
         { idea: "Um directório público com todos os profissionais", stays: false, when: "20 de Maio", why: "A procura ainda não estava pronta para servir a quem lá chegasse. Está escondido desde então." },
         { idea: "Uma calculadora de receita perdida", stays: false, when: "1 de Junho", why: "Misturava dinheiro, faltas e lucro. Passou a responder a uma só pergunta: quanto tempo se perde." },
@@ -517,8 +523,8 @@ export const eloPt = {
     note: "Nesta página, nenhuma imagem é enviada.",
   },
   outcome: {
-    head: { subject: "Resultado.", detail: "No ar, com os primeiros profissionais." },
-    body: "O elo está a ser usado e testado por quem vive de marcações. A medida do sucesso está escolhida: quantas marcações por semana são feitas pelo cliente, sem uma única mensagem.",
+    head: { subject: "Resultado.", detail: "O que está no ar e o que falta fazer." },
+    body: "O elo está a ser usado e testado por profissionais que vivem de marcações. O indicador escolhido para o avaliar é o número de marcações por semana que o cliente faz sozinho, sem enviar mensagens. Essa contagem ainda está por fazer.",
     done: {
       title: "No ar",
       items: [
@@ -534,10 +540,10 @@ export const eloPt = {
         "Abrir os planos pagos a quem está na lista de espera",
         "Sinal por MB WAY",
         "Lembretes por WhatsApp",
-        "Contar as marcações feitas sem conversa",
+        "Contar as marcações feitas sem mensagens",
       ],
     },
-    limitsTitle: "O que os testes vão responder",
+    limitsTitle: "O que não se sabe",
     limits: [
       "Quanto vale o elo para quem trabalha sozinho, quando os planos pagos abrirem.",
       "Se um sinal evita faltas sem afastar clientes.",

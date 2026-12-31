@@ -3,9 +3,9 @@ import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
   meta: {
-    title: "Carpool · Caso de estudo de pesquisa com utilizadores · Urso-Parvo Studio",
+    title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
     description:
-      "Conseguir um carro da empresa para um fim-de-semana podia levar quatro meses. O plano era uma plataforma nova, mas a pesquisa mostrou que faltavam carros.",
+      "UX research sobre um serviço interno de reserva de carros. Este caso explica a pesquisa, as conclusões e porque a nova plataforma não foi construída.",
   },
   labels: {
     research: "Evidência de pesquisa",
@@ -16,27 +16,27 @@ export const carpoolPt: CarpoolContent = {
   },
   opening: {
     subject: "Carpool.",
-    detail: "Faltavam carros, não uma plataforma nova.",
+    detail: "UX research sobre a reserva de carros da empresa.",
     summary: [
       {
-        term: "Problema",
+        term: "O que é e para quem",
         detail:
-          "Conseguir um carro da empresa para um fim-de-semana podia levar quatro meses. O plano era construir uma nova plataforma de reservas.",
+          "Um serviço interno para reservar carros da empresa, em trabalho ou em lazer. Conseguir um carro para um fim-de-semana podia levar quatro meses, e o plano era construir uma nova plataforma.",
       },
       {
-        term: "Papel",
+        term: "O meu papel",
         detail:
-          "Pesquisa com utilizadores e design de serviço, em 2024.",
+          "[[ux-research|UX research]] e [[service-design|service design]], em 2024.",
       },
       {
-        term: "O que foi feito",
+        term: "Como foi feito",
         detail:
-          "Inquérito contextual, 5 entrevistas e uma avaliação heurística. Daí saíram 5 conclusões com recomendações, um modelo do serviço e 3 personas.",
+          "[[contextual-inquiry|Contextual inquiry]], 5 entrevistas[^interviews] e uma [[heuristic-evaluation|heuristic evaluation]]. O trabalho deu 5 conclusões com recomendações, um modelo do serviço e 3 [[persona|personas]].",
       },
       {
-        term: "Resultado",
+        term: "Estado actual",
         detail:
-          "A plataforma, prevista para 6 a 12 meses de trabalho, não avançou. Um ecrã novo não trazia mais carros.",
+          "A pesquisa concluiu que o problema principal era a falta de carros. A plataforma, prevista para 6 a 12 meses de trabalho,[^months] não foi construída.",
       },
     ],
     pictureAlt:
@@ -44,6 +44,11 @@ export const carpoolPt: CarpoolContent = {
     disclosure:
       "Caso anonimizado, com interfaces reconstruídas. A imagem é uma exploração de design feita a partir das recomendações.",
   },
+
+  notes: [
+    { id: "interviews", text: "Amostra pequena e qualitativa. As cinco pessoas usavam o serviço em lazer, por isso a reserva para trabalho não foi estudada." },
+    { id: "months", text: "Estimativa conhecida no projecto, não um dado da pesquisa." },
+  ],
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
@@ -51,7 +56,7 @@ export const carpoolPt: CarpoolContent = {
       { id: "brief", label: "Problema" },
       { id: "findings", label: "Conclusões" },
       { id: "turning", label: "Serviço" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
     items: [
@@ -60,13 +65,13 @@ export const carpoolPt: CarpoolContent = {
       { id: "findings", label: "Conclusões" },
       { id: "turning", label: "Causa" },
       { id: "service", label: "Serviço" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   brief: {
     head: { subject: "Problema.", detail: "O plano era uma plataforma nova." },
-    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e o plano assentava neste raciocínio. A pesquisa começou por o testar.",
+    body: "Era um serviço interno, numa empresa com milhares de colaboradores. O plano previa seis a doze meses de trabalho e assentava no raciocínio em baixo. A pesquisa começou por testar esse raciocínio.",
     chain: [
       "A experiência de reserva é o problema",
       "Constrói-se uma nova plataforma",
@@ -77,12 +82,12 @@ export const carpoolPt: CarpoolContent = {
     head: { subject: "Pesquisa.", detail: "Cinco entrevistas e a equipa da frota." },
     intro: "Quem mais planeava reservava com nove meses de antecedência. Quatro dos cinco entrevistados tiveram pelo menos um cancelamento.",
     activities: [
-      { title: "Inquérito contextual", detail: "Com a equipa que prepara a frota: carregar, inspeccionar, entregar." },
+      { title: "Contextual inquiry", detail: "Com a equipa que prepara a frota: carregar, inspeccionar, entregar." },
       { title: "5 entrevistas", detail: "Com quem já tinha reservado carros para lazer." },
-      { title: "Avaliação heurística", detail: "O produto em uso, revisto ecrã a ecrã." },
+      { title: "Heuristic evaluation", detail: "O produto em uso, revisto ecrã a ecrã." },
       { title: "3 personas", detail: "Lazer, trabalho e gestão da frota." },
     ],
-    participantsTitle: "Um dos cinco teve mais cancelamentos do que reservas",
+    participantsTitle: "Reservas e cancelamentos de cada participante",
     headers: {
       participant: "Participante",
       bookings: "Reservas",
@@ -164,7 +169,7 @@ export const carpoolPt: CarpoolContent = {
           "Entre reservas seguidas, faltava tempo para carregar ou inspeccionar.",
           "Ninguém via quanto tempo faltava.",
         ],
-        implication: "Uma vaga livre no calendário nem sempre era um carro que podia sair.",
+        implication: "O calendário não contava com o tempo de preparação entre reservas.",
         recommendation: [
           "Mostrar o estado e o tempo de carregamento.",
           "Contar esse tempo no que pode ser reservado.",
@@ -227,6 +232,7 @@ export const carpoolPt: CarpoolContent = {
   },
   review: {
     title: "Problemas de interface, em quatro temas",
+    intro: "Os ecrãs foram revistos segundo quatro temas: visibilidade, prevenção de erros, [[mental-model|mental model]] e UX writing.",
     themes: [
       {
         title: "Visibilidade",
@@ -237,24 +243,24 @@ export const carpoolPt: CarpoolContent = {
         points: ["Datas passadas seleccionáveis", "Limite só depois de Reservar", "Horas indisponíveis mal assinaladas"],
       },
       {
-        title: "Modelo mental",
+        title: "Mental model",
         points: ["Levantamento e entrega ambíguos", "«Approved» e «Open» sem contexto", "Estados do calendário pouco claros"],
       },
       {
-        title: "Escrita de interface",
+        title: "UX writing",
         points: ["Erros pouco claros", "Cancelamentos pouco claros", "Emails pouco claros"],
       },
     ],
   },
   turning: {
-    head: { subject: "Causa.", detail: "Não havia carros que chegassem." },
+    head: { subject: "Causa.", detail: "Havia poucos carros para a procura." },
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteLang: "en",
     quoteSource: "Utilizador III. «A interface não é um problema desde que haja carros disponíveis.»",
     body: "Quando não havia um carro livre, melhorar o ecrã não resolvia. A usabilidade era um problema secundário.",
   },
   service: {
-    head: { subject: "Serviço.", detail: "A reserva é um de onze passos." },
+    head: { subject: "Serviço.", detail: "A reserva é um dos onze passos." },
     body: "O que vem depois da reserva depende de um carro físico, de uma equipa e de tempo. O ecrã só mostrava o passo marcado.",
     steps: [
       "Necessidade",
@@ -303,29 +309,29 @@ export const carpoolPt: CarpoolContent = {
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Os custos não foram calculados no projecto.",
   },
   whatifs: {
-    head: { subject: "Imprevistos.", detail: "Quatro situações por resolver." },
-    lede: "O projecto deixou-as em aberto. As respostas são propostas de design, por testar.",
+    head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
+    lede: "O projecto deixou estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
-        title: "E se o carro voltar tarde?",
+        title: "O carro volta tarde",
         risk: "A pessoa seguinte chega ao parque e não há carro.",
         answer: "A hora a que o carro fica pronto é recalculada quando se sabe do atraso. A pessoa seguinte é avisada antes de sair de casa e escolhe: outro carro, ou esperar.",
         look: { label: "Atrasar a devolução no ecrã", target: "finding-ready" },
       },
       {
-        title: "E se a pessoa não aparecer?",
+        title: "A pessoa não aparece",
         risk: "O carro fica parado, com gente à espera de uma vaga.",
         answer: "Passado o tempo de tolerância, a reserva termina e o carro é oferecido a quem está na lista de espera. Quantos minutos são é uma decisão da equipa da frota.",
       },
       {
-        title: "E se duas pessoas quiserem o último carro?",
+        title: "Duas pessoas querem o último carro",
         risk: "As duas vêem o carro livre, e uma só descobre no fim que o perdeu.",
         answer: "Fica com ele quem confirmar primeiro. A outra pessoa não recomeça: as datas mantêm-se, com as vagas mais próximas e a lista de espera.",
       },
       {
-        title: "E se o carro voltar com danos ou sem carga?",
+        title: "O carro volta com danos ou sem carga",
         risk: "A pessoa seguinte encontra o problema, e pode ser responsabilizada por ele.",
         answer: "O estado e a carga registam-se na entrega e no levantamento. O carro só volta a aparecer livre depois da inspecção.",
       },
@@ -343,7 +349,7 @@ export const carpoolPt: CarpoolContent = {
       title: "O que foi entregue",
       items: [
         "Cinco conclusões, com evidência, impacto e recomendação",
-        "Uma avaliação heurística em quatro temas",
+        "Uma heuristic evaluation, em quatro temas",
         "Três personas: lazer, trabalho e gestão da frota",
         "Um modelo de serviço",
       ],

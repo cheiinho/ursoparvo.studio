@@ -23,10 +23,12 @@ const SHAPES = {
 
 /**
  * Each case: its pages, what to press first, and the CSS that makes one piece fill the picture.
+ * `file` is the name of the pictures, when a new one replaced them.
  * The gallery ends at its last line, so its wide picture is shorter; the case page has its height.
  */
 const CASES = {
   gallery: {
+    file: "gallery-2",
     pages: { pt: "/pt/trabalho/galeria-global", en: "/en/work/global-gallery" },
     ready: (page) =>
       page.locator(".gg-builder .gg-choice").first().getByRole("radio", { name: "6", exact: true }).check(),
@@ -60,7 +62,7 @@ try {
   await Promise.all(
     jobs.map(async ({ name, lang, shape }) => {
       const { width, height, scale, out } = SHAPES[shape];
-      const { pages, ready, css, end: last } = CASES[name];
+      const { file = name, pages, ready, css, end: last } = CASES[name];
       const context = await browser.newContext({
         viewport: { width, height },
         deviceScaleFactor: scale,
@@ -77,7 +79,7 @@ try {
       const end = boxes.length ? Math.round(Math.max(...boxes.map((box) => box.y + box.height))) : height;
       const png = join(temp, `${name}-${shape}-${lang}.png`);
       await page.screenshot({ path: png, clip: { x: 0, y: 0, width, height: Math.min(end, height) } });
-      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", png, "-vf", `scale=${out}:-2:flags=lanczos`, "-c:v", "libwebp", "-quality", "82", join(OUT, `${name}-${shape}-${lang}.webp`)]);
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", png, "-vf", `scale=${out}:-2:flags=lanczos`, "-c:v", "libwebp", "-quality", "82", join(OUT, `${file}-${shape}-${lang}.webp`)]);
       await context.close();
     }),
   );

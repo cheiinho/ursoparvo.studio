@@ -1,5 +1,8 @@
 import { Checklist, EstimateSum, Limits, More, Part, piecesOf } from "@/components/case/blocks";
 import { CaseStudy, Section } from "@/components/case/model";
+import Notes from "@/components/case/Notes";
+import Rich from "@/components/case/Rich";
+import { term } from "@/content/marks";
 import type { KioskContent } from "@/content/kiosk/types";
 import type { Lang } from "@/lib/i18n";
 import Aids from "./Aids";
@@ -20,6 +23,8 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       id="by"
       slug="kiosk"
       className="by"
+      lang={lang}
+      notes={c.notes}
       opening={c.opening}
       picture={
         <Film
@@ -36,7 +41,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       pieces={piecesOf(c.contents, "process", "platform")}
     >
       <Part>
-        <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={c.labels.context}>
+        <Section id="problem" head={c.problem.head} lede={c.problem.body} evidence={term("ev-context", c.labels.context)}>
           <Timeline text={c.problem.drawing} play={c.play} />
           <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
             <EstimateSum content={c.estimate} />
@@ -45,7 +50,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       </Part>
 
       <Part>
-        <Section id="prototype" head={c.demo.head} lede={c.demo.body} evidence={c.labels.exploration}>
+        <Section id="prototype" head={c.demo.head} lede={c.demo.body} evidence={term("ev-exploration", c.labels.exploration)}>
           <Purchase text={c.demo} play={c.play} lang={lang} />
         </Section>
       </Part>
@@ -72,8 +77,12 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
                     <th scope="row">
                       <a href={norm.href}>{norm.name}</a>
                     </th>
-                    <td>{norm.asks}</td>
-                    <td>{norm.does}</td>
+                    <td>
+                      <Rich text={norm.asks} />
+                    </td>
+                    <td>
+                      <Rich text={norm.does} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -98,7 +107,9 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
         <Section id="anywhere" head={c.anywhere.head} lede={c.anywhere.body} evidence={c.labels.exploration}>
           <Film schemes={["handover"]} steps={c.anywhere.steps} look={2} alt={c.anywhere.alt} text={c.play} />
           <More title={c.anywhere.question.title}>
-            <p>{c.anywhere.question.detail}</p>
+            <p>
+              <Rich text={c.anywhere.question.detail} />
+            </p>
           </More>
         </Section>
       </Part>
@@ -110,6 +121,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
             <Checklist {...c.outcome.added} />
           </div>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+          <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
     </CaseStudy>

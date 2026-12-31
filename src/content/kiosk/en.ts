@@ -5,39 +5,45 @@ export const kioskEn: KioskContent = {
   meta: {
     title: "Kiosk · Product case study · Urso-Parvo Studio",
     description:
-      "A vending and restaurant kiosk where people put several products in one basket and pay once. With a working prototype and its accessibility aids.",
+      "A buying screen for vending machines and restaurants, with several products in one basket and a single payment. This case explains how it works, how it was designed and which accessibility standards it follows.",
   },
   labels: { context: "Project context", exploration: "Design exploration" },
   opening: {
     subject: "Kiosk.",
-    detail: "Several products in one basket, a single payment.",
+    detail: "A buying screen for vending machines and restaurants.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "On a vending machine, every product meant starting again: find the coins, key in the code and wait for the change.",
+          "A screen where people choose several products and pay once. It is for those who buy at the machine or in the restaurant, and for the operators who run the equipment.",
       },
       {
-        term: "Role",
+        term: "My role",
         detail:
-          "Brand, kiosk and parts of the platform, over five years. The kiosk dates from 2020 and was revised in 2026.",
+          "Brand, kiosk and parts of the platform, over five years and as part of a team. The kiosk dates from 2020 and was revised in 2026.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "A buying screen in 4 languages, portrait and landscape, with 7 ways to fit it to each person. It connects to management and advertising.",
+          "A screen in 4 languages, portrait and landscape, with 7 accessibility aids. It is connected to the operator’s management and advertising tools.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
           "The original kiosk is on the market, on machines run by some operators. The revision shown here is a design exploration.",
       },
     ],
     pictureAlt:
-      "The same purchase as a scheme, from the first touch to collection: on the portrait screen of a vending machine and on the landscape screen of a restaurant kiosk.",
+      "The same purchase as a wireframe, from the first touch to collection: on the portrait screen of a vending machine and on the landscape screen of a restaurant kiosk.",
     disclosure:
-      "Anonymised case: the products, prices and places are not the company’s. The screens are wireframes, because each operator dresses them in their own brand.",
+      "Anonymised case: the products, prices and places are not the company’s. The screens are [[wireframe|wireframes]], because each operator applies its own brand.",
   },
+
+  notes: [
+    { id: "step-times", text: "The seconds given to each step are assumptions, not measurements." },
+    { id: "reach", text: "The reach limit in standard EN 301 549, clause 8.3." },
+    { id: "standards", text: "The screen was designed to the standards, but it has not been certified or tested with disabled people." },
+  ],
   play: { play: "Play", pause: "Pause" },
   hero: {
     caption: "The same purchase in five moments, on a vending machine and on a restaurant kiosk. Touch a product to carry on from there.",
@@ -50,7 +56,7 @@ export const kioskEn: KioskContent = {
       { id: "problem", label: "Problem" },
       { id: "prototype", label: "Buying" },
       { id: "process", label: "Design" },
-      { id: "platform", label: "Behind it" },
+      { id: "platform", label: "Management" },
       { id: "outcome", label: "Outcome" },
     ],
     items: [
@@ -74,26 +80,26 @@ export const kioskEn: KioskContent = {
       saved: "{time} less",
       one: "1 product",
       many: "{n} products",
-      note: "An estimate, not a measurement: the time each step takes is an assumption. The sum is below.",
+      note: "An estimate.[^step-times] The sum is below.",
     },
   },
   estimate: ESTIMATES.kiosk.en,
   demo: {
-    head: { subject: "Buying.", detail: "Try the machine." },
-    body: "Window on the left, screen on the right, hatch below. Touch a price, pay and watch the product drop. Then cause a fault: there is nobody nearby to help, so the screen has to sort it out.",
+    head: { subject: "Buying.", detail: "Prototype of a purchase, with and without faults." },
+    body: "The window with the products is on the left, the screen on the right and the hatch below. Touch a price, pay and see the product come out. Then choose a fault: there is nobody by the machine to help, so the screen explains what to do.",
     reader: "Reader",
     hatch: "Hatch",
     notes: { glass: "The products, behind glass", hatch: "It all comes out together", screen: "Choose, look and pay", reader: "A single payment" },
     scenes: [
-      { title: "All good", detail: "Choose, pay once, collect everything together." },
+      { title: "No faults", detail: "Choose, pay once, collect everything together." },
       { title: "No connection", detail: "The payment got no answer. The screen says not to pay again and keeps the basket. If the bank does not confirm, nothing is charged." },
       { title: "Stuck product", detail: "The price of the stuck product goes straight back to the credit. The rest of the purchase keeps coming out." },
       { title: "Power cut", detail: "Each product is recorded as it comes out. When the power is back, delivery carries on from the same point." },
     ],
   },
   process: {
-    head: { subject: "Reach.", detail: "The buttons come down to the hand." },
-    body: "A seated person reaches 1.22 m from the floor. On a 32-inch portrait screen, the buttons at the top sit beyond that. So the screen has to be able to come down: the ad goes up, the buttons go down.",
+    head: { subject: "Reach.", detail: "The screen lowers for people who are seated." },
+    body: "A seated person reaches 1.22 m from the floor.[^reach] On a 32-inch portrait screen, the top buttons are above that limit. When the screen is lowered, the ad moves to the top and the buttons move to the bottom.",
     drawing: {
       alt: "Elevation to scale: a person in front of the machine, an arm reaching for a button and the height of that button from the floor. A line marks the reach limit at 1.22 m.",
       person: "Person",
@@ -107,14 +113,14 @@ export const kioskEn: KioskContent = {
       targets: [
         { title: "Product", detail: "Touching the picture shows the detail and the allergens." },
         { title: "Price", detail: "Touching the price adds the product to the basket." },
-        { title: "Pay", detail: "The most important step of the purchase is always low, within everyone’s reach." },
-        { title: "Adjust", detail: "This is what lowers the screen, so it can never be out of reach." },
+        { title: "Pay", detail: "The most important step of the purchase is always low, within reach of a seated person." },
+        { title: "Adjust", detail: "This button lowers the screen, so it always has to be within reach." },
       ],
     },
   },
   access: {
     head: { subject: "Accessibility.", detail: "Seven aids, on the screen itself." },
-    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. Turn one on and see what changes.",
+    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. The screen follows accessibility standards.[^standards] Turn an aid on and see what changes.",
     drawing: {
       aids: {
         low: { title: "Lower screen", detail: "The buttons come down to a seated person’s hand." },
@@ -127,13 +133,13 @@ export const kioskEn: KioskContent = {
       },
       note: "The aids can be combined. On the kiosk they are under Adjust, in the corner of the screen.",
     },
-    normsTitle: "From the standard to the detail",
+    normsTitle: "The standards and how the kiosk meets each one",
     columns: { norm: "Standard", asks: "What it requires", does: "How the kiosk answers" },
     norms: [
       {
         name: "WCAG 2.2, contrast (1.4.3 and 1.4.6)",
         href: "https://www.w3.org/TR/WCAG22/",
-        asks: "4.5:1 at level AA, 7:1 at AAA.",
+        asks: "4.5:1 at [[wcag|WCAG]] level AA, 7:1 at AAA.",
         does: "All text passes 7:1, with or without high contrast.",
       },
       {
@@ -175,10 +181,10 @@ export const kioskEn: KioskContent = {
     ],
   },
   brand: {
-    head: { subject: "Brand.", detail: "One scheme, many brands." },
-    body: "Every machine arrives on site with the brand of whoever runs it. The project fixes where things go and leaves the identity open.",
+    head: { subject: "Brand.", detail: "What stays the same and what each operator decides." },
+    body: "Every machine arrives on site with the brand of whoever runs it. The project sets the place of each element and leaves colours, symbols and pictures to the operator.",
     drawing: {
-      alt: "The schemes of the machine and of the restaurant in four looks: structure only, a hospital, a gym and an office. The blocks stay in place, the colours and corners change.",
+      alt: "The wireframes of the machine and of the restaurant in four looks: structure only, a hospital, a gym and an office. The blocks stay in place, the colours and corners change.",
       looks: [
         { title: "Structure", detail: "What they all have in common." },
         { title: "Hospital", detail: "Calm green and round corners." },
@@ -196,8 +202,8 @@ export const kioskEn: KioskContent = {
     },
   },
   platform: {
-    head: { subject: "Operator.", detail: "What changes in the office changes on the machine." },
-    body: "Behind the screen there are three tools: one for what the screen shows, one for prices and one for advertising. Change something on the left and follow it to the right.",
+    head: { subject: "Operator.", detail: "The three tools used in the office." },
+    body: "One tool controls what the screen shows, another the prices and another the advertising. Make a change in the office and see the result on the machine.",
     drawing: {
       desk: "Office",
       machine: "Machine",
@@ -211,12 +217,12 @@ export const kioskEn: KioskContent = {
       tabs: [
         { title: "Screen", task: "Order in the menu", detail: "Whatever sells most goes first. The machine updates without anyone going there." },
         { title: "Management", task: "Prices", detail: "The price changes once, in the office, and reads the same on the button and in the total." },
-        { title: "Advertising", task: "Ad", detail: "The ad only shows while nobody is buying. If it cannot be read, it never leaves the office." },
+        { title: "Advertising", task: "Ad", detail: "The ad only shows while nobody is buying. If the contrast is too low, it is not published." },
       ],
     },
   },
   anywhere: {
-    head: { subject: "Phone.", detail: "The basket moves to the machine." },
+    head: { subject: "Phone.", detail: "Filling the basket before reaching the machine." },
     body: "The original app already finds machines nearby and already pays. This version adds a basket people fill on the way and hand to the machine when they arrive, along with their own aids.",
     alt: "A phone beside a machine. On the phone, the machine is found and two products are chosen. The basket moves to the machine’s screen and the products drop into the hatch.",
     steps: [
@@ -226,13 +232,13 @@ export const kioskEn: KioskContent = {
       { title: "Collect", detail: "The products only come out with the person at the machine." },
     ],
     question: {
-      title: "What if the last one is sold in the meantime?",
+      title: "The last one is sold in the meantime",
       detail: "Payment only goes ahead once the machine has reserved the product. Whoever comes second is told before paying, and keeps the rest of the basket.",
     },
   },
   outcome: {
     head: { subject: "Outcome.", detail: "The original kiosk is on the market." },
-    body: "Before it reached the market, it was tested at trade fairs. This revision keeps what made it useful, one basket and one payment, and its place between screen, management and advertising. It adds restaurants, landscape screens and accessibility aids.",
+    body: "Before it reached the market, it was tested at trade fairs. This revision keeps the basket, the single payment and the link to management and advertising. It adds restaurants, landscape screens and accessibility aids.",
     delivered: {
       title: "From the original project",
       items: [
@@ -240,7 +246,7 @@ export const kioskEn: KioskContent = {
         "A basket with several products and a single payment",
         "Coins, voucher, card and phone",
         "Four languages, in light and dark mode",
-        "A back office with drag and drop, prices and offers",
+        "A [[back-office|back office]] with prices, offers and items that can be dragged",
       ],
     },
     added: {
@@ -252,9 +258,9 @@ export const kioskEn: KioskContent = {
         "A new interface, and a basket that moves from phone to machine",
       ],
     },
-    limitsTitle: "Still to be proven",
+    limitsTitle: "What is not known",
     limits: [
-      "The platform is the work of a team. The author’s part is the brand, the kiosk and parts of the platform, not everything described here.",
+      "The platform is the work of a team. My part was the brand, the kiosk and parts of the platform, not everything described here.",
       "The interface was designed to the standards, but it has not been certified or tested with disabled people. That is the next step.",
       "Measurements assume a 32-inch screen at the height shown. Other equipment needs new calculations.",
       "European law covers payment and self-service terminals. How it applies to each vending machine has to be assessed case by case.",
