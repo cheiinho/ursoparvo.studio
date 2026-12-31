@@ -31,14 +31,16 @@ export const kioskPt: KioskContent = {
     result:
       "O quiosque original foi testado em feiras e está hoje no mercado, em máquinas de alguns operadores.",
     disclosure:
-      "Por confidencialidade, a empresa não é identificada e os produtos, os preços e os locais não são os dela. Os ecrãs foram desenhados de novo, em código.",
+      "Por confidencialidade, a empresa não é identificada e os produtos, os preços e os locais não são os dela. Os ecrãs são esquemas em baixa fidelidade, porque cada operador os veste com a sua marca.",
   },
   hero: {
     vending:
-      "Ecrã vertical de uma máquina de vending, com um anúncio em cima e os produtos, o cesto e as categorias ao alcance da mão.",
+      "Esquema do ecrã vertical de uma máquina de vending, ao longo de uma compra.",
     restaurant:
-      "Ecrã horizontal de um quiosque de restaurante, com os pratos à esquerda e o cesto sempre à vista à direita.",
-    caption: "O quiosque nesta revisão, numa máquina de vending e num quiosque de restaurante.",
+      "Esquema do ecrã horizontal de um quiosque de restaurante, ao longo da mesma compra.",
+    caption: "A mesma compra em cinco momentos, numa máquina de vending e num quiosque de restaurante.",
+    play: "Reproduzir",
+    pause: "Pausar",
   },
   contents: {
     label: "Partes do caso",
@@ -134,18 +136,32 @@ export const kioskPt: KioskContent = {
   process: {
     kicker: "Processo",
     title: "Desenhado a partir do alcance da mão",
-    body: "A referência é uma linha a 1,22 m do chão, o alcance de uma pessoa sentada. Acima fica o que é para ver. Abaixo ficam os botões. Arraste para tirar a cor ao ecrã e ver só a estrutura.",
+    body: "A referência é uma linha a 1,22 m do chão, o alcance de uma pessoa sentada. Acima fica o que é para ver. Abaixo ficam os botões. A estrutura é igual para todos os operadores. A marca é de cada um: escolha uma e arraste para comparar.",
     steps: [
       { title: "Começar", detail: "Um só botão, grande. O anúncio fica acima da linha." },
       { title: "Escolher", detail: "O ecrã é o vidro: prateleiras, códigos e quantos restam. Tocar no preço adiciona." },
-      { title: "Ver", detail: "Fotografia, alergénios e preço, antes de decidir." },
+      { title: "Ver", detail: "Imagem, alergénios e preço, antes de decidir." },
       { title: "Pagar", detail: "O leitor está pronto assim que o cesto abre. Basta aproximar o cartão." },
       { title: "Levantar", detail: "Vê-se cada produto cair do seu lugar. No restaurante, um número para levantar." },
     ],
     format: "Ecrã",
     structure: "Estrutura",
-    final: "Ecrã final",
-    slider: "Mostrar a estrutura ou o ecrã final",
+    final: "Com marca",
+    slider: "Mostrar a estrutura ou o ecrã com marca",
+    brand: "Operador",
+    brands: { care: "Hospital", gym: "Ginásio", office: "Escritório" },
+    tailored: {
+      title: "O que muda de operador para operador",
+      body: "Cada máquina chega ao local com a marca de quem a explora. Por isso, o projecto define a estrutura e deixa em aberto tudo o que é identidade.",
+      fixed: {
+        title: "Igual em todas",
+        items: ["A ordem do ecrã e o lugar de cada botão", "O percurso, de começar a levantar", "Tamanho do texto e área de toque", "Contraste mínimo de 7:1", "Voz, teclas e restantes ajudas"],
+      },
+      open: {
+        title: "Decidido por cada operador",
+        items: ["Cores, cantos e símbolo", "Desenho ou fotografia dos produtos", "Categorias, preços e promoções", "Ordem dos blocos no menu", "Campanhas, por local e por hora"],
+      },
+    },
     reach: "1,22 m",
     decisionsTitle: "O que a estrutura decide",
     decisions: [
@@ -480,7 +496,7 @@ export const kioskPt: KioskContent = {
       translated: "Deixe em branco para usar o texto já traduzido nos quatro idiomas.",
       ownText: "{n} de {max} caracteres. Aparece igual em todos os idiomas.",
       colour: "Cor",
-      colours: { blue: "Azul", night: "Noite", sand: "Areia", yellow: "Amarelo" },
+      colours: { ink: "Preto", graphite: "Grafite", paper: "Papel", yellow: "Amarelo" },
       motion: "Movimento",
       motions: { still: "Parado", short: "À entrada", loop: "Sempre" },
       where: "Onde",

@@ -11,10 +11,10 @@ export const SPOTS = ["start", "banner"] as const;
 export type Spot = (typeof SPOTS)[number];
 
 export const AD_COLOURS = {
-  blue: { paper: "#123fc2", ink: "#ffffff" },
-  night: { paper: "#101526", ink: "#ffffff" },
-  sand: { paper: "#ffe3b8", ink: "#2b1700" },
-  yellow: { paper: "#ffd23f", ink: "#ffffff" },
+  ink: { paper: "#0a0a0a", ink: "#ffffff" },
+  graphite: { paper: "#424242", ink: "#ffffff" },
+  paper: { paper: "#ececec", ink: "#0a0a0a" },
+  yellow: { paper: "#ffff50", ink: "#ffffff" },
 } as const;
 export type AdColour = keyof typeof AD_COLOURS;
 
@@ -53,11 +53,11 @@ const campaign = (
 });
 
 export const INITIAL_CAMPAIGNS: readonly Campaign[] = [
-  campaign("pair", "vending", ["cola", "vinegar"], "blue", ["afternoon", "evening"]),
-  campaign("water", "vending", ["water"], "night"),
-  campaign("coffee", "vending", ["espresso"], "sand", ["morning"]),
-  campaign("menu", "restaurant", ["burger"], "night", ["afternoon", "evening"]),
-  campaign("garden", "restaurant", ["bowl"], "sand"),
+  campaign("pair", "vending", ["cola", "vinegar"], "ink", ["afternoon", "evening"]),
+  campaign("water", "vending", ["water"], "graphite"),
+  campaign("coffee", "vending", ["espresso"], "paper", ["morning"]),
+  campaign("menu", "restaurant", ["burger"], "graphite", ["afternoon", "evening"]),
+  campaign("garden", "restaurant", ["bowl"], "paper"),
 ];
 
 /** WCAG relative luminance contrast, from 1 to 21. */

@@ -1,0 +1,119 @@
+/* ——— The same screen, dressed by an operator ———
+ * Only tokens change: colours, corners and the fills of the drawings.
+ * No position, no size and no word is touched. `brands.test.ts` keeps the contrast.
+ */
+
+.by-screen[data-brand] {
+  --rule: 0px;
+  --fill: var(--k-well);
+  --on-well: var(--k-bg);
+}
+
+.by-screen[data-brand] .by-sketch {
+  --s-stroke: 3px;
+}
+
+.by-screen[data-brand="care"] {
+  --k-bg: #ffffff;
+  --k-card: #ffffff;
+  --k-well: #e9f3ee;
+  --k-line: #b9d6c9;
+  --k-ink: #06261c;
+  --k-soft: #2c473d;
+  --k-blue: #0a4a37;
+  --k-on-blue: #ffffff;
+  --k-tint: #cfe8dc;
+  --k-tint-ink: #06261c;
+  --k-good: #0a4a37;
+  --k-good-bg: #e1f2ea;
+  --k-warn: #7a1f06;
+  --k-warn-bg: #ffece5;
+  --k-ledge: #cfe8dc;
+  --k-ledge-lip: #cfe8dc;
+  --s-line: #06261c;
+  --s-body: #ffffff;
+  --s-tone: #8fcfb3;
+  --s-mark: #ff8566;
+  --pill: 80px;
+  --corner: 40px;
+}
+
+.by-screen[data-brand="gym"] {
+  --k-bg: #0b0b0b;
+  --k-card: #0b0b0b;
+  --k-well: #1d1d1d;
+  --k-line: #3a3a3a;
+  --k-ink: #ffffff;
+  --k-soft: #c9c9c9;
+  --k-blue: #d2ff3c;
+  --k-on-blue: #0b0b0b;
+  --k-tint: #333333;
+  --k-tint-ink: #ffffff;
+  --k-good: #d2ff3c;
+  --k-good-bg: #1d1d1d;
+  --k-warn: #ffc9ae;
+  --k-warn-bg: #3d1a08;
+  --k-ledge: #333333;
+  --k-ledge-lip: #d2ff3c;
+  --s-line: #ffffff;
+  --s-body: #1d1d1d;
+  --s-tone: #5a5a5a;
+  --s-mark: #d2ff3c;
+  --pill: 0px;
+  --corner: 0px;
+}
+
+.by-screen[data-brand="gym"] .by-title {
+  text-transform: uppercase;
+}
+
+.by-screen[data-brand="office"] {
+  --k-bg: #fffaf2;
+  --k-card: #fffaf2;
+  --k-well: #f6e9d6;
+  --k-line: #dcc6a6;
+  --k-ink: #2b140c;
+  --k-soft: #573426;
+  --k-blue: #7a2312;
+  --k-on-blue: #fffaf2;
+  --k-tint: #eed6b4;
+  --k-tint-ink: #2b140c;
+  --k-good: #573000;
+  --k-good-bg: #f6e9d6;
+  --k-warn: #7a1a08;
+  --k-warn-bg: #ffe9e0;
+  --k-ledge: #e7c999;
+  --k-ledge-lip: #e7c999;
+  --s-line: #2b140c;
+  --s-body: #fffaf2;
+  --s-tone: #f2b55e;
+  --s-mark: #d2502f;
+  --pill: 24px;
+  --corner: 28px;
+}
+
+/* The colours of a campaign are set on the element. Here the operator is the advertiser */
+.by-screen[data-brand] .by-ad {
+  --paper: var(--k-blue) !important;
+  --ink: var(--k-on-blue) !important;
+  --s-line: var(--k-ink);
+}
+
+.by-screen[data-brand="care"] .by-ad {
+  --s-body: #ffffff;
+  --s-tone: #8fcfb3;
+  --s-mark: #ff8566;
+}
+
+.by-screen[data-brand="gym"] .by-ad {
+  --s-line: #0b0b0b;
+  --s-body: #ffffff;
+  --s-tone: #b9b9b9;
+  --s-mark: #0b0b0b;
+}
+
+.by-screen[data-brand="office"] .by-ad {
+  --s-body: #fffaf2;
+  --s-tone: #f2b55e;
+  --s-mark: #d2502f;
+}

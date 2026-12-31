@@ -58,7 +58,7 @@ type Store = {
   lang: KioskLang;
   /** What the operator is editing. The machine only changes when it is published. */
   draft: Config;
-  edit: (part: Partial<Config>) => void;
+  edit: (part: Partial<Config> | ((draft: Config) => Partial<Config>)) => void;
   publish: () => void;
   state: "published" | "changes" | "waiting" | "blocked" | "unfinished";
 };
@@ -92,7 +92,7 @@ export default function KioskProvider({
       t,
       lang,
       draft,
-      edit: (part) => setDraft((d) => ({ ...d, ...part })),
+      edit: (part) => setDraft((d) => ({ ...d, ...(typeof part === "function" ? part(d) : part) })),
       publish: () => dispatch({ type: "publish", config: draft }),
       state:
         draft === live

@@ -1,7 +1,9 @@
-import Image from "next/image";
+"use client";
+
 import type { KioskContent, ProductId } from "@/content/kiosk/types";
 import type { Lang } from "@/lib/i18n";
 import Icon from "@/components/case/Icon";
+import Still, { menuAt } from "./Still";
 
 /** Where each product shows on the screen, as a share of its height. */
 const MARK: Record<ProductId, string> = { screen: "2%", management: "28%", ads: "81%" };
@@ -13,13 +15,9 @@ export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosy
       <div className="by-map case-wide">
         <figure>
           <div className="by-map__screen">
-            <Image
-              src={`/images/kiosk/kiosk-parts-${lang}.webp`}
-              alt={t.map.alt}
-              width={810}
-              height={1440}
-              sizes="22rem"
-            />
+            <div role="img" aria-label={t.map.alt}>
+              <Still m={menuAt("portrait")} lang={lang} />
+            </div>
             {t.products.map((product, index) => (
               <span key={product.id} className="by-map__mark" style={{ top: MARK[product.id] }} aria-hidden="true">
                 {index + 1}

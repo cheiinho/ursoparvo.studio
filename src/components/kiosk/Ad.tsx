@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { AD_COLOURS, type Campaign, type Spot } from "@/content/kiosk/campaigns";
 import type { KioskText } from "@/content/kiosk/kiosk";
 import { PRODUCTS } from "@/content/kiosk/machine";
 import KioskIcon from "./KioskIcon";
+import Sketch from "./Sketch";
 
-/** A campaign, or a plain mark when there is none. Text never sits over a photograph. */
+/** A campaign, or a plain mark when there is none. Text never sits over a picture. */
 export default function Ad({
   campaign: c,
   t,
@@ -24,9 +26,8 @@ export default function Ad({
   return (
     <div
       className={`by-ad by-ad--${spot}`}
-      style={{ background: paper, color: ink }}
+      style={{ "--paper": paper, "--ink": ink } as CSSProperties}
       data-motion={c.motion}
-      data-cover={PRODUCTS[c.pictures[0]].cover || undefined}
     >
       <div className="by-ad__text" data-read>
         <p className="by-ad__label">{t.ad}</p>
@@ -34,8 +35,7 @@ export default function Ad({
       </div>
       <div className="by-ad__pictures" aria-hidden="true">
         {c.pictures.map((id) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={id} src={`/images/kiosk/${PRODUCTS[id].image}.webp`} alt="" />
+          <Sketch key={id} id={PRODUCTS[id].sketch} />
         ))}
       </div>
     </div>

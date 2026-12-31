@@ -25,17 +25,46 @@ function Seated({ x }: { x: number }) {
   );
 }
 
+/** The screen in the fewest lines: what is seen at the top, what is touched below. */
+function Panel({ x, y: top, width: w, height: h }: { x: number; y: number; width: number; height: number }) {
+  const lying = w > h;
+  const row = (at: number, parts: number, tall: number, across = w - 4) =>
+    Array.from({ length: parts }, (_, i) => {
+      const each = (across - (parts - 1) * 1.5) / parts;
+      return <rect key={`${at}-${i}`} className="by-reach__touch" x={x + 2 + i * (each + 1.5)} y={top + at} width={each} height={tall} rx="0.6" />;
+    });
+  return (
+    <g>
+      <rect className="by-reach__panel" x={x} y={top} width={w} height={h} rx="0.8" />
+      {lying ? (
+        <>
+          <rect className="by-reach__seen" x={x + w * 0.7} y={top} width={w * 0.3} height={h} />
+          {row(3, 4, 4, w * 0.7 - 4)}
+          {row(10, 3, 17, w * 0.7 - 4)}
+          <rect className="by-reach__go" x={x + w * 0.7 + 2} y={top + h - 7} width={w * 0.3 - 4} height="5" rx="0.6" />
+        </>
+      ) : (
+        <>
+          <rect className="by-reach__seen" x={x} y={top} width={w} height={h * 0.4} />
+          {row(h * 0.45, 2, 13)}
+          {row(h * 0.68, 4, 4)}
+          <rect className="by-reach__go" x={x + 2} y={top + h * 0.78} width={w - 4} height="6" rx="0.6" />
+          {row(h * 0.91, 4, 3.5)}
+        </>
+      )}
+    </g>
+  );
+}
+
 /** Both pieces of equipment at their real height, and the two lines a seated person reaches between. */
 export default function Reach({
   names,
-  lang,
   high,
   low,
   alt,
   floor,
 }: {
   names: Record<Format, string>;
-  lang: "pt" | "en";
   high: string;
   low: string;
   alt: string;
@@ -61,27 +90,13 @@ export default function Reach({
           )),
         )}
         <rect className="by-reach__glass" x={tallX - 35} y={y(32)} width="84" height="18" rx="2" />
-        <image
-          href={`/images/kiosk/kiosk-vending-${lang}.webp`}
-          x={tallX + 8}
-          y={y(tall.base + tall.height)}
-          width={tall.width}
-          height={tall.height}
-          preserveAspectRatio="none"
-        />
+        <Panel x={tallX + 8} y={y(tall.base + tall.height)} {...tall} />
 
         {/* The kiosk on a counter */}
         <path className="by-reach__counter" d={`M${wideX - 22} ${y(74)}h106v5h-106zM${wideX - 14} ${y(74)}h90V${y(0)}h-90z`} />
         <path className="by-reach__feet" d={`M${wideX + 31} ${y(86)}v7M${wideX + 16} ${y(79.5)}h30`} />
         <rect className="by-reach__machine" x={wideX - 2} y={y(wide.base + wide.height + 2)} width={wide.width + 4} height={wide.height + 4} rx="2" />
-        <image
-          href={`/images/kiosk/kiosk-restaurant-${lang}.webp`}
-          x={wideX}
-          y={y(wide.base + wide.height)}
-          width={wide.width}
-          height={wide.height}
-          preserveAspectRatio="none"
-        />
+        <Panel x={wideX} y={y(wide.base + wide.height)} {...wide} />
 
         <Seated x={36} />
 

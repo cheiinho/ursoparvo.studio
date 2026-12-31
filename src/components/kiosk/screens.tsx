@@ -32,6 +32,7 @@ import Ad from "./Ad";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
 import Cabinet from "./Cabinet";
 import Photo, { Ledge, Lit, litBy } from "./Photo";
+import Sketch from "./Sketch";
 
 const LOW_STOCK = 3;
 
@@ -399,8 +400,7 @@ export function ProductPage({ c, id }: { c: Ctx; id: ProductId }) {
             aria-pressed={extras.cream}
             onClick={() => setExtras((e) => ({ ...e, cream: !e.cream }))}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/kiosk/cream.webp" alt="" />
+            <Sketch id="cream" />
             <span>{c.t.cream}</span>
             <span>+ {c.money(CREAM_PRICE)}</span>
             <Switch on={extras.cream} />

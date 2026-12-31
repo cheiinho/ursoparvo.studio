@@ -194,8 +194,9 @@ function Fields({ id }: { id: ProductId }) {
   const hint = useId();
   const needs = missing(id, sold);
   const priceOk = centsOf(price) !== null;
+  // A picture takes a moment to read: what was typed meanwhile has to stay
   const set = (part: Partial<Sold>) =>
-    edit({ products: { ...draft.products, [id]: { ...draft.products[id], ...part } } });
+    edit(({ products }) => ({ products: { ...products, [id]: { ...products[id], ...part } } }));
   const shelves = VENUE[m.venue].categories.filter((shelf): shelf is Shelf => shelf !== "offers");
 
   return (

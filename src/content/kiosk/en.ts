@@ -31,14 +31,16 @@ export const kioskEn: KioskContent = {
     result:
       "The original kiosk was tested at trade fairs and is on the market today, on machines run by some operators.",
     disclosure:
-      "For confidentiality, the company is not named, and the products, prices and places are not its own. The screens were designed again, in code.",
+      "For confidentiality, the company is not named, and the products, prices and places are not its own. The screens are low-fidelity wireframes, because each operator dresses them in their own brand.",
   },
   hero: {
     vending:
-      "Portrait screen of a vending machine, with an ad at the top and the products, basket and categories within reach.",
+      "Wireframe of the portrait screen of a vending machine, through one purchase.",
     restaurant:
-      "Landscape screen of a restaurant kiosk, with the meals on the left and the basket always in view on the right.",
-    caption: "The kiosk in this revision, on a vending machine and on a restaurant kiosk.",
+      "Wireframe of the landscape screen of a restaurant kiosk, through the same purchase.",
+    caption: "The same purchase in five moments, on a vending machine and on a restaurant kiosk.",
+    play: "Play",
+    pause: "Pause",
   },
   contents: {
     label: "Parts of the case",
@@ -134,18 +136,32 @@ export const kioskEn: KioskContent = {
   process: {
     kicker: "Process",
     title: "Designed around reach",
-    body: "The reference is a line 1.22 m from the floor, as far as a seated person can reach. What is there to be seen sits above it. The buttons sit below it. Drag to take the colour away and see the structure alone.",
+    body: "The reference is a line 1.22 m from the floor, as far as a seated person can reach. What is there to be seen sits above it. The buttons sit below it. The structure is the same for every operator. The brand is their own: pick one and drag to compare.",
     steps: [
       { title: "Start", detail: "One large button. The ad sits above the line." },
       { title: "Choose", detail: "The screen is the window: shelves, codes and how many are left. Touch the price to add." },
-      { title: "Look", detail: "Photo, allergens and price, before deciding." },
+      { title: "Look", detail: "Picture, allergens and price, before deciding." },
       { title: "Pay", detail: "The reader is ready as soon as the basket opens. Tap the card to pay." },
       { title: "Collect", detail: "Each product is seen leaving its place. In a restaurant, a number to collect." },
     ],
     format: "Screen",
     structure: "Structure",
-    final: "Final screen",
-    slider: "Show the structure or the final screen",
+    final: "Branded",
+    slider: "Show the structure or the branded screen",
+    brand: "Operator",
+    brands: { care: "Hospital", gym: "Gym", office: "Office" },
+    tailored: {
+      title: "What changes from one operator to the next",
+      body: "Every machine arrives on site with the brand of whoever runs it. So the project sets the structure and leaves everything to do with identity open.",
+      fixed: {
+        title: "The same on every machine",
+        items: ["The order of the screen and the place of each button", "The path, from start to collect", "Text size and touch area", "A minimum contrast of 7:1", "Voice, keys and every other aid"],
+      },
+      open: {
+        title: "Decided by each operator",
+        items: ["Colours, corners and symbol", "Drawings or photos of the products", "Categories, prices and offers", "The order of the blocks in the menu", "Campaigns, by place and by time"],
+      },
+    },
     reach: "1.22 m",
     decisionsTitle: "What the structure decides",
     decisions: [
@@ -480,7 +496,7 @@ export const kioskEn: KioskContent = {
       translated: "Leave empty to use the text already translated into all four languages.",
       ownText: "{n} of {max} characters. Shown as is in every language.",
       colour: "Colour",
-      colours: { blue: "Blue", night: "Night", sand: "Sand", yellow: "Yellow" },
+      colours: { ink: "Black", graphite: "Graphite", paper: "Paper", yellow: "Yellow" },
       motion: "Motion",
       motions: { still: "Still", short: "On entry", loop: "Always" },
       where: "Where",

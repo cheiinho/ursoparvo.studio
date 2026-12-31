@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 import { lightOf } from "@/content/kiosk/light";
 import { PRODUCTS, type Config, type ProductId } from "@/content/kiosk/machine";
+import Sketch from "./Sketch";
 
-/** The picture the operator chose, or the one the product came with. */
+/** The picture the operator chose, or the drawing the product came with. */
 export default function Photo({
   config,
   id,
@@ -13,23 +14,17 @@ export default function Photo({
   className?: string;
 }) {
   const { picture } = config.products[id];
-  const cover = picture ? !picture.clear : PRODUCTS[id].cover;
+  if (!picture) return <Sketch id={PRODUCTS[id].sketch} className={className} />;
   return (
-    // Small local files at a fixed place: the optimiser has nothing to add
+    // Read from the visitor's own file: the optimiser has nothing to add
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={className}
-      data-cover={cover || undefined}
-      src={picture?.src ?? `/images/kiosk/${PRODUCTS[id].image}.webp`}
-      alt=""
-      draggable={false}
-    />
+    <img className={className} data-cover={!picture.clear || undefined} src={picture.src} alt="" draggable={false} />
   );
 }
 
-/** For whatever takes the colour of a product. */
+/** Only a picture of the operator brings its own colour. The drawings have none. */
 export const litBy = (config: Config, id: ProductId) =>
-  ({ "--light": lightOf(config, id) }) as CSSProperties;
+  (config.products[id].picture ? { "--light": lightOf(config, id) } : {}) as CSSProperties;
 
 /** The same picture in its place. Behind the glass, up to two more stand behind it: that is the stock. */
 export function Lit({ config, id, left = 1 }: { config: Config; id: ProductId; left?: number }) {

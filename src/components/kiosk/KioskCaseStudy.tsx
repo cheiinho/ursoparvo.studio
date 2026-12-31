@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Cards,
   CaseStudy,
@@ -18,6 +17,7 @@ import AdManager from "./AdManager";
 import Phone from "./Phone";
 import Process from "./Process";
 import ProductEditor from "./ProductEditor";
+import Showcase from "./Showcase";
 import Simulator from "./Simulator";
 import KioskProvider from "./store";
 import Reach from "./Reach";
@@ -25,6 +25,7 @@ import Ecosystem from "./Ecosystem";
 import "./case.css";
 import "./kiosk.css";
 import "./shelf.css";
+import "./brands.css";
 import Icon from "@/components/case/Icon";
 
 export default function KioskCaseStudy({ content: c, lang }: { content: KioskContent; lang: Lang }) {
@@ -38,29 +39,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
       cover={c.cover}
       contents={c.contents}
       pieces={piecesOf(c.contents, "process", "prototype")}
-      hero={
-        <figure className="by-hero case-wide">
-          <div>
-            <Image
-              src={`/images/kiosk/kiosk-vending-${lang}.webp`}
-              alt={c.hero.vending}
-              width={810}
-              height={1440}
-              sizes="(min-width: 768px) 22rem, 30vw"
-              priority
-            />
-            <Image
-              src={`/images/kiosk/kiosk-restaurant-${lang}.webp`}
-              alt={c.hero.restaurant}
-              width={1600}
-              height={900}
-              sizes="(min-width: 768px) 56rem, 65vw"
-              priority
-            />
-          </div>
-          <figcaption className="type-nota text-secondary">{c.hero.caption}</figcaption>
-        </figure>
-      }
+      hero={<Showcase text={c.hero} steps={c.process.steps} lang={lang} />}
     >
       <Part>
         <Section id="ecosystem" kicker={c.ecosystem.kicker} title={c.ecosystem.title} tag={tag("context")}>
@@ -84,6 +63,14 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
           <p className="type-lede">{c.process.body}</p>
           <Process text={c.process} formats={c.ui.formats} lang={lang} />
           <div className="case-group">
+            <h3 className="type-h4">{c.process.tailored.title}</h3>
+            <p className="case-measure">{c.process.tailored.body}</p>
+            <div className="case-outcome">
+              <Checklist {...c.process.tailored.fixed} icon="check" />
+              <Checklist {...c.process.tailored.open} icon="replace" />
+            </div>
+          </div>
+          <div className="case-group">
             <h3 className="type-h4">{c.process.decisionsTitle}</h3>
             <Cards items={c.process.decisions} icons={["replace", "focus", "stop"]} />
           </div>
@@ -96,7 +83,7 @@ export default function KioskCaseStudy({ content: c, lang }: { content: KioskCon
               <h3 className="type-h4">{c.access.reach.title}</h3>
               <p>{c.access.reach.detail}</p>
             </div>
-            <Reach names={c.ui.formats} lang={lang} {...c.access.reach} />
+            <Reach names={c.ui.formats} {...c.access.reach} />
           </div>
           <div className="case-group">
             <h3 className="type-h4">{c.access.placesTitle}</h3>

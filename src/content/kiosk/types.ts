@@ -1,6 +1,7 @@
 import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
 import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
+import type { Brand } from "./brands";
 import type { BlockNames } from "./kiosk";
 import type { Format, Venue } from "./machine";
 
@@ -142,7 +143,7 @@ export type KioskContent = {
     result: string;
     disclosure: string;
   };
-  hero: { vending: string; restaurant: string; caption: string };
+  hero: { vending: string; restaurant: string; caption: string; play: string; pause: string };
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;
@@ -178,6 +179,15 @@ export type KioskContent = {
     final: string;
     slider: string;
     reach: string;
+    brand: string;
+    brands: Record<Brand, string>;
+    /** What every operator gets, and what each one decides. */
+    tailored: {
+      title: string;
+      body: string;
+      fixed: { title: string; items: string[] };
+      open: { title: string; items: string[] };
+    };
     decisionsTitle: string;
     decisions: Titled[];
   };

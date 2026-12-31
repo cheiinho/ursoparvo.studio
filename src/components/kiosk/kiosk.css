@@ -5,27 +5,40 @@
  */
 
 .by-screen {
+  /* A wireframe: ink, paper and two greys. `blue` is whatever asks to be pressed first */
   --k-bg: #ffffff;
   --k-card: #ffffff;
-  --k-well: #f3f4f7;
-  --k-line: #d5d9e2;
-  --k-ink: #0e1220;
-  --k-soft: #3f465a;
-  --k-blue: #123fc2;
+  --k-well: #f5f5f5;
+  --k-line: #b4b4b4;
+  --k-ink: #0a0a0a;
+  --k-soft: #474747;
+  --k-blue: #0a0a0a;
   --k-on-blue: #ffffff;
-  --k-tint: #e4ebff;
-  --k-tint-ink: #0f3199;
-  --k-good: #07543a;
-  --k-good-bg: #dcf3e8;
-  --k-warn: #6b3000;
-  --k-warn-bg: #ffe9d2;
+  --k-tint: #e6e6e6;
+  --k-tint-ink: #0a0a0a;
+  --k-good: #0a0a0a;
+  --k-good-bg: #e6e6e6;
+  --k-warn: #7d2500;
+  --k-warn-bg: #ffefe8;
+
+  /* The drawings take the colours of the screen they are on */
+  --s-line: var(--k-ink);
+  --s-body: var(--k-bg);
+  --s-tone: color-mix(in srgb, var(--k-ink) 12%, var(--k-bg));
+  --s-mark: color-mix(in srgb, var(--k-ink) 30%, var(--k-bg));
+
+  /* The outline of what can be pressed, and of what only holds things */
+  --rule: 3px;
+  --press: inset 0 0 0 var(--rule) var(--k-ink);
+  --hold: inset 0 0 0 var(--rule) var(--k-line);
+  --pill: 12px;
 
   /* What can be pressed, on whatever it lies on */
-  --fill: var(--k-well);
-  --on-well: #ffffff;
+  --fill: var(--k-bg);
+  --on-well: var(--k-bg);
   /* One margin for the whole screen, one corner for every picture */
   --edge: 56px;
-  --corner: 36px;
+  --corner: 12px;
 
   --w: 1080px;
   --h: 1920px;
@@ -34,7 +47,7 @@
   container-type: size;
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--k-bg);
   color: var(--k-ink);
   color-scheme: light;
@@ -48,21 +61,20 @@
 }
 
 .by-screen[data-theme="dark"] {
-  --k-bg: #090b10;
-  --k-card: #10131a;
-  --k-well: #1b1f29;
-  --k-line: #2d3342;
-  --k-ink: #f4f6fb;
-  --k-soft: #bcc3d3;
-  --k-blue: #9db8ff;
-  --k-on-blue: #060d22;
-  --on-well: #2a303d;
-  --k-tint: #1b2a55;
-  --k-tint-ink: #cddaff;
-  --k-good: #6fe0ae;
-  --k-good-bg: #10392a;
-  --k-warn: #ffd0a3;
-  --k-warn-bg: #432808;
+  --k-bg: #0a0a0a;
+  --k-card: #0a0a0a;
+  --k-well: #181818;
+  --k-line: #5c5c5c;
+  --k-ink: #f5f5f5;
+  --k-soft: #c2c2c2;
+  --k-blue: #f5f5f5;
+  --k-on-blue: #0a0a0a;
+  --k-tint: #303030;
+  --k-tint-ink: #f5f5f5;
+  --k-good: #f5f5f5;
+  --k-good-bg: #303030;
+  --k-warn: #ffc9ae;
+  --k-warn-bg: #3d1a08;
 
   color-scheme: dark;
 }
@@ -82,53 +94,96 @@
   --k-good-bg: #000000;
   --k-warn: #ffe600;
   --k-warn-bg: #000000;
-  --on-well: #000000;
 
   color-scheme: dark;
 }
 
-/* The same screen without colour or pictures */
-.by-screen[data-theme="wire"] {
-  --k-bg: #ffffff;
-  --k-card: #ffffff;
-  --k-well: #f1f2f4;
-  --k-line: #8b909c;
-  --k-ink: #23262d;
-  --k-soft: #595e69;
-  --k-blue: #23262d;
-  --k-on-blue: #ffffff;
-  --k-tint: #f1f2f4;
-  --k-tint-ink: #23262d;
-  --k-good: #23262d;
-  --k-good-bg: #f1f2f4;
-  --k-warn: #23262d;
-  --k-warn-bg: #f1f2f4;
+/* Lines do the work of colour */
+.by-screen:not([data-theme="contrast"])
+  :is(.by-categories button, .by-chip, .by-option, .by-methods button, .by-button--quiet, .by-buy:not([data-on], .by-buy--out),
+  .by-round, .by-prefs button, .by-languages button) {
+  box-shadow: var(--press);
 }
 
-.by-screen[data-theme="wire"]
-  :is(.by-tile--lead, .by-categories button, .by-chip, .by-option, .by-badge, .by-pay, .by-rail,
-  .by-methods button, .by-button--quiet, .by-product__photo, .by-buy:not([data-on]), .by-round, .by-lit) {
-  box-shadow: inset 0 0 0 3px var(--k-line);
+.by-screen:not([data-theme="contrast"]) :is(.by-tile--lead, .by-tile--wide > .by-lit, .by-lines .by-lit, .by-units .by-lit, .by-badge) {
+  box-shadow: var(--hold);
 }
 
-.by-screen[data-theme="wire"] img {
-  filter: none !important;
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
-    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--k-line) 0 calc(50% + 1.5px), transparent 0),
-    #f7f7f8 !important;
-  box-shadow: inset 0 0 0 3px var(--k-line);
-  object-position: -9999px 0;
+.by-screen:not([data-theme="contrast"]) :is(.by-view--home, .by-grid) .by-tile:not(.by-tile--lead, .by-tile--wide) > .by-lit {
+  box-shadow: var(--hold);
 }
 
-.by-screen[data-theme="wire"] :is(.by-mark, .by-thumbs img) {
-  background: var(--k-line) !important;
-  box-shadow: none;
+/* ——— The drawings ——— */
+
+.by-sketch {
+  display: block;
+  overflow: visible;
 }
 
-.by-screen[data-theme="wire"] .by-ad {
-  background: #f1f2f4 !important;
-  color: var(--k-ink) !important;
+.by-sketch path {
+  stroke: var(--s-line);
+  stroke-width: var(--s-stroke, 1.25px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.by-stage .by-sketch {
+  --s-stroke: 4px;
+}
+
+.by-sketch [data-fill="body"] {
+  fill: var(--s-body);
+}
+
+.by-sketch [data-fill="tone"] {
+  fill: var(--s-tone);
+}
+
+.by-sketch [data-fill="mark"] {
+  fill: var(--s-mark);
+}
+
+.by-sketch [data-fill="line"] {
+  fill: none;
+}
+
+/* A drawing arrives the way it was made: the line first, then the tones */
+.by-stage .by-lit > .by-sketch path,
+.by-stage .by-ad .by-sketch path {
+  animation: by-draw 1100ms var(--ease-standard) backwards;
+}
+
+/* The stock behind it comes after, so lines never cross */
+.by-stage .by-lit > .by-photo[class*="behind"] path {
+  animation: none;
+}
+
+.by-stage .by-lit > .by-photo[class*="behind"] {
+  animation: by-behind 320ms var(--ease-out) 900ms backwards;
+}
+
+@keyframes by-behind {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes by-draw {
+  from {
+    fill-opacity: 0;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+  }
+
+  70% {
+    fill-opacity: 0;
+  }
+
+  to {
+    fill-opacity: 1;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Where colour no longer separates things, a line does */
@@ -211,9 +266,9 @@
   place-items: center;
   width: 72px;
   height: 72px;
-  border-radius: 20px;
-  background: #123fc2;
-  color: #ffffff;
+  border-radius: var(--pill);
+  background: var(--k-blue);
+  color: var(--k-on-blue);
 }
 
 .by-mark .by-icon {
@@ -234,7 +289,7 @@
 
 .by-credit[data-on] {
   padding: 14px 28px;
-  border-radius: 40px;
+  border-radius: var(--pill);
   background: var(--k-tint);
   color: var(--k-tint-ink);
 }
@@ -261,8 +316,8 @@
   align-items: flex-end;
   padding-bottom: 28px;
   position: relative;
-  background: #123fc2;
-  color: #ffffff;
+  background: var(--k-blue);
+  color: var(--k-on-blue);
 }
 
 @keyframes by-enter {
@@ -305,7 +360,7 @@
   place-items: center;
   width: 84px;
   height: 84px;
-  border-radius: 50%;
+  border-radius: var(--pill);
   background: var(--fill) !important;
   font-size: 32px !important;
 }
@@ -320,11 +375,11 @@
 }
 
 .by-photo[data-cover] {
-  border-radius: 20px;
+  border-radius: var(--pill);
   object-fit: cover;
 }
 
-/* Every picture stands in the same plain place, with a trace of its own colour */
+/* Every picture stands in the same plain place. One from the operator leaves a trace of its colour */
 .by-lit {
   position: relative;
   display: block;
@@ -332,11 +387,7 @@
   min-width: 0;
   min-height: 0;
   border-radius: var(--corner);
-  background: color-mix(in oklab, var(--light) 4%, var(--k-well));
-}
-
-:is(.by-screen[data-theme="contrast"], .by-screen[data-theme="wire"]) .by-lit {
-  background: var(--k-well);
+  background: color-mix(in oklab, var(--light, var(--k-well)) 4%, var(--k-well));
 }
 
 /* Out of the flow, so a tall picture never makes a tall tile */
@@ -373,7 +424,7 @@
   top: 20px;
   left: 20px;
   padding: 8px 20px;
-  border-radius: 28px;
+  border-radius: var(--pill);
   background: var(--k-warn-bg);
   color: var(--k-warn);
   font-size: 28px;
@@ -421,7 +472,7 @@
   width: 320px;
   max-width: 100%;
   min-height: 100px;
-  border-radius: 50px;
+  border-radius: var(--pill);
   font-size: 40px;
 }
 
@@ -484,10 +535,6 @@
   background: var(--k-well);
 }
 
-.by-screen:not([data-theme="contrast"], [data-theme="wire"]) .by-tile--lead {
-  background: color-mix(in oklab, var(--light) 4%, var(--k-well));
-}
-
 .by-tile--lead > .by-lit {
   order: 1;
   border-radius: 0;
@@ -538,7 +585,7 @@
 
 .by-tile--wide > .by-lit {
   height: 172px;
-  border-radius: 28px;
+  border-radius: var(--pill);
 }
 
 .by-tile--wide .by-tile__text {
@@ -578,7 +625,7 @@
   width: 100%;
   height: 100px;
   padding: 0 12px;
-  border-radius: 50px;
+  border-radius: var(--pill);
   background: var(--fill);
   font-size: 30px;
   font-weight: 500;
@@ -605,7 +652,7 @@
   gap: 12px;
   min-height: 80px;
   padding: 0 34px;
-  border-radius: 40px;
+  border-radius: var(--pill);
   background: var(--fill);
 }
 
@@ -695,7 +742,7 @@
   height: 48px;
 }
 
-.by-option img {
+.by-option .by-sketch {
   width: 76px;
   height: 70px;
 }
@@ -732,7 +779,7 @@
   gap: 24px;
   min-height: 124px;
   padding: 0 44px;
-  border-radius: 80px;
+  border-radius: var(--pill);
   background: var(--k-blue);
   color: var(--k-on-blue);
   font-size: 36px;
@@ -776,7 +823,8 @@
   min-height: 88px;
   margin-top: auto;
   padding: 0 8px;
-  border-radius: 44px;
+  border-radius: var(--pill);
+  overflow: hidden;
   background: var(--fill);
   font-size: 34px;
   font-weight: 600;
@@ -786,6 +834,11 @@
 
 .by-buy > span {
   padding-left: 24px;
+}
+
+.by-buy:not([data-on], .by-buy--out) .by-buy__add {
+  border-left: var(--rule) solid var(--k-ink) !important;
+  border-radius: 0 !important;
 }
 
 .by-buy--out {
@@ -799,7 +852,13 @@
   place-items: center;
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: var(--pill);
+}
+
+/* The pill cuts what is outside it, so the mark of the cursor goes inside */
+.by-stage .by-buy button:is(:focus-visible, [data-cursor]) {
+  outline-color: currentColor;
+  outline-offset: -8px;
 }
 
 /* The whole pill adds, not only its end */
@@ -811,7 +870,7 @@
 }
 
 .by-buy .by-buy__add::after {
-  border-radius: 44px !important;
+  border-radius: var(--pill) !important;
 }
 
 .by-buy:has(button:active):not([data-on]) {
@@ -846,7 +905,7 @@
   width: 92px;
   height: 52px;
   padding: 0 6px;
-  border-radius: 26px;
+  border-radius: var(--pill);
   background: var(--k-soft);
 }
 
@@ -859,8 +918,8 @@
   content: "";
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: #ffffff;
+  border-radius: max(0px, calc(var(--pill) - 6px));
+  background: var(--k-bg);
   transition: translate 180ms var(--ease-out);
 }
 
@@ -877,7 +936,7 @@
   width: 30px;
   height: 30px;
   margin-left: 45px;
-  color: #123fc2;
+  color: var(--k-blue);
   stroke-width: 3;
 }
 
@@ -891,7 +950,7 @@
   height: 136px;
   margin: 0 var(--edge);
   padding: 0 44px 0 28px;
-  border-radius: 68px;
+  border-radius: var(--pill);
   background: var(--k-blue);
   color: var(--k-on-blue);
   font-size: 34px;
@@ -903,7 +962,7 @@
 .by-foot {
   flex: none;
   height: 168px;
-  margin: 0 var(--edge);
+  margin: 0 var(--edge) 28px;
 }
 
 .by-foot .by-ad--banner {
@@ -943,8 +1002,9 @@
   height: 80px;
   margin-left: -28px;
   border: 4px solid var(--k-blue);
-  border-radius: 50%;
-  background: #ffffff;
+  border-radius: var(--pill);
+  background: var(--k-bg);
+  color: var(--k-ink);
   animation: by-pop 260ms var(--ease-out);
 }
 
@@ -968,6 +1028,7 @@
   flex: none;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   height: 148px;
+  border-top: var(--rule) solid var(--k-line);
   padding: 12px 40px !important;
 }
 
@@ -978,7 +1039,7 @@
   gap: 8px;
   width: 100%;
   height: 100%;
-  border-radius: 24px;
+  border-radius: var(--pill);
   color: var(--k-ink);
   font-size: 28px;
 }
@@ -1044,7 +1105,7 @@
 
 .by-lines > ul:first-child .by-lit {
   height: 124px;
-  border-radius: 28px;
+  border-radius: var(--pill);
 }
 
 .by-lines__text p:first-child {
@@ -1087,7 +1148,8 @@
 
   gap: 28px;
   padding: 44px var(--edge) 32px;
-  border-radius: 48px 48px 0 0;
+  border-radius: 0;
+  border-top: var(--rule) solid var(--k-ink);
   background: var(--k-well);
 }
 
@@ -1133,7 +1195,7 @@
   width: 100%;
   min-height: 160px;
   padding: 24px 48px;
-  border-radius: 80px;
+  border-radius: var(--pill);
   background: var(--k-blue);
   color: var(--k-on-blue);
   font-size: 40px;
@@ -1176,7 +1238,7 @@
   gap: 16px;
   width: 100%;
   height: 112px;
-  border-radius: 56px;
+  border-radius: var(--pill);
   background: var(--fill);
   font-size: 32px;
   font-weight: 500;
@@ -1211,8 +1273,8 @@
 
 .by-closed {
   height: 100%;
-  background: #123fc2;
-  color: #ffffff;
+  background: var(--k-blue);
+  color: var(--k-on-blue);
 }
 
 .by-closed .by-lead {
@@ -1223,7 +1285,7 @@
   width: 240px;
   height: 240px;
   margin-bottom: 80px;
-  border-radius: 64px;
+  border-radius: var(--pill);
 }
 
 .by-closed .by-mark .by-icon {
@@ -1321,7 +1383,7 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 50%;
+  border-radius: var(--pill);
   background: var(--k-well);
 }
 
@@ -1344,7 +1406,7 @@
   align-items: center;
   gap: 24px;
   padding: 28px;
-  border-radius: 32px;
+  border-radius: var(--pill);
   background: var(--k-warn-bg);
   color: var(--k-warn);
   font-size: 34px;
@@ -1357,7 +1419,7 @@
   inset: 0;
   display: flex;
   align-items: flex-end;
-  background: rgb(8 10 18 / 56%);
+  background: rgb(10 10 10 / 48%);
 }
 
 .by-sheet {
@@ -1368,7 +1430,8 @@
   gap: 36px;
   width: 100%;
   padding: 64px var(--edge) 56px;
-  border-radius: 56px 56px 0 0;
+  border-radius: 0;
+  border-top: var(--rule) solid var(--k-ink);
   background: var(--k-card);
   animation: by-rise 260ms var(--ease-out);
 }
@@ -1401,7 +1464,7 @@
   place-items: center;
   width: 160px;
   height: 160px;
-  border-radius: 48px;
+  border-radius: var(--pill);
   background: var(--k-tint);
   color: var(--k-tint-ink);
   font-size: 72px;
@@ -1448,7 +1511,7 @@
   place-items: center;
   width: 72px;
   height: 72px;
-  border-radius: 22px;
+  border-radius: var(--pill);
   background: var(--k-well);
   font-weight: 600;
 }
@@ -1571,6 +1634,13 @@
 /* ——— Campaigns ——— Sized by their own frame, so the operator sees the same preview. */
 
 .by-ad {
+  --s-line: var(--ink);
+  --s-body: var(--paper);
+  --s-tone: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --s-mark: color-mix(in srgb, var(--ink) 42%, var(--paper));
+
+  background: var(--paper);
+  color: var(--ink);
   position: relative;
   container-type: size;
   display: grid;
@@ -1585,7 +1655,7 @@
   grid-template-columns: minmax(0, 1fr) 42%;
   align-items: center;
   height: 228px;
-  border-radius: 40px;
+  border-radius: var(--pill);
 }
 
 .by-preview .by-ad--banner {
@@ -1594,8 +1664,8 @@
 
 .by-ad--none {
   place-items: center;
-  background: #123fc2;
-  color: #ffffff;
+  background: var(--k-blue);
+  color: var(--k-on-blue);
 }
 
 .by-ad--none .by-icon {
@@ -1637,18 +1707,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7cqmin;
   height: 100%;
   min-height: 0;
-  padding: 6cqmin 10cqmin 9cqmin;
+  padding: 0 4cqmin 6cqmin;
 }
 
-.by-ad__pictures img {
+.by-ad__pictures .by-sketch {
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 38%;
+  max-width: 50%;
   height: 100%;
-  object-fit: contain;
+  aspect-ratio: 120 / 140;
 }
 
 .by-ad--banner .by-ad__pictures {
@@ -1656,25 +1725,11 @@
   padding: 12cqh 3cqw;
 }
 
-.by-ad[data-cover] .by-ad__pictures {
-  padding: 0;
-}
-
-.by-ad--start[data-cover] .by-ad__pictures {
-  padding-top: 5cqmin;
-}
-
-.by-ad[data-cover] .by-ad__pictures img {
-  width: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-
-.by-ad[data-motion="short"] .by-ad__pictures img {
+.by-ad[data-motion="short"] .by-ad__pictures .by-sketch {
   animation: by-arrive 900ms var(--ease-out);
 }
 
-.by-ad[data-motion="loop"] .by-ad__pictures img {
+.by-ad[data-motion="loop"] .by-ad__pictures .by-sketch {
   animation: by-sway 1.4s ease-in-out infinite alternate;
 }
 
@@ -1852,6 +1907,7 @@
   --fill: var(--on-well);
 
   padding: 36px 36px 28px;
+  border-left: var(--rule) solid var(--k-ink);
   background: var(--k-well);
 }
 
@@ -2037,11 +2093,11 @@
 .by-screen[data-format="landscape"] .by-sheet {
   width: 1160px;
   padding: 48px;
-  border-radius: 56px 0 0;
+  border-radius: 0;
 }
 
 .by-stage[data-left] .by-sheet {
-  border-radius: 0 56px 0 0 !important;
+  border-radius: 0 !important;
 }
 
 .by-screen[data-format="landscape"] .by-sheet {
@@ -2117,8 +2173,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .by-screen *,
-  .by-hatch img,
-  .by-ad img {
+  .by-hatch :is(img, .by-sketch),
+  .by-ad .by-sketch,
+  .by-coil path {
     animation: none !important;
   }
 }
@@ -2225,6 +2282,10 @@
 
 .by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead .by-tile__open {
   font-size: 42px;
+}
+
+.by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 .by-screen[data-format="landscape"] .by-stage:not([data-large]) .by-tile--lead .by-buy {

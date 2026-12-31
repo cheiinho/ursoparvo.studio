@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { describe, it } from "vitest";
 import {
   INITIAL_CONFIG,
@@ -18,6 +17,7 @@ import {
 } from "./machine";
 import { centsOf, checkPicture, complete, drawnArea, fits, missing } from "./catalogue";
 import { NO_PREFS } from "./prefs";
+import { SKETCHES } from "./sketches";
 
 const COMBO_DISCOUNT = VENUE.vending.combo.discount;
 const run = (actions: Action[], from: Machine = initialMachine()) => actions.reduce(reduce, from);
@@ -81,9 +81,9 @@ describe("kiosk machine", () => {
     for (const text of ["", "abc", "0", "1,234", "-1", "999"]) assert.equal(centsOf(text), null, text);
   });
 
-  it("has a picture for every product", () => {
-    for (const { image } of Object.values(PRODUCTS)) {
-      assert.ok(existsSync(`public/images/kiosk/${image}.webp`), image);
+  it("has a drawing for every product", () => {
+    for (const { sketch } of Object.values(PRODUCTS)) {
+      assert.ok(SKETCHES[sketch].length > 0, sketch);
     }
   });
 
