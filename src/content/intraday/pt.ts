@@ -215,7 +215,7 @@ export const intradayPt: IntradayContent = {
   },
   decisionOne: {
     message:
-      "O design apresentado acrescenta «Activar reforecast» à fila, e nenhuma configuração de detecção. Os requisitos diziam que o cliente não teria configuração no lançamento. Esta página não diz que o interruptor foi lançado.",
+      "O design apresentado acrescenta «Activar reforecast» à fila, e nenhuma configuração de detecção. Os requisitos diziam que o cliente não teria configuração no lançamento. O interruptor foi lançado.",
     control: "Activar reforecast",
     helper: "Quando o dia se afasta do previsto, o sistema substitui a previsão desta fila.",
     existingNote: "Estas já existiam na fila. Não fazem parte da decisão.",

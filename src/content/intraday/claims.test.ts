@@ -75,8 +75,8 @@ describe("intraday claims", () => {
     assert.deepEqual(hits, []);
   });
 
-  it("keeps the not-shipped line and the reconstruction sentence", () => {
-    assert.match(intradayEn.decisionOne.message, /This page does not say the switch shipped/);
+  it("says that the switch went live and keeps the reconstruction sentence", () => {
+    assert.match(intradayEn.decisionOne.message, /The switch went live/);
     assert.match(intradayEn.opening.disclosure, /The screens are reconstructions, with revised text/);
     assert.equal(intradayEn.labels.illustrative, "Illustrative");
   });

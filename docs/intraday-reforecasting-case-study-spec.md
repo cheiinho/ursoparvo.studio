@@ -326,7 +326,7 @@ Purpose. Show the one customer control, the things that were not added, and the 
 
 Visitor question. What does the customer set?
 
-Key message. The presented design adds "Turn on reforecast" to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. This page does not say the switch shipped.
+Key message. The presented design adds "Turn on reforecast" to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. The switch went live (confirmed by the author on 2026-12-31, which settles the points below and in the audit that call it unknown).
 
 Evidence. PDF page 10 and speech slide 10 for the control and the helper. Requirements 5 and 6 for the conflict. Label on the decision: Design decision. Label on the conflict: Requirement.
 

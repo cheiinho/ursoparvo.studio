@@ -212,7 +212,7 @@ export const intradayEn: IntradayContent = {
   },
   decisionOne: {
     message:
-      "The presented design adds “Turn on reforecast” to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. This page does not say the switch shipped.",
+      "The presented design adds “Turn on reforecast” to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. The switch went live.",
     control: "Turn on reforecast",
     helper: "When the day drifts from plan, the system replaces this queue’s forecast.",
     existingNote: "These were already on the queue. They are not part of the decision.",
