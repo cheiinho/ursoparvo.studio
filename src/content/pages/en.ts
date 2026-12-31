@@ -3,20 +3,39 @@ import type { InfoPages } from "./types";
 export const pagesEn: InfoPages = {
   site: {
     title: "This site",
+    detail: "How it was written, made and tested.",
     metaDescription:
-      "How the Urso-Parvo Studio site was written and made: writing rules, components, accessibility and credits.",
-    intro:
-      "How the site was written, built and tested, and who owns the materials it uses.",
+      "How the Urso-Parvo Studio site was written and made: what changed, writing rules, components, tests and credits.",
     sections: [
       {
-        title: "How it is written",
+        title: "What changed",
+        detail: "All six cases now share one page.",
+        items: [
+          {
+            term: "Summary first",
+            detail:
+              "Each case opens with its title, a picture and four lines: problem, role, what was done and outcome. Method, sums and exceptions sit in blocks that open.",
+          },
+          {
+            term: "Shorter pages",
+            detail: "On a phone, five of the cases are now 17% to 36% shorter.",
+          },
+          {
+            term: "One typeface, six sizes",
+            detail: "The text of the site uses a single family in two weights. An automated test refuses a seventh size.",
+          },
+        ],
+      },
+      {
+        title: "Writing",
+        detail: "Short sentences, and only what can be shown.",
         items: [
           {
             term: "One destination, one name",
             detail: "The invitation to talk had four names. One is left: Contact me.",
           },
           {
-            term: "What changed comes first",
+            term: "Say what happened",
             detail:
               "A notice used to say: “Anomaly detected. Reforecast in progress in the affected queues.” It now gives the queue, the time and the gap: “Updating the Support forecast. Between 10:00 and 11:00, contacts ran about 30% above forecast.”",
           },
@@ -29,6 +48,7 @@ export const pagesEn: InfoPages = {
       },
       {
         title: "Components",
+        detail: "Three pieces designed for the cases.",
         items: [
           {
             term: "Gallery",
@@ -48,13 +68,13 @@ export const pagesEn: InfoPages = {
         ],
       },
       {
-        title: "Accessibility",
-        paragraphs: ["The aim is WCAG 2.2 level AA. The site does not claim conformance yet."],
+        title: "Tests",
+        detail: "What was checked, what fails and what is left.",
         items: [
           {
-            term: "What was tested",
+            term: "Accessibility",
             detail:
-              "Every page, in both languages, in light and dark themes, at 320, 390 and 1440 px, by keyboard and with the axe tool, in Chromium.",
+              "The aim is WCAG 2.2 level AA, and the site does not claim conformance yet. Every page was checked by keyboard and with the axe tool, in both languages, in light and dark themes, at 320, 390 and 1440 px, in Chromium.",
           },
           {
             term: "Animation",
@@ -62,18 +82,24 @@ export const pagesEn: InfoPages = {
               "The animation on the home page has a button to stop it. For anyone whose system asks for less motion, it starts stopped.",
           },
           {
-            term: "Still to be tested",
-            detail: "Screen readers, such as VoiceOver and NVDA, and other browsers.",
+            term: "Speed",
+            detail:
+              "In Lighthouse, simulating a phone, the main picture or text of the home page and the cases appears in 2.5 seconds or less.",
           },
           {
-            term: "Known failures",
+            term: "What fails",
             detail:
               "In the Kiosk case, the screen of the machine is larger than a phone, so it is scaled down. Its smallest labels end up at about 10 pixels.",
+          },
+          {
+            term: "Still to be tested",
+            detail: "Screen readers, such as VoiceOver and NVDA, other browsers, and speed on a real phone.",
           },
         ],
       },
       {
         title: "Credits",
+        detail: "Where the typefaces and pictures come from.",
         items: [
           { term: "Typeface", detail: "Apfel Grotezk, by Collletttivo, and Inter in the interfaces of the cases. Both under the SIL Open Font License." },
           { term: "Photography", detail: "Unsplash, in the elo case." },
@@ -90,33 +116,36 @@ export const pagesEn: InfoPages = {
   },
   privacy: {
     title: "Privacy",
+    detail: "No forms. Contact is by email.",
     metaDescription:
       "What data Urso-Parvo Studio receives when you write, and what the site keeps in your browser.",
-    intro: "The site has no forms. Contact is by email.",
     sections: [
       {
-        title: "If you write an email",
+        title: "Your email",
+        detail: "The message does not pass through the site.",
         items: [
           { term: "Who receives it", detail: "João Leite, Urso-Parvo Studio, Coimbra, Portugal." },
           { term: "What data", detail: "Your address and what you write in the message." },
-          { term: "What for", detail: "To reply. The message does not pass through the site." },
+          { term: "What for", detail: "To reply." },
           { term: "Where the site is", detail: "Hosted on Vercel." },
         ],
       },
       {
-        title: "In your browser",
+        title: "Your browser",
+        detail: "No cookies and no visitor analytics.",
         paragraphs: [
-          "The site uses no cookies and no visitor analytics. It keeps in your browser the light or dark theme, if you choose one, and, for a moment, your place on the page when you change language.",
+          "The site keeps in your browser the light or dark theme, if you choose one, and, for a moment, your place on the page when you change language.",
         ],
       },
       {
         title: "Your rights",
+        detail: "The data is still yours.",
         paragraphs: [
           "You can ask to see, correct or delete your data. You can also complain to the CNPD, the Portuguese data protection authority.",
         ],
       },
     ],
     contact: "For any request, write to",
-    reviewed: "Page reviewed on 25 December 2026.",
+    reviewed: "Page reviewed on 31 December 2026.",
   },
 };

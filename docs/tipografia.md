@@ -35,7 +35,7 @@ Fluidos entre 360 e 1440 px, em `src/app/globals.css`. `typography.test.ts` impe
 
 `src/components/Headline.tsx`: o assunto e o contexto na mesma linha, com o mesmo tamanho e o mesmo peso. Só muda a cor, de `--ink` para `--ink-2`.
 
-- Usa-se no H1 da página inicial, na abertura de cada secção, nos cartões de projecto e na abertura de cada caso.
+- Usa-se na abertura e nas secções de cada caso, no caso seguinte, no contacto, em «Este site» e em «Privacidade».
 - Não se usa em H3, tabelas, botões, legendas nem texto corrido.
 - O assunto tem 1 a 3 palavras. O contexto é um facto concreto, até cerca de 10 palavras. A frase lê-se bem sem a cor.
 

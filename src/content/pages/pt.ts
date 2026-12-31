@@ -3,13 +3,32 @@ import type { InfoPages } from "./types";
 export const pagesPt: InfoPages = {
   site: {
     title: "Este site",
+    detail: "Como foi escrito, feito e testado.",
     metaDescription:
-      "Como foi escrito e feito o site do Urso-Parvo Studio: regras de escrita, componentes, acessibilidade e créditos.",
-    intro:
-      "Como o site foi escrito, construído e testado, e de quem são os materiais que usa.",
+      "Como foi escrito e feito o site do Urso-Parvo Studio: o que mudou, regras de escrita, componentes, testes e créditos.",
     sections: [
       {
-        title: "Como se escreve aqui",
+        title: "O que mudou",
+        detail: "Os seis casos seguem agora a mesma página.",
+        items: [
+          {
+            term: "Resumo primeiro",
+            detail:
+              "Cada caso abre com o título, uma imagem e quatro linhas: problema, papel, o que se fez e resultado. O método, as contas e as excepções estão em blocos que se abrem.",
+          },
+          {
+            term: "Páginas mais curtas",
+            detail: "Num telemóvel, cinco dos casos ficaram entre 17% e 36% mais curtos.",
+          },
+          {
+            term: "Uma letra, seis tamanhos",
+            detail: "O texto do site usa uma só família, em dois pesos. Um teste automático recusa um sétimo tamanho.",
+          },
+        ],
+      },
+      {
+        title: "Escrita",
+        detail: "Frases curtas, e só o que se pode provar.",
         items: [
           {
             term: "Um destino, um nome",
@@ -17,7 +36,7 @@ export const pagesPt: InfoPages = {
               "O convite ao contacto tinha quatro nomes. Ficou um: Contacte-me.",
           },
           {
-            term: "Primeiro o que mudou",
+            term: "Dizer o que aconteceu",
             detail:
               "Um aviso dizia: «Anomalia detectada. Reprevisão em curso nas filas afectadas.» Agora diz a fila, a hora e a diferença: «A actualizar a previsão de Suporte. Entre as 10:00 e as 11:00, os contactos ficaram cerca de 30% acima do previsto.»",
           },
@@ -30,6 +49,7 @@ export const pagesPt: InfoPages = {
       },
       {
         title: "Componentes",
+        detail: "Três peças desenhadas para os casos.",
         items: [
           {
             term: "Galeria",
@@ -49,15 +69,13 @@ export const pagesPt: InfoPages = {
         ],
       },
       {
-        title: "Acessibilidade",
-        paragraphs: [
-          "O objectivo é o nível AA das WCAG 2.2. O site ainda não declara conformidade.",
-        ],
+        title: "Testes",
+        detail: "O que se verificou, o que falha e o que falta.",
         items: [
           {
-            term: "O que se testou",
+            term: "Acessibilidade",
             detail:
-              "Todas as páginas, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, com teclado e com a ferramenta axe, no Chromium.",
+              "O objectivo é o nível AA das WCAG 2.2, e o site ainda não declara conformidade. Todas as páginas foram verificadas com teclado e com a ferramenta axe, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, no Chromium.",
           },
           {
             term: "Animações",
@@ -65,18 +83,24 @@ export const pagesPt: InfoPages = {
               "A animação da página inicial tem um botão para parar. Para quem pede menos movimento no sistema, começa parada.",
           },
           {
-            term: "O que falta testar",
-            detail: "Leitores de ecrã, como o VoiceOver e o NVDA, e outros browsers.",
+            term: "Velocidade",
+            detail:
+              "No Lighthouse, a simular um telemóvel, a imagem ou o texto principal da página inicial e dos casos aparece em 2,5 segundos ou menos.",
           },
           {
-            term: "O que se sabe que falha",
+            term: "O que falha",
             detail:
               "No caso Quiosque, o ecrã da máquina é maior do que um telemóvel e aparece reduzido. As etiquetas mais pequenas ficam com cerca de 10 píxeis.",
+          },
+          {
+            term: "O que falta testar",
+            detail: "Leitores de ecrã, como o VoiceOver e o NVDA, outros browsers e a velocidade num telemóvel real.",
           },
         ],
       },
       {
         title: "Créditos",
+        detail: "De onde vêm a letra e as imagens.",
         items: [
           { term: "Letra", detail: "Apfel Grotezk, do Collletttivo, e Inter nas interfaces dos casos. Ambas com licença SIL Open Font." },
           { term: "Fotografia", detail: "Unsplash, no caso elo." },
@@ -93,33 +117,36 @@ export const pagesPt: InfoPages = {
   },
   privacy: {
     title: "Privacidade",
+    detail: "Sem formulários. O contacto faz-se por email.",
     metaDescription:
       "Que dados recebe o Urso-Parvo Studio quando lhe escreve e o que o site guarda no browser.",
-    intro: "O site não tem formulários. O contacto faz-se por email.",
     sections: [
       {
-        title: "Se escrever um email",
+        title: "O seu email",
+        detail: "A mensagem não passa pelo site.",
         items: [
           { term: "Quem recebe", detail: "João Leite, Urso-Parvo Studio, Coimbra." },
           { term: "Que dados", detail: "O seu endereço e o que escrever na mensagem." },
-          { term: "Para quê", detail: "Para responder. A mensagem não passa pelo site." },
+          { term: "Para quê", detail: "Para responder." },
           { term: "Onde está o site", detail: "Alojado na Vercel." },
         ],
       },
       {
-        title: "No seu browser",
+        title: "O seu browser",
+        detail: "Sem cookies nem estatísticas de visita.",
         paragraphs: [
-          "O site não usa cookies nem estatísticas de visita. Guarda no browser o tema claro ou escuro, se o escolher, e, por um instante, o ponto da página em que estava ao mudar de língua.",
+          "O site guarda no browser o tema claro ou escuro, se o escolher, e, por um instante, o ponto da página em que estava ao mudar de língua.",
         ],
       },
       {
         title: "Os seus direitos",
+        detail: "Os dados continuam a ser seus.",
         paragraphs: [
           "Pode pedir para ver, corrigir ou apagar os seus dados. Pode também apresentar queixa à CNPD, a Comissão Nacional de Protecção de Dados.",
         ],
       },
     ],
     contact: "Para qualquer pedido, escreva para",
-    reviewed: "Página revista em 25 de Dezembro de 2026.",
+    reviewed: "Página revista em 31 de Dezembro de 2026.",
   },
 };
