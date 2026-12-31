@@ -35,7 +35,7 @@ const FILM =
 
 const whatifs: WhatIfs = {
   head: { subject: "Edge cases.", detail: "Six situations and what elo does in each one." },
-  lede: "The first four answers are in the product. The last two are designed and waiting for launch.",
+  lede: "The product already handles the first four [[edge-case|edge cases]]. The answers to the last two are designed and waiting for launch.",
   riskLabel: "What can go wrong",
   answerLabel: "What elo does",
   items: [
@@ -97,12 +97,12 @@ export const eloEn: EloContent = {
       {
         term: "My role",
         detail:
-          "My own project, from 2026. I did the brand, the product design and the code.",
+          "My own project, from 2026. I did the brand, the [[product-design|product design]] and the code.",
       },
       {
         term: "How it was made",
         detail:
-          "Brand, website and booking page, in 10 weeks. Clients book without an account. The free plan includes 30 bookings a month, with 0% commission.",
+          "Brand, website and booking page, in 10 weeks.[^weeks] Clients book without an account. The free plan includes 30 bookings a month, with 0% commission.",
       },
       {
         term: "Current status",
@@ -113,8 +113,14 @@ export const eloEn: EloContent = {
     pictureAlt:
       FILM,
     disclosure:
-      "The author’s own project, live at bookwithelo.com.",
+      "My own project, live at bookwithelo.com.",
   },
+
+  notes: [
+    { id: "weeks", text: "From the first commit to the last, May to July 2026." },
+    { id: "booking-time", text: "Worked out at 6 minutes per booking, an estimate from talks with the professionals testing elo. It was not measured." },
+    { id: "commission", text: "The 20% commission is the reference used in the project to compare models, not the price of a particular service." },
+  ],
   hero: {
     film: FILM,
     pause: "Stop the film",
@@ -144,7 +150,7 @@ export const eloEn: EloContent = {
         { from: "pro", text: "€15, half an hour. I have Thursday at 10:30 or 16:00." },
         { from: "client", text: "Could you do Thursday at 11:00?" },
         { from: "pro", text: "11:00 is taken. Only 10:30 or 16:00." },
-        { from: "client", text: "Ok, 10:30 then." },
+        { from: "client", text: "OK, 10:30 then." },
         { from: "pro", text: "You are booked. What is your name?" },
         { from: "client", text: "Ana. Thank you." },
       ],
@@ -161,7 +167,7 @@ export const eloEn: EloContent = {
       result: "a month agreeing on times, or {afternoons} afternoons of work.",
       resultOne: "a month agreeing on times, or one afternoon of work.",
       resultNone: "a month agreeing on times, less than an afternoon.",
-      note: "Worked out at 6 minutes per booking, an estimate from talks with the professionals testing elo.",
+      note: "Worked out at 6 minutes per booking.[^booking-time]",
     },
   },
   idea: {
@@ -196,7 +202,7 @@ export const eloEn: EloContent = {
   name: {
     head: { subject: "Name and logo.", detail: "What the name means and how the letters are drawn." },
     body: "Elo is Portuguese for the link in a chain, the ring that joins the other two. The word also sounds like a greeting, so the message professionals send with their link starts with “Elo!”.",
-    logo: "The logo has one gesture per letter, with the even thickness of a marker pen. The letters do not touch, but they fit: the foot of the “l” passes under the “o” and holds it.",
+    logo: "Each letter of the logo is drawn in a single gesture, with the even thickness of a marker pen. The letters do not touch. The foot of the “l” passes under the “o”.",
     crop: "Enlarged, the line of the logo is used as illustration and connects the brand to the photographs.",
   },
   look: {
@@ -254,7 +260,7 @@ export const eloEn: EloContent = {
       { before: "A booking tool for small businesses", after: "Your booking page" },
       { before: "Get started in a few minutes", after: "In ten minutes you have a page of your own." },
     ],
-    pairsLabel: "From the first version to the final voice",
+    pairsLabel: "First and final version of each sentence",
   },
   uses: {
     window: { lines: ["Closed.", "But you can", "book."], detail: "Point your camera and pick a time." },
@@ -287,7 +293,7 @@ export const eloEn: EloContent = {
     },
     book: {
       title: "Brand book",
-      detail: "The idea, the system and the rules for using it.",
+      detail: "The concept, the system and the rules for using it.",
       action: "Open the brand book",
       format: "PDF, 14 pages",
       href: "/elo/elo-brand-book.pdf",
@@ -405,7 +411,7 @@ export const eloEn: EloContent = {
         flat: { title: "elo today", detail: "Free up to 30 bookings, then €14.95 a month" },
       },
       share: "{share}% of what comes in",
-      note: "An example for one person, where one client in five is new. The 20% is the reference used in the project. The first idea charged 0.9% and €0.05 per payment.",
+      note: "An example for one person, where one client in five is new and the commission is 20%.[^commission] The first idea of elo charged 0.9% and €0.05 per payment.",
     },
     plansTitle: "Plans",
     perMonth: "a month",
@@ -426,7 +432,7 @@ export const eloEn: EloContent = {
     states: [
       { title: "Pay in person", detail: "The money goes from the client to the professional. elo does not touch it.", state: "Working" },
       { title: "Monthly price by Stripe", detail: "The service that charges the card, renews and sends the professional an invoice.", state: "Built" },
-      { title: "Deposit by MB WAY", detail: "The client approves it on the phone, as with other purchases in Portugal. The website shows it as “soon”.", state: "Designed" },
+      { title: "Deposit by MB WAY", detail: "The client approves the payment in the [[mb-way|MB WAY]] app. The website shows it as “soon”.", state: "Designed" },
     ],
     lab: {
       title: "What a deposit changes",
@@ -455,19 +461,19 @@ export const eloEn: EloContent = {
       total: "{n} commits",
       day: "{day}: {n} commits",
       dayOne: "{day}: 1 commit",
-      note: "A commit is a change saved in the code. Only days with changes are shown.",
+      note: "Only days with [[commit|commits]] are shown.",
       stages: [
         { title: "Prototype", when: "5 to 7 May", detail: "Lovable generates the first version from written requests. On the third day the code moves to its own repository, with its own database." },
         { title: "Brand and price", when: "8 to 18 May", detail: "Typeface, colour and copy change several times. An opening screen comes and goes on the same day." },
-        { title: "Written rules", when: "19 to 24 May", detail: "The voice, the design system and the typography rule go into files that the AI reads before it works." },
+        { title: "Written rules", when: "19 to 24 May", detail: "The voice, the [[design-system|design system]] and the typography rule go into files that the AI reads before it works." },
         { title: "Review and simplification", when: "25 May to 7 June", detail: "Audits on the phone, a simpler dashboard and price lists read from a photo." },
         { title: "Refinement", when: "12 June to 14 July", detail: "Few changes. The home page settles on seven parts." },
       ],
     },
-    stepsTitle: "Where AI was useful",
+    stepsTitle: "Where I used AI",
     steps: [
       { title: "Think", detail: "Argue against the idea, compare pricing models and walk through the cases that could go wrong." },
-      { title: "Plan", detail: "Settle on paper what gets done, what does not and why, before moving to code." },
+      { title: "Plan", detail: "Write down what gets done, what does not and why, before moving to code." },
       { title: "Build", detail: "Move in small steps, with 187 automated tests looking for mistakes." },
       { title: "Review", detail: "Audit accessibility, copy and booking rules, and fix what fails." },
     ],
@@ -477,7 +483,7 @@ export const eloEn: EloContent = {
       leave: "Left",
       items: [
         { idea: "An opening screen with an animated logo", stays: false, when: "8 May", why: "It was one more wait before the page. It came and went on the same day." },
-        { idea: "Booking without an account", stays: true, when: "From the start", why: "This was the original idea. With an account, elo would be one more service like the others." },
+        { idea: "Booking without an account", stays: true, when: "From the start", why: "This was the original idea. Creating an account was one of the steps to avoid." },
         { idea: "A charge on each payment", stays: false, when: "20 May", why: "It weighed more on those who earned less: 2.3% of what a barber takes in, against 0.6% in a large salon." },
         { idea: "A public directory of every professional", stays: false, when: "20 May", why: "Search was not ready to be useful to anyone arriving there. It has been hidden since." },
         { idea: "A calculator of lost revenue", stays: false, when: "1 June", why: "It mixed money, no-shows and profit. It now answers one question: how much time is lost." },
@@ -535,7 +541,7 @@ export const eloEn: EloContent = {
         "Open the paid plans to people on the waiting list",
         "MB WAY deposit",
         "WhatsApp reminders",
-        "Count the bookings made without a conversation",
+        "Count the bookings made without messages",
       ],
     },
     limitsTitle: "What is not known",

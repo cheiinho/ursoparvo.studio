@@ -3,7 +3,7 @@ import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
   meta: {
-    title: "Carpool · Caso de estudo de pesquisa com utilizadores · Urso-Parvo Studio",
+    title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
     description:
       "UX research sobre um serviço interno de reserva de carros. Este caso explica a pesquisa, as conclusões e porque a nova plataforma não foi construída.",
   },
@@ -26,17 +26,17 @@ export const carpoolPt: CarpoolContent = {
       {
         term: "O meu papel",
         detail:
-          "UX research e service design, em 2024.",
+          "[[ux-research|UX research]] e [[service-design|service design]], em 2024.",
       },
       {
         term: "Como foi feito",
         detail:
-          "Contextual inquiry, 5 entrevistas e uma heuristic evaluation. O trabalho deu 5 conclusões com recomendações, um modelo do serviço e 3 personas.",
+          "[[contextual-inquiry|Contextual inquiry]], 5 entrevistas[^interviews] e uma [[heuristic-evaluation|heuristic evaluation]]. O trabalho deu 5 conclusões com recomendações, um modelo do serviço e 3 [[persona|personas]].",
       },
       {
         term: "Estado actual",
         detail:
-          "A pesquisa concluiu que o problema principal era a falta de carros. A plataforma, prevista para 6 a 12 meses de trabalho, não foi construída.",
+          "A pesquisa concluiu que o problema principal era a falta de carros. A plataforma, prevista para 6 a 12 meses de trabalho,[^months] não foi construída.",
       },
     ],
     pictureAlt:
@@ -44,6 +44,11 @@ export const carpoolPt: CarpoolContent = {
     disclosure:
       "Caso anonimizado, com interfaces reconstruídas. A imagem é uma exploração de design feita a partir das recomendações.",
   },
+
+  notes: [
+    { id: "interviews", text: "Amostra pequena e qualitativa. As cinco pessoas usavam o serviço em lazer, por isso a reserva para trabalho não foi estudada." },
+    { id: "months", text: "Estimativa conhecida no projecto, não um dado da pesquisa." },
+  ],
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
@@ -66,7 +71,7 @@ export const carpoolPt: CarpoolContent = {
   },
   brief: {
     head: { subject: "Problema.", detail: "O plano era uma plataforma nova." },
-    body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e o plano assentava neste raciocínio. A pesquisa começou por o testar.",
+    body: "Era um serviço interno, numa empresa com milhares de colaboradores. O plano previa seis a doze meses de trabalho e assentava no raciocínio em baixo. A pesquisa começou por testar esse raciocínio.",
     chain: [
       "A experiência de reserva é o problema",
       "Constrói-se uma nova plataforma",
@@ -164,7 +169,7 @@ export const carpoolPt: CarpoolContent = {
           "Entre reservas seguidas, faltava tempo para carregar ou inspeccionar.",
           "Ninguém via quanto tempo faltava.",
         ],
-        implication: "Uma vaga livre no calendário nem sempre era um carro que podia sair.",
+        implication: "O calendário não contava com o tempo de preparação entre reservas.",
         recommendation: [
           "Mostrar o estado e o tempo de carregamento.",
           "Contar esse tempo no que pode ser reservado.",
@@ -304,28 +309,28 @@ export const carpoolPt: CarpoolContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
-    lede: "O projecto deixou-as em aberto. As respostas são propostas de design, por testar.",
+    lede: "O projecto deixou estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
-        title: "E se o carro voltar tarde?",
+        title: "O carro volta tarde",
         risk: "A pessoa seguinte chega ao parque e não há carro.",
         answer: "A hora a que o carro fica pronto é recalculada quando se sabe do atraso. A pessoa seguinte é avisada antes de sair de casa e escolhe: outro carro, ou esperar.",
         look: { label: "Atrasar a devolução no ecrã", target: "finding-ready" },
       },
       {
-        title: "E se a pessoa não aparecer?",
+        title: "A pessoa não aparece",
         risk: "O carro fica parado, com gente à espera de uma vaga.",
         answer: "Passado o tempo de tolerância, a reserva termina e o carro é oferecido a quem está na lista de espera. Quantos minutos são é uma decisão da equipa da frota.",
       },
       {
-        title: "E se duas pessoas quiserem o último carro?",
+        title: "Duas pessoas querem o último carro",
         risk: "As duas vêem o carro livre, e uma só descobre no fim que o perdeu.",
         answer: "Fica com ele quem confirmar primeiro. A outra pessoa não recomeça: as datas mantêm-se, com as vagas mais próximas e a lista de espera.",
       },
       {
-        title: "E se o carro voltar com danos ou sem carga?",
+        title: "O carro volta com danos ou sem carga",
         risk: "A pessoa seguinte encontra o problema, e pode ser responsabilizada por ele.",
         answer: "O estado e a carga registam-se na entrega e no levantamento. O carro só volta a aparecer livre depois da inspecção.",
       },

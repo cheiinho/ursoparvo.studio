@@ -7,7 +7,7 @@
  * fictional interfaces built from documented behaviour.
  */
 import type { CarId, CarStatus, ChargeState } from "./board";
-import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseNote, CaseOpening, Estimate, WhatIfs } from "@/content/case";
 import type { TwoTone } from "@/content/dict/types";
 
 export type EvidenceKind =
@@ -52,6 +52,7 @@ export type CarpoolContent = {
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
   opening: CaseOpening;
+  notes: readonly CaseNote[];
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;

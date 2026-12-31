@@ -9,28 +9,28 @@ import type { IntradayContent, Solution } from "./types";
 const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | "line" | "look" | "explore">> = {
   allow: {
     head: { subject: "Permitir.", detail: "O reforecast liga-se ou desliga-se em cada fila." },
-    statement: "Um único interruptor na fila, e nenhuma configuração de detecção.",
-    line: "O cliente decide que filas podem ser reprevistas, não como a detecção funciona.",
+    statement: "Um único interruptor na fila. Não há configurações de detecção.",
+    line: "O cliente decide que filas podem ter reforecast. Não decide como a detecção funciona.",
     look: "O interruptor fica por cima das configurações que a fila já tinha.",
     explore: [
-      "Use o interruptor Activar reprevisão. A etiqueta no topo alterna entre Reprevisão activa e Reprevisão inactiva.",
-      "Abra Configurações existentes da fila. As configurações anteriores estão lá, inalteradas: a reprevisão não acrescenta configurações de detecção.",
+      "Use o interruptor Activar reforecast. A etiqueta no topo alterna entre Reforecast activo e Reforecast inactivo.",
+      "Abra Configurações existentes da fila. As configurações anteriores estão lá, inalteradas: o reforecast não acrescenta configurações de detecção.",
     ],
   },
   announce: {
     head: { subject: "Anunciar.", detail: "Onde aparece o aviso de uma nova previsão." },
-    statement: "A reprevisão anuncia-se nas páginas que mostram a previsão e no centro de notificações.",
-    line: "As verificações não geram avisos. Só uma reprevisão avisa.",
-    look: "O banner nomeia a fila e o período afectados. O sino tem o mesmo aviso, por ler.",
+    statement: "O aviso aparece nas páginas que mostram a previsão e no centro de notificações.",
+    line: "As verificações não geram avisos. Só um reforecast gera.",
+    look: "O banner indica a fila e o período afectados. O sino mostra o mesmo aviso, por ler.",
     explore: [
-      "Leia o banner. Nomeia a fila e o período afectados enquanto a reprevisão decorre.",
+      "Leia o banner. Indica a fila e o período afectados enquanto o reforecast decorre.",
       "Abra Notificações, em cima à direita. O mesmo aviso está lá, por ler. Fechar notificações devolve-o ao sino.",
-      "Marque Aplicar filtro. A fila Encomendas, que a reprevisão não toca, sai da previsão.",
+      "Marque Aplicar filtro. A fila Encomendas, que o reforecast não altera, sai da previsão.",
     ],
   },
   replace: {
     head: { subject: "Substituir.", detail: "O que acontece quando o reforecast termina." },
-    statement: "Quando a reprevisão termina, a nova linha é a previsão, e o aviso aponta o que verificar.",
+    statement: "Quando o reforecast termina, a nova linha passa a ser a previsão e o aviso diz o que verificar.",
     line: "Depois da actualização, o planeador ainda tem de decidir se há gente suficiente.",
     look: "O estado diz Previsão actualizada, e o banner leva ao problema.",
     explore: [
@@ -40,9 +40,9 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
   },
   compare: {
     head: { subject: "Comparar.", detail: "A previsão anterior e a nova, no mesmo gráfico." },
-    statement: "A previsão original fica como referência, para o planeador pôr as duas linhas lado a lado.",
+    statement: "A previsão original fica guardada como baseline, para o planeador comparar as duas linhas.",
     line: "A linha anterior mostra o tamanho da mudança.",
-    look: "A linha tracejada é a previsão que esta substituiu. Desligue a comparação para a perder.",
+    look: "A linha tracejada é a previsão anterior. Desligue a comparação para a esconder.",
     explore: [
       "Desligue e volte a ligar Mostrar previsão anterior. A linha tracejada é a previsão que esta substituiu.",
       "Abra os valores por baixo do gráfico para ler as duas linhas numa tabela.",
@@ -52,7 +52,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
     head: { subject: "Localizar.", detail: "Abrir o período afectado na previsão ou no horário." },
     statement: "A partir do problema, uma acção abre o período afectado na previsão, e outra abre-o no horário.",
     line: "Para agir, o planeador precisa da hora e das pessoas que já estão no turno.",
-    look: "Qualquer dos botões leva-o, e ao foco do teclado, directamente às 10:00 a 11:00.",
+    look: "Os dois botões abrem o período das 10:00 às 11:00 e levam para lá o foco do teclado.",
     explore: [
       "Seleccione Mostrar este período na previsão, ou Mostrar este período no horário. O foco passa para o título 10:00 a 11:00.",
       "Use Problemas de previsão para voltar, ou a navegação à esquerda.",
@@ -64,16 +64,16 @@ const en = intradayEn;
 const constraintsPt = [
   "Só o próprio dia, no fuso horário da conta.",
   "Verificar ao longo do dia, pelo menos a cada 30 minutos. Uma verificação não é uma nova previsão.",
-  "Só reprever quando os valores reais divergem da previsão, durante vários períodos, e não numa fila de baixo volume. O limiar, o número de períodos e o mínimo de volume ficaram por definir.",
-  "Usar um método diferente da previsão normal. Manter a original como referência.",
+  "Só fazer um reforecast quando os valores reais divergem da previsão, durante vários períodos, e não numa fila de baixo volume. O limiar, o número de períodos e o mínimo de volume ficaram por definir.",
+  "Usar um método diferente da previsão normal. Manter a original como baseline.",
   "Pôr a nova previsão em Previsão, no horário e em Indicadores, e enviá-la para os relatórios. Desencadear uma simulação de horários. O resultado da simulação não está no material de design.",
-  "Sem configuração da detecção pelo cliente no lançamento. Uma flag para clientes seleccionados. Self-service mais tarde.",
+  "Sem configuração da detecção pelo cliente no lançamento. Uma [[feature-flag|flag]] para clientes seleccionados. Self-service mais tarde.",
 ];
 
 export const intradayPt: IntradayContent = {
   ...en,
   meta: {
-    title: "Intraday Reforecasting · Caso de estudo de design de produto · Urso-Parvo Studio",
+    title: "Intraday Reforecasting · Caso de estudo de product design · Urso-Parvo Studio",
     description:
       "Num contact centre, a previsão de contactos pode ser actualizada a meio do dia. Este caso explica como o planeador activa essa função, vê a mudança e a compara com a previsão anterior.",
   },
@@ -117,7 +117,7 @@ export const intradayPt: IntradayContent = {
   },
   problem: {
     head: { subject: "Problema.", detail: "A previsão deixa de corresponder ao dia." },
-    lede: "Um planeador usa a previsão para decidir quantas pessoas trabalham. Um reforecast corrige os números a meio do dia, mas também muda o plano sem o planeador o ter pedido.",
+    lede: "Um planeador usa a previsão para decidir quantas pessoas trabalham. Um [[reforecast|reforecast]] corrige os números a meio do dia, mas também muda o plano sem o planeador o ter pedido.",
     situations: [
       { title: "Falta gente", detail: "São 9:00 e o primeiro turno faltou por doença. Como fica o resto do dia?" },
       { title: "O pico é ao almoço", detail: "O volume sobe durante umas horas e depois cai." },
@@ -132,16 +132,16 @@ export const intradayPt: IntradayContent = {
     lede: "O design tinha de separar as duas coisas. Uma verificação não gera aviso. Uma mudança na previsão gera.",
     facts: [
       { title: "Só o próprio dia", detail: "No fuso horário da conta." },
-      { title: "A cada 30 minutos", detail: "Uma verificação. A maioria não muda nada." },
+      { title: "A cada 30 minutos", detail: "Uma verificação.[^checks] A maioria não muda nada." },
       { title: "Só se o desvio se mantém", detail: "Vários períodos, numa fila com volume suficiente." },
-      { title: "A nova é a previsão", detail: "A original fica guardada como referência." },
+      { title: "A nova previsão substitui a anterior", detail: "A original fica guardada como [[baseline|baseline]]." },
     ],
     morningTitle: "Uma manhã, passo a passo",
     morning: [
       { title: "09:30", detail: "Verificação. Tudo dentro do previsto." },
       { title: "10:30", detail: "O desvio começou, mas ainda não se manteve." },
-      { title: "11:00", detail: "O desvio mantém-se. Pode reprever.", marked: true },
-      { title: "Reprevisão em curso", detail: "O planeador é avisado.", marked: true },
+      { title: "11:00", detail: "O desvio mantém-se. O reforecast pode começar.", marked: true },
+      { title: "Reforecast em curso", detail: "O planeador é avisado.", marked: true },
       { title: "Previsão actualizada", detail: "A nova linha vale das 11:00 em diante.", marked: true },
     ],
   },
@@ -152,17 +152,17 @@ export const intradayPt: IntradayContent = {
       {
         term: "O que é e para quem",
         detail:
-          "Uma função para contact centres que substitui a previsão quando o dia se afasta do que estava previsto. É para quem planeia quantas pessoas trabalham em cada hora.",
+          "Uma função para [[contact-centre|contact centres]] que substitui a previsão quando o dia se afasta do que estava previsto. É para quem planeia quantas pessoas trabalham em cada hora.",
       },
       {
         term: "O meu papel",
         detail:
-          "Product design, no segundo trimestre de 2023.",
+          "[[product-design|Product design]], no segundo trimestre de 2023.",
       },
       {
         term: "Como foi feito",
         detail:
-          "Um protótipo high-fidelity com um interruptor por fila, avisos em três páginas e o período afectado marcado no horário da equipa.",
+          "Um protótipo [[high-fidelity|high-fidelity]] com um interruptor por [[queue|fila]], avisos em três páginas e o período afectado marcado no horário da equipa.",
       },
       {
         term: "Estado actual",
@@ -175,6 +175,11 @@ export const intradayPt: IntradayContent = {
     disclosure:
       "Caso anonimizado: os números não são os da empresa. Os ecrãs são reconstruções, com textos revistos.",
   },
+
+  notes: [
+    { id: "checks", text: "Intervalo máximo indicado nos requisitos. O limiar que activa um reforecast ficou por definir." },
+    { id: "companies", text: "Uma nota posterior refere três empresas. As conversas não estão documentadas." },
+  ],
   brief: {
     note: "Os requisitos tratam isto como mitigação: nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha: automatizar por fila, ou deixar alguém decidir quando correr.",
     constraints: constraintsPt,
@@ -198,8 +203,8 @@ export const intradayPt: IntradayContent = {
       },
       {
         id: 4,
-        clock: "Reprevisão em curso",
-        stateName: "Reprevisão em curso",
+        clock: "Reforecast em curso",
+        stateName: "Reforecast em curso",
       },
       {
         id: 5,
@@ -210,8 +215,8 @@ export const intradayPt: IntradayContent = {
   },
   decisionOne: {
     message:
-      "O design apresentado acrescenta \"Activar reprevisão\" à fila, e nenhuma configuração de detecção. Os requisitos diziam que o cliente não teria configuração no lançamento. Esta página não diz que o interruptor foi lançado.",
-    control: "Activar reprevisão",
+      "O design apresentado acrescenta «Activar reforecast» à fila, e nenhuma configuração de detecção. Os requisitos diziam que o cliente não teria configuração no lançamento. Esta página não diz que o interruptor foi lançado.",
+    control: "Activar reforecast",
     helper: "Quando o dia se afasta do previsto, o sistema substitui a previsão desta fila.",
     existingNote: "Estas já existiam na fila. Não fazem parte da decisão.",
     existingValue: "Configuração existente",
@@ -227,7 +232,7 @@ export const intradayPt: IntradayContent = {
     ],
     start: "A actualizar a previsão de Suporte. Entre as 10:00 e as 11:00, os contactos ficaram cerca de 30% acima do previsto.",
     completed: "Suporte tem uma nova previsão a partir das 11:00. Confirme se há gente suficiente.",
-    nothingToReport: "Nenhuma reprevisão a assinalar.",
+    nothingToReport: "Nenhum reforecast a assinalar.",
     earlier: "Aviso anterior",
     applyFilter: "Aplicar filtro",
     affected: "Fila afectada: Suporte.",
@@ -262,37 +267,37 @@ export const intradayPt: IntradayContent = {
     columns: { time: "Hora", previous: "Anterior", current: "Actual", actual: "Real" },
   },
   validation: {
-    body: "O protótipo foi de alta fidelidade desde cedo, para mostrar a empresas clientes antes da construção.",
+    body: "O protótipo foi high-fidelity desde cedo, para mostrar a empresas clientes antes da construção.[^companies]",
     paragraphs: [
-      "A equipa trabalhou directamente com empresas clientes para ter esse feedback cedo. Uma nota posterior fala em três. As conversas não estão documentadas: não há número de sessões, citações nem lista do que mudou.",
-      "O que foi mostrado às pessoas foi o fluxo desta página: um controlo na fila, um anúncio, uma comparação, um problema, um período. O que não ficou estabelecido: se os planeadores sabiam dizer porque começou uma execução, se o banner era notado, se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação, e se a precisão se aproximou do alvo.",
+      "A equipa trabalhou directamente com empresas clientes para ter esse feedback cedo. Não há número de sessões, citações nem lista do que mudou.",
+      "Às pessoas foi mostrado o fluxo desta página: um controlo na fila, um aviso, uma comparação, um problema e um período. Ficou por saber se os planeadores sabiam dizer porque tinha começado um reforecast e se reparavam no banner. Também ficou por saber se o caminho era mais rápido do que procurar, o que o horário fez depois da simulação e se a precisão se aproximou do alvo.",
     ],
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
-    lede: "O material do projecto deixa-as em aberto. As respostas são propostas de design, por testar com planeadores.",
+    lede: "O material do projecto deixa estes [[edge-case|edge cases]] em aberto. As respostas são propostas de design, por testar com planeadores.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
-        title: "E se os dados em directo falharem?",
+        title: "Os dados em directo falham",
         risk: "Zero contactos parece um dia calmo. O sistema baixava a previsão e deixava a tarde sem gente.",
-        answer: "Falta de dados não é falta de contactos. As verificações param, a previsão fica como estava e o aviso diz a que horas chegaram os últimos dados.",
+        answer: "O sistema distingue falta de dados de falta de contactos. As verificações param, a previsão fica como estava e o aviso diz a que horas chegaram os últimos dados.",
       },
       {
-        title: "E se o pico acabar logo a seguir?",
+        title: "O pico acaba logo a seguir",
         risk: "A tarde fica dimensionada para um volume que já não existe.",
-        answer: "As verificações continuam. Se o dia voltar ao normal e aí se mantiver, há nova reprevisão, e o aviso diz qual substitui. A previsão da manhã fica sempre como referência.",
+        answer: "As verificações continuam. Se o dia voltar ao normal e aí se mantiver, há novo reforecast, e o aviso diz qual substitui. A previsão da manhã fica sempre como baseline.",
         look: { label: "Ver a previsão anterior", target: "compare" },
       },
       {
-        title: "E se o planeador já tiver mexido nos turnos?",
+        title: "O planeador já mexeu nos turnos",
         risk: "A nova previsão chega depois da decisão, e ninguém sabe se ela ainda serve.",
-        answer: "A reprevisão não altera os turnos. O aviso leva às horas mudadas desde a previsão anterior, e o planeador confirma ou corrige.",
+        answer: "O reforecast não altera os turnos. O aviso leva às horas mudadas desde a previsão anterior, e o planeador confirma ou corrige.",
         look: { label: "Ver o período no horário", target: "locate" },
       },
       {
-        title: "E se o planeador não concordar?",
+        title: "O planeador não concorda",
         risk: "Deixa de confiar nos números e desliga a fila inteira.",
         answer: "Volta à previsão anterior com uma só acção, para aquele dia. A fila continua activa e fica registado quem mudou e quando.",
       },
@@ -355,9 +360,9 @@ export const intradayPt: IntradayContent = {
     account: "Conta",
     day: "Dia",
     viewForecast: "Ver previsão",
-    reforecast: "Reprevisão",
-    reforecastOn: "Reprevisão activa",
-    reforecastOff: "Reprevisão inactiva",
+    reforecast: "Reforecast",
+    reforecastOn: "Reforecast activo",
+    reforecastOff: "Reforecast inactivo",
     queueOptions: [
       {
         title: "Dotação mínima",

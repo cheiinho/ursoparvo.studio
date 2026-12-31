@@ -1,4 +1,4 @@
-import type { CaseOpening, CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { CaseOpening, CaseContents, CaseNote, Estimate, WhatIfs } from "@/content/case";
 import type { TwoTone } from "@/content/dict/types";
 import type { MediaId } from "./media";
 import type { GalleryComponent, Region, Site } from "./scale";
@@ -114,6 +114,7 @@ export type GalleryContent = {
   meta: { title: string; description: string };
   labels: Record<GalleryTag, string>;
   opening: CaseOpening;
+  notes: readonly CaseNote[];
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;

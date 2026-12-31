@@ -34,7 +34,7 @@ const FILM =
 
 const whatifs: WhatIfs = {
   head: { subject: "Edge cases.", detail: "Seis situações e o que o elo faz em cada uma." },
-  lede: "As quatro primeiras respostas já estão no produto. As duas últimas estão desenhadas, à espera de lançamento.",
+  lede: "O produto já responde aos quatro primeiros [[edge-case|edge cases]]. As respostas aos dois últimos estão desenhadas, à espera de lançamento.",
   riskLabel: "O que pode correr mal",
   answerLabel: "O que o elo faz",
   items: [
@@ -96,12 +96,12 @@ export const eloPt = {
       {
         term: "O meu papel",
         detail:
-          "Projecto próprio, de 2026. Fiz a marca, o product design e o código.",
+          "Projecto próprio, de 2026. Fiz a marca, o [[product-design|product design]] e o código.",
       },
       {
         term: "Como foi feito",
         detail:
-          "Marca, site e página de marcações, em 10 semanas. O cliente marca sem criar conta. O plano grátis inclui 30 marcações por mês, com 0% de comissão.",
+          "Marca, site e página de marcações, em 10 semanas.[^weeks] O cliente marca sem criar conta. O plano grátis inclui 30 marcações por mês, com 0% de comissão.",
       },
       {
         term: "Estado actual",
@@ -114,6 +114,12 @@ export const eloPt = {
     disclosure:
       "Projecto próprio, no ar em bookwithelo.com.",
   },
+
+  notes: [
+    { id: "weeks", text: "Do primeiro ao último commit, de Maio a Julho de 2026." },
+    { id: "booking-time", text: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo. Não foi medido." },
+    { id: "commission", text: "Os 20% de comissão são a referência usada no projecto para comparar modelos, não o preço de um serviço em particular." },
+  ],
   hero: {
     film: FILM,
     pause: "Parar o filme",
@@ -160,7 +166,7 @@ export const eloPt = {
       result: "por mês a combinar horas, ou {afternoons} tardes de trabalho.",
       resultOne: "por mês a combinar horas, ou uma tarde de trabalho.",
       resultNone: "por mês a combinar horas, menos de uma tarde.",
-      note: "Conta a 6 minutos por marcação, valor estimado em conversas com os profissionais que testam o elo.",
+      note: "Conta a 6 minutos por marcação.[^booking-time]",
     },
   },
   idea: {
@@ -195,7 +201,7 @@ export const eloPt = {
   name: {
     head: { subject: "Nome e logótipo.", detail: "O significado do nome e o desenho das letras." },
     body: "Um elo é uma argola de uma corrente, a que liga as outras duas. A palavra também soa a um cumprimento, por isso a mensagem que o profissional envia com o link começa por «Elo!».",
-    logo: "O logótipo tem um gesto por letra, com a espessura constante de um marcador. As letras não se tocam, mas encaixam: o pé do «l» passa por baixo do «o» e segura-o.",
+    logo: "Cada letra do logótipo é desenhada num só gesto, com a espessura constante de um marcador. As letras não se tocam. O pé do «l» passa por baixo do «o».",
     crop: "Ampliado, o traço do logótipo serve de ilustração e liga a marca às fotografias.",
   },
   look: {
@@ -253,7 +259,7 @@ export const eloPt = {
       { before: "Ferramenta de marcações para pequenos negócios", after: "A tua página de marcações" },
       { before: "Começas em poucos minutos", after: "Em dez minutos tens uma página tua." },
     ],
-    pairsLabel: "Da primeira versão à voz final",
+    pairsLabel: "Primeira versão e versão final de cada frase",
   },
   uses: {
     window: { lines: ["Fechado.", "Mas podes", "marcar."], detail: "Aponta a câmara e escolhe a hora." },
@@ -286,7 +292,7 @@ export const eloPt = {
     },
     book: {
       title: "Livro da marca",
-      detail: "A ideia, o sistema e as regras de utilização.",
+      detail: "O conceito, o sistema e as regras de utilização.",
       action: "Abrir o livro da marca",
       format: "PDF, 14 páginas",
       href: "/elo/elo-livro-da-marca.pdf",
@@ -404,7 +410,7 @@ export const eloPt = {
         flat: { title: "O elo hoje", detail: "Grátis até 30 marcações, depois 14,95€ por mês" },
       },
       share: "{share}% do que entra",
-      note: "Exemplo para uma pessoa, em que um em cada cinco clientes é novo. Os 20% são a referência usada no projecto. A primeira ideia cobrava 0,9% e 0,05€ por pagamento.",
+      note: "Exemplo para uma pessoa, em que um em cada cinco clientes é novo e a comissão é de 20%.[^commission] A primeira ideia do elo cobrava 0,9% e 0,05€ por pagamento.",
     },
     plansTitle: "Planos",
     perMonth: "por mês",
@@ -425,7 +431,7 @@ export const eloPt = {
     states: [
       { title: "Pagar no local", detail: "O dinheiro passa do cliente para o profissional. O elo não mexe nele.", state: "A funcionar" },
       { title: "Mensalidade por Stripe", detail: "O serviço que cobra o cartão, renova e passa factura ao profissional.", state: "Construído" },
-      { title: "Sinal por MB WAY", detail: "O cliente aprova no telemóvel, como já faz noutras compras. No site aparece como «em breve».", state: "Desenhado" },
+      { title: "Sinal por MB WAY", detail: "O cliente aprova o pagamento na aplicação [[mb-way|MB WAY]]. No site aparece como «em breve».", state: "Desenhado" },
     ],
     lab: {
       title: "O que muda com um sinal",
@@ -454,19 +460,19 @@ export const eloPt = {
       total: "{n} commits",
       day: "{day}: {n} commits",
       dayOne: "{day}: 1 commit",
-      note: "Um commit é uma alteração guardada no código. Só aparecem os dias com alterações.",
+      note: "Só aparecem os dias com [[commit|commits]].",
       stages: [
         { title: "Protótipo", when: "5 a 7 de Maio", detail: "O Lovable gera a primeira versão a partir de pedidos escritos. Ao terceiro dia o código passa para um repositório próprio, com base de dados própria." },
         { title: "Marca e preço", when: "8 a 18 de Maio", detail: "Letra, cor e textos mudam várias vezes. Entra e sai um ecrã de abertura, no mesmo dia." },
-        { title: "Regras escritas", when: "19 a 24 de Maio", detail: "A voz, o sistema de design e a regra da tipografia ficam em ficheiros que a IA lê antes de trabalhar." },
+        { title: "Regras escritas", when: "19 a 24 de Maio", detail: "A voz, o [[design-system|design system]] e a regra da tipografia ficam em ficheiros que a IA lê antes de trabalhar." },
         { title: "Revisão e simplificação", when: "25 de Maio a 7 de Junho", detail: "Auditorias ao telemóvel, painel mais simples e leitura de tabelas de preços por fotografia." },
         { title: "Afinação", when: "12 de Junho a 14 de Julho", detail: "Poucas alterações. A página inicial fica com sete partes." },
       ],
     },
-    stepsTitle: "Onde a IA foi útil",
+    stepsTitle: "Onde usei IA",
     steps: [
       { title: "Pensar", detail: "Contrariar a ideia, comparar modelos de preço e percorrer os casos que podiam correr mal." },
-      { title: "Planear", detail: "Fechar no papel o que se faz, o que não se faz e porquê, antes de passar ao código." },
+      { title: "Planear", detail: "Escrever o que se faz, o que não se faz e porquê, antes de passar ao código." },
       { title: "Construir", detail: "Avançar em passos pequenos, com 187 testes automáticos à procura de erros." },
       { title: "Rever", detail: "Auditar acessibilidade, textos e regras de marcação, e corrigir o que falha." },
     ],
@@ -476,7 +482,7 @@ export const eloPt = {
       leave: "Saiu",
       items: [
         { idea: "Um ecrã de abertura com o logótipo animado", stays: false, when: "8 de Maio", why: "Era mais uma espera antes de ver a página. Entrou e saiu no mesmo dia." },
-        { idea: "Marcar sem criar conta", stays: true, when: "Desde o início", why: "É a ideia de partida. Com conta, o elo seria mais um serviço igual aos outros." },
+        { idea: "Marcar sem criar conta", stays: true, when: "Desde o início", why: "É a ideia de partida. Criar uma conta era um dos passos a evitar." },
         { idea: "Uma taxa por cada pagamento", stays: false, when: "20 de Maio", why: "Pesava mais a quem ganhava menos: 2,3% do que um barbeiro recebe, contra 0,6% num salão grande." },
         { idea: "Um directório público com todos os profissionais", stays: false, when: "20 de Maio", why: "A procura ainda não estava pronta para servir a quem lá chegasse. Está escondido desde então." },
         { idea: "Uma calculadora de receita perdida", stays: false, when: "1 de Junho", why: "Misturava dinheiro, faltas e lucro. Passou a responder a uma só pergunta: quanto tempo se perde." },
@@ -534,7 +540,7 @@ export const eloPt = {
         "Abrir os planos pagos a quem está na lista de espera",
         "Sinal por MB WAY",
         "Lembretes por WhatsApp",
-        "Contar as marcações feitas sem conversa",
+        "Contar as marcações feitas sem mensagens",
       ],
     },
     limitsTitle: "O que não se sabe",

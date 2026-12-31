@@ -34,10 +34,16 @@ export const kioskEn: KioskContent = {
       },
     ],
     pictureAlt:
-      "The same purchase as a scheme, from the first touch to collection: on the portrait screen of a vending machine and on the landscape screen of a restaurant kiosk.",
+      "The same purchase as a wireframe, from the first touch to collection: on the portrait screen of a vending machine and on the landscape screen of a restaurant kiosk.",
     disclosure:
-      "Anonymised case: the products, prices and places are not the company’s. The screens are wireframes, because each operator applies its own brand.",
+      "Anonymised case: the products, prices and places are not the company’s. The screens are [[wireframe|wireframes]], because each operator applies its own brand.",
   },
+
+  notes: [
+    { id: "step-times", text: "The seconds given to each step are assumptions, not measurements." },
+    { id: "reach", text: "The reach limit in standard EN 301 549, clause 8.3." },
+    { id: "standards", text: "The screen was designed to the standards, but it has not been certified or tested with disabled people." },
+  ],
   play: { play: "Play", pause: "Pause" },
   hero: {
     caption: "The same purchase in five moments, on a vending machine and on a restaurant kiosk. Touch a product to carry on from there.",
@@ -74,7 +80,7 @@ export const kioskEn: KioskContent = {
       saved: "{time} less",
       one: "1 product",
       many: "{n} products",
-      note: "An estimate, not a measurement: the time each step takes is an assumption. The sum is below.",
+      note: "An estimate.[^step-times] The sum is below.",
     },
   },
   estimate: ESTIMATES.kiosk.en,
@@ -93,7 +99,7 @@ export const kioskEn: KioskContent = {
   },
   process: {
     head: { subject: "Reach.", detail: "The screen lowers for people who are seated." },
-    body: "A seated person reaches 1.22 m from the floor. On a 32-inch portrait screen, the top buttons are above that limit. When the screen is lowered, the ad moves to the top and the buttons move to the bottom.",
+    body: "A seated person reaches 1.22 m from the floor.[^reach] On a 32-inch portrait screen, the top buttons are above that limit. When the screen is lowered, the ad moves to the top and the buttons move to the bottom.",
     drawing: {
       alt: "Elevation to scale: a person in front of the machine, an arm reaching for a button and the height of that button from the floor. A line marks the reach limit at 1.22 m.",
       person: "Person",
@@ -107,14 +113,14 @@ export const kioskEn: KioskContent = {
       targets: [
         { title: "Product", detail: "Touching the picture shows the detail and the allergens." },
         { title: "Price", detail: "Touching the price adds the product to the basket." },
-        { title: "Pay", detail: "The most important step of the purchase is always low, within everyone’s reach." },
-        { title: "Adjust", detail: "This is what lowers the screen, so it can never be out of reach." },
+        { title: "Pay", detail: "The most important step of the purchase is always low, within reach of a seated person." },
+        { title: "Adjust", detail: "This button lowers the screen, so it always has to be within reach." },
       ],
     },
   },
   access: {
     head: { subject: "Accessibility.", detail: "Seven aids, on the screen itself." },
-    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. Turn one on and see what changes.",
+    body: "On a phone, people already have their own settings. On a kiosk they cannot, so the aids are built in. The screen follows accessibility standards.[^standards] Turn an aid on and see what changes.",
     drawing: {
       aids: {
         low: { title: "Lower screen", detail: "The buttons come down to a seated person’s hand." },
@@ -133,7 +139,7 @@ export const kioskEn: KioskContent = {
       {
         name: "WCAG 2.2, contrast (1.4.3 and 1.4.6)",
         href: "https://www.w3.org/TR/WCAG22/",
-        asks: "4.5:1 at level AA, 7:1 at AAA.",
+        asks: "4.5:1 at [[wcag|WCAG]] level AA, 7:1 at AAA.",
         does: "All text passes 7:1, with or without high contrast.",
       },
       {
@@ -178,7 +184,7 @@ export const kioskEn: KioskContent = {
     head: { subject: "Brand.", detail: "What stays the same and what each operator decides." },
     body: "Every machine arrives on site with the brand of whoever runs it. The project sets the place of each element and leaves colours, symbols and pictures to the operator.",
     drawing: {
-      alt: "The schemes of the machine and of the restaurant in four looks: structure only, a hospital, a gym and an office. The blocks stay in place, the colours and corners change.",
+      alt: "The wireframes of the machine and of the restaurant in four looks: structure only, a hospital, a gym and an office. The blocks stay in place, the colours and corners change.",
       looks: [
         { title: "Structure", detail: "What they all have in common." },
         { title: "Hospital", detail: "Calm green and round corners." },
@@ -211,7 +217,7 @@ export const kioskEn: KioskContent = {
       tabs: [
         { title: "Screen", task: "Order in the menu", detail: "Whatever sells most goes first. The machine updates without anyone going there." },
         { title: "Management", task: "Prices", detail: "The price changes once, in the office, and reads the same on the button and in the total." },
-        { title: "Advertising", task: "Ad", detail: "The ad only shows while nobody is buying. If it cannot be read, it never leaves the office." },
+        { title: "Advertising", task: "Ad", detail: "The ad only shows while nobody is buying. If the contrast is too low, it is not published." },
       ],
     },
   },
@@ -226,7 +232,7 @@ export const kioskEn: KioskContent = {
       { title: "Collect", detail: "The products only come out with the person at the machine." },
     ],
     question: {
-      title: "What if the last one is sold in the meantime?",
+      title: "The last one is sold in the meantime",
       detail: "Payment only goes ahead once the machine has reserved the product. Whoever comes second is told before paying, and keeps the rest of the basket.",
     },
   },
@@ -240,7 +246,7 @@ export const kioskEn: KioskContent = {
         "A basket with several products and a single payment",
         "Coins, voucher, card and phone",
         "Four languages, in light and dark mode",
-        "A back office with drag and drop, prices and offers",
+        "A [[back-office|back office]] with prices, offers and items that can be dragged",
       ],
     },
     added: {

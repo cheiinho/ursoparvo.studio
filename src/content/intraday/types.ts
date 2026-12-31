@@ -1,4 +1,4 @@
-import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseNote, CaseOpening, Estimate, WhatIfs } from "@/content/case";
 import type { TwoTone } from "@/content/dict/types";
 
 export type EvidenceKind =
@@ -84,6 +84,7 @@ export type IntradayContent = {
     morning: Array<{ title: string; detail: string; marked?: boolean }>;
   };
   opening: CaseOpening;
+  notes: readonly CaseNote[];
   brief: { note: string; constraints: string[] };
   target: { label: string; body: string };
   system: {

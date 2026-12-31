@@ -105,7 +105,7 @@ export const KIOSK_TEXT: Record<KioskLang, KioskText> = {
       { title: "Water", detail: "50 cl bottle. No allergens." },
       { title: "Juice", detail: "Apple, 33 cl. No allergens." },
       { title: "Crisps", detail: "Salted, 45 g. May contain milk." },
-      { title: "Cookies", detail: "Oat, 50 g. Contains gluten." },
+      { title: "Biscuits", detail: "Oat, 50 g. Contains gluten." },
     ],
     see: "See {product}",
     add: "Add",

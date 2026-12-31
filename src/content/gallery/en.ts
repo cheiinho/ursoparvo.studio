@@ -21,16 +21,16 @@ export const galleryEn: GalleryContent = {
       {
         term: "What it is and who it is for",
         detail:
-          "A component that shows photographs and videos on the sites one company has in 79 countries. It is for the teams who build the pages. Three of those sites alone had 15 different components for the same job.",
+          "A component that shows photographs and videos on the sites one company has in 79 countries.[^countries] It is for the teams who build the pages. Three of those sites alone had 15 different components for the same job.[^components]",
       },
       {
         term: "My role",
-        detail: "UI design, as part of a team, in 2025. Done with Design System, Marketing and Development.",
+        detail: "[[ui-design|UI design]], as part of a team, in 2025. Done with [[design-system|Design System]], Marketing and Development.",
       },
       {
         term: "How it was made",
         detail:
-          "One Figma component for every market, with three parts defined: the tile, the compositions and the behaviour.",
+          "One Figma component for every market, with three parts defined: the [[tile|tile]], the compositions and the behaviour.",
       },
       {
         term: "Current status",
@@ -42,6 +42,12 @@ export const galleryEn: GalleryContent = {
     disclosure:
       "An anonymised case, with no brand or model. Interface rebuilt in code, with AI-generated images.",
   },
+
+  notes: [
+    { id: "countries", text: "Counted in December 2026, after the project. It includes countries and territories, and there may be more." },
+    { id: "components", text: "From reading 881 pages on three sites. Two components count as different when each has its own code." },
+    { id: "portrait", text: "The original project used 9:16. In this reconstruction it was replaced by 2:3, with the calculation redone." },
+  ],
   contents: {
     label: "Parts of the case",
     overview: "Overview",
@@ -119,7 +125,7 @@ export const galleryEn: GalleryContent = {
   },
   unify: {
     head: { subject: "Unification.", detail: "One component in place of several." },
-    body: "A single component, designed to replace every gallery and to fit what the existing CMS allowed.",
+    body: "A single component, designed to replace every gallery and to fit what the existing [[cms|CMS]] allowed.",
     before: { value: "15", label: "components, on three sites" },
     after: {
       value: "1",
@@ -139,7 +145,7 @@ export const galleryEn: GalleryContent = {
     pause: "Stop the steps",
     steps: [
       { title: "The tile", detail: "A photograph or a video, with three optional texts." },
-      { title: "Three formats", detail: "2:3, 1:1 and 3:2. The proportion changes, never the rules." },
+      { title: "Three formats", detail: "2:3, 1:1 and 3:2. The rules are the same in all three." },
       { title: "Three columns", detail: "A tile takes one or two." },
       { title: "Complete composition", detail: "All three columns end on the same line." },
       { title: "The list", detail: "On a phone, one column in the same order." },
@@ -147,28 +153,28 @@ export const galleryEn: GalleryContent = {
   },
   formats: {
     head: { subject: "Formats.", detail: "Which image proportions the component accepts." },
-    body: "Content could arrive in six proportions. Mixing all of them leaves gaps in the grid, so each one has a tile that receives it.",
+    body: "Content could arrive in six proportions. Mixing all of them leaves gaps in the grid, so each one has a tile that receives it. The portrait tile is 2:3.[^portrait]",
     sourcesLabel: "Each source format and the tile that receives it",
     decimal: ".",
     into: "In a {tile} tile",
     kept: "{kept}% visible",
-    compareTitle: "2:3 or 9:16 for the portrait?",
+    compareTitle: "Comparison of 2:3 and 9:16 for the portrait tile",
     original: "Original trio",
     chosen: "This page’s trio",
-    closings: "compositions that close",
+    closings: "compositions with no gaps",
     counts: "Tile counts where the portrait fits",
     portrait: "{n} use the portrait tile",
     methodTitle: "How the count was made",
     method: [
       "The count goes through every way to fill three columns with 2 to 8 tiles, with no gaps and no taller than a square.",
-      "1:1, 3:2 and 2:3 have whole heights, 6, 4 and 9 sixths of a column, so they fit together. 9:16 only closes with one in each column.",
+      "1:1, 3:2 and 2:3 have whole heights, 6, 4 and 9 sixths of a column, so they fit together. 9:16 only works with one in each column.",
       "Both trios crop the same in the worst case: {worst}% of the image stays visible.",
       "9:16 is still accepted as a source. It is cropped to 2:3 on the grid and shown whole in the open gallery.",
     ],
   },
   compositions: {
     head: { subject: "Compositions.", detail: "One for each count, from 3 to 8 tiles." },
-    body: "Each count has one composition ready. With fewer than 3 tiles, the three columns never close.",
+    body: "Each count has one composition ready. With fewer than 3 tiles, the three columns do not end on the same line.",
     tiles: "{n} tiles",
     device: "View all on",
     deviceNotes: {
@@ -184,9 +190,9 @@ export const galleryEn: GalleryContent = {
     choose: "See the gallery in",
     notes: {
       pt: "The reference for all the others.",
-      en: "The text shrinks and the grid does not move.",
+      en: "The text is shorter and the grid stays the same.",
       de: "Compound words and long sentences.",
-      fi: "Very long words, and few of them to spread out.",
+      fi: "Few words, but very long ones.",
       ar: "The grid mirrors and the gallery moves forward to the left. The images stay as they are.",
       ja: "There are no spaces between words.",
       zh: "The most compact language. The room left over goes to the image.",
@@ -216,11 +222,11 @@ export const galleryEn: GalleryContent = {
     changesTitle: "What changes with the language",
     changes: [
       { title: "The grid mirrors", detail: "In Arabic, the first tile starts on the right." },
-      { title: "Swiping follows the reading direction", detail: "Swipe, arrow keys and buttons change sides." },
+      { title: "Swiping follows the reading direction", detail: "The swipe, the arrow keys and the buttons change sides." },
       { title: "Line breaks by language", detail: "Hyphenated in German, between phrases in Japanese, in browsers that allow it." },
       { title: "Size and line height", detail: "Arabic grows by 10% and gets more line height." },
       { title: "Translated buttons", detail: "And screen readers know which one to read in." },
-      { title: "System typeface", detail: "No megabytes of characters to download." },
+      { title: "System typeface", detail: "This avoids downloading large font files." },
     ],
     staysTitle: "What never changes",
     stays: [
@@ -238,9 +244,9 @@ export const galleryEn: GalleryContent = {
         title: "Exterior and interior",
         body: "Photographs and a video of the base model.",
         texts: [
-          { overline: "Light", headline: "Front headlight", description: "Daytime running light, with the headlight on." },
+          { overline: "Light", headline: "Front headlamp", description: "Daytime running light, with the headlamp on." },
           { overline: "Video", headline: "The car in the city", description: "Ten seconds of driving at night." },
-          { overline: "Display", headline: "Driving modes", description: "The mode is chosen on the central screen." },
+          { overline: "Display", headline: "Drive modes", description: "The mode is chosen on the central screen." },
           { overline: "Interior", headline: "Dashboard and controls", description: "Steering wheel, screens and centre console." },
         ],
       },
@@ -269,7 +275,7 @@ export const galleryEn: GalleryContent = {
     },
     rulesTitle: "What each theme changes",
     rules: [
-      { title: "Colour", detail: "Background, overline, buttons and open gallery follow the theme." },
+      { title: "Colour", detail: "Background, [[overline|overline]], buttons and open gallery follow the theme." },
       { title: "Typography", detail: "A single family, from extra bold italics to the thinnest letter." },
       { title: "Photography", detail: "Each theme has its own subjects, light and contrast." },
       { title: "Content", detail: "Each sub-brand has its own texts, in the same three fields." },
@@ -291,8 +297,8 @@ export const galleryEn: GalleryContent = {
     head: { subject: "Rules.", detail: "How the component behaves." },
     lede: "The rules describe the reconstruction, not the version the client developed.",
     items: [
-      { title: "Three columns or one", detail: "The component’s width decides, not the screen’s." },
-      { title: "Focal point for the crop", detail: "The chosen point is never left out." },
+      { title: "Three columns or one", detail: "The layout depends on the width of the component, not on the width of the screen." },
+      { title: "Focal point for the crop", detail: "The chosen [[focal-point|focal point]] is never left out." },
       { title: "Video can stop", detail: "No sound, only while visible, and stopped for anyone who asks for less motion." },
       { title: "Text on hover", detail: "With a mouse, it appears only on hover. On a phone, it is always in view." },
       { title: "Whole image in the open gallery", detail: "Each file is shown in its own proportion." },
@@ -301,28 +307,28 @@ export const galleryEn: GalleryContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Four situations, and an answer to each." },
-    lede: "A component used in many markets meets files, texts and connections nobody planned for. The answers belong to the reconstruction, not to the client’s version.",
+    lede: "A component used in many markets meets [[edge-case|edge cases]]: unusual files, texts and connections. The answers belong to the reconstruction, not to the client’s version.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
       {
-        title: "What if the image does not load?",
+        title: "The image does not load",
         risk: "The page has a hole in it, with white text on a pale background.",
         answer: "The tile keeps its place and darkens its background. The headline can still be read, and the composition does not move.",
       },
       {
-        title: "What if the connection is slow?",
+        title: "The connection is slow",
         risk: "The video holds up the whole page, only to show an empty tile.",
         answer: "The photograph comes first, and the video only starts to download when it is in view. For anyone who asks to save data, it stays still.",
       },
       {
-        title: "What if the translation does not fit?",
+        title: "The translation does not fit",
         risk: "The headline is cut, and nobody in the market notices before publishing.",
         answer: "Whoever builds the page is warned about text that does not fit. Opened, it can always be read in full.",
         look: { label: "Try it in the prototype", target: "component" },
       },
       {
-        title: "What if a market has only two images?",
+        title: "A market has only two images",
         risk: "It repeats a photograph to fill the grid, or leaves a gap.",
         answer: "The gallery starts at three. With fewer, the CMS suggests a single image instead of making an exception in the grid.",
       },
@@ -334,7 +340,7 @@ export const galleryEn: GalleryContent = {
     body: "The work was done inside that team. The component sets the formats and the layout, which each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
-      "It is live, according to contacts in the team. The author’s work ended before launch, and there is no data on which markets use it or with what results.",
+      "It is live, according to contacts in the team. My work ended before launch, and there is no data on which markets use it or with what results.",
     ],
     delivered: {
       title: "Part of the delivery",
@@ -420,7 +426,7 @@ export const galleryEn: GalleryContent = {
         alt: "Vertical film of a grey coupé: headlamp, wheel, interior, rear and the car on a wet street at night.",
       },
       front: {
-        overline: "Exterior design",
+        overline: "Exterior",
         headline: "Front of the car",
         description: "Headlamp on, in a studio.",
         alt: "Front of a dark grey car with its headlamp on, in a studio.",
@@ -438,7 +444,7 @@ export const galleryEn: GalleryContent = {
         alt: "Slim-spoked wheel with a red brake caliper on a silver car.",
       },
       mirror: {
-        overline: "Surfaces",
+        overline: "Exterior",
         headline: "Door mirror",
         description: "The sunset reflected in the mirror.",
         alt: "Grey door mirror with the sunset reflected in it.",
@@ -456,19 +462,19 @@ export const galleryEn: GalleryContent = {
         alt: "Rear of a dark grey car with a band of red light.",
       },
       dashboard: {
-        overline: "Cockpit",
+        overline: "Driving position",
         headline: "Dashboard and controls",
         description: "Steering wheel, screens and red ambient light.",
         alt: "Dark car interior with steering wheel, screens and red ambient light.",
       },
       steeringWheel: {
-        overline: "Steering wheel",
+        overline: "Interior",
         headline: "Sports steering wheel",
         description: "With a red mark at the top.",
         alt: "Sports steering wheel with a red mark at the top.",
       },
       display: {
-        overline: "Drive modes",
+        overline: "Display",
         headline: "Drive modes",
         description: "The mode is chosen on the central screen.",
         alt: "Central screen showing the drive modes, with Sport selected.",

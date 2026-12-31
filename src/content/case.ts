@@ -30,7 +30,7 @@ export type Estimate = {
 
 /** The first screen of a case: its headline and a summary to read in 30 seconds. */
 export type CaseOpening = TwoTone & {
-  /** Problem, role, what was done and outcome, in this order. */
+  /** What it is and who for, the author’s role, how it was made and its status, in this order. */
   summary: readonly { term: string; detail: string }[];
   /** What the main picture shows. */
   pictureAlt: string;
@@ -49,3 +49,6 @@ export type CaseContents = {
   /** Every section, in the order of the page. */
   items: readonly CaseItem[];
 };
+
+/** Where a number comes from, or what limits it. The text calls it with `[^id]`, in this order. */
+export type CaseNote = { id: string; text: string };

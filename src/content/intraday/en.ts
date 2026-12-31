@@ -20,8 +20,8 @@ export const intradayEn: IntradayContent = {
       {
         id: "allow",
         head: { subject: "Allow.", detail: "Reforecast is turned on or off for each queue." },
-        statement: "A single switch on the queue, and no detection settings anywhere.",
-        line: "The customer decides which queues may be reforecast, not how detection works.",
+        statement: "A single switch on the queue. There are no detection settings.",
+        line: "The customer decides which queues can be reforecast. They do not decide how detection works.",
         look: "The switch sits above the settings the queue already had.",
         explore: [
           "Use the Turn on reforecast switch. The badge at the top changes between Reforecast on and Reforecast off.",
@@ -32,20 +32,20 @@ export const intradayEn: IntradayContent = {
       {
         id: "announce",
         head: { subject: "Announce.", detail: "Where the notice of a new forecast appears." },
-        statement: "The reforecast announces itself on the pages that show the forecast, and in the notification centre.",
+        statement: "The notice appears on the pages that show the forecast and in the notification centre.",
         line: "Checks send no notices. Only a reforecast does.",
-        look: "The banner names the affected queue and the period. The bell carries the same notice, unread.",
+        look: "The banner gives the affected queue and the period. The bell shows the same notice, unread.",
         explore: [
-          "Read the banner. It names the affected queue and period while the reforecast is in progress.",
+          "Read the banner. It gives the affected queue and period while the reforecast is in progress.",
           "Open Notifications, top right. The same notice is there, unread. Close notifications returns you to the bell.",
-          "Tick Apply filter. The Orders queue, which the reforecast does not touch, leaves the forecast.",
+          "Tick Apply filter. The Orders queue, which the reforecast does not change, leaves the forecast.",
         ],
         view: { phase: 4, place: "forecast" },
       },
       {
         id: "replace",
         head: { subject: "Replace.", detail: "What happens when the reforecast finishes." },
-        statement: "When the reforecast finishes, the new line is the forecast, and the notice points at what to check.",
+        statement: "When the reforecast finishes, the new line becomes the forecast and the notice says what to check.",
         line: "After the update, the planner still has to decide whether there are enough people.",
         look: "The state reads Forecast updated, and the banner leads to the issue.",
         explore: [
@@ -57,9 +57,9 @@ export const intradayEn: IntradayContent = {
       {
         id: "compare",
         head: { subject: "Compare.", detail: "The previous and the new forecast, on one chart." },
-        statement: "The original forecast is kept as a baseline, so the planner can put the two lines side by side.",
+        statement: "The original forecast is kept as a baseline, so that the planner can compare the two lines.",
         line: "The previous line shows the size of the change.",
-        look: "The dashed line is the forecast this one replaced. Turn the comparison off to lose it.",
+        look: "The dashed line is the previous forecast. Turn the comparison off to hide it.",
         explore: [
           "Turn Show previous forecast off and on. The dashed line is the forecast this one replaced.",
           "Open the values under the chart to read both lines as a table.",
@@ -71,7 +71,7 @@ export const intradayEn: IntradayContent = {
         head: { subject: "Locate.", detail: "Open the affected period on the forecast or the schedule." },
         statement: "From the issue, one action opens the affected period on the forecast, and another opens it on the schedule.",
         line: "To act, the planner needs the hour and the people already on shift.",
-        look: "Either button moves you, and keyboard focus, straight to 10:00 to 11:00.",
+        look: "Both buttons open the 10:00 to 11:00 period and move keyboard focus there.",
         explore: [
           "Select Show this period on the forecast, or Show this period on the schedule. Focus moves to the 10:00 to 11:00 heading.",
           "Use Forecast issues to come back, or move with the navigation on the left.",
@@ -103,7 +103,7 @@ export const intradayEn: IntradayContent = {
   },
   problem: {
     head: { subject: "Problem.", detail: "The forecast stops matching the day." },
-    lede: "A planner uses the forecast to decide how many people work. A reforecast corrects the numbers during the day, but it also changes the plan without the planner asking for it.",
+    lede: "A planner uses the forecast to decide how many people work. A [[reforecast|reforecast]] corrects the numbers during the day, but it also changes the plan without the planner asking for it.",
     situations: [
       { title: "Too few people", detail: "It is 9:00 and the first shift called in sick. What does the rest of the day look like?" },
       { title: "The peak is at lunch", detail: "Volume climbs for a few hours, then drops." },
@@ -118,9 +118,9 @@ export const intradayEn: IntradayContent = {
     lede: "The design had to keep the two apart. A check sends no notice. A change to the forecast does.",
     facts: [
       { title: "Same day only", detail: "In the account’s time zone." },
-      { title: "Every 30 minutes", detail: "A check. Most of them change nothing." },
+      { title: "Every 30 minutes", detail: "A check.[^checks] Most of them change nothing." },
       { title: "Only if the gap holds", detail: "Several periods, on a queue with enough volume." },
-      { title: "The new one is the forecast", detail: "The original is kept as a baseline." },
+      { title: "The new forecast replaces the previous one", detail: "The original is kept as a [[baseline|baseline]]." },
     ],
     morningTitle: "One morning, step by step",
     morning: [
@@ -138,17 +138,17 @@ export const intradayEn: IntradayContent = {
       {
         term: "What it is and who it is for",
         detail:
-          "A feature for contact centres that replaces the forecast when the day moves away from the plan. It is for those who plan how many people work in each hour.",
+          "A feature for [[contact-centre|contact centres]] that replaces the forecast when the day moves away from the plan. It is for those who plan how many people work in each hour.",
       },
       {
         term: "My role",
         detail:
-          "Product design, in the second quarter of 2023.",
+          "[[product-design|Product design]], in the second quarter of 2023.",
       },
       {
         term: "How it was made",
         detail:
-          "A high-fidelity prototype with one switch per queue, notices on three pages and the affected period marked on the team’s schedule.",
+          "A [[high-fidelity|high-fidelity]] prototype with one switch per [[queue|queue]], notices on three pages and the affected period marked on the team’s schedule.",
       },
       {
         term: "Current status",
@@ -161,6 +161,11 @@ export const intradayEn: IntradayContent = {
     disclosure:
       "Anonymised case: the numbers are not the company’s. The screens are reconstructions, with revised text.",
   },
+
+  notes: [
+    { id: "checks", text: "The longest interval in the requirements. The point at which a reforecast is triggered was left undefined." },
+    { id: "companies", text: "A later note mentions three companies. The conversations are not documented." },
+  ],
   brief: {
     note: "The requirements treat this as mitigation. Not every customer wants it every day. They also say that one choice still needed research: automate it per queue, or let someone decide when to run it.",
     constraints: [
@@ -169,7 +174,7 @@ export const intradayEn: IntradayContent = {
       "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
       "Use a different method from the ordinary forecast. Keep the original as a baseline.",
       "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation’s result is not in the design material.",
-      "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
+      "No customer configuration of the detection at launch. A [[feature-flag|flag]] for selected customers. Self-service later.",
     ],
   },
   target: {
@@ -186,7 +191,7 @@ export const intradayEn: IntradayContent = {
       {
         id: 2,
         clock: "10:30 check",
-        stateName: "Deviation",
+        stateName: "Gap",
       },
       {
         id: 3,
@@ -259,37 +264,37 @@ export const intradayEn: IntradayContent = {
     columns: { time: "Time", previous: "Previous", current: "Current", actual: "Actual" },
   },
   validation: {
-    body: "The prototype was high fidelity from early on, to show customer companies before the build.",
+    body: "The prototype was high-fidelity from early on, to show customer companies before the build.[^companies]",
     paragraphs: [
-      "The team worked directly with customer companies to get that feedback early. A later note puts the number at three. The conversations are not documented: there is no count of sessions, no quotes and no list of what changed.",
-      "People were shown the flow on this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than searching, what the schedule did after the simulation, and whether accuracy moved toward the target.",
+      "The team worked directly with customer companies to get that feedback early. There is no count of sessions, no quotes and no list of what changed.",
+      "People were shown the flow on this page: a queue control, a notice, a comparison, an issue and a period. It was not established whether planners could say why a reforecast had started, or whether they noticed the banner. Nor was it established whether the path was faster than searching, what the schedule did after the simulation, or whether accuracy moved toward the target.",
     ],
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Four situations the project did not resolve." },
-    lede: "The project material leaves them open. The answers are design proposals, still to be tested with planners.",
+    lede: "The project material leaves these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested with planners.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
       {
-        title: "What if the live data fails?",
+        title: "The live data fails",
         risk: "Zero contacts looks like a quiet day. The system would lower the forecast and leave the afternoon short of people.",
-        answer: "Missing data is not missing contacts. The checks stop, the forecast stays as it was, and the notice says when the last data arrived.",
+        answer: "The system tells missing data apart from missing contacts. The checks stop, the forecast stays as it was, and the notice says when the last data arrived.",
       },
       {
-        title: "What if the peak ends straight after?",
+        title: "The peak ends straight after",
         risk: "The afternoon is staffed for a volume that is no longer there.",
-        answer: "The checks go on. If the day returns to normal and stays there, it is reforecast again, and the notice says which one it replaces. The morning forecast is always kept for reference.",
+        answer: "The checks go on. If the day returns to normal and stays there, there is a new reforecast, and the notice says which one it replaces. The morning forecast is always kept as a baseline.",
         look: { label: "See the previous forecast", target: "compare" },
       },
       {
-        title: "What if the planner has already moved shifts?",
+        title: "The planner has already moved shifts",
         risk: "The new forecast arrives after the decision, and nobody knows whether it still holds.",
         answer: "A reforecast does not change shifts. The notice leads to the hours changed since the previous forecast, and the planner confirms or corrects them.",
         look: { label: "See the period in the schedule", target: "locate" },
       },
       {
-        title: "What if the planner disagrees?",
+        title: "The planner disagrees",
         risk: "They stop trusting the numbers and switch the whole queue off.",
         answer: "One action goes back to the previous forecast, for that day. The queue stays on, and who changed it and when is recorded.",
       },

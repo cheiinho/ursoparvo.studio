@@ -34,10 +34,16 @@ export const kioskPt: KioskContent = {
       },
     ],
     pictureAlt:
-      "A mesma compra em esquema, do primeiro toque à entrega: no ecrã vertical de uma máquina de vending e no ecrã horizontal de um quiosque de restaurante.",
+      "A mesma compra em wireframe, do primeiro toque à entrega: no ecrã vertical de uma máquina de vending e no ecrã horizontal de um quiosque de restaurante.",
     disclosure:
-      "Caso anonimizado: os produtos, os preços e os locais não são os da empresa. Os ecrãs são wireframes, porque cada operador aplica a sua marca.",
+      "Caso anonimizado: os produtos, os preços e os locais não são os da empresa. Os ecrãs são [[wireframe|wireframes]], porque cada operador aplica a sua marca.",
   },
+
+  notes: [
+    { id: "step-times", text: "Os segundos de cada gesto são hipóteses, não medições." },
+    { id: "reach", text: "Limite de alcance da norma EN 301 549, ponto 8.3." },
+    { id: "standards", text: "O ecrã foi desenhado segundo as normas, mas não foi certificado nem testado com pessoas com deficiência." },
+  ],
   play: { play: "Reproduzir", pause: "Pausar" },
   hero: {
     caption: "A mesma compra em cinco momentos, numa máquina de vending e num quiosque de restaurante. Toque num produto para continuar a partir daí.",
@@ -74,7 +80,7 @@ export const kioskPt: KioskContent = {
       saved: "menos {time}",
       one: "1 produto",
       many: "{n} produtos",
-      note: "Estimativa, não medição: os tempos de cada gesto são hipóteses. As contas estão por baixo.",
+      note: "Estimativa.[^step-times] As contas estão por baixo.",
     },
   },
   estimate: ESTIMATES.kiosk.pt,
@@ -93,7 +99,7 @@ export const kioskPt: KioskContent = {
   },
   process: {
     head: { subject: "Alcance.", detail: "O ecrã baixa para quem está sentado." },
-    body: "Uma pessoa sentada chega a 1,22 m do chão. Num ecrã vertical de 32 polegadas, os botões de cima ficam acima desse limite. Quando se baixa o ecrã, o anúncio passa para cima e os botões passam para baixo.",
+    body: "Uma pessoa sentada chega a 1,22 m do chão.[^reach] Num ecrã vertical de 32 polegadas, os botões de cima ficam acima desse limite. Quando se baixa o ecrã, o anúncio passa para cima e os botões passam para baixo.",
     drawing: {
       alt: "Alçado à escala: uma pessoa em frente à máquina, o braço estendido até um botão e a altura desse botão ao chão. Uma linha marca o limite de alcance a 1,22 m.",
       person: "Pessoa",
@@ -107,14 +113,14 @@ export const kioskPt: KioskContent = {
       targets: [
         { title: "Produto", detail: "Tocar na imagem mostra o detalhe e os alergénios." },
         { title: "Preço", detail: "Tocar no preço junta o produto ao cesto." },
-        { title: "Pagar", detail: "O passo mais importante da compra fica sempre em baixo, ao alcance de todos." },
-        { title: "Adaptar", detail: "É daqui que o ecrã baixa. Por isso nunca pode sair do alcance." },
+        { title: "Pagar", detail: "O passo mais importante da compra fica sempre em baixo, ao alcance de quem está sentado." },
+        { title: "Adaptar", detail: "Este botão baixa o ecrã, por isso tem de estar sempre ao alcance." },
       ],
     },
   },
   access: {
     head: { subject: "Acessibilidade.", detail: "Sete ajudas, no próprio ecrã." },
-    body: "No telemóvel, cada pessoa já tem as suas definições. Num quiosque isso não é possível, por isso as ajudas vêm incluídas. Ligue uma e veja o que muda.",
+    body: "No telemóvel, cada pessoa já tem as suas definições. Num quiosque isso não é possível, por isso as ajudas vêm incluídas. O ecrã segue normas de acessibilidade.[^standards] Ligue uma ajuda e veja o que muda.",
     drawing: {
       aids: {
         low: { title: "Baixar ecrã", detail: "Os botões descem até à mão de quem está sentado." },
@@ -133,7 +139,7 @@ export const kioskPt: KioskContent = {
       {
         name: "WCAG 2.2, contraste (1.4.3 e 1.4.6)",
         href: "https://www.w3.org/TR/WCAG22/",
-        asks: "4,5:1 no nível AA, 7:1 no AAA.",
+        asks: "4,5:1 no nível AA das [[wcag|WCAG]], 7:1 no AAA.",
         does: "Todo o texto passa 7:1, com ou sem alto contraste.",
       },
       {
@@ -178,7 +184,7 @@ export const kioskPt: KioskContent = {
     head: { subject: "Marca.", detail: "O que é igual em todas e o que cada operador decide." },
     body: "Cada máquina chega ao local com a marca de quem a explora. O projecto define o lugar de cada elemento e deixa as cores, os símbolos e as imagens ao operador.",
     drawing: {
-      alt: "O esquema da máquina e o do restaurante com quatro aspectos: só a estrutura, um hospital, um ginásio e um escritório. Os blocos ficam no mesmo sítio, mudam as cores e os cantos.",
+      alt: "O wireframe da máquina e o do restaurante com quatro aspectos: só a estrutura, um hospital, um ginásio e um escritório. Os blocos ficam no mesmo sítio, mudam as cores e os cantos.",
       looks: [
         { title: "Estrutura", detail: "O que todas têm em comum." },
         { title: "Hospital", detail: "Verde calmo e cantos redondos." },
@@ -211,7 +217,7 @@ export const kioskPt: KioskContent = {
       tabs: [
         { title: "Ecrã", task: "Ordem no menu", detail: "O que vende mais fica em primeiro lugar. A máquina actualiza sem ninguém lá ir." },
         { title: "Gestão", task: "Preços", detail: "O preço muda uma vez, no escritório, e aparece igual no botão e no total." },
-        { title: "Publicidade", task: "Anúncio", detail: "O anúncio só aparece quando ninguém está a comprar. Se não se conseguir ler, não sai do escritório." },
+        { title: "Publicidade", task: "Anúncio", detail: "O anúncio só aparece quando ninguém está a comprar. Se o contraste for baixo, não é publicado." },
       ],
     },
   },
@@ -226,7 +232,7 @@ export const kioskPt: KioskContent = {
       { title: "Levantar", detail: "Os produtos só saem com a pessoa em frente à máquina." },
     ],
     question: {
-      title: "E se o último produto for vendido entretanto?",
+      title: "O último produto é vendido entretanto",
       detail: "O pagamento só avança depois de a máquina reservar o produto. Quem chega depois é avisado antes de pagar e mantém o resto do cesto.",
     },
   },
@@ -240,7 +246,7 @@ export const kioskPt: KioskContent = {
         "Cesto com vários produtos e um só pagamento",
         "Moedas, voucher, cartão e telemóvel",
         "Quatro idiomas, em modo claro e escuro",
-        "Back-office com drag and drop, preços e promoções",
+        "[[back-office|Back-office]] com preços, promoções e elementos que se arrastam",
       ],
     },
     added: {

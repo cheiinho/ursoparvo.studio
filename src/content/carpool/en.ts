@@ -26,17 +26,17 @@ export const carpoolEn: CarpoolContent = {
       {
         term: "My role",
         detail:
-          "UX research and service design, in 2024.",
+          "[[ux-research|UX research]] and [[service-design|service design]], in 2024.",
       },
       {
         term: "How it was made",
         detail:
-          "Contextual inquiry, 5 interviews and a heuristic evaluation. The work gave 5 findings with recommendations, a service model and 3 personas.",
+          "[[contextual-inquiry|Contextual inquiry]], 5 interviews[^interviews] and a [[heuristic-evaluation|heuristic evaluation]]. The work gave 5 findings with recommendations, a service model and 3 [[persona|personas]].",
       },
       {
         term: "Current status",
         detail:
-          "The research concluded that the main problem was the lack of cars. The platform, expected to take 6 to 12 months, was not built.",
+          "The research concluded that the main problem was the lack of cars. The platform, expected to take 6 to 12 months,[^months] was not built.",
       },
     ],
     pictureAlt:
@@ -44,6 +44,11 @@ export const carpoolEn: CarpoolContent = {
     disclosure:
       "Anonymised case, with reconstructed interfaces. The picture is a design exploration based on the recommendations.",
   },
+
+  notes: [
+    { id: "interviews", text: "A small, qualitative sample. All five people used the service for leisure, so booking for work was not studied." },
+    { id: "months", text: "An estimate known within the project, not a research figure." },
+  ],
   contents: {
     label: "Parts of the case",
     overview: "Overview",
@@ -66,7 +71,7 @@ export const carpoolEn: CarpoolContent = {
   },
   brief: {
     head: { subject: "Problem.", detail: "The plan was a new platform." },
-    body: "It was an internal service, in a company with thousands of employees. Delivery was expected to take six to twelve months. The plan rested on this reasoning, and the research began by testing it.",
+    body: "It was an internal service in a company with thousands of employees. The plan allowed six to twelve months of work and rested on the reasoning below. The research began by testing that reasoning.",
     chain: [
       "The booking experience is the problem",
       "A new platform gets built",
@@ -163,7 +168,7 @@ export const carpoolEn: CarpoolContent = {
           "Back-to-back bookings left too little time to charge or inspect.",
           "Nobody could see how long was left.",
         ],
-        implication: "A free slot in the calendar was not always a car that could leave.",
+        implication: "The calendar did not account for the preparation time between bookings.",
         recommendation: ["Show charging status and time.", "Count that time in what can be booked."],
         scene: "readiness",
         explore: [
@@ -300,28 +305,28 @@ export const carpoolEn: CarpoolContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Four situations the project did not resolve." },
-    lede: "The project left them open. The answers are design proposals, still to be tested.",
+    lede: "The project left these [[edge-case|edge cases]] open. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
       {
-        title: "What if the car comes back late?",
+        title: "The car comes back late",
         risk: "The next person gets to the car park and there is no car.",
         answer: "The ready time is recalculated as soon as the delay is known. The next person is told before leaving home, and can take another car or wait.",
         look: { label: "Delay the return on the screen", target: "finding-ready" },
       },
       {
-        title: "What if nobody turns up?",
+        title: "Nobody turns up",
         risk: "The car stands still while people wait for a slot.",
         answer: "After a grace period the booking ends, and the car is offered to the waiting list. The fleet team decides how long that is.",
       },
       {
-        title: "What if two people want the last car?",
+        title: "Two people want the last car",
         risk: "Both see it free, and one only finds out at the end that it has gone.",
         answer: "It goes to whoever confirms first. The other person does not start again: the dates stay, with the nearest free ones and the waiting list.",
       },
       {
-        title: "What if the car comes back damaged or flat?",
+        title: "The car comes back damaged or without charge",
         risk: "The next person finds the problem, and may be blamed for it.",
         answer: "Condition and charge are recorded at drop-off and at pick-up. The car only shows as free again after the inspection.",
       },

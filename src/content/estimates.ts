@@ -53,7 +53,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
   carpool: {
     pt: {
       ...PT,
-      title: "Quanto trabalho pedia a plataforma?",
+      title: "Trabalho que a plataforma pedia",
       assumptions: [
         { label: "Equipa", value: `${carpool.people} pessoas` },
         { label: "Duração, o prazo do caso", value: `${carpool.months.join(" a ")} meses` },
@@ -63,7 +63,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
     },
     en: {
       ...EN,
-      title: "How much work would the platform take?",
+      title: "Work the platform would take",
       assumptions: [
         { label: "Team", value: `${carpool.people} people` },
         { label: "Duration, the time frame in the case", value: `${carpool.months.join(" to ")} months` },
@@ -75,7 +75,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
   desks: {
     pt: {
       ...PT,
-      title: "Quantos lugares ficam vazios num piso cheio?",
+      title: "Lugares vazios num piso cheio",
       assumptions: [
         { label: "Secretárias no piso, todas reservadas", value: `${desks.desks}` },
         { label: "Reservas sem entrada", value: `${desks.noShow}%` },
@@ -85,7 +85,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
     },
     en: {
       ...EN,
-      title: "How many desks stay empty on a full floor?",
+      title: "Empty desks on a full floor",
       assumptions: [
         { label: "Desks on the floor, all booked", value: `${desks.desks}` },
         { label: "Bookings with no check-in", value: `${desks.noShow}%` },
@@ -97,7 +97,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
   gallery: {
     pt: {
       ...PT,
-      title: "Quanto trabalho evita uma só galeria?",
+      title: "Trabalho que uma galeria comum evita",
       assumptions: [
         { label: "Países, o número do caso", value: `${gallery.countries}` },
         { label: "Uma galeria própria, por país", value: `${gallery.ownDays} dias` },
@@ -109,7 +109,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
     },
     en: {
       ...EN,
-      title: "How much work does a single gallery avoid?",
+      title: "Work a shared gallery avoids",
       assumptions: [
         { label: "Countries, the figure in the case", value: `${gallery.countries}` },
         { label: "A gallery of their own, per country", value: `${gallery.ownDays} days` },
@@ -123,7 +123,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
   intraday: {
     pt: {
       ...PT,
-      title: "Quantas pessoas pede a hora que mudou?",
+      title: "Pessoas que a hora alterada pede",
       assumptions: [
         { label: "Contactos a mais, no exemplo desta página", value: `${extraContacts}` },
         { label: "Duração de cada contacto", value: `${intraday.minutes} minutos` },
@@ -134,7 +134,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
     },
     en: {
       ...EN,
-      title: "How many people does the changed hour need?",
+      title: "People the changed hour needs",
       assumptions: [
         { label: "Extra contacts, in the example on this page", value: `${extraContacts}` },
         { label: "Length of each contact", value: `${intraday.minutes} minutes` },
@@ -147,7 +147,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
   kiosk: {
     pt: {
       ...PT,
-      title: "Quanto tempo poupa um só pagamento?",
+      title: "Tempo que um só pagamento poupa",
       assumptions: [
         { label: "Produtos na compra", value: `${kiosk.products}` },
         { label: "Escolher cada um", value: `${kiosk.choose} segundos` },
@@ -159,7 +159,7 @@ export const ESTIMATES: Record<CaseName, { pt: Estimate; en: Estimate }> = {
     },
     en: {
       ...EN,
-      title: "How much time does a single payment save?",
+      title: "Time a single payment saves",
       assumptions: [
         { label: "Products bought", value: `${kiosk.products}` },
         { label: "Choosing each one", value: `${kiosk.choose} seconds` },

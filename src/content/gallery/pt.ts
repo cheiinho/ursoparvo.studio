@@ -3,7 +3,7 @@ import type { GalleryContent } from "./types";
 
 export const galleryPt: GalleryContent = {
   meta: {
-    title: "Galeria global · Caso de estudo de design de interfaces · Urso-Parvo Studio",
+    title: "Galeria global · Caso de estudo de UI design · Urso-Parvo Studio",
     description:
       "Um componente de galeria de imagens desenhado para os sites de uma empresa em 79 países. Este caso explica o problema, as regras do componente e como foi construído, com um protótipo.",
   },
@@ -21,17 +21,17 @@ export const galleryPt: GalleryContent = {
       {
         term: "O que é e para quem",
         detail:
-          "Um componente para mostrar fotografias e vídeos nos sites que uma empresa tem em 79 países. É para as equipas que montam as páginas. Só em três desses sites contaram-se 15 componentes diferentes para a mesma função.",
+          "Um componente para mostrar fotografias e vídeos nos sites que uma empresa tem em 79 países.[^countries] É para as equipas que montam as páginas. Só em três desses sites contaram-se 15 componentes diferentes para a mesma função.[^components]",
       },
       {
         term: "O meu papel",
         detail:
-          "UI design, dentro de uma equipa, em 2025. Trabalho feito com Design System, Marketing e Desenvolvimento.",
+          "[[ui-design|UI design]], dentro de uma equipa, em 2025. Trabalho feito com [[design-system|Design System]], Marketing e Desenvolvimento.",
       },
       {
         term: "Como foi feito",
         detail:
-          "Um componente em Figma para todos os mercados, com três partes definidas: o tile, as composições e o comportamento.",
+          "Um componente em Figma para todos os mercados, com três partes definidas: o [[tile|tile]], as composições e o comportamento.",
       },
       {
         term: "Estado actual",
@@ -43,6 +43,12 @@ export const galleryPt: GalleryContent = {
     disclosure:
       "Caso anonimizado, sem marca nem modelo. Interface reconstruída em código, com imagens geradas por IA.",
   },
+
+  notes: [
+    { id: "countries", text: "Contagem de Dezembro de 2026, posterior ao projecto. Inclui países e territórios, e pode haver mais." },
+    { id: "components", text: "Resultado da leitura de 881 páginas em três sites. Dois componentes contam como diferentes quando têm código próprio." },
+    { id: "portrait", text: "O projecto original usava 9:16. Nesta reconstrução foi trocado por 2:3, com as contas refeitas." },
+  ],
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
@@ -120,7 +126,7 @@ export const galleryPt: GalleryContent = {
   },
   unify: {
     head: { subject: "Unificação.", detail: "Um componente no lugar de vários." },
-    body: "Um único componente, desenhado para substituir todas as galerias e caber no que o CMS existente permitia.",
+    body: "Um único componente, desenhado para substituir todas as galerias e caber no que o [[cms|CMS]] existente permitia.",
     before: { value: "15", label: "componentes, em três sites" },
     after: {
       value: "1",
@@ -128,7 +134,7 @@ export const galleryPt: GalleryContent = {
       points: ["3 formatos", "3 colunas", "3 a 8 tiles", "Uma lista no telemóvel"],
     },
     audiences: [
-      { title: "Todos os mercados", detail: "Escolhem o conteúdo. A composição está definida." },
+      { title: "Todos os mercados", detail: "Escolhem o conteúdo. A composição está definida para cada quantidade." },
       { title: "Todas as equipas de design", detail: "Um só componente em Figma, com as mesmas regras." },
       { title: "Todas as equipas de desenvolvimento", detail: "Um só componente para construir, corrigir e manter." },
     ],
@@ -140,7 +146,7 @@ export const galleryPt: GalleryContent = {
     pause: "Parar os passos",
     steps: [
       { title: "O tile", detail: "Fotografia ou vídeo, com três textos opcionais." },
-      { title: "Três formatos", detail: "2:3, 1:1 e 3:2. Muda a proporção, nunca as regras." },
+      { title: "Três formatos", detail: "2:3, 1:1 e 3:2. As regras são as mesmas em todos." },
       { title: "Três colunas", detail: "Um tile ocupa uma ou duas." },
       { title: "Composição completa", detail: "As três colunas acabam na mesma linha." },
       { title: "A lista", detail: "No telemóvel, uma coluna com a mesma ordem." },
@@ -148,28 +154,28 @@ export const galleryPt: GalleryContent = {
   },
   formats: {
     head: { subject: "Formatos.", detail: "Que proporções de imagem o componente aceita." },
-    body: "O conteúdo podia chegar em seis proporções. Misturá-las todas deixa buracos na grelha, por isso cada uma tem um tile que a recebe.",
+    body: "O conteúdo podia chegar em seis proporções. Misturá-las todas deixa buracos na grelha, por isso cada uma tem um tile que a recebe. O tile vertical é o 2:3.[^portrait]",
     sourcesLabel: "Cada formato de origem e o tile que o recebe",
     decimal: ",",
     into: "Num tile {tile}",
     kept: "{kept}% visível",
-    compareTitle: "2:3 ou 9:16 para a vertical?",
+    compareTitle: "Comparação entre 2:3 e 9:16 para o tile vertical",
     original: "Trio original",
     chosen: "Trio desta página",
-    closings: "composições que fecham",
+    closings: "composições sem buracos",
     counts: "Quantidades em que o vertical cabe",
     portrait: "{n} usam o tile vertical",
     methodTitle: "Como se fizeram as contas",
     method: [
       "A conta percorre todas as formas de encher três colunas com 2 a 8 tiles, sem buracos e sem passar de um quadrado em altura.",
-      "O 1:1, o 3:2 e o 2:3 têm alturas inteiras, 6, 4 e 9 sextos da coluna, e por isso encaixam uns nos outros. O 9:16 só fecha com um em cada coluna.",
+      "O 1:1, o 3:2 e o 2:3 têm alturas inteiras, 6, 4 e 9 sextos da coluna, e por isso encaixam uns nos outros. O 9:16 só resulta com um em cada coluna.",
       "Os dois trios cortam o mesmo no pior caso: ficam visíveis {worst}% da imagem.",
       "O 9:16 continua a ser aceite como origem. Aparece cortado para 2:3 na grelha e inteiro na galeria aberta.",
     ],
   },
   compositions: {
     head: { subject: "Composições.", detail: "Uma para cada quantidade, de 3 a 8 tiles." },
-    body: "Cada quantidade tem uma composição pronta. Com menos de 3 tiles, as três colunas nunca fecham.",
+    body: "Cada quantidade tem uma composição pronta. Com menos de 3 tiles, as três colunas não acabam na mesma linha.",
     tiles: "{n} tiles",
     device: "Ver todos em",
     deviceNotes: {
@@ -185,9 +191,9 @@ export const galleryPt: GalleryContent = {
     choose: "Ver a galeria em",
     notes: {
       pt: "A referência para todas as outras.",
-      en: "O texto encolhe e a grelha não se mexe.",
+      en: "O texto é mais curto e a grelha fica igual.",
       de: "Palavras compostas e frases longas.",
-      fi: "Palavras muito longas, e poucas para distribuir.",
+      fi: "Poucas palavras, mas muito longas.",
       ar: "A grelha espelha-se e a galeria avança para a esquerda. As imagens ficam como estão.",
       ja: "Não há espaços entre palavras.",
       zh: "A língua mais compacta. O espaço que sobra fica para a imagem.",
@@ -217,11 +223,11 @@ export const galleryPt: GalleryContent = {
     changesTitle: "O que muda com a língua",
     changes: [
       { title: "A grelha espelha-se", detail: "Em árabe, o primeiro tile começa à direita." },
-      { title: "Deslize no sentido da leitura", detail: "Deslize, setas e botões trocam de lado." },
+      { title: "Swipe no sentido da leitura", detail: "O gesto de passar o dedo, as setas e os botões trocam de lado." },
       { title: "Quebras de linha por língua", detail: "Com hífen em alemão, entre expressões em japonês, nos browsers que o permitem." },
       { title: "Tamanho e altura de linha", detail: "O árabe cresce 10% e tem mais altura de linha." },
       { title: "Botões traduzidos", detail: "E os leitores de ecrã sabem em qual ler." },
-      { title: "Tipo de letra do sistema", detail: "Não se descarregam megabytes de caracteres." },
+      { title: "Tipo de letra do sistema", detail: "Evita descarregar ficheiros grandes de caracteres." },
     ],
     staysTitle: "O que nunca muda",
     stays: [
@@ -270,7 +276,7 @@ export const galleryPt: GalleryContent = {
     },
     rulesTitle: "O que cada tema muda",
     rules: [
-      { title: "Cor", detail: "Fundo, antetítulo, botões e galeria aberta seguem o tema." },
+      { title: "Cor", detail: "Fundo, [[overline|overline]], botões e galeria aberta seguem o tema." },
       { title: "Tipografia", detail: "Uma só família, do itálico extra bold à letra mais fina." },
       { title: "Fotografia", detail: "Cada tema tem os seus motivos, a sua luz e o seu contraste." },
       { title: "Conteúdo", detail: "Cada sub-marca tem os seus textos, nos mesmos três campos." },
@@ -292,8 +298,8 @@ export const galleryPt: GalleryContent = {
     head: { subject: "Regras.", detail: "Como o componente se comporta." },
     lede: "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     items: [
-      { title: "Três colunas ou uma", detail: "Decide a largura do componente, não a do ecrã." },
-      { title: "Ponto de foco no corte", detail: "O ponto escolhido nunca fica de fora." },
+      { title: "Três colunas ou uma", detail: "A disposição depende da largura do componente e não da largura do ecrã." },
+      { title: "Focal point no corte", detail: "O [[focal-point|focal point]] escolhido nunca fica de fora." },
       { title: "O vídeo pode parar", detail: "Sem som, só quando visível, e parado para quem pede menos movimento." },
       { title: "Texto ao passar o rato", detail: "Com rato, só aparece ao passar por cima. No telemóvel, está sempre à vista." },
       { title: "Imagem inteira na galeria aberta", detail: "Cada ficheiro aparece na sua proporção." },
@@ -302,28 +308,28 @@ export const galleryPt: GalleryContent = {
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Quatro situações e uma resposta para cada." },
-    lede: "Um componente usado em muitos mercados encontra ficheiros, textos e ligações que ninguém previu. As respostas são da reconstrução, não da versão do cliente.",
+    lede: "Um componente usado em muitos mercados encontra [[edge-case|edge cases]]: ficheiros, textos e ligações fora do habitual. As respostas são da reconstrução, não da versão do cliente.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
       {
-        title: "E se a imagem não carregar?",
+        title: "A imagem não carrega",
         risk: "Fica um buraco na página, com texto branco sobre um fundo claro.",
         answer: "O tile guarda o lugar e escurece o fundo. O título lê-se na mesma e a composição não se mexe.",
       },
       {
-        title: "E se a ligação for lenta?",
+        title: "A ligação é lenta",
         risk: "O vídeo atrasa a página inteira, para mostrar um tile vazio.",
         answer: "A fotografia aparece primeiro e o vídeo só começa a descarregar quando está à vista. Para quem pede poupança de dados, fica parado.",
       },
       {
-        title: "E se a tradução não couber?",
+        title: "A tradução não cabe",
         risk: "O título é cortado, e ninguém no mercado repara antes de publicar.",
         answer: "Quem monta a página é avisado do texto que não cabe. Em grande, lê-se sempre inteiro.",
         look: { label: "Experimentar no protótipo", target: "component" },
       },
       {
-        title: "E se um mercado só tiver duas imagens?",
+        title: "Um mercado só tem duas imagens",
         risk: "Repete uma fotografia para encher, ou deixa um espaço vazio.",
         answer: "A galeria começa em três. Com menos, o CMS sugere uma imagem simples em vez de abrir uma excepção na grelha.",
       },
@@ -335,12 +341,12 @@ export const galleryPt: GalleryContent = {
     body: "O trabalho foi feito dentro dessa equipa. O componente define os formatos e a disposição, que antes eram decididos em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
-      "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
+      "Está no ar, segundo contactos da equipa. A minha participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
     ],
     delivered: {
       title: "Fez parte da entrega",
       items: [
-        "Um tile, com antetítulo, título e descrição",
+        "Um tile, com overline, título e descrição",
         "Três colunas, e uma lista no telemóvel",
         "De 3 a 8 tiles, em 1:1, 3:2 e 9:16",
         "Fotografia, vídeo em autoplay e galeria aberta",
@@ -351,7 +357,7 @@ export const galleryPt: GalleryContent = {
       items: [
         "O 2:3 no lugar do 9:16, com as contas refeitas",
         "As seis composições, que podem diferir das originais",
-        "O ponto de foco, os avisos, o vídeo mais leve e o deslize",
+        "O focal point, os avisos, o vídeo mais leve e o swipe",
         "A versão de cada tema, com cores, letra, imagens e textos que não são os oficiais",
         "A adaptação às línguas, com traduções por rever por nativos",
       ],
@@ -370,13 +376,13 @@ export const galleryPt: GalleryContent = {
     media: "Media",
     photo: "Foto",
     video: "Vídeo",
-    parts: { overline: "Antetítulo", headline: "Título", description: "Descrição" },
-    partNames: { overline: "antetítulo", headline: "título", description: "descrição" },
+    parts: { overline: "Overline", headline: "Título", description: "Descrição" },
+    partNames: { overline: "overline", headline: "título", description: "descrição" },
     partsLegend: "O tile leva",
     panes: { media: "Imagem", text: "Textos" },
     fit: "Origem {source} num tile {tile}: {kept}% da imagem visível.",
     focus: {
-      label: "Ponto de foco",
+      label: "Focal point",
       x: "Foco na horizontal",
       y: "Foco na vertical",
       hint: "Arraste o ponto. A zona clara é o que o tile mostra.",
@@ -421,7 +427,7 @@ export const galleryPt: GalleryContent = {
         alt: "Filme vertical de um coupé cinzento: farol, jante, interior, traseira e o carro numa rua molhada à noite.",
       },
       front: {
-        overline: "Design exterior",
+        overline: "Exterior",
         headline: "Frente do carro",
         description: "Farol aceso, em estúdio.",
         alt: "Frente de um carro cinzento-escuro com o farol aceso, num estúdio.",
@@ -439,7 +445,7 @@ export const galleryPt: GalleryContent = {
         alt: "Jante de raios finos com pinça de travão vermelha, num carro prateado.",
       },
       mirror: {
-        overline: "Superfícies",
+        overline: "Exterior",
         headline: "Espelho exterior",
         description: "O pôr-do-sol reflectido no espelho.",
         alt: "Espelho retrovisor cinzento com o pôr-do-sol reflectido.",
@@ -463,13 +469,13 @@ export const galleryPt: GalleryContent = {
         alt: "Interior escuro de um carro, com volante, ecrãs e luz ambiente vermelha.",
       },
       steeringWheel: {
-        overline: "Volante",
+        overline: "Interior",
         headline: "Volante desportivo",
         description: "Com uma marca vermelha no topo.",
         alt: "Volante desportivo com uma marca vermelha no topo.",
       },
       display: {
-        overline: "Modos de condução",
+        overline: "Ecrã",
         headline: "Modos de condução",
         description: "O modo escolhe-se no ecrã central.",
         alt: "Ecrã central com os modos de condução e o modo Sport escolhido.",
