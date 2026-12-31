@@ -19,7 +19,7 @@ export const desksEn: DesksContent = {
   meta: {
     title: "Wally, desk booking · Product design case study · Urso-Parvo Studio",
     description:
-      "The design of an internal product for booking desks: from scenarios to the card for each day, with messages, settings, guests and reports.",
+      "How an internal platform lets thousands of people book a desk: one card for each day, with emails, guests and reports designed around it.",
   },
   labels: {
     context: "Project context",
@@ -111,7 +111,7 @@ export const desksEn: DesksContent = {
   },
   requirements: {
     title: "Product rules",
-    body: "These are the requirements the screens had to meet. Each group leads to the part of the case where they can be seen at work. Those for the fixed desk are in its own part.",
+    body: "These are the requirements the screens had to meet. Each group leads to the part of the case where they can be seen at work. The rules for fixed desks are in the section about them.",
     groups: [
       {
         title: "Booking",
@@ -119,7 +119,7 @@ export const desksEn: DesksContent = {
         link: "Book a day",
         items: [
           { title: "Days", detail: "Two weeks, Monday to Friday." },
-          { title: "Desk", detail: "Asked for by default. Without the need for one, only access is booked." },
+          { title: "Desk", detail: "Asked for by default. If nobody needs one, only access is booked." },
           { title: "Full floor", detail: "People can come in, without a desk." },
           { title: "Floor unavailable", detail: "Takes no bookings." },
           { title: "One office a day", detail: "A booking in one office rules out a second one elsewhere." },
@@ -411,7 +411,7 @@ export const desksEn: DesksContent = {
   },
   messages: {
     head: { subject: "Emails.", detail: "Ten messages, four tones." },
-    body: "A booking can change while nobody is looking at the screen. Each email was considered for how it feels and what it asks: confirm, warn, break bad news or inform the people who run the space.",
+    body: "A booking can change while nobody is looking at the screen. Each email was designed around how it will feel to read and what it has to do: confirm, warn, break bad news or inform the people who run the space.",
     guide: ["Choose an email from the list. They are grouped by tone."],
     caption: "Reconstruction of the ten emails, with revised text.",
     list: "Emails",

@@ -5,7 +5,7 @@ export const kioskEn: KioskContent = {
   meta: {
     title: "Kiosk · Product case study · Urso-Parvo Studio",
     description:
-      "What sits behind a vending machine: screen, management and advertising. And the kiosk where people buy, redesigned, with a prototype.",
+      "A vending and restaurant kiosk where people put several products in one basket and pay once. With a working prototype and its accessibility aids.",
   },
   labels: { context: "Project context", exploration: "Design exploration" },
   opening: {
@@ -326,7 +326,7 @@ export const kioskEn: KioskContent = {
     },
     limitsTitle: "Still to be proven",
     limits: [
-      "The platform is the work of a team. This involvement covers the brand, the kiosk and parts of the platform, not everything described here.",
+      "The platform is the work of a team. The author’s part is the brand, the kiosk and parts of the platform, not everything described here.",
       "The interface was designed to the standards, but it has not been certified or tested with disabled people. That is the next step.",
       "Measurements assume 32 and 27-inch screens at the heights shown. Other equipment needs new calculations.",
       "European law covers payment and self-service terminals. How it applies to each vending machine has to be assessed case by case.",

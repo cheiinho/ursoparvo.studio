@@ -5,7 +5,7 @@ export const kioskPt: KioskContent = {
   meta: {
     title: "Quiosque · Caso de estudo de produto · Urso-Parvo Studio",
     description:
-      "O que está por trás de uma máquina de vending: ecrã, gestão e publicidade. E o quiosque onde se compra, redesenhado, com um protótipo.",
+      "Um quiosque para máquinas de vending e restaurantes, com vários produtos num cesto e um só pagamento. Inclui um protótipo e as ajudas de acessibilidade.",
   },
   labels: { context: "Contexto do projecto", exploration: "Exploração de design" },
   opening: {
@@ -326,7 +326,7 @@ export const kioskPt: KioskContent = {
     },
     limitsTitle: "O que ainda falta provar",
     limits: [
-      "A plataforma é trabalho de uma equipa. Deste percurso fazem parte a marca, o quiosque e partes da plataforma, não tudo o que aqui se descreve.",
+      "A plataforma é trabalho de uma equipa. A parte do autor é a marca, o quiosque e partes da plataforma, não tudo o que aqui se descreve.",
       "A interface foi desenhada segundo as normas, mas não foi certificada nem testada com pessoas com deficiência. É o próximo passo.",
       "As medidas partem de ecrãs de 32 e 27 polegadas às alturas indicadas. Outros equipamentos pedem novos cálculos.",
       "A lei europeia abrange terminais de pagamento e de self-service. A forma como se aplica a cada máquina de vending tem de ser avaliada caso a caso.",

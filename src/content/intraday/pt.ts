@@ -73,9 +73,9 @@ const constraintsPt = [
 export const intradayPt: IntradayContent = {
   ...en,
   meta: {
-    title: "Intraday Reforecasting · Caso de estudo de product design · Urso-Parvo Studio",
+    title: "Intraday Reforecasting · Caso de estudo de design de produto · Urso-Parvo Studio",
     description:
-      "Caso de estudo de product design: uma previsão que pode mudar sem o planeador pedir, e o desenho que torna essa mudança permitida, visível e verificável.",
+      "Num contact centre, a previsão pode mudar a meio do dia. Como o planeador autoriza essa mudança, a vê e confirma o que foi substituído.",
   },
   labels: {
     requirement: "Requisito",

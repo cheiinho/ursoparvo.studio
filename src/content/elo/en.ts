@@ -22,7 +22,7 @@ const contents: CaseContents = {
     { id: "uses", label: "In use" },
     { id: "start", label: "How it works" },
     { id: "prototype", label: "Booking a time" },
-    { id: "whatifs", label: "What ifs" },
+    { id: "whatifs", label: "Edge cases" },
     { id: "pricing", label: "Price and payment" },
     { id: "site", label: "Website" },
     { id: "ai", label: "Process" },
@@ -82,7 +82,7 @@ export const eloEn: EloContent = {
   meta: {
     title: "elo · Brand and product case study · Urso-Parvo Studio",
     description:
-      "From hand to hand: brand, product and code of elo, the booking page for people who work with their hands.",
+      "The brand, the product and the code of elo, a booking page for people who work with their hands. Clients open a link and pick a time.",
   },
   labels: { estimate: "Estimate" },
   opening: {
@@ -92,7 +92,7 @@ export const eloEn: EloContent = {
       {
         term: "Problem",
         detail:
-          "People who work with their hands have to stop halfway to answer messages and agree on times.",
+          "People who work with their hands have to stop mid-job to answer messages and arrange times.",
       },
       {
         term: "Role",
@@ -124,7 +124,7 @@ export const eloEn: EloContent = {
   whatifs,
   need: {
     head: { subject: "Problem.", detail: "Nine messages to book a manicure." },
-    body: "The client asks if there is a free time. The professional stops working, checks the diary, answers and waits. Then it all starts again with the next person.",
+    body: "The client asks whether there is a free slot. The professional stops working, checks the diary, answers and waits. Then it all starts again with the next person.",
     chat: {
       modes: { before: "By message", after: "With elo" },
       next: "Show the next message",
@@ -166,7 +166,7 @@ export const eloEn: EloContent = {
   },
   idea: {
     head: { subject: "Opportunity.", detail: "A link where clients already are." },
-    body: "Clients are already on Instagram and WhatsApp. elo does not ask them to go somewhere else: it puts a link there. But a link only helps if the way ahead is short. Each extra step is a reason to give up.",
+    body: "Clients are already on Instagram and WhatsApp. elo does not ask them to go somewhere else: it puts a link there. But a link only helps if what follows is quick. Each extra step is a reason to give up.",
     lab: {
       barriersLabel: "Add what other services often ask for",
       barriers: [
@@ -225,7 +225,7 @@ export const eloEn: EloContent = {
     body: "The film was made for this idea. In half a minute it goes through six trades, and in each one a pair of busy hands is halfway through a gesture. It explains why elo exists before anyone reads a word.",
     choose: "Go to a scene",
     scenes: [
-      { trade: "Barber", gesture: "The brush takes away the last hairs." },
+      { trade: "Barber", gesture: "The brush clears the last hairs." },
       { trade: "Car wash", gesture: "The sponge goes over the foam." },
       { trade: "Tattoo", gesture: "The gloves are on and the machine is in hand." },
       { trade: "Nails", gesture: "One hand holds the other and the brush does the rest." },
@@ -234,7 +234,7 @@ export const eloEn: EloContent = {
     ],
     notes: [
       { title: "No sound", detail: "The gesture says it all. Anyone opening the page in the middle of a job has no volume to turn down." },
-      { title: "No end", detail: "It goes back to the start and carries on, like a day at work." },
+      { title: "No end", detail: "It starts again and carries on, like a day at work." },
       { title: "At the entrance", detail: "It is the first thing people see on the elo website, behind the headline." },
     ],
   },
@@ -269,7 +269,7 @@ export const eloEn: EloContent = {
       { name: "Tinta\nda China", trade: "Tattoos in Setúbal" },
       { name: "Lava\nRápido", trade: "Car wash in Faro" },
     ],
-    head: { subject: "In use.", detail: "It calls on the street and steps back on the page." },
+    head: { subject: "In use.", detail: "Bold on the street, discreet on the page." },
     body: "In the shop window and on the poster, elo shows its face. On each professional’s page it steps back: the name and the colour belong to the person who does the work, and the logo sits at the end, small.",
     windowAlt: "The glass door of a studio with the line “Closed. But you can book.”, a QR code and a coral sticker with the logo.",
     cardsAlt: "Nine cards from different businesses, each with its own colour, its own name and a QR code.",
@@ -294,12 +294,12 @@ export const eloEn: EloContent = {
     },
   },
   start: {
-    head: { subject: "How it works.", detail: "Create the page, send the link, receive bookings." },
+    head: { subject: "How it works.", detail: "Create the page, send the link, take bookings." },
     body: "It takes three steps. The first starts with a photo of the price list, which fills in almost everything.",
     steps: [
       { title: "Create the page", detail: "Services, prices and working hours." },
       { title: "Send the link", detail: "On the Instagram profile, on WhatsApp or on a card." },
-      { title: "Receive bookings", detail: "Each one arrives with the name, the service and the time." },
+      { title: "Take bookings", detail: "Each one arrives with the name, the service and the time." },
     ],
     importTitle: "From the list on the wall to the page",
     importBody: "AI reads the photo and says when it is not sure. Nothing appears on the page before the professional confirms it.",
@@ -394,7 +394,7 @@ export const eloEn: EloContent = {
   },
   pricing: {
     head: { subject: "Price.", detail: "One fixed monthly price, no commission." },
-    body: "The first version charged a monthly price and a part of each payment. The sums showed that it weighed more on those who earned less. That part came out. Today it is free up to 30 bookings a month, and after that the price is always the same.",
+    body: "The first version charged a monthly price and a part of each payment. The sums showed that it cost the most to those who earned the least, so that part was dropped. Today it is free up to 30 bookings a month, and after that the price is always the same.",
     lab: {
       bookings: "Bookings per month",
       ticket: "Average price of each one",
@@ -447,7 +447,7 @@ export const eloEn: EloContent = {
   },
   ai: {
     head: { subject: "Process.", detail: "From idea to code, in ten weeks." },
-    body: "elo was conceived, designed and built by one person. AI came in as a studio tool: to test ideas, speed up the code and look for faults. Direction and judgement stayed on the same side throughout.",
+    body: "elo was conceived, designed and built by one person. AI came in as a studio tool: to test ideas, speed up the code and look for faults. Direction and judgement stayed with that person throughout.",
     log: {
       title: "The work, day by day",
       label: "Stage",
@@ -477,7 +477,7 @@ export const eloEn: EloContent = {
       leave: "Left",
       items: [
         { idea: "An opening screen with an animated logo", stays: false, when: "8 May", why: "It was one more wait before the page. It came and went on the same day." },
-        { idea: "Booking without an account", stays: true, when: "From the start", why: "It is where the idea started. With an account, elo would be one more service like the others." },
+        { idea: "Booking without an account", stays: true, when: "From the start", why: "This was the original idea. With an account, elo would be one more service like the others." },
         { idea: "A charge on each payment", stays: false, when: "20 May", why: "It weighed more on those who earned less: 2.3% of what a barber takes in, against 0.6% in a large salon." },
         { idea: "A public directory of every professional", stays: false, when: "20 May", why: "Search was not ready to be useful to anyone arriving there. It has been hidden since." },
         { idea: "A calculator of lost revenue", stays: false, when: "1 June", why: "It mixed money, no-shows and profit. It now answers one question: how much time is lost." },

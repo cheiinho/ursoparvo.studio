@@ -3,9 +3,9 @@ import type { GalleryContent } from "./types";
 
 export const galleryEn: GalleryContent = {
   meta: {
-    title: "Global Gallery · UI and design system case study · Urso-Parvo Studio",
+    title: "Global Gallery · UI design case study · Urso-Parvo Studio",
     description:
-      "A car manufacturer with sites in at least 79 countries, and one image gallery designed for all of them. The problem, the rules and a prototype to try.",
+      "One company, sites in at least 79 countries, and a single image gallery designed for all of them. The problem, the rules and a prototype to try.",
   },
   labels: {
     research: "Measured data",
@@ -21,11 +21,11 @@ export const galleryEn: GalleryContent = {
       {
         term: "Problem",
         detail:
-          "A car manufacturer has its own sites in at least 79 countries, with no gallery in common. Three of them alone add up to 15 components.",
+          "One company has its own sites in at least 79 countries, with no gallery in common. Three of them alone add up to 15 components.",
       },
       {
         term: "Role",
-        detail: "Interface design, in an interface design team, in 2025. With Design System, Marketing and Development.",
+        detail: "UI design, as part of a design team, in 2025. With Design System, Marketing and Development.",
       },
       {
         term: "What was done",
@@ -109,7 +109,7 @@ export const galleryEn: GalleryContent = {
     },
     methodTitle: "How it was counted",
     method: [
-      "Counted in December 2026 on the manufacturer's public sites. That is after the project, which is from 2025: it shows the size of the problem, not the effect of the component.",
+      "Counted in December 2026 on the company’s public sites. That is after the project, which is from 2025: it shows the size of the problem, not the effect of the component.",
       "Countries and territories: the 79 sites linked from the international one or found at their official address. There may be more.",
       "Systems: {systems} were identified, on the international site and {sites} national ones, from how each one responds and organises its addresses.",
       "Components: 881 pages were read on three sites, the ones that allow automated reading and deliver the whole page. The others were not counted, nor were pages that returned an error.",
@@ -154,7 +154,7 @@ export const galleryEn: GalleryContent = {
     kept: "{kept}% visible",
     compareTitle: "2:3 or 9:16 for the portrait?",
     original: "Original trio",
-    chosen: "This page's trio",
+    chosen: "This page’s trio",
     closings: "compositions that close",
     counts: "Tile counts where the portrait fits",
     portrait: "{n} use the portrait tile",
@@ -225,7 +225,7 @@ export const galleryEn: GalleryContent = {
     staysTitle: "What never changes",
     stays: [
       { title: "The image is not mirrored", detail: "The steering wheel would be on the wrong side. Where the wheel is on the right, the file is replaced." },
-      { title: "Formats and compositions", detail: "The grid's calculation is the same everywhere." },
+      { title: "Formats and compositions", detail: "The grid is calculated the same way everywhere." },
       { title: "The limits count lines", detail: "A character limit would put some languages at a disadvantage." },
     ],
   },
@@ -291,7 +291,7 @@ export const galleryEn: GalleryContent = {
     head: { subject: "Rules.", detail: "How the component behaves." },
     lede: "The rules describe the reconstruction, not the version the client developed.",
     items: [
-      { title: "Three columns or one", detail: "The component's width decides, not the screen's." },
+      { title: "Three columns or one", detail: "The component’s width decides, not the screen’s." },
       { title: "Focal point for the crop", detail: "The chosen point is never left out." },
       { title: "Video can stop", detail: "No sound, only while visible, and stopped for anyone who asks for less motion." },
       { title: "Text on hover", detail: "With a mouse, it appears only on hover. On a phone, it is always in view." },
@@ -307,8 +307,8 @@ export const galleryEn: GalleryContent = {
     items: [
       {
         title: "What if the image does not load?",
-        risk: "The page has a hole in it, with white text on a pale ground.",
-        answer: "The tile keeps its place and darkens its ground. The headline can still be read, and the composition does not move.",
+        risk: "The page has a hole in it, with white text on a pale background.",
+        answer: "The tile keeps its place and darkens its background. The headline can still be read, and the composition does not move.",
       },
       {
         title: "What if the connection is slow?",
@@ -334,7 +334,7 @@ export const galleryEn: GalleryContent = {
     body: "The work was done inside that team, and settles what each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
-      "It is live, according to contacts in the team. Involvement ended before launch, and there is no data on which markets use it or with what results.",
+      "It is live, according to contacts in the team. The author’s work ended before launch, and there is no data on which markets use it or with what results.",
     ],
     delivered: {
       title: "Part of the delivery",

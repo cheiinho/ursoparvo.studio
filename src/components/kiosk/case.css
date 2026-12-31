@@ -250,27 +250,6 @@
   background: #0b0c0f;
 }
 
-/* On a phone the glass is a sliver, but it is still a machine */
-@media (max-width: 639px) {
-  .by-body {
-    gap: 8px;
-    padding: 8px;
-  }
-
-  .by-glass li {
-    justify-items: center;
-    padding-inline: 4px;
-  }
-
-  .by-glass li img:not(:first-child) {
-    display: none;
-  }
-
-  .by-glass li > * {
-    grid-column: 1 / -1 !important;
-  }
-}
-
 @media (min-width: 640px) {
   .by-device[data-venue="vending"] .by-body {
     grid-template-columns: 132px minmax(0, 1fr);
@@ -1695,12 +1674,9 @@
     display: none;
   }
 
-  .by-process[data-format="portrait"] .by-compare__screens {
-    max-width: 15rem;
-  }
-
   .by-compare {
-    padding: var(--space-4);
+    padding: 0 0 var(--space-4);
+    background: none;
   }
 
   .by-side,
@@ -1709,12 +1685,35 @@
     gap: var(--space-4);
   }
 
-  .by-device[data-format="portrait"] {
-    max-width: 21rem;
+  /* The smallest letter on the panel is 28px of 1080, so it needs the whole phone to be read:
+     the screen goes from edge to edge, and what stands behind the glass is left out. */
+  .by-glass {
+    display: none;
   }
 
-  .by-device[data-format="landscape"] .by-body {
-    width: 38rem;
+  .by-device .by-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+    padding: 0 0 8px;
+    overflow: hidden;
+  }
+
+  .by-device[data-format="portrait"] {
+    width: auto;
+    margin-inline: calc(var(--container-gutter) * -1);
+  }
+
+  .by-device[data-format="portrait"] .by-body {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+
+  .by-device .by-screen {
+    border-radius: 0;
+  }
+
+  .by-device :is(.by-keys, .by-hatch) {
+    margin-inline: 8px;
   }
 
   .by-keys {

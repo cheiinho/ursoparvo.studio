@@ -3,9 +3,9 @@ import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
   meta: {
-    title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
+    title: "Carpool · Caso de estudo de pesquisa com utilizadores · Urso-Parvo Studio",
     description:
-      "Os colaboradores tinham dificuldade em conseguir um carro da empresa. O plano era uma nova plataforma. A pesquisa mostrou que o problema principal era a disponibilidade.",
+      "Conseguir um carro da empresa para um fim-de-semana podia levar quatro meses. O plano era uma plataforma nova, mas a pesquisa mostrou que faltavam carros.",
   },
   labels: {
     research: "Evidência de pesquisa",

@@ -54,7 +54,7 @@ export const pagesEn: InfoPages = {
           {
             term: "What was tested",
             detail:
-              "Every page, in both languages, in light and dark themes, at 320 and 1440 px, by keyboard and with the axe tool, in Chromium.",
+              "Every page, in both languages, in light and dark themes, at 320, 390 and 1440 px, by keyboard and with the axe tool, in Chromium.",
           },
           {
             term: "Animation",
@@ -68,7 +68,7 @@ export const pagesEn: InfoPages = {
           {
             term: "Known failures",
             detail:
-              "In the Kiosk case, the screen of the machine is scaled down to fit the page. On a phone, its text is small to read.",
+              "In the Kiosk case, the screen of the machine is larger than a phone, so it is scaled down. Its smallest labels end up at about 10 pixels.",
           },
         ],
       },
@@ -86,7 +86,7 @@ export const pagesEn: InfoPages = {
       },
     ],
     contact: "Found a barrier? Write to",
-    reviewed: "Page reviewed on 30 December 2026.",
+    reviewed: "Page reviewed on 31 December 2026.",
   },
   privacy: {
     title: "Privacy",

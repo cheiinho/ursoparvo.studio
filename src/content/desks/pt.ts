@@ -17,9 +17,9 @@ const FIXED_RULES = [
 export const desksPt: DesksContent = {
   locale: "pt-PT",
   meta: {
-    title: "Wally, reserva de secretárias · Caso de estudo de product design · Urso-Parvo Studio",
+    title: "Wally, reserva de secretárias · Caso de estudo de design de produto · Urso-Parvo Studio",
     description:
-      "O desenho de um produto interno para reservar secretárias: dos cenários ao cartão de cada dia, com mensagens, definições, convidados e relatórios.",
+      "Como milhares de pessoas reservam secretária numa plataforma interna: um cartão por dia, com emails, convidados e relatórios à volta dele.",
   },
   labels: {
     context: "Contexto do projecto",

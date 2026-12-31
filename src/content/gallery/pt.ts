@@ -3,9 +3,9 @@ import type { GalleryContent } from "./types";
 
 export const galleryPt: GalleryContent = {
   meta: {
-    title: "Galeria global · Caso de estudo de UI e design system · Urso-Parvo Studio",
+    title: "Galeria global · Caso de estudo de design de interfaces · Urso-Parvo Studio",
     description:
-      "Um fabricante automóvel com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
+      "Uma empresa com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
   },
   labels: {
     research: "Dados medidos",
@@ -21,7 +21,7 @@ export const galleryPt: GalleryContent = {
       {
         term: "Problema",
         detail:
-          "Um fabricante automóvel tem sites próprios em pelo menos 79 países, sem uma galeria comum. Só em três deles contam-se 15 componentes.",
+          "Uma empresa tem sites próprios em pelo menos 79 países, sem uma galeria comum. Só em três deles contam-se 15 componentes.",
       },
       {
         term: "Papel",
@@ -110,7 +110,7 @@ export const galleryPt: GalleryContent = {
     },
     methodTitle: "Como se contou",
     method: [
-      "Contagem de Dezembro de 2026, nos sites públicos do fabricante. É posterior ao projecto, de 2025: mostra a dimensão do problema, não o efeito do componente.",
+      "Contagem de Dezembro de 2026, nos sites públicos da empresa. É posterior ao projecto, de 2025: mostra a dimensão do problema, não o efeito do componente.",
       "Países e territórios: os 79 sites ligados pelo site internacional ou encontrados no seu endereço oficial. Pode haver mais.",
       "Sistemas: identificaram-se {systems}, no site internacional e em {sites} sites nacionais, pela forma como cada um responde e organiza os endereços.",
       "Componentes: lidas 881 páginas de três sites, os que permitem leitura automática e entregam a página completa. Os restantes não foram contados, nem as páginas que deram erro.",

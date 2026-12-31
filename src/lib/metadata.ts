@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { SITE } from "@/content/site";
 import type { Lang } from "@/lib/i18n";
 
-/** The bear, for wherever a link to the site is shared. */
-export const SHARE_IMAGE = { url: "/og.jpg", width: 1200, height: 630 };
+/** What shows wherever the link is shared: the page's own headline and picture, made by `scripts/share-images.mjs`. */
+export function shareImage(path: Record<Lang, string>, lang: Lang): string {
+  const page = path.en.split("/").slice(2).pop() ?? "home";
+  return `/images/share/${page}-${lang}.jpg`;
+}
 
 const OG_LOCALE: Record<Lang, string> = { pt: "pt_PT", en: "en_GB" };
 
@@ -21,6 +25,7 @@ export function pageMetadata({
   description: string;
   type?: "website" | "article";
 }): Metadata {
+  const image = shareImage(path, lang);
   return {
     title,
     description,
@@ -28,7 +33,7 @@ export function pageMetadata({
       canonical: path[lang],
       languages: { "pt-PT": path.pt, en: path.en, "x-default": path.pt },
     },
-    openGraph: { title, description, type, locale: OG_LOCALE[lang], url: path[lang], images: [SHARE_IMAGE] },
-    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE.url] },
+    openGraph: { title, description, type, siteName: SITE.name, locale: OG_LOCALE[lang], url: path[lang], images: [{ url: image, width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

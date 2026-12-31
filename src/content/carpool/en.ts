@@ -5,7 +5,7 @@ export const carpoolEn: CarpoolContent = {
   meta: {
     title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
-      "Employees struggled to get a company car. The plan was a new platform. The research showed that the main problem was availability.",
+      "Getting a company car for a weekend could take four months. A new platform was planned, but research showed that the real problem was too few cars.",
   },
   labels: {
     research: "Research evidence",
@@ -16,7 +16,7 @@ export const carpoolEn: CarpoolContent = {
   },
   opening: {
     subject: "Carpool.",
-    detail: "The shortage was cars, not a platform.",
+    detail: "It needed more cars, not a new platform.",
     summary: [
       {
         term: "Problem",
@@ -182,7 +182,7 @@ export const carpoolEn: CarpoolContent = {
           "Several users had no explanation, response or alternative.",
           "Some were cancelled because the car went for repair.",
         ],
-        implication: "Months of planning could fail weeks before the trip. It is a service reliability problem.",
+        implication: "Plans made months ahead could fall through weeks before the trip. That is a problem of service reliability.",
         recommendation: ["Explain the reason.", "Offer alternatives.", "Put the person on a waiting list."],
         scene: "cancellation",
         explore: [
@@ -307,13 +307,13 @@ export const carpoolEn: CarpoolContent = {
       {
         title: "What if the car comes back late?",
         risk: "The next person gets to the car park and there is no car.",
-        answer: "The time the car will be ready is worked out again as soon as the delay is known. The next person hears before leaving home, and chooses: another car, or wait.",
+        answer: "The ready time is recalculated as soon as the delay is known. The next person is told before leaving home, and can take another car or wait.",
         look: { label: "Delay the return on the screen", target: "finding-ready" },
       },
       {
         title: "What if nobody turns up?",
         risk: "The car stands still while people wait for a slot.",
-        answer: "After a grace period the booking ends, and the car is offered to the waiting list. How many minutes that is belongs to the fleet team.",
+        answer: "After a grace period the booking ends, and the car is offered to the waiting list. The fleet team decides how long that is.",
       },
       {
         title: "What if two people want the last car?",

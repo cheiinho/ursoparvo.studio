@@ -81,7 +81,7 @@ export const eloPt = {
   meta: {
     title: "elo · Caso de estudo de marca e produto · Urso-Parvo Studio",
     description:
-      "De mão em mão: marca, produto e código do elo, a página de marcações de quem trabalha com as mãos.",
+      "A marca, o produto e o código do elo, uma página de marcações para quem trabalha com as mãos. O cliente abre o link e marca a hora.",
   },
   labels: { estimate: "Estimativa" },
   opening: {

@@ -57,7 +57,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se testou",
             detail:
-              "Todas as páginas, nas duas línguas, em tema claro e escuro, a 320 e a 1440 px, com teclado e com a ferramenta axe, no Chromium.",
+              "Todas as páginas, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, com teclado e com a ferramenta axe, no Chromium.",
           },
           {
             term: "Animações",
@@ -71,7 +71,7 @@ export const pagesPt: InfoPages = {
           {
             term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler.",
+              "No caso Quiosque, o ecrã da máquina é maior do que um telemóvel e aparece reduzido. As etiquetas mais pequenas ficam com cerca de 10 píxeis.",
           },
         ],
       },
@@ -89,7 +89,7 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 30 de Dezembro de 2026.",
+    reviewed: "Página revista em 31 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",

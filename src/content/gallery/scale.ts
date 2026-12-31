@@ -1,12 +1,12 @@
 /**
- * The size of the problem, counted on the manufacturer's public websites in
+ * The size of the problem, counted on the company's public websites in
  * December 2026. Nothing here is estimated: what could not be opened is left out.
  */
 
 /**
  * Countries and territories with their own site, by region. Each one is linked
  * from the international site or was found at its official address. Only the
- * totals are kept: the list itself would help to identify the manufacturer.
+ * totals are kept: the list itself would help to identify the company.
  */
 export const REGIONS = {
   europe: 36,

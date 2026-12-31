@@ -5,7 +5,7 @@ export const intradayEn: IntradayContent = {
   meta: {
     title: "Intraday Reforecasting · Product design case study · Urso-Parvo Studio",
     description:
-      "A product design case study of a forecast that can change without the planner asking, and of making that change allowed, visible, and inspectable.",
+      "In a contact centre, the forecast can change during the day. How the planner allows that change, sees it and checks what it replaced.",
   },
   labels: {
     requirement: "Requirement",
@@ -117,7 +117,7 @@ export const intradayEn: IntradayContent = {
     head: { subject: "Rules.", detail: "The system checks often and changes rarely." },
     lede: "The design had to keep the two apart: a check passes in silence, a change is announced.",
     facts: [
-      { title: "Same day only", detail: "In the account's time zone." },
+      { title: "Same day only", detail: "In the account’s time zone." },
       { title: "Every 30 minutes", detail: "A check. Most of them change nothing." },
       { title: "Only if the gap holds", detail: "Several periods, on a queue with enough volume." },
       { title: "The new one is the forecast", detail: "The original is kept as a baseline." },
@@ -162,13 +162,13 @@ export const intradayEn: IntradayContent = {
       "Anonymised case: the numbers are not the company’s. The screens are reconstructions, with revised text.",
   },
   brief: {
-    note: "The requirements treat this as mitigation. Not every customer wants it every day. They also say research was still needed on a choice the page does not pretend was settled: automate it per queue, or let someone decide when to run it.",
+    note: "The requirements treat this as mitigation. Not every customer wants it every day. They also say that one choice still needed research: automate it per queue, or let someone decide when to run it.",
     constraints: [
       "Same day, in the account time zone.",
       "Check through the day, at least every 30 minutes. A check is not a new forecast.",
       "Run a reforecast only when real values diverge from the forecast, over several periods, and not on a low-volume queue. The threshold, the period count and the volume cutoff were left undefined.",
       "Use a different method from the ordinary forecast. Keep the original as a baseline.",
-      "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation's result is not in the design material.",
+      "Put the new forecast on Forecast, the schedule and Insights, and send it to reporting. Trigger a scheduling simulation. The simulation’s result is not in the design material.",
       "No customer configuration of the detection at launch. A flag for selected customers. Self-serve later.",
     ],
   },
@@ -207,7 +207,7 @@ export const intradayEn: IntradayContent = {
   },
   decisionOne: {
     message:
-      "The presented design adds \"Turn on reforecast\" to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. This page does not say the switch shipped.",
+      "The presented design adds “Turn on reforecast” to the queue, and no detection settings. The requirements said the customer would have no configuration at launch. This page does not say the switch shipped.",
     control: "Turn on reforecast",
     helper: "When the day drifts from plan, the system replaces this queue’s forecast.",
     existingNote: "These were already on the queue. They are not part of the decision.",
@@ -239,7 +239,7 @@ export const intradayEn: IntradayContent = {
     panelHeading: "Notifications",
     close: "Close notifications",
     insightsBody:
-      "Insights carried the updated forecast with the rest of the account's figures. The charts on that page are not specified.",
+      "Insights carried the updated forecast with the rest of the account’s figures. The charts on that page are not specified.",
     present: "In the 10:00 to 11:00 period",
     absent: "Not in the 10:00 to 11:00 period",
   },
@@ -262,7 +262,7 @@ export const intradayEn: IntradayContent = {
     body: "The prototype was high fidelity from early on, to show customer companies before the build.",
     paragraphs: [
       "The team worked directly with customer companies to get that feedback early. A later note puts the number at three. The conversations are not documented: there is no count of sessions, no quotes and no list of what changed.",
-      "What was put in front of people was the flow in this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than searching, what the schedule did after the simulation, and whether accuracy moved toward the target.",
+      "People were shown the flow on this page: a queue control, an announcement, a comparison, an issue, a period. What was not established: whether planners could say why a run had started, whether the banner was noticed, whether the path was faster than searching, what the schedule did after the simulation, and whether accuracy moved toward the target.",
     ],
   },
   whatifs: {

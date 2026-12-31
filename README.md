@@ -15,6 +15,7 @@ Read `AGENTS.md` before changing framework code: this Next.js version differs fr
 - `src/content/pages` copy for "This site" and the privacy notice.
 - `src/components/carpool`, `src/components/desks`, `src/components/intraday`, `src/components/gallery`, `src/components/kiosk` and `src/components/elo` the case studies, each with its own stylesheet.
 - `src/components/WorkIndex.tsx` the table of the six cases on the home page. `src/components/contact` is the yellow end of the cases. The pictures that open the gallery, Wally and Carpool are in `public/images/cases`, made by `scripts/case-covers.mjs`: a new picture needs a new name. The kiosk opens with a picture from `public/images/kiosk`, intraday with its chart and elo with its film.
+- `public/images/share` the share image of every page, one per language, made by `scripts/share-images.mjs` from the opening of the page. The home page uses `public/og.jpg`.
 - `src/components/hero` the bear on the home page, always fishing. `Hero.tsx` plays a film without colour or background, one for each shape of screen (`public/hero/pesca-{desktop,mobile}`, AV1 with an H.264 copy): two thirds of its rows are the ink, the rest says where the bear, the rod and the fish are solid. `ink.ts` paints it with the colours of the page. The `-light-still.webp` and `-dark-still.webp` are its first drawing, and the animated `pesca-mobile-{light,dark}.webp` are for phones that refuse films: change the film and they have to be made again, all under a new name, because browsers keep them for days.
 - `src/fonts` Apfel Grotezk for the site and Inter for the interfaces rebuilt inside the cases, served from here, with their licences.
 - `docs/` evidence audits and research notes behind the case studies.
@@ -27,6 +28,7 @@ npm run lint
 npm test        # copy audit, confidentiality guard, case-study data
 npm run build
 ELO_REPO=../elolink node --experimental-strip-types scripts/elo-plates.mjs   # pictures of the elo brand, needs Playwright, ffmpeg and the elo repository
+node scripts/share-images.mjs   # share image of every page, needs a build and Playwright
 node scripts/case-covers.mjs   # pictures that open three of the cases, needs a build, Playwright and ffmpeg
 node --experimental-strip-types scripts/elo-brand-book.mjs   # brand book of elo, needs Playwright
 ```
