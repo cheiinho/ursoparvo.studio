@@ -17,7 +17,7 @@ type Theme = "light" | "dark";
 
 /** A new film needs a new name: browsers keep the files for days. */
 const film = (shape: Shape) => `/hero/pesca-${shape}`;
-const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-poster.webp`;
+const poster = (shape: Shape, theme: Theme) => `${film(shape)}-${theme}-still.webp`;
 
 function useMedia(query: string): boolean | null {
   return useSyncExternalStore<boolean | null>(

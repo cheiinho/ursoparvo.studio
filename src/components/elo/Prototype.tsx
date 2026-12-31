@@ -78,9 +78,10 @@ function Days({ t, value, onChange, legend }: { t: Text; value: number; onChange
   return (
     <div className="el-days" role="group" aria-label={legend}>
       {t.days.map((day, index) => (
-        <button key={day.number} type="button" aria-pressed={index === value} aria-label={day.long} onClick={() => onChange(index)}>
-          <span>{day.short}</span>
+        <button key={day.number} type="button" aria-pressed={index === value} onClick={() => onChange(index)}>
+          <span>{day.short} </span>
           {day.number}
+          <span className="sr-only">{day.long.split(day.number)[1]}</span>
         </button>
       ))}
     </div>

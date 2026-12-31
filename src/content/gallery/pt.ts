@@ -3,9 +3,9 @@ import type { GalleryContent } from "./types";
 
 export const galleryPt: GalleryContent = {
   meta: {
-    title: "Galeria global · Caso de estudo de UI e design system · Urso-Parvo Studio",
+    title: "Galeria global · Caso de estudo de design de interfaces · Urso-Parvo Studio",
     description:
-      "Um fabricante automóvel com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
+      "Uma empresa com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
   },
   labels: {
     research: "Dados medidos",
@@ -14,39 +14,45 @@ export const galleryPt: GalleryContent = {
     reconstruction: "Interface reconstruída",
     exploration: "Exploração de design",
   },
-  cover: {
-    kicker: "Caso de estudo · Design system",
-    title: "Galeria global",
-    subtitle: "Componente de galeria para os sites de um fabricante automóvel.",
-    lead: "Um fabricante automóvel tem sites próprios em pelo menos 79 países, sem uma galeria comum. O trabalho foi desenhar um só padrão para todos os mercados e para todas as equipas de design e desenvolvimento.",
-    facts: [
-      { term: "Sector", detail: "Indústria automóvel · sites públicos" },
-      { term: "Ano", detail: "2025" },
-      { term: "Papel", detail: "UI design, numa equipa de design de interface" },
-      { term: "Com quem", detail: "Design System, Marketing, Desenvolvimento", tags: true },
-      { term: "Entrega", detail: "Componente em Figma: o tile, as composições e o comportamento" },
+  opening: {
+    subject: "Galeria global.",
+    detail: "Um componente desenhado para 79 países.",
+    summary: [
+      {
+        term: "Problema",
+        detail:
+          "Uma empresa tem sites próprios em pelo menos 79 países, sem uma galeria comum. Só em três deles contam-se 15 componentes.",
+      },
+      {
+        term: "Papel",
+        detail:
+          "Design de interfaces, numa equipa de design de interface, em 2025. Com Design System, Marketing e Desenvolvimento.",
+      },
+      {
+        term: "O que foi feito",
+        detail:
+          "Um só componente em Figma para todos os mercados: o tile, as composições e o comportamento.",
+      },
+      {
+        term: "Resultado",
+        detail:
+          "Validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo.",
+      },
     ],
-    numbers: [
-      { value: "79", label: "países, pelo menos, com site próprio" },
-      { value: "15", label: "componentes de galeria em três sites" },
-      { value: "1", label: "componente para todos" },
-      { value: "3 a 8", label: "tiles por galeria" },
-    ],
-    resultLabel: "Resultado",
-    result:
-      "O componente foi validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo. A composição está definida para cada quantidade.",
-    disclosure: "Caso anonimizado, sem marca nem modelo. O componente foi reconstruído em código.",
+    pictureAlt: "Galeria de imagens de um carro, em três colunas que acabam na mesma linha.",
+    disclosure:
+      "Caso anonimizado, sem marca nem modelo. Interface reconstruída em código, com imagens geradas por IA.",
   },
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
     parts: [
-      { id: "problem", label: "Problema", icon: "alert" },
-      { id: "build", label: "Design", icon: "component" },
-      { id: "languages", label: "Adaptação", icon: "globe" },
-      { id: "component", label: "Protótipo", icon: "touch" },
-      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
-      { id: "outcome", label: "Resultado", icon: "flag" },
+      { id: "problem", label: "Problema" },
+      { id: "build", label: "Design" },
+      { id: "languages", label: "Adaptação" },
+      { id: "component", label: "Protótipo" },
+      { id: "whatifs", label: "Imprevistos" },
+      { id: "outcome", label: "Resultado" },
     ],
     items: [
       { id: "problem", label: "Problema" },
@@ -63,9 +69,8 @@ export const galleryPt: GalleryContent = {
     ],
   },
   problem: {
-    kicker: "Problema",
-    title: "15 componentes de galeria em três sites",
-    body: "Os sites correm em pelo menos sete sistemas diferentes. Só em três sites contam-se 15 componentes de galeria: 6 no internacional e 9 partilhados por dois sites nacionais.",
+    head: { subject: "Problema.", detail: "15 componentes de galeria em três sites." },
+    body: "Os sites correm em pelo menos sete sistemas diferentes. O internacional tem 6 componentes de galeria, e dois sites nacionais partilham outros 9.",
     reach: {
       title: "Onde a marca tem site próprio",
       regions: {
@@ -105,7 +110,7 @@ export const galleryPt: GalleryContent = {
     },
     methodTitle: "Como se contou",
     method: [
-      "Contagem de Dezembro de 2026, nos sites públicos do fabricante. É posterior ao projecto, de 2025: mostra a dimensão do problema, não o efeito do componente.",
+      "Contagem de Dezembro de 2026, nos sites públicos da empresa. É posterior ao projecto, de 2025: mostra a dimensão do problema, não o efeito do componente.",
       "Países e territórios: os 79 sites ligados pelo site internacional ou encontrados no seu endereço oficial. Pode haver mais.",
       "Sistemas: identificaram-se {systems}, no site internacional e em {sites} sites nacionais, pela forma como cada um responde e organiza os endereços.",
       "Componentes: lidas 881 páginas de três sites, os que permitem leitura automática e entregam a página completa. Os restantes não foram contados, nem as páginas que deram erro.",
@@ -114,8 +119,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   unify: {
-    kicker: "Unificação",
-    title: "Um padrão para todos os mercados",
+    head: { subject: "Unificação.", detail: "Um padrão para todos os mercados." },
     body: "Um único componente, desenhado para substituir todas as galerias e caber no que o CMS existente permitia.",
     before: { value: "15", label: "componentes, em três sites" },
     after: {
@@ -130,8 +134,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   build: {
-    kicker: "Construção",
-    title: "Do tile à lista, em cinco passos",
+    head: { subject: "Construção.", detail: "Do tile à lista, em cinco passos." },
     body: "Tudo é o mesmo tile, repetido com duas regras: três colunas no ecrã largo, uma lista no telemóvel.",
     play: "Reproduzir os passos",
     pause: "Parar os passos",
@@ -144,8 +147,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   formats: {
-    kicker: "Formatos",
-    title: "Seis formatos de origem, três na grelha",
+    head: { subject: "Formatos.", detail: "Seis na origem, três na grelha." },
     body: "O conteúdo podia chegar em seis proporções. Misturá-las todas deixa buracos na grelha, por isso cada uma tem um tile que a recebe.",
     sourcesLabel: "Cada formato de origem e o tile que o recebe",
     decimal: ",",
@@ -166,8 +168,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   compositions: {
-    kicker: "Composições",
-    title: "Seis composições, de 3 a 8 tiles",
+    head: { subject: "Composições.", detail: "Uma para cada quantidade, de 3 a 8 tiles." },
     body: "Cada quantidade tem uma composição pronta. Com menos de 3 tiles, as três colunas nunca fecham.",
     tiles: "{n} tiles",
     device: "Ver todos em",
@@ -179,8 +180,7 @@ export const galleryPt: GalleryContent = {
     rule: "Os números são a ordem de leitura: a mesma na grelha, na lista e no teclado.",
   },
   languages: {
-    kicker: "Línguas e mercados",
-    title: "Adaptação a cada língua",
+    head: { subject: "Línguas.", detail: "A mesma galeria, adaptada a cada uma." },
     body: "Começa em árabe, o caso mais exigente: a grelha inteira muda de lado. Escolha outra língua para comparar.",
     choose: "Ver a galeria em",
     notes: {
@@ -231,8 +231,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   lines: {
-    kicker: "Sub-marcas",
-    title: "Três temas, o mesmo componente",
+    head: { subject: "Sub-marcas.", detail: "Três temas, o mesmo componente." },
     body: "Um site pode ter várias sub-marcas. Estes três temas foram feitos para este caso, cada um com as suas cores, letra, fotografia e textos. O componente é sempre o mesmo e herda o tema da página.",
     themes: {
       core: {
@@ -269,6 +268,7 @@ export const galleryPt: GalleryContent = {
         ],
       },
     },
+    rulesTitle: "O que cada tema muda",
     rules: [
       { title: "Cor", detail: "Fundo, antetítulo, botões e galeria aberta seguem o tema." },
       { title: "Tipografia", detail: "Uma só família, do itálico extra bold à letra mais fina." },
@@ -277,8 +277,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   demo: {
-    kicker: "Protótipo",
-    title: "Montar uma galeria",
+    head: { subject: "Protótipo.", detail: "Montar uma galeria." },
     body: "Funciona para quem monta a página e para quem a visita.",
     stepsTitle: "Como explorar",
     steps: [
@@ -290,8 +289,8 @@ export const galleryPt: GalleryContent = {
     ],
   },
   behaviour: {
-    kicker: "Comportamento",
-    title: "Regras do componente",
+    head: { subject: "Regras.", detail: "Como o componente se comporta." },
+    lede: "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     items: [
       { title: "Três colunas ou uma", detail: "Decide a largura do componente, não a do ecrã." },
       { title: "Ponto de foco no corte", detail: "O ponto escolhido nunca fica de fora." },
@@ -302,8 +301,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   whatifs: {
-    kicker: "Imprevistos",
-    title: "Situações por resolver",
+    head: { subject: "Imprevistos.", detail: "Quatro situações e uma resposta para cada." },
     lede: "Um componente usado em muitos mercados encontra ficheiros, textos e ligações que ninguém previu. As respostas são da reconstrução, não da versão do cliente.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
@@ -333,13 +331,11 @@ export const galleryPt: GalleryContent = {
   },
   estimate: ESTIMATES.gallery.pt,
   outcome: {
-    kicker: "Resultado",
-    title: "O componente foi validado e programado",
-    body: "Foi feito dentro da equipa de Design System, que o validou e programou. Responde ao que antes se decidia em cada mercado.",
+    head: { subject: "Resultado.", detail: "Validado e programado pela equipa de Design System." },
+    body: "O trabalho foi feito dentro dessa equipa e responde ao que antes se decidia em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
       "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
-      "As regras descrevem a reconstrução, não a versão desenvolvida pelo cliente.",
     ],
     delivered: {
       title: "Fez parte da entrega",

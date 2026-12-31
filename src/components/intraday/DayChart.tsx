@@ -6,11 +6,11 @@ import ForecastChart from "./ForecastChart";
 
 /** The whole case in one picture: the plan, the day pulling away, the new plan. */
 export default function DayChart({ content }: { content: IntradayContent }) {
-  const { chart, cover } = content;
+  const { chart, opening } = content;
   const { quarters, affected } = dataset;
 
   return (
-    <figure className="case-wide ix-day">
+    <figure className="case-picture ix-day">
       <div className={`intraday-ui ix-day__chart ${mockClass("intraday")}`}>
         <ForecastChart
           axis={quarters.map((quarter) => quarter.time)}
@@ -47,7 +47,10 @@ export default function DayChart({ content }: { content: IntradayContent }) {
           region={content.decisionThree.chartRegion}
         />
       </div>
-      <figcaption className="type-nota text-secondary">{cover.heroCaption}</figcaption>
+      <figcaption className="type-nota text-secondary">
+        <p>{opening.pictureAlt}</p>
+        <p>{opening.disclosure}</p>
+      </figcaption>
     </figure>
   );
 }

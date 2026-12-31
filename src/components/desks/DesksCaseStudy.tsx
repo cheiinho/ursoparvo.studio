@@ -1,18 +1,10 @@
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  EstimateBox,
-  Limits,
-  Part,
-  piecesOf,
-  Section,
-  Steps,
-  WhatIfList,
-} from "@/components/case/blocks";
+import { Checklist, EstimateSum, Limits, More, Part, piecesOf, Steps } from "@/components/case/blocks";
+import CasePicture from "@/components/case/CasePicture";
 import Icon from "@/components/case/Icon";
+import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import { mockClass } from "@/components/mock/frame";
-import type { DesksContent, DesksEvidence } from "@/content/desks/types";
+import type { DesksContent } from "@/content/desks/types";
+import type { Lang } from "@/lib/i18n";
 import Booking from "./Booking";
 import DayCard from "./DayCard";
 import Emails from "./Emails";
@@ -26,8 +18,7 @@ import "./desks.css";
 
 const NOTICE_ICON = { info: "speech", alert: "alert", stop: "shield" } as const;
 
-export default function DesksCaseStudy({ content: c }: { content: DesksContent }) {
-  const tag = (kind: DesksEvidence) => ({ kind, label: c.labels[kind] });
+export default function DesksCaseStudy({ content: c, lang }: { content: DesksContent; lang: Lang }) {
   const guide = (steps: readonly string[]) => ({ title: c.guide, steps });
   const { words, days, office, floor } = c.day.ui;
   const blank = { needsDesk: true, desk: "021", booked: null } as const;
@@ -37,30 +28,21 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
       id="dk"
       slug="desk-booking"
       className="dk"
-      cover={c.cover}
-      contents={c.contents}
-      pieces={piecesOf(c.contents, "brief", "process", "day", "fixed", "messages", "guests")}
-      hero={
-        <figure className="dk-hero case-wide">
-          <div className={`dk-hero__stage ${mockClass("desks")}`} role="img" aria-label={c.hero.alt}>
-            <div className="dk-hero__cards" inert>
-              {days.slice(0, 4).map((info, index) => (
-                <DayCard
-                  key={info.date}
-                  t={words}
-                  info={info}
-                  day={{ ...blank, place: info.place, booked: index === 1 ? "desk" : null }}
-                />
-              ))}
-            </div>
-          </div>
-          <figcaption className="type-nota text-secondary">{c.hero.caption}</figcaption>
-        </figure>
+      opening={c.opening}
+      picture={
+        <CasePicture
+          name="desks"
+          height={1350}
+          lang={lang}
+          alt={c.opening.pictureAlt}
+          caption={c.opening.disclosure}
+        />
       }
+      contents={c.contents}
+      pieces={piecesOf(c.contents, "day", "guests")}
     >
       <Part>
-        <Section id="brief" kicker={c.brief.kicker} title={c.brief.headline} tag={tag("context")}>
-          <p className="type-lede">{c.brief.body}</p>
+        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={c.labels.context}>
           <dl className="dk-shift">
             <div>
               <dt className="type-nota">{c.brief.beforeLabel}</dt>
@@ -71,47 +53,38 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
               <dd className="type-h3">{c.brief.after}</dd>
             </div>
           </dl>
-        </Section>
-
-        <Section id="scenarios" kicker={c.scenarios.kicker} title={c.scenarios.headline} tag={tag("context")}>
-          <p className="type-lede">{c.scenarios.body}</p>
-          <Cards
-            items={c.scenarios.items}
-            icons={["day", "undo", "people", "path", "lines", "alert", "cross", "target", "away"]}
-          />
-        </Section>
-
-        <Section
-          id="requirements"
-          kicker={c.requirements.kicker}
-          title={c.requirements.headline}
-          tag={tag("requirement")}
-        >
-          <p className="type-lede">{c.requirements.body}</p>
-          <div className="dk-rules">
-            {c.requirements.groups.map((group) => (
-              <section key={group.target} aria-labelledby={`rules-${group.target}`}>
-                <h3 id={`rules-${group.target}`} className="type-h4">{group.title}</h3>
-                <dl>
-                  {group.items.map((item) => (
-                    <div key={item.title}>
-                      <dt>{item.title}</dt>
-                      <dd>{item.detail}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a href={`#${group.target}`}>
-                  {group.link} <Icon name="arrow" inline />
-                </a>
-              </section>
-            ))}
+          <div className="case-questions">
+            <More title={c.scenarios.title}>
+              <p>{c.scenarios.body}</p>
+              <Points items={c.scenarios.items} />
+            </More>
+            <More title={c.requirements.title}>
+              <p>{c.requirements.body}</p>
+              <div className="dk-rules">
+                {c.requirements.groups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="type-h5">{group.title}</h3>
+                    <dl>
+                      {group.items.map((item) => (
+                        <div key={item.title}>
+                          <dt>{item.title}</dt>
+                          <dd>{item.detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <a href={`#${group.target}`}>
+                      {group.link}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </More>
           </div>
         </Section>
       </Part>
 
       <Part>
-        <Section id="process" kicker={c.process.kicker} title={c.process.headline} tag={tag("context")}>
-          <p className="type-lede">{c.process.body}</p>
+        <Section id="process" head={c.process.head} lede={c.process.body} evidence={c.labels.context}>
           <Steps items={c.process.steps} across={4} />
           <div className="dk-change">
             <h3 className="type-h4">{c.process.tone.title}</h3>
@@ -134,28 +107,23 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
               <CardVersions t={c.process.presenceCard} />
             </div>
           </div>
-        </Section>
-
-        <Section id="flow" kicker={c.flow.kicker} title={c.flow.headline} tag={tag("inference")}>
-          <p className="type-lede">{c.flow.body}</p>
-          <Steps items={c.flow.steps} across={4} />
-          <h3 className="type-h4">{c.flow.crossTitle}</h3>
-          <Cards items={c.flow.cross} icons={["check", "alert", "unknown", "dot"]} />
-          <h3 className="type-h4">{c.flow.rolesTitle}</h3>
-          <Cards items={c.flow.roles} icons={["person", "people", "review"]} />
+          <More title={c.flow.title}>
+            <p>{c.flow.body}</p>
+            <Steps items={c.flow.steps} across={4} />
+            <h3 className="type-h5">{c.flow.crossTitle}</h3>
+            <Points items={c.flow.cross} />
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section id="day" kicker={c.day.kicker} title={c.day.headline} tag={tag("context")}>
-          <p className="type-lede">{c.day.body}</p>
+        <Section id="day" head={c.day.head} lede={c.day.body} evidence={c.labels.context}>
           <Figure guide={guide(c.day.guide)} label={c.labels.reconstruction} caption={c.day.caption}>
             <Booking t={c.day.ui} presence={c.presence.ui} />
           </Figure>
         </Section>
 
-        <Section id="card" kicker={c.card.kicker} title={c.card.headline} tag={tag("context")}>
-          <p className="type-lede">{c.card.body}</p>
+        <Section id="card" head={c.card.head} lede={c.card.body} evidence={c.labels.context}>
           <h3 className="type-h4">{c.card.anatomyTitle}</h3>
           <figure className="dk-figure">
             <div className="dk-anatomy">
@@ -207,8 +175,7 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
           </figure>
         </Section>
 
-        <Section id="presence" kicker={c.presence.kicker} title={c.presence.headline} tag={tag("context")}>
-          <p className="type-lede">{c.presence.body}</p>
+        <Section id="presence" head={c.presence.head} lede={c.presence.body} evidence={c.labels.context}>
           <Figure label={c.labels.reconstruction} caption={c.presence.caption}>
             <div className="dk-ui">
               <PresenceScreen t={c.presence.ui} />
@@ -218,58 +185,51 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
       </Part>
 
       <Part>
-        <Section id="fixed" kicker={c.fixed.kicker} title={c.fixed.headline} tag={tag("requirement")}>
-          <p className="type-lede">{c.fixed.body}</p>
+        <Section id="fixed" head={c.fixed.head} lede={c.fixed.body} evidence={c.labels.requirement}>
           <Steps items={c.fixed.rules} across={4} />
           <Figure guide={guide(c.fixed.guide)} label={c.labels.reconstruction} caption={c.fixed.caption}>
             <FixedDesk t={c.fixed.ui} office={office.value} floor={floor.value} />
           </Figure>
-        </Section>
-
-        <Section id="vehicle" kicker={c.vehicle.kicker} title={c.vehicle.headline} tag={tag("requirement")}>
-          <p className="type-lede">{c.vehicle.body}</p>
-          <Figure guide={guide(c.vehicle.guide)} label={c.labels.reconstruction} caption={c.vehicle.caption}>
-            <Vehicle t={c.vehicle.ui} />
-          </Figure>
+          <More title={c.vehicle.title}>
+            <p>{c.vehicle.body}</p>
+            <Figure guide={guide(c.vehicle.guide)} label={c.labels.reconstruction} caption={c.vehicle.caption}>
+              <Vehicle t={c.vehicle.ui} />
+            </Figure>
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section id="messages" kicker={c.messages.kicker} title={c.messages.headline} tag={tag("context")}>
-          <p className="type-lede">{c.messages.body}</p>
+        <Section id="messages" head={c.messages.head} lede={c.messages.body} evidence={c.labels.context}>
           <Figure guide={guide(c.messages.guide)} label={c.labels.reconstruction} caption={c.messages.caption}>
             <Emails t={c.messages} />
           </Figure>
-        </Section>
-
-        <Section id="notices" kicker={c.notices.kicker} title={c.notices.headline} tag={tag("reconstruction")}>
-          <p className="type-lede">{c.notices.body}</p>
-          <ul className={`dk-stage dk-notices ${mockClass("desks")}`}>
-            {c.notices.items.map((item) => (
-              <li key={item.title}>
-                <p className="dk-hint">{item.when}</p>
-                <div className="dk-ui">
-                  <Icon name={NOTICE_ICON[item.tone]} />
-                  <p className="dk-title">{item.title}</p>
-                  <p>{item.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <More title={c.notices.title}>
+            <p>{c.notices.body}</p>
+            <ul className={`dk-stage dk-notices ${mockClass("desks")}`}>
+              {c.notices.items.map((item) => (
+                <li key={item.title}>
+                  <p className="dk-hint">{item.when}</p>
+                  <div className="dk-ui">
+                    <Icon name={NOTICE_ICON[item.tone]} />
+                    <p className="dk-title">{item.title}</p>
+                    <p>{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section id="guests" kicker={c.guests.kicker} title={c.guests.headline} tag={tag("context")}>
-          <p className="type-lede">{c.guests.body}</p>
+        <Section id="guests" head={c.guests.head} lede={c.guests.body} evidence={c.labels.context}>
           <Figure guide={guide(c.guests.guide)} label={c.labels.reconstruction} caption={c.guests.caption}>
             <Guests t={c.guests.ui} restart={c.guests.restart} office={office.value} floor={floor.value} />
           </Figure>
         </Section>
 
-        <Section id="reports" kicker={c.reports.kicker} title={c.reports.headline} tag={tag("context")}>
-          <p className="type-lede">{c.reports.body}</p>
-          <Steps items={c.reports.steps} across={4} />
+        <Section id="reports" head={c.reports.head} lede={c.reports.body} evidence={c.labels.context}>
           <Figure guide={guide(c.reports.guide)} label={c.labels.reconstruction} caption={c.reports.caption}>
             <Reports t={c.reports.ui} locale={c.locale} />
           </Figure>
@@ -277,45 +237,44 @@ export default function DesksCaseStudy({ content: c }: { content: DesksContent }
       </Part>
 
       <Part>
-        <Section id="standards" kicker={c.standards.kicker} title={c.standards.headline} tag={tag("inference")}>
-          <p className="type-lede">{c.standards.body}</p>
-          <table className="dk-table">
-            <thead>
-              <tr>
-                <th scope="col">{c.standards.criterion}</th>
-                <th scope="col">{c.standards.how}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.standards.items.map((item) => (
-                <tr key={item.ref}>
-                  <th scope="row">
-                    <span className="text-secondary">{item.ref}</span> {item.title}
-                  </th>
-                  <td>{item.detail}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="type-nota text-secondary">{c.standards.note}</p>
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
+          <Questions content={c.whatifs} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
-          <p className="type-lede">{c.whatifs.lede}</p>
-          <WhatIfList content={c.whatifs} />
-        </Section>
-      </Part>
-
-      <Part>
-        <Section id="outcome" kicker={c.outcome.kicker} title={c.outcome.headline} tag={tag("context")}>
-          <p className="type-lede">{c.outcome.body}</p>
+        <Section id="outcome" head={c.outcome.head} lede={c.outcome.body} evidence={c.labels.context}>
           <div className="case-outcome">
-            <Checklist {...c.outcome.delivered} icon="check" />
-            <Checklist {...c.outcome.learned} icon="unknown" />
+            <Checklist {...c.outcome.delivered} />
+            <Checklist {...c.outcome.learned} />
           </div>
-          <EstimateBox content={c.estimate} />
+          <div className="case-questions">
+            <More title={c.standards.title}>
+              <p>{c.standards.body}</p>
+              <table className="dk-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{c.standards.criterion}</th>
+                    <th scope="col">{c.standards.how}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.standards.items.map((item) => (
+                    <tr key={item.ref}>
+                      <th scope="row">
+                        <span className="text-secondary">{item.ref}</span> {item.title}
+                      </th>
+                      <td>{item.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="type-nota text-secondary">{c.standards.note}</p>
+            </More>
+            <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
+              <EstimateSum content={c.estimate} />
+            </More>
+          </div>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>

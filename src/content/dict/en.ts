@@ -5,7 +5,7 @@ export const en: Dict = {
   site: {
     title: "Urso-Parvo Studio",
     description:
-      "Portfolio of João Pedro Leite, a product designer in Coimbra, Portugal. Product design, UX research and visual identity.",
+      "Portfolio of João Leite, a product designer in Coimbra, Portugal. Product design, UX research and visual identity.",
   },
 
   header: {
@@ -27,15 +27,23 @@ export const en: Dict = {
   skipLink: "Skip to content",
 
   home: {
-    statement: "João Pedro Leite, product designer in Coimbra, Portugal.",
+    statement: "João Leite, product designer in Coimbra, Portugal.",
     sceneAlt:
       "A pen-drawn bear reels the river onto a stick, catches a fish, eats it and casts the river back.",
     motion: { pause: "Pause the animation", play: "Resume the animation" },
+    contact: {
+      subject: "Available.",
+      detail: "For projects and product teams.",
+      sleepingAlt: "The same bear, asleep beside its stick.",
+      copy: "Copy email",
+      copied: "Email copied",
+      selected: "The browser did not allow copying. The address is selected.",
+    },
     nextCase: "Next case study",
     allWork: "See the work",
-    metaTitle: "Urso-Parvo Studio · João Pedro Leite, product designer",
+    metaTitle: "Urso-Parvo Studio · João Leite, product designer",
     metaDescription:
-      "Portfolio of João Pedro Leite, a product designer in Coimbra, Portugal. Case studies in product design, UX research and design systems.",
+      "Portfolio of João Leite, a product designer in Coimbra, Portugal. Case studies in product design, UX research and design systems.",
   },
 
   studio: studioEn,

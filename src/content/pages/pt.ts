@@ -3,83 +3,37 @@ import type { InfoPages } from "./types";
 export const pagesPt: InfoPages = {
   site: {
     title: "Este site",
+    detail: "Acessibilidade e créditos.",
     metaDescription:
-      "Como foi escrito e feito o site do Urso-Parvo Studio: regras de escrita, componentes, acessibilidade e créditos.",
-    intro:
-      "Como o site foi escrito, construído e testado, e de quem são os materiais que usa.",
+      "Acessibilidade do site do Urso-Parvo Studio: o que se testou, o que falha e o que falta. Créditos da letra e das imagens.",
     sections: [
       {
-        title: "Como se escreve aqui",
-        items: [
-          {
-            term: "Um destino, um nome",
-            detail:
-              "O convite ao contacto tinha quatro nomes. Ficou um: Contacte-me.",
-          },
-          {
-            term: "Primeiro o que mudou",
-            detail:
-              "Um aviso dizia: «Anomalia detectada. Reprevisão em curso nas filas afectadas.» Agora diz a fila, a hora e a diferença: «A actualizar a previsão de Suporte. Entre as 10:00 e as 11:00, os contactos ficaram cerca de 30% acima do previsto.»",
-          },
-          {
-            term: "Não dizer mais do que se sabe",
-            detail:
-              "No caso Galeria global, diz-se que o componente foi desenhado para 79 países. Não se diz em quantos é usado, porque não se sabe.",
-          },
-        ],
-      },
-      {
-        title: "Componentes",
-        items: [
-          {
-            term: "Galeria",
-            detail:
-              "Mostra de 3 a 8 tiles. Estados: três colunas, lista, aberta em grande, vídeo parado, com avisos.",
-          },
-          {
-            term: "Etiqueta de evidência",
-            detail:
-              "Diz de onde vem cada parte dos casos feitos para clientes: dados medidos, evidência de pesquisa, requisito, contexto do projecto, interface reconstruída, exploração de design ou estimativa.",
-          },
-          {
-            term: "Como estava e Exploração",
-            detail:
-              "Põe o ecrã encontrado ao lado da recomendação. O encontrado não se corrige: é evidência.",
-          },
-        ],
-      },
-      {
         title: "Acessibilidade",
-        paragraphs: [
-          "O objectivo é o nível AA das WCAG 2.2. O site ainda não declara conformidade.",
-        ],
+        detail: "O objectivo é o nível AA das WCAG 2.2.",
         items: [
           {
             term: "O que se testou",
             detail:
-              "Todas as páginas, nas duas línguas, em tema claro e escuro, a 320 e a 1440 px, com teclado e com a ferramenta axe, no Chromium.",
+              "Todas as páginas, com teclado e com a ferramenta axe, nas duas línguas, em tema claro e escuro, a 320, 390 e 1440 px, no Chromium. O site ainda não declara conformidade.",
           },
           {
-            term: "Animações",
+            term: "O que falha",
             detail:
-              "A animação da página inicial tem um botão para parar. Para quem pede menos movimento no sistema, começa parada.",
+              "No caso Quiosque, o ecrã da máquina é maior do que um telemóvel e aparece reduzido. As etiquetas mais pequenas ficam com cerca de 10 píxeis.",
           },
           {
             term: "O que falta testar",
-            detail: "Leitores de ecrã, como o VoiceOver e o NVDA, e outros browsers.",
-          },
-          {
-            term: "O que se sabe que falha",
             detail:
-              "No caso Quiosque, o ecrã da máquina aparece reduzido para caber na página. No telemóvel, a letra fica pequena para ler. No caso elo, a página inicial do produto aparece como imagem, e o texto dela não se pode ampliar à parte.",
+              "Leitores de ecrã, como o VoiceOver e o NVDA, e outros browsers.",
           },
         ],
       },
       {
         title: "Créditos",
+        detail: "De onde vêm a letra e as imagens.",
         items: [
-          { term: "Letra", detail: "Inter, com licença SIL Open Font." },
-          { term: "Fotografia", detail: "Unsplash, nos casos Carpool e elo." },
+          { term: "Letra", detail: "Apfel Grotezk, do Collletttivo, e Inter nas interfaces dos casos. Ambas com licença SIL Open Font." },
+          { term: "Fotografia", detail: "Unsplash, no caso elo." },
           {
             term: "Imagens geradas por IA",
             detail: "As imagens e os vídeos da Galeria global.",
@@ -89,37 +43,40 @@ export const pagesPt: InfoPages = {
       },
     ],
     contact: "Encontrou um obstáculo? Escreva para",
-    reviewed: "Página revista em 28 de Dezembro de 2026.",
+    reviewed: "Página revista em 31 de Dezembro de 2026.",
   },
   privacy: {
     title: "Privacidade",
+    detail: "Sem formulários. O contacto faz-se por email.",
     metaDescription:
       "Que dados recebe o Urso-Parvo Studio quando lhe escreve e o que o site guarda no browser.",
-    intro: "O site não tem formulários. O contacto faz-se por email.",
     sections: [
       {
-        title: "Se escrever um email",
+        title: "O seu email",
+        detail: "A mensagem não passa pelo site.",
         items: [
-          { term: "Quem recebe", detail: "João Pedro Leite, Urso-Parvo Studio, Coimbra." },
+          { term: "Quem recebe", detail: "João Leite, Urso-Parvo Studio, Coimbra." },
           { term: "Que dados", detail: "O seu endereço e o que escrever na mensagem." },
-          { term: "Para quê", detail: "Para responder. A mensagem não passa pelo site." },
+          { term: "Para quê", detail: "Para responder." },
           { term: "Onde está o site", detail: "Alojado na Vercel." },
         ],
       },
       {
-        title: "No seu browser",
+        title: "O seu browser",
+        detail: "Sem cookies nem estatísticas de visita.",
         paragraphs: [
-          "O site não usa cookies nem estatísticas de visita. Guarda no browser o tema claro ou escuro, se o escolher, e, por um instante, o ponto da página em que estava ao mudar de língua.",
+          "O site guarda no browser o tema claro ou escuro, se o escolher, e, por um instante, o ponto da página em que estava ao mudar de língua.",
         ],
       },
       {
         title: "Os seus direitos",
+        detail: "Os dados continuam a ser seus.",
         paragraphs: [
           "Pode pedir para ver, corrigir ou apagar os seus dados. Pode também apresentar queixa à CNPD, a Comissão Nacional de Protecção de Dados.",
         ],
       },
     ],
     contact: "Para qualquer pedido, escreva para",
-    reviewed: "Página revista em 25 de Dezembro de 2026.",
+    reviewed: "Página revista em 31 de Dezembro de 2026.",
   },
 };

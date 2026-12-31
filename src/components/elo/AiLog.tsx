@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "@/components/case/Icon";
 import { More } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
+import { Points } from "@/components/case/model";
 import { COMMITS, stageDays, sumOf, TOTAL } from "@/content/elo/history";
 import type { EloContent } from "@/content/elo/types";
 import { HTML_LANG, type Lang } from "@/lib/i18n";
@@ -68,66 +68,16 @@ export function Commits({ t, lang }: { t: EloContent["ai"]["log"]; lang: Lang })
   );
 }
 
-export function StayOrGo({ t }: { t: EloContent["ai"]["game"] }) {
-  const [at, setAt] = useState(0);
-  const [answer, setAnswer] = useState<boolean>();
-  const [score, setScore] = useState(0);
-  const item = t.items[at];
-  const over = answer !== undefined && at === t.items.length - 1;
-
-  const reply = (stays: boolean) => {
-    setAnswer(stays);
-    if (stays === item.stays) setScore(score + 1);
-  };
-
+/** What stayed in the product and what came out, with the day and the reason. */
+export function Decisions({ t }: { t: EloContent["ai"]["game"] }) {
   return (
-    <div className="case-group">
-      <h3 className="type-h4">{t.title}</h3>
-      <p>{t.intro}</p>
-      <div className="el-lab el-game">
-        <p className="case-label">{fill(t.progress, { n: at + 1, total: t.items.length })}</p>
-        <p className="type-h3">{item.idea}</p>
-        <div className="el-game__answers">
-          {([true, false] as const).map((stays) => (
-            <button
-              key={String(stays)}
-              type="button"
-              className="el-key"
-              aria-pressed={answer === stays}
-              disabled={answer !== undefined && answer !== stays}
-              onClick={() => (answer === undefined ? reply(stays) : undefined)}
-            >
-              <Icon name={stays ? "check" : "cross"} />
-              {stays ? t.stay : t.leave}
-            </button>
-          ))}
-        </div>
-        <div role="status" className="el-game__reply">
-          {answer === undefined ? null : (
-            <>
-              <p className="el-strong">
-                {answer === item.stays ? t.right : t.wrong} {item.stays ? t.stay : t.leave}, {item.when[0].toLowerCase() + item.when.slice(1)}.
-              </p>
-              <p className="case-measure">{item.why}</p>
-              {over ? <p className="type-h4">{fill(t.score, { n: score, total: t.items.length })}</p> : null}
-            </>
-          )}
-        </div>
-        {answer === undefined ? null : (
-          <button
-            type="button"
-            className="el-key el-key--strong"
-            onClick={() => {
-              setAnswer(undefined);
-              setAt(over ? 0 : at + 1);
-              if (over) setScore(0);
-            }}
-          >
-            <Icon name={over ? "undo" : "arrow"} />
-            {over ? t.again : t.next}
-          </button>
-        )}
-      </div>
-    </div>
+    <More title={t.title}>
+      <Points
+        items={t.items.map(({ idea, stays, when, why }) => ({
+          title: idea,
+          detail: `${stays ? t.stay : t.leave}, ${when[0].toLowerCase()}${when.slice(1)}. ${why}`,
+        }))}
+      />
+    </More>
   );
 }

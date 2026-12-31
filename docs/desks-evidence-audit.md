@@ -1,6 +1,6 @@
 # Reserva de secretárias: de onde vem cada afirmação
 
-Data: 23 de Dezembro de 2026. Fonte única: o ficheiro de design do MVP, nas páginas de cenários, MVP, convidados e relatórios. O nome do produto, da empresa, dos escritórios, da política e das equipas não entram no repositório.
+Data: 23 de Dezembro de 2026. Fonte única: o ficheiro de design do MVP, nas páginas de cenários, MVP, convidados e relatórios. O nome da plataforma, Wally, usa-se com autorização do autor, de 30 de Dezembro de 2026. O nome da empresa, dos escritórios, da política e das equipas não entram no repositório.
 
 O caso apresenta os desenhos do autor. Os ecrãs foram reconstruídos em código, com textos traduzidos e revistos. As regras, a estrutura e a ordem dos elementos são as do ficheiro.
 

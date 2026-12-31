@@ -18,7 +18,7 @@ export default function Photo({
   return (
     // Read from the visitor's own file: the optimiser has nothing to add
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} data-cover={!picture.clear || undefined} src={picture.src} alt="" draggable={false} />
+    <img className={className} data-cover={!picture.clear || undefined} src={picture.src} alt="" loading="lazy" decoding="async" draggable={false} />
   );
 }
 

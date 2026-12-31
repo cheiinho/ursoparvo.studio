@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GalleryCaseStudy from "@/components/gallery/GalleryCaseStudy";
-import CaseStudyNext from "@/components/CaseStudyNext";
+import NextCase from "@/components/case/NextCase";
 import PublicShell from "@/components/PublicShell";
 import { getGalleryContent } from "@/content/gallery";
 import { getDict } from "@/content/dict";
@@ -44,8 +44,8 @@ export default async function GalleryWorkPage({ params }: PageParams) {
       theme={dict.theme}
       langHref={GALLERY_PATH.pt}
     >
-      <GalleryCaseStudy content={content} />
-      <CaseStudyNext lang="en" current="global-gallery" />
+      <GalleryCaseStudy content={content} lang="en" />
+      <NextCase lang="en" current="global-gallery" />
     </PublicShell>
   );
 }

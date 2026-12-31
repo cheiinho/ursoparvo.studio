@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Icon from "@/components/case/Icon";
-import { inter } from "@/lib/fonts";
+import { apfel } from "@/lib/fonts";
 import "./globals.css";
 
 export default function GlobalError({
@@ -17,7 +17,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="pt-PT" className={inter.variable}>
+    <html lang="pt-PT" className={apfel.variable}>
       <body>
         <div
           className="flex min-h-dvh flex-col items-center justify-center gap-6"

@@ -17,7 +17,6 @@ export const MOVES = [
   ".case-steps > li",
   ".case-whatifs > li",
   ".case-checklist li",
-  ".gg-overture .gg-tile__button",
 ].join(", ");
 
 /** Name a case keeps from the list to its own page, so its title travels between them. */

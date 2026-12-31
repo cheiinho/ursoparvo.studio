@@ -81,7 +81,6 @@ export function DepositLab({ t, lang }: { t: EloContent["payments"]["lab"]; lang
   const sums = deposit(price, percent, outcome === "comes");
   return (
     <div className="case-group">
-      <h3 className="type-h4">{t.title}</h3>
       <div className="el-lab el-lab--split">
         <div className="el-lab__side">
           <Slider label={t.price} value={price} shown={money(price, lang)} min={10} max={200} step={5} onChange={setPrice} />

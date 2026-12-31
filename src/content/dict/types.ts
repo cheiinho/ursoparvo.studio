@@ -16,6 +16,9 @@ export type ThemeDict = {
   toDark: string;
 };
 
+/** A headline in two tones: the subject, then one fact. */
+export type TwoTone = { subject: string; detail: string };
+
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
@@ -28,6 +31,14 @@ export type Dict = {
     sceneAlt: string;
     /** The button that stops whatever moves in the drawing. */
     motion: { pause: string; play: string };
+    /** The yellow end of a case. */
+    contact: TwoTone & {
+      sleepingAlt: string;
+      copy: string;
+      copied: string;
+      /** When the browser does not let the page copy: the address is left selected. */
+      selected: string;
+    };
     /** Closing links at the end of a case study. */
     nextCase: string;
     allWork: string;

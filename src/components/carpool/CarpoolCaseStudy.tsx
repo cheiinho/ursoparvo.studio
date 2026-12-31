@@ -1,105 +1,82 @@
-import {
-  Cards,
-  CaseStudy,
-  Checklist,
-  EstimateBox,
-  Limits,
-  Part,
-  Quote,
-  Section,
-  Steps,
-  Tag,
-  WhatIfList,
-} from "@/components/case/blocks";
-import CasePhoto from "@/components/case/CasePhoto";
+import { Checklist, EstimateSum, Limits, More, Part, Quote, Steps } from "@/components/case/blocks";
+import CasePicture from "@/components/case/CasePicture";
+import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
 import { fill } from "@/components/case/fill";
 import "./carpool.css";
 
 import { FindingFigure } from "@/components/carpool/CarpoolScenes";
-import type { CarpoolContent, EvidenceKind, Finding } from "@/content/carpool/types";
+import type { CarpoolContent, Finding } from "@/content/carpool/types";
+import type { Lang } from "@/lib/i18n";
 
-export default function CarpoolCaseStudy({ content: c }: { content: CarpoolContent }) {
-  const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
-
+export default function CarpoolCaseStudy({ content: c, lang }: { content: CarpoolContent; lang: Lang }) {
   return (
     <CaseStudy
       id="cp"
       slug="carpool"
       className="cp"
-      cover={c.cover}
-      contents={c.contents}
-      pieces={{
-        findings: [
-          ...c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title })),
-          ...c.contents.items.filter(({ id }) => id === "review"),
-        ],
-      }}
-      hero={
-        <CasePhoto
-          src="/images/photos/parking.webp"
-          alt={c.photos.parking}
-          credit={c.photos.credit}
-          className="case-wide"
+      opening={c.opening}
+      picture={
+        <CasePicture
+          name="carpool"
+          height={1350}
+          lang={lang}
+          alt={c.opening.pictureAlt}
+          caption={c.opening.disclosure}
         />
       }
+      contents={c.contents}
+      pieces={{
+        findings: c.findings.items.map(({ id, title }) => ({ id: `finding-${id}`, label: title })),
+      }}
     >
       <Part>
-        <Section id="brief" kicker={c.brief.kicker} title={c.brief.statement} tag={tag("context")}>
-          <p className="type-lede">{c.brief.body}</p>
+        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={c.labels.context}>
           <Steps items={c.brief.chain.map((title) => ({ title }))} across={3} />
         </Section>
 
-        <Section
-          id="research"
-          kicker={c.research.kicker}
-          title={c.research.headline}
-          tag={tag("research")}
-        >
-          <p className="type-lede">{c.research.intro}</p>
-          <Cards items={c.research.activities} icons={["car", "speech", "review", "people"]} />
-          <ParticipantTable c={c} />
+        <Section id="research" head={c.research.head} lede={c.research.intro} evidence={c.labels.research}>
+          <Points items={c.research.activities} />
+          <More title={c.research.participantsTitle}>
+            <ParticipantTable c={c} />
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section id="findings" kicker={c.findings.kicker} title={c.findings.headline}>
-          <p className="type-lede">{c.findings.intro}</p>
+        <Section id="findings" head={c.findings.head} lede={c.findings.intro} evidence={c.labels.research}>
           {c.findings.items.map((finding, index) => (
             <FindingItem key={finding.id} c={c} finding={finding} index={index} />
           ))}
-        </Section>
-
-        <Section
-          id="review"
-          kicker={c.review.kicker}
-          title={c.review.headline}
-          tag={tag("research")}
-        >
-          <p className="type-lede">{c.review.intro}</p>
-          <Cards items={c.review.themes} icons={["eye", "shield", "path", "text"]} />
+          <More title={c.review.title}>
+            <div className="cp-themes">
+              {c.review.themes.map((theme) => (
+                <div key={theme.title}>
+                  <h3 className="type-h5">{theme.title}</h3>
+                  <ul>
+                    {theme.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </More>
         </Section>
       </Part>
 
       <Part>
-        <Section
-          id="turning"
-          kicker={c.turning.kicker}
-          title={c.turning.statement}
-          tag={tag("research")}
-        >
-          <p className="type-lede">{c.turning.body}</p>
+        <Section id="turning" head={c.turning.head} lede={c.turning.body} evidence={c.labels.research}>
           <Quote text={c.turning.quote} lang={c.turning.quoteLang} strong>
             {c.turning.quoteSource}
           </Quote>
+          <div className="case-group">
+            <h3 className="type-h4">{c.investment.title}</h3>
+            <Steps items={c.investment.chain} across={5} />
+            <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
+          </div>
         </Section>
 
-        <Section
-          id="service"
-          kicker={c.service.kicker}
-          title={c.service.statement}
-          tag={tag("inference")}
-        >
-          <p className="type-lede">{c.service.body}</p>
+        <Section id="service" head={c.service.head} lede={c.service.body} evidence={c.labels.inference}>
           <Steps
             items={c.service.steps.map((title, index) =>
               index === c.service.screenIndex
@@ -110,38 +87,20 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
           />
           <p className="type-nota text-secondary">{c.service.note}</p>
           <div className="case-outcome">
-            <Checklist {...c.service.could} icon="check" />
-            <Checklist {...c.service.couldNot} icon="cross" />
+            <Checklist {...c.service.could} />
+            <Checklist {...c.service.couldNot} />
           </div>
         </Section>
+      </Part>
 
-        <Section
-          id="investment"
-          kicker={c.investment.kicker}
-          title={c.investment.statement}
-          tag={tag("context")}
-        >
-          <p className="type-lede">{c.investment.body}</p>
-          <Steps items={c.investment.chain} across={5} />
-          <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
+      <Part>
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
+          <Questions content={c.whatifs} />
         </Section>
       </Part>
 
       <Part>
-        <Section id="whatifs" kicker={c.whatifs.kicker} title={c.whatifs.title} tag={tag("exploration")}>
-          <p className="type-lede">{c.whatifs.lede}</p>
-          <WhatIfList content={c.whatifs} />
-        </Section>
-      </Part>
-
-      <Part>
-        <Section
-          id="outcome"
-          kicker={c.outcome.kicker}
-          title={c.outcome.statement}
-          tag={tag("context")}
-        >
-          <p className="type-lede">{c.outcome.body}</p>
+        <Section id="outcome" head={c.outcome.head} lede={c.outcome.body} evidence={c.labels.context}>
           <dl className="cp-shift">
             <div>
               <dt className="type-nota">{c.outcome.beforeLabel}</dt>
@@ -153,10 +112,12 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
             </div>
           </dl>
           <div className="case-outcome">
-            <Checklist {...c.outcome.delivered} icon="check" />
-            <Checklist {...c.outcome.next} icon="arrow" />
+            <Checklist {...c.outcome.delivered} />
+            <Checklist {...c.outcome.next} />
           </div>
-          <EstimateBox content={c.estimate} />
+          <More title={`${c.estimate.tag}. ${c.estimate.title}`}>
+            <EstimateSum content={c.estimate} />
+          </More>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
         </Section>
       </Part>
@@ -168,28 +129,22 @@ export default function CarpoolCaseStudy({ content: c }: { content: CarpoolConte
 function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Finding; index: number }) {
   const f = c.findings;
   const titleId = `finding-${finding.id}-title`;
-  const tag = (kind: EvidenceKind) => ({ kind, label: c.labels[kind] });
 
   return (
     <article id={`finding-${finding.id}`} className="cp-finding" aria-labelledby={titleId}>
       <header>
-        <div className="case-section__head">
-          <p className="type-meta text-secondary">
-            {fill(f.position, { n: index + 1, total: f.items.length })}
-          </p>
-          <Tag {...tag("research")} />
-        </div>
+        <p className="type-nota text-secondary">
+          {fill(f.position, { n: index + 1, total: f.items.length })}
+        </p>
         <h3 id={titleId} className="type-h2">
           {finding.title}
         </h3>
-        <p className="type-lede">
-          {finding.implication} <Tag {...tag("inference")} />
-        </p>
+        <p className="type-lede">{finding.implication}</p>
       </header>
 
       <div className="case-outcome">
-        <Checklist title={f.evidenceLabel} items={finding.evidence} icon="dot" />
-        <Checklist title={f.recommendationLabel} items={finding.recommendation} icon="arrow" />
+        <Checklist title={f.evidenceLabel} items={finding.evidence} />
+        <Checklist title={f.recommendationLabel} items={finding.recommendation} />
       </div>
 
       {finding.quote ? (
@@ -225,8 +180,7 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
   );
 
   return (
-    <figure className="cp-people">
-      <figcaption className="type-h3">{r.participantsTitle}</figcaption>
+    <div className="cp-people">
       <table>
         <thead>
           <tr>
@@ -264,7 +218,7 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
         </tbody>
       </table>
       <p className="type-nota text-secondary">{r.caveat}</p>
-    </figure>
+    </div>
   );
 }
 

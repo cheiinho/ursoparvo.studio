@@ -32,8 +32,6 @@ export const COLOURS = {
   white: "#FFFFFF",
 } as const;
 
-export type ColourId = keyof typeof COLOURS;
-
 /** What a professional can choose for their own page. The first is elo's own button colour. */
 export const ACCENTS = {
   elo: COLOURS.cta,

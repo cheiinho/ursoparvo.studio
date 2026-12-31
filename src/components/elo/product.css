@@ -32,7 +32,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: #ffffff;
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
   font-weight: var(--fw-medium);
 }
 
@@ -252,7 +252,7 @@
 }
 
 .el-days button > span {
-  font-size: var(--t-caption);
+  font-size: var(--ui-label);
   font-weight: var(--fw-regular);
 }
 
@@ -275,7 +275,7 @@
   padding: var(--space-3);
   border-radius: 8px;
   background: var(--elo-soft);
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
 }
 
 .el-summary {
@@ -327,7 +327,7 @@
   padding: 2px var(--space-2);
   border-radius: 999px;
   background: var(--elo-border);
-  font-size: var(--t-caption);
+  font-size: var(--ui-label);
 }
 
 .el-agenda li[data-status="confirmed"] .el-status {
@@ -345,7 +345,7 @@
 
 .el-agenda__actions button {
   padding-inline: var(--space-3);
-  font-size: var(--t-body-sm);
+  font-size: var(--t-small);
 }
 
 .el-agenda__actions button:disabled {
@@ -391,75 +391,8 @@
 }
 
 /* ——— The website, whole, inside a frame ——— */
-
-.el-tour {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.el-tour > * {
-  min-width: 0;
-}
-
-.el-tour__parts {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.el-tour__parts button {
-  display: grid;
-  gap: 2px;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: start;
-}
-
-.el-tour__parts button:not([aria-pressed="true"]):hover {
-  background: var(--field);
-}
-
-.el-tour__frame {
-  height: min(70vh, 40rem);
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--elo-canvas);
-}
-
-.el-tour__frame[data-device="mobile"] {
-  justify-self: center;
-  width: min(100%, 22rem);
-  border: 8px solid var(--elo-espresso);
-  border-radius: 28px;
-}
-
-.el-tour__frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 899px) {
   /* The explanation of each part waits for the part to be chosen */
-  .el-tour__parts button:not([aria-pressed="true"]) .type-nota {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .el-tour {
-    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  .el-tour__frame {
-    height: 46rem;
-  }
 }
 
 /* ——— Price ——— */
@@ -485,7 +418,7 @@
   min-width: 2px;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--text-secondary);
+  background: var(--ink-2);
   transition: width 240ms var(--ease-standard);
 }
 
@@ -562,7 +495,7 @@
 }
 
 .el-receipt > div[data-total] {
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
   font-weight: var(--fw-medium);
 }
 
@@ -595,7 +528,7 @@
 }
 
 .el-commits li[data-picked] > span:first-child {
-  background: var(--text);
+  background: var(--ink);
 }
 
 .el-commits > p {
@@ -605,23 +538,14 @@
   border-top: 1px solid var(--line);
 }
 
+.el-commits > p.type-nota {
+  max-width: none;
+}
+
 .el-commits__say {
   display: grid;
   gap: var(--space-2);
   min-height: 5rem;
-}
-
-.el-game__answers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.el-game__reply {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  min-height: 6.5rem;
 }
 
 /* ——— Price list read from a photo ——— */
@@ -637,7 +561,7 @@
 
 .el-photo > p {
   margin-bottom: var(--space-4);
-  font-size: var(--t-h4);
+  font-size: var(--t-lead);
 }
 
 .el-photo li {
@@ -679,8 +603,7 @@
   }
 
   .el-bars__track > span,
-  .el-commits li > span:first-child,
-  .el-logo path {
+  .el-commits li > span:first-child {
     transition: none;
   }
 }
@@ -703,7 +626,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .el-rows .el-verdict,

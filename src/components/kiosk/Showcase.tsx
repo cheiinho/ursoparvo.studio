@@ -27,7 +27,6 @@ function Wire({
   step,
   chosen,
   playing,
-  label,
   onNext,
   onChoose,
 }: {
@@ -35,7 +34,6 @@ function Wire({
   step: number;
   chosen: number;
   playing: boolean;
-  label: string;
   onNext: () => void;
   onChoose: (index: number) => void;
 }) {
@@ -52,7 +50,7 @@ function Wire({
 
   return (
     // A shortcut for a finger. The buttons below the scheme do the same for everyone else
-    <div className={`by-wire by-wire--${scheme.id}`} role="img" aria-label={label} style={{ aspectRatio: `${width} / ${height}` }}>
+    <div className={`by-wire by-wire--${scheme.id}`} style={{ aspectRatio: `${width} / ${height}` }}>
       {scheme.blocks(pick).map((block) => {
         const { box, shown } = placeOf(block, step);
         const press = block.product !== undefined ? () => onChoose(block.product ?? 0) : block.kind === "main" ? onNext : undefined;
@@ -89,9 +87,14 @@ function Wire({
 export default function Showcase({
   text: t,
   steps,
+  alt,
+  note,
 }: {
   text: KioskContent["hero"];
   steps: KioskContent["process"]["steps"];
+  /** What the scheme shows, and the note on anonymity. */
+  alt: string;
+  note: string;
 }) {
   const [{ step, chosen }, setAt] = useState({ step: 0, chosen: 0 });
   const [asked, setAsked] = useState<boolean | null>(null);
@@ -123,10 +126,10 @@ export default function Showcase({
   };
 
   return (
-    <figure className="by-hero case-wide">
-      <div className="by-hero__scene">
-        <Wire scheme={MACHINE} label={t.vending} {...shared} />
-        <Wire scheme={COUNTER} label={t.restaurant} {...shared} />
+    <figure className="case-picture by-hero">
+      <div className="by-hero__scene" role="img" aria-label={alt}>
+        <Wire scheme={MACHINE} {...shared} />
+        <Wire scheme={COUNTER} {...shared} />
       </div>
       <div className="by-hero__steps" data-playing={playing || undefined}>
         <ol>
@@ -145,7 +148,7 @@ export default function Showcase({
           {playing ? t.pause : t.play}
         </button>
       </div>
-      <figcaption className="type-nota text-secondary">{t.caption}</figcaption>
+      <figcaption className="type-nota text-secondary">{t.caption} {note}</figcaption>
     </figure>
   );
 }

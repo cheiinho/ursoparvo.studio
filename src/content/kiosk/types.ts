@@ -1,4 +1,5 @@
-import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { TwoTone } from "@/content/dict/types";
 import type { Need, PictureCheck } from "./catalogue";
 import type { CampaignId, Check, Daypart, Motion, Spot, AdColour } from "./campaigns";
 import type { Brand } from "./brands";
@@ -132,24 +133,13 @@ export type SimulatorText = {
 export type KioskContent = {
   meta: { title: string; description: string };
   labels: Record<KioskTag, string>;
-  cover: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    lead: string;
-    facts: { term: string; detail: string; tags?: boolean }[];
-    numbers: { value: string; label: string }[];
-    resultLabel: string;
-    result: string;
-    disclosure: string;
-  };
-  hero: { vending: string; restaurant: string; caption: string; play: string; pause: string };
+  hero: { caption: string; play: string; pause: string };
+  opening: CaseOpening;
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;
   ecosystem: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     map: { alt: string; caption: string };
     products: (Titled & { id: ProductId; parts: string[]; link: string; target: string })[];
@@ -158,11 +148,9 @@ export type KioskContent = {
     moment: string;
     /** What each product does, in the order of `products`. */
     moments: { title: string; does: [string, string, string] }[];
-    kiosk: Titled;
   };
   problem: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     goals: Titled[];
     origin: string;
@@ -170,8 +158,7 @@ export type KioskContent = {
     changes: Titled[];
   };
   process: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     steps: Titled[];
     format: string;
@@ -192,8 +179,7 @@ export type KioskContent = {
     decisions: Titled[];
   };
   access: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     reach: { title: string; detail: string; high: string; low: string; floor: string; alt: string };
     placesTitle: string;
@@ -204,13 +190,12 @@ export type KioskContent = {
     beyondTitle: string;
     beyond: Titled[];
   };
-  demo: { kicker: string; title: string; body: string; stepsTitle: string; steps: string[] };
-  backoffice: { kicker: string; title: string; body: string; rules: Titled[] };
-  ads: { kicker: string; title: string; body: string; rules: Titled[] };
-  anywhere: { kicker: string; title: string; body: string; pathTitle: string; path: Titled[] };
+  demo: { head: TwoTone; body: string; stepsTitle: string; steps: string[] };
+  backoffice: { head: TwoTone; body: string; rules: Titled[] };
+  ads: { head: TwoTone; body: string; rules: Titled[] };
+  anywhere: { head: TwoTone; body: string; pathTitle: string; path: Titled[] };
   outcome: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     body: string;
     delivered: { title: string; items: string[] };
     added: { title: string; items: string[] };

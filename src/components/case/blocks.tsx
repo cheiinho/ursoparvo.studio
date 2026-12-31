@@ -1,111 +1,10 @@
 import "./evidence-tag.css";
 import "./case.css";
 
-import { ViewTransition } from "react";
-import type { CaseContents, CaseItem, Estimate, WhatIfs } from "@/content/case";
-import { caseTitle } from "@/lib/motion";
-import CaseIndex from "./CaseIndex";
-import CaseSpec from "./CaseSpec";
-import Icon, { type IconName } from "./Icon";
+import type { CaseContents, Estimate } from "@/content/case";
+import Icon from "./Icon";
 
-/**
- * The parts every case study is made of. The page order lives here too, so the
- * cases open, navigate and read in the same way.
- */
-
-type CaseStudyProps = {
-  id: string;
-  /** Slug of the project, which ties the title to its entry in the list of cases. */
-  slug: string;
-  className?: string;
-  cover: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    lead: string;
-    disclosure: string;
-    resultLabel: string;
-    result: string;
-    /** Only figures the case documents. */
-    numbers: readonly { value: string; label: string }[];
-    facts: readonly { term: string; detail: string; tags?: boolean }[];
-  };
-  contents: CaseContents;
-  /** The topics of the parts that have several, by id of the part. */
-  pieces: Record<string, readonly CaseItem[]>;
-  /** The picture that opens the overview. */
-  hero: React.ReactNode;
-  /** One `Part` for each of `contents.parts`, in order. */
-  children: React.ReactNode;
-};
-
-export function CaseStudy({
-  id,
-  slug,
-  className = "",
-  cover,
-  contents,
-  pieces,
-  hero,
-  children,
-}: CaseStudyProps) {
-  const overview = (
-    <div id="overview" className="case-overview">
-      {hero}
-
-        <div className="case-summary">
-          <div className="case-result">
-            <p className="type-meta text-secondary">{cover.resultLabel}</p>
-            <p className="type-h3">{cover.result}</p>
-          </div>
-          <ul className="case-numbers">
-            {cover.numbers.map((item) => (
-              <li key={item.label}>
-                <span className="case-figure">{item.value}</span>
-                {item.label}
-              </li>
-            ))}
-          </ul>
-          <CaseSpec rows={cover.facts} />
-        </div>
-    </div>
-  );
-
-  return (
-    <article
-      className={`case-study ${className} site-container site-container--wide`}
-      aria-labelledby={`${id}-title`}
-    >
-      <header className="case-cover">
-        <p className="type-meta text-secondary">{cover.kicker}</p>
-        <h1 id={`${id}-title`} className="type-display">
-          <ViewTransition name={caseTitle(slug)} share="case-title" default="none">
-            <span className="case-name">{cover.title}</span>
-          </ViewTransition>
-        </h1>
-        <p className="case-cover__subtitle type-h2">{cover.subtitle}</p>
-        <div className="case-cover__lead">
-          <p className="type-lede">{cover.lead}</p>
-          <p className="type-nota text-secondary case-measure">{cover.disclosure}</p>
-        </div>
-      </header>
-
-      <div className="case-body">
-        <CaseIndex
-          label={contents.label}
-          parts={[
-            { id: "overview", label: contents.overview, icon: "eye" },
-            ...contents.parts.map((part) => ({ ...part, pieces: pieces[part.id] })),
-          ]}
-        />
-        <div className="case-main">
-          {overview}
-          {children}
-        </div>
-      </div>
-    </article>
-  );
-}
+/** Pieces the chapters of every case are made of. The page itself is in `model.tsx`. */
 
 /** What one part of the case holds: its sections, one after the other. */
 export function Part({ children }: { children: React.ReactNode }) {
@@ -121,75 +20,6 @@ export function piecesOf({ parts, items }: CaseContents, ...ids: string[]) {
       const end = items.findIndex((item) => item.id === parts[at + 1]?.id);
       return [id, items.slice(start, end < 0 ? undefined : end)];
     }),
-  );
-}
-
-/** What kind of evidence stands behind a block, in words. */
-export type EvidenceTag = { kind: string; label: string };
-
-export function Tag({ kind, label }: EvidenceTag) {
-  return <span className={`evidence-tag evidence-tag--${kind}`}>{label}</span>;
-}
-
-export function Section({
-  id,
-  kicker,
-  title,
-  tag,
-  children,
-}: {
-  id: string;
-  kicker: string;
-  title: string;
-  tag?: EvidenceTag;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="case-section" aria-labelledby={`${id}-title`}>
-      <div className="case-section__head">
-        <p className="type-meta text-secondary">{kicker}</p>
-        {tag ? <Tag {...tag} /> : null}
-      </div>
-      <h2 id={`${id}-title`} className="type-h1">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-type CardItem = { title: string; detail?: string; points?: readonly string[] };
-
-/** One idea per card: an icon, a name and a line, or a few short points. */
-export function Cards({
-  items,
-  icons,
-  strong = false,
-}: {
-  items: readonly CardItem[];
-  icons: readonly IconName[];
-  /** Ink background, for what has to stand out from the cards around it. */
-  strong?: boolean;
-}) {
-  return (
-    <ul className={`case-cards ${strong ? "case-cards--strong" : ""}`} data-count={items.length}>
-      {items.map((item, index) => (
-        <li key={item.title}>
-          <Icon name={icons[index]} />
-          <div>
-            <h3 className="type-h5">{item.title}</h3>
-            {item.detail ? <p>{item.detail}</p> : null}
-            {item.points ? (
-              <ul className="case-points">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -245,21 +75,16 @@ export function Quote({
 export function Checklist({
   title,
   items,
-  icon,
 }: {
   title: string;
   items: readonly string[];
-  icon: IconName;
 }) {
   return (
     <div className="case-checklist">
       <h3 className="type-h4">{title}</h3>
       <ul>
         {items.map((item) => (
-          <li key={item}>
-            <Icon name={icon} />
-            {item}
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -279,42 +104,10 @@ export function More({ title, children }: { title: string; children: React.React
   );
 }
 
-/** Questions the project left open: what would go wrong, and what the design would do. */
-export function WhatIfList({ content: c }: { content: WhatIfs }) {
-  return (
-    <ul className="case-whatifs">
-      {c.items.map((item) => (
-        <li key={item.title}>
-          <h3 className="type-h4">{item.title}</h3>
-          <dl>
-            <div>
-              <dt className="type-nota">{c.riskLabel}</dt>
-              <dd>{item.risk}</dd>
-            </div>
-            <div>
-              <dt className="type-nota">{c.answerLabel}</dt>
-              <dd>{item.answer}</dd>
-            </div>
-          </dl>
-          {item.look ? (
-            <a href={`#${item.look.target}`}>
-              {item.look.label} <Icon name="arrow" inline />
-            </a>
-          ) : null}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** A sum the project never made: what it assumes, then what it comes to. */
-export function EstimateBox({ content: c }: { content: Estimate }) {
+export function EstimateSum({ content: c }: { content: Estimate }) {
   return (
-    <div className="case-group">
-      <div className="case-section__head">
-        <h3 className="type-h4">{c.title}</h3>
-        <Tag kind="estimate" label={c.tag} />
-      </div>
+    <>
       <div className="case-estimate">
         <div>
           <p className="type-nota text-secondary">{c.assumptionsLabel}</p>
@@ -332,7 +125,7 @@ export function EstimateBox({ content: c }: { content: Estimate }) {
         </p>
       </div>
       <p className="type-nota text-secondary">{c.note}</p>
-    </div>
+    </>
   );
 }
 

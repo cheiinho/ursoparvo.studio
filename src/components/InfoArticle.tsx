@@ -1,3 +1,4 @@
+import Headline from "@/components/Headline";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import type { InfoPage } from "@/content/pages/types";
@@ -24,13 +25,10 @@ export default function InfoArticle({
       langHref={path[OTHER_LANG[lang]]}
     >
       <article className="site-container info-page" aria-labelledby="info-title">
-        <h1 id="info-title" className="type-display">
-          {page.title}
-        </h1>
-        <p className="type-lede">{page.intro}</p>
+        <Headline as="h1" id="info-title" subject={`${page.title}.`} detail={page.detail} />
         {page.sections.map((section) => (
           <section key={section.title}>
-            <h2 className="type-h2">{section.title}</h2>
+            <Headline subject={`${section.title}.`} detail={section.detail} />
             {section.paragraphs?.map((text) => (
               <p key={text} className="type-corpo">
                 {text}
@@ -48,14 +46,16 @@ export default function InfoArticle({
             ) : null}
           </section>
         ))}
-        <p className="type-corpo">
-          {page.contact}{" "}
-          <a href={`mailto:${SITE.email}`} className="text-link">
-            {SITE.email}
-          </a>
-          .
-        </p>
-        <p className="type-nota text-secondary">{page.reviewed}</p>
+        <footer>
+          <p className="type-corpo">
+            {page.contact}{" "}
+            <a href={`mailto:${SITE.email}`} className="text-link">
+              {SITE.email}
+            </a>
+            .
+          </p>
+          <p className="type-nota text-secondary">{page.reviewed}</p>
+        </footer>
       </article>
     </PublicShell>
   );

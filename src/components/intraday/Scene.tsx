@@ -1,5 +1,4 @@
-import { Section } from "@/components/case/blocks";
-import { fill } from "@/components/case/fill";
+import { Section } from "@/components/case/model";
 import MockGuide from "@/components/case/MockGuide";
 import type { IntradayContent, Solution } from "@/content/intraday/types";
 import WfmApp from "./WfmApp";
@@ -8,7 +7,6 @@ import { ExperienceProvider } from "./store";
 type Props = {
   content: IntradayContent;
   solution: Solution;
-  index: number;
 };
 
 /**
@@ -16,24 +14,16 @@ type Props = {
  * its own product state, so the page reads by scrolling and nothing has to be
  * operated to get to the end.
  */
-export default function Scene({ content, solution, index }: Props) {
-  const { position, solutions } = content.experience;
-
+export default function Scene({ content, solution }: Props) {
   return (
-    <Section
-      id={solution.id}
-      kicker={fill(position, { n: index + 1, total: solutions.length })}
-      title={solution.label}
-      tag={{ kind: "reconstruction", label: content.labels.reconstruction }}
-    >
-      <div className="case-group">
-        <p className="type-lede">{solution.statement}</p>
-        <p className="text-secondary case-measure">{solution.line}</p>
-      </div>
+    <Section id={solution.id} head={solution.head} lede={solution.statement} evidence={content.labels.reconstruction}>
+      <p className="case-measure">{solution.line}</p>
+      {solution.id === "allow" ? (
+        <p className="type-nota text-secondary case-measure">{content.decisionOne.message}</p>
+      ) : null}
 
-      <MockGuide title={content.frame.explore} steps={solution.explore} />
-
-      <figure className="case-wide ix-screen">
+      <figure className="ix-screen">
+        <MockGuide title={content.frame.explore} steps={solution.explore} />
         <ExperienceProvider view={solution.view}>
           <WfmApp content={content} />
         </ExperienceProvider>

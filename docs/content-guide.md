@@ -15,7 +15,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 
 ### Vozes de produto
 
-- **Galeria global.** Frases curtas, sem superlativos, pessoas antes da tecnologia, um pormenor concreto. O antetítulo dá o nome à parte, o título tem 2 a 5 palavras, a descrição fala do que se vê. O carro não é do cliente: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
+- **Galeria global.** Frases curtas, sem superlativos, pessoas antes da tecnologia, um pormenor concreto. O título diz o assunto e um facto, a descrição fala do que se vê. O carro não é do cliente: não inventar números, funções nem prémios. Nunca sugerir velocidade, perigo ou distracção.
   - Comum: serena, frases inteiras.
   - Desportiva: tensa, muito curta, verbos.
   - Luxo: baixa, táctil, poucas palavras.
@@ -64,12 +64,24 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - O texto alternativo diz o que a imagem acrescenta. Uma imagem decorativa tem `alt=""`.
 - O nome acessível contém o texto visível, sem o repetir.
 
+## Página de caso
+
+Os seis casos seguem o mesmo modelo.
+
+1. Título a dois tons e imagem principal. A legenda diz que o caso é anónimo, que a interface foi reconstruída e que imagens são geradas por IA.
+2. Resumo de quatro linhas: problema, papel, o que foi feito, resultado. No computador cabe no primeiro ecrã.
+3. O caso, em capítulos. Cada um abre com o assunto e um facto, uma ideia por texto e o tipo de evidência em palavras.
+4. Contas, método, tabelas, imprevistos e estimativas ficam em blocos que abrem.
+5. O que não se sabe, o caso seguinte e o contacto.
+
+Neste modelo os ícones são só para controlos: reproduzir, parar, abrir, fechar.
+
 ## Ícones
 
 - Um ícone acompanha o texto, nunca o substitui, e é sempre decorativo (`aria-hidden`). As excepções são os botões pequenos com nome acessível: tema, menu, mais e menos, subir, descer e eliminar.
 - Entra quando diz algo que de outra forma só se percebia pela cor, pelo peso da letra ou pelo hover (erro, aviso, estado, linha que é ligação), ou quando torna a acção reconhecível (reproduzir, fechar, copiar, enviar, mudar de língua, sair do site).
-- O mesmo ícone quer dizer sempre o mesmo. O índice dos casos tem um por tipo de parte.
-- Não entra em títulos, em texto corrido, nas divisões de cada parte do índice nem nos ecrãs «Como estava».
+- O mesmo ícone quer dizer sempre o mesmo.
+- Não entra em títulos, em texto corrido, no índice dos casos nem nos ecrãs «Como estava».
 
 ## Língua
 
@@ -77,7 +89,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 - Inglês britânico.
 - Nenhuma das línguas é tradução da outra, mas os factos são os mesmos. Mudam no mesmo commit.
 - 1,6 em português e 1.6 em inglês. Horas em 24 horas. Algarismos para dados.
-- Maiúscula só no início. Títulos de secção sem ponto final.
+- Maiúscula só no início. Títulos sem ponto final, excepto no `Headline` a dois tons, que são duas frases.
 - Um título descreve o que a secção contém. Sem slogans, aforismos, jogos de palavras nem perguntas retóricas. Teste: lido sozinho, no índice, diz o que lá está.
 - Sem travessões, pontos de exclamação ou emojis.
 - O estúdio é uma pessoa: evitar «nós» e «a nossa equipa».

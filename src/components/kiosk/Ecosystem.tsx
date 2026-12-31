@@ -2,7 +2,7 @@
 
 import type { KioskContent, ProductId } from "@/content/kiosk/types";
 import type { Lang } from "@/lib/i18n";
-import Icon from "@/components/case/Icon";
+import { More } from "@/components/case/blocks";
 import Still, { menuAt } from "./Still";
 
 /** Where each product shows on the screen, as a share of its height. */
@@ -12,7 +12,7 @@ const MARK: Record<ProductId, string> = { screen: "2%", management: "28%", ads: 
 export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosystem"]; lang: Lang }) {
   return (
     <>
-      <div className="by-map case-wide">
+      <div className="by-map">
         <figure>
           <div className="by-map__screen">
             <div role="img" aria-label={t.map.alt}>
@@ -42,7 +42,6 @@ export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosy
                 </ul>
                 <a href={`#${product.target}`}>
                   {product.link}
-                  <Icon name="arrow" inline />
                 </a>
               </div>
             </li>
@@ -50,9 +49,8 @@ export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosy
         </ol>
       </div>
 
-      <div className="case-group">
-        <h3 className="type-h4">{t.momentsTitle}</h3>
-        <p className="case-measure">{t.momentsNote}</p>
+      <More title={t.momentsTitle}>
+        <p>{t.momentsNote}</p>
         <table className="by-norms by-moments">
           <thead>
             <tr>
@@ -77,12 +75,7 @@ export default function Ecosystem({ text: t, lang }: { text: KioskContent["ecosy
             ))}
           </tbody>
         </table>
-      </div>
-
-      <div className="case-group case-measure">
-        <h3 className="type-h4">{t.kiosk.title}</h3>
-        <p>{t.kiosk.detail}</p>
-      </div>
+      </More>
     </>
   );
 }

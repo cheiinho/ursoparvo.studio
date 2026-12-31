@@ -116,7 +116,6 @@ export default function CaseIndex({ label, parts }: { label: string; parts: read
         start?.focus({ preventScroll: true });
       }}
     >
-      {item.icon ? <Icon name={item.icon} inline /> : null}
       {item.label}
     </a>
   );
@@ -143,7 +142,6 @@ export default function CaseIndex({ label, parts }: { label: string; parts: read
       <div className="case-bar">
         <div>
           <span className="case-bar__face" aria-hidden="true">
-            {part.icon ? <Icon name={part.icon} inline /> : null}
             <span className="case-bar__name">
               <span className={piece ? "text-secondary" : undefined}>{part.label}</span>
               {piece ? <span>{piece.label}</span> : null}

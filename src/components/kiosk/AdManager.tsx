@@ -79,7 +79,7 @@ export default function AdManager() {
         <h3 className="type-h4">{t.names[current.id]}</h3>
         <div className="by-fields">
           <Toggle label={t.on} on={current.on} onChange={(on) => set({ on })} />
-          <label className="by-field by-field--text">
+          <label className="by-field by-field--ink">
             <span>
               {t.headline}
               <small id="by-headline-hint">

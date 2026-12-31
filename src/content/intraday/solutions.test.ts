@@ -12,14 +12,14 @@ describe("the solutions are the spine of the page", () => {
   it("names five solutions, each with one thing to do and one thing to look at", () => {
     assert.equal(solutions.length, 5);
     for (const solution of solutions) {
-      assert.ok(solution.label.length > 0, `${solution.id} has no name`);
+      assert.ok(solution.head.detail.length > 0, `${solution.id} has no name`);
       assert.ok(solution.statement.length > 0, `${solution.id} says nothing`);
       assert.ok(solution.line.length > 0, `${solution.id} gives no reason`);
       assert.ok(solution.look.length > 0, `${solution.id} points at nothing`);
     }
     const ids = solutions.map((solution) => solution.id);
     assert.equal(new Set(ids).size, ids.length);
-    const labels = solutions.map((solution) => solution.label);
+    const labels = solutions.map((solution) => solution.head.subject);
     assert.equal(new Set(labels).size, labels.length);
   });
 

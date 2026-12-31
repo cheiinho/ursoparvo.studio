@@ -1,12 +1,23 @@
 import localFont from "next/font/local";
 
-/** The only typeface: Inter, variable weight and optical size, served from here. Licence in src/fonts. */
+/** The typeface of the site: Apfel Grotezk, by Collletttivo. Its bold stands for 600. Licences in src/fonts. */
+export const apfel = localFont({
+  src: [
+    { path: "../fonts/apfel-grotezk-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/apfel-grotezk-latin-700-normal.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-apfel",
+  display: "swap",
+});
+
+/** Inter, for the interfaces rebuilt inside the cases, as they were designed: fetched only where it appears. */
 export const inter = localFont({
   src: "../fonts/inter-latin-opsz-normal.woff2",
   weight: "100 900",
   style: "normal",
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 /** Letters beyond western European languages, for the gallery's markets: fetched only where they appear. */
