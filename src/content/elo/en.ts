@@ -13,8 +13,8 @@ const contents: CaseContents = {
   ],
   items: [
     { id: "need", label: "Need" },
-    { id: "idea", label: "Opportunity" },
-    { id: "brand", label: "The idea" },
+    { id: "idea", label: "Approach" },
+    { id: "brand", label: "Concept" },
     { id: "name", label: "Name and logo" },
     { id: "look", label: "Colour, type and image" },
     { id: "film", label: "Film" },
@@ -34,7 +34,7 @@ const FILM =
   "Brand film: a barber, a car wash, a tattoo artist, a manicure, a dog groomer and a mechanic, always with their hands at work.";
 
 const whatifs: WhatIfs = {
-  head: { subject: "Edge cases.", detail: "Delays, mistakes and changes of mind." },
+  head: { subject: "Edge cases.", detail: "Six situations and what elo does in each one." },
   lede: "The first four answers are in the product. The last two are designed and waiting for launch.",
   riskLabel: "What can go wrong",
   answerLabel: "What elo does",
@@ -66,7 +66,7 @@ const whatifs: WhatIfs = {
     },
     {
       title: "The client books and does not come",
-      risk: "The time was held and can no longer be sold.",
+      risk: "The time was held and can no longer go to someone else.",
       answer: "Today the professional records the no-show. The proposal is a deposit, chosen by the professional, who keeps it if the client does not come.",
       look: { label: "Work out the deposit", target: "pricing" },
     },
@@ -82,32 +82,32 @@ export const eloEn: EloContent = {
   meta: {
     title: "elo · Brand and product case study · Urso-Parvo Studio",
     description:
-      "The brand, the product and the code of elo, a booking page for people who work with their hands. Clients open a link and pick a time.",
+      "elo is a booking page for people who work for themselves. This case explains the brand, the product and the code: how they were made and why.",
   },
   labels: { estimate: "Estimate" },
   opening: {
     subject: "elo.",
-    detail: "The client opens the link and books a time.",
+    detail: "A booking page for people who work for themselves.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "People who work with their hands have to stop mid-job to answer messages and arrange times.",
+          "A page where clients book a time without exchanging messages. It is for professionals who work by appointment, such as barbers, nail technicians and tattoo artists.",
       },
       {
-        term: "Role",
+        term: "My role",
         detail:
-          "Direction, brand, product, design and code, in 2026.",
+          "My own project, from 2026. I did the brand, the product design and the code.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "Brand, website and booking page, in 10 weeks. Clients create no account, and professionals get 30 free bookings a month with 0% commission.",
+          "Brand, website and booking page, in 10 weeks. Clients book without an account. The free plan includes 30 bookings a month, with 0% commission.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
-          "It is live, and its first professionals already use it.",
+          "It is live and professionals already use it. The paid plans still have a waiting list.",
       },
     ],
     pictureAlt:
@@ -123,8 +123,8 @@ export const eloEn: EloContent = {
   contents,
   whatifs,
   need: {
-    head: { subject: "Problem.", detail: "Nine messages to book a manicure." },
-    body: "The client asks whether there is a free slot. The professional stops working, checks the diary, answers and waits. Then it all starts again with the next person.",
+    head: { subject: "Problem.", detail: "Booking by message interrupts the work." },
+    body: "The client asks whether there is a free slot. The professional stops working, checks the diary, answers and waits. In the example below, it takes nine messages to book a manicure.",
     chat: {
       modes: { before: "By message", after: "With elo" },
       next: "Show the next message",
@@ -165,8 +165,8 @@ export const eloEn: EloContent = {
     },
   },
   idea: {
-    head: { subject: "Opportunity.", detail: "A link where clients already are." },
-    body: "Clients are already on Instagram and WhatsApp. elo does not ask them to go somewhere else: it puts a link there. But a link only helps if what follows is quick. Each extra step is a reason to give up.",
+    head: { subject: "Approach.", detail: "A link, instead of another app." },
+    body: "Clients already use Instagram and WhatsApp, so elo is a link that is shared there. The aim was to ask for as few steps as possible after opening it. Below, add what other services often ask for and compare.",
     lab: {
       barriersLabel: "Add what other services often ask for",
       barriers: [
@@ -187,21 +187,21 @@ export const eloEn: EloContent = {
     },
   },
   brand: {
-    head: { subject: "The idea.", detail: "From hand to hand." },
-    body: "People who cut, wash, paint or repair have their hands full. And their business has always grown the same way: one happy client passes the contact on to the next. elo takes that gesture to the phone, in a link that goes from hand to hand.",
+    head: { subject: "Concept.", detail: "Hands at work and a contact people pass on." },
+    body: "The brand starts from two observations. People who cut, wash, paint or repair have their hands full. And many clients come because someone passed the contact on to them. In elo, that contact is a link.",
     plate: "A coral line runs through the hands of a barber, a nail technician and a tattoo artist.",
-    system: "The idea shaped everything. The logo looks handwritten. The line comes out of it and connects people, pictures and words. The photography shows hands at work, up close.",
-    taglineNote: "“Full diary. Clear head.” What the business wants and what the person wants, in four words.",
+    system: "The concept applies to three elements. The logo looks handwritten. A line comes out of the logo and connects people, pictures and words. The photography shows hands at work, up close.",
+    taglineNote: "This is the brand line, “Full diary. Clear head.” It puts together what the business wants, a full diary, and what the person wants, fewer worries.",
   },
   name: {
-    head: { subject: "Name and logo.", detail: "Three letters, three gestures." },
-    body: "Elo is Portuguese for the link in a chain, the ring that holds the other two. Said out loud it also sounds like a greeting, and “Elo!” is how the message starts when professionals share their link.",
+    head: { subject: "Name and logo.", detail: "What the name means and how the letters are drawn." },
+    body: "Elo is Portuguese for the link in a chain, the ring that joins the other two. The word also sounds like a greeting, so the message professionals send with their link starts with “Elo!”.",
     logo: "The logo has one gesture per letter, with the even thickness of a marker pen. The letters do not touch, but they fit: the foot of the “l” passes under the “o” and holds it.",
-    crop: "Enlarged, the line leaves the frame and becomes illustration. It is what ties the brand to the photography.",
+    crop: "Enlarged, the line of the logo is used as illustration and connects the brand to the photographs.",
   },
   look: {
-    head: { subject: "Colour and type.", detail: "A coral you can see from across the street." },
-    body: "Coral is the voice of the brand. Around it, paper and ink: a warm white and a brown that is almost black, which let the colour do the work. Green appears only once, when the time is booked.",
+    head: { subject: "Colour and type.", detail: "The colours, the typefaces and what each one is for." },
+    body: "Coral is the main colour. The background is a warm white and the text a brown that is almost black, so that the coral stands out. Green only appears when the time is booked.",
     names: {
       coral: "Coral",
       cta: "Button coral",
@@ -215,27 +215,27 @@ export const eloEn: EloContent = {
     },
     lettersPlate: "On the left, an A and a C with a cedilla in Sfizia, on coral. On the right, 10:30 and 15€ in Nudica, on paper.",
     letters: [
-      { title: "Sfizia, to call out", detail: "It has the presence of a painted shop sign. It takes the headlines." },
-      { title: "Nudica, to book", detail: "Clear at small sizes. It takes what cannot go wrong: times, prices and buttons." },
-      { title: "Hands, always up close", detail: "The light of the place and gestures caught halfway. The subject is the trade, not the phone." },
+      { title: "Sfizia, for headings", detail: "It was chosen because it recalls a painted shop sign." },
+      { title: "Nudica, for practical information", detail: "It reads well at small sizes. It is used for times, prices and buttons." },
+      { title: "Photographs of hands", detail: "Close-ups, in the light of the place, halfway through a gesture. They show the trade and not the phone." },
     ],
   },
   film: {
-    head: { subject: "Film.", detail: "Six trades, not one phone in sight." },
-    body: "The film was made for this idea. In half a minute it goes through six trades, and in each one a pair of busy hands is halfway through a gesture. It explains why elo exists before anyone reads a word.",
+    head: { subject: "Film.", detail: "Six trades, in half a minute." },
+    body: "Each scene shows a professional with busy hands. The film shows the situation in which it is hard to answer messages, which is the problem elo deals with.",
     choose: "Go to a scene",
     scenes: [
       { trade: "Barber", gesture: "The brush clears the last hairs." },
       { trade: "Car wash", gesture: "The sponge goes over the foam." },
       { trade: "Tattoo", gesture: "The gloves are on and the machine is in hand." },
-      { trade: "Nails", gesture: "One hand holds the other and the brush does the rest." },
+      { trade: "Nails", gesture: "One hand holds the other while the brush paints the nail." },
       { trade: "Grooming", gesture: "The scissors trim the coat close to the ear." },
       { trade: "Garage", gesture: "The spanner gives one more turn." },
     ],
     notes: [
-      { title: "No sound", detail: "The gesture says it all. Anyone opening the page in the middle of a job has no volume to turn down." },
-      { title: "No end", detail: "It starts again and carries on, like a day at work." },
-      { title: "At the entrance", detail: "It is the first thing people see on the elo website, behind the headline." },
+      { title: "No sound", detail: "The film can be understood without sound, so it does not disturb anyone who opens the page at work." },
+      { title: "On a loop", detail: "When it ends, it goes back to the start." },
+      { title: "Where it appears", detail: "At the top of the elo website, behind the heading." },
     ],
   },
   voice: {
@@ -246,8 +246,8 @@ export const eloEn: EloContent = {
       cars: { trade: "Car wash", lines: ["Washes cars.", "Doesn’t answer", "messages."] },
       garage: { trade: "Garage", lines: ["Drop the phone.", "Grab a spanner."] },
     },
-    head: { subject: "Voice.", detail: "It talks like someone behind a counter." },
-    body: "Short sentences, an informal tone, everyday words. The test is simple: a sixty-year-old in Castelo Branco has to understand it in five seconds. Each trade has its own line, and the line comes from the working day of the people in it.",
+    head: { subject: "Voice.", detail: "The brand’s writing rules." },
+    body: "Short sentences, an informal tone and everyday words. Each text has to pass a test: a sixty-year-old in Castelo Branco, a small city in Portugal, understands it in five seconds. The posters are examples of that writing, one for each trade.",
     choose: "Choose a trade",
     poster: "elo poster: {line}",
     pairs: [
@@ -269,11 +269,11 @@ export const eloEn: EloContent = {
       { name: "Tinta\nda China", trade: "Tattoos in Setúbal" },
       { name: "Lava\nRápido", trade: "Car wash in Faro" },
     ],
-    head: { subject: "In use.", detail: "Bold on the street, discreet on the page." },
-    body: "In the shop window and on the poster, elo shows its face. On each professional’s page it steps back: the name and the colour belong to the person who does the work, and the logo sits at the end, small.",
+    head: { subject: "In use.", detail: "Where elo stands out and where the business does." },
+    body: "In the shop window and on the poster, the elo brand stands out. On each professional’s page, the name and the colour of the business stand out. The elo logo sits at the end, small.",
     windowAlt: "The glass door of a studio with the line “Closed. But you can book.”, a QR code and a coral sticker with the logo.",
     cardsAlt: "Nine cards from different businesses, each with its own colour, its own name and a QR code.",
-    labTitle: "The same elo, with another name on the door",
+    labTitle: "Try it with another name and another colour",
     lab: {
       where: "Where the client finds the link",
       places: { instagram: "Instagram", whatsapp: "WhatsApp", card: "Card on the counter" },
@@ -301,12 +301,12 @@ export const eloEn: EloContent = {
       { title: "Send the link", detail: "On the Instagram profile, on WhatsApp or on a card." },
       { title: "Take bookings", detail: "Each one arrives with the name, the service and the time." },
     ],
-    importTitle: "From the list on the wall to the page",
+    importTitle: "Reading the price list from a photo",
     importBody: "AI reads the photo and says when it is not sure. Nothing appears on the page before the professional confirms it.",
   },
   prototype: {
-    head: { subject: "Booking.", detail: "The client books and the diary updates itself." },
-    body: "The phone belongs to the person booking, the diary to the person working. The client only sees times where the service fits, so there is nothing to negotiate.",
+    head: { subject: "Booking.", detail: "The client’s booking appears in the diary." },
+    body: "One screen is the phone of the person booking, the other is the diary of the person working. The client only sees times where the service fits, so there is no need to agree on a time by message.",
     guide: "How to use it",
     steps: [
       "Book a service on the phone and see it appear in the diary.",
@@ -380,11 +380,11 @@ export const eloEn: EloContent = {
   },
   site: {
     visit: "Open bookwithelo.com",
-    head: { subject: "Website.", detail: "Seven parts, in the order people ask." },
-    body: "It explains elo to people who have never heard of it. Each part answers a question and leads to the next.",
+    head: { subject: "Website.", detail: "Seven parts, each one answers a question." },
+    body: "The website explains elo to people who do not know it. The parts follow the order in which questions tend to come up.",
     parts: [
-      { title: "What do I get?", detail: "Fully booked, clear mind." },
-      { title: "Why do I need it?", detail: "Bookings live in ten places at once." },
+      { title: "What do I get?", detail: "The brand line: “Full diary. Clear head.”" },
+      { title: "Why do I need it?", detail: "Bookings end up spread over several places." },
       { title: "Is it a lot of work?", detail: "Three steps, in ten minutes." },
       { title: "What does the client see?", detail: "A page like the one they will get." },
       { title: "How much time do I save?", detail: "A calculator, with the sum in plain sight." },
@@ -393,8 +393,8 @@ export const eloEn: EloContent = {
     ],
   },
   pricing: {
-    head: { subject: "Price.", detail: "One fixed monthly price, no commission." },
-    body: "The first version charged a monthly price and a part of each payment. The sums showed that it cost the most to those who earned the least, so that part was dropped. Today it is free up to 30 bookings a month, and after that the price is always the same.",
+    head: { subject: "Price.", detail: "Why it is a fixed monthly price, with no commission." },
+    body: "The first version charged a monthly price and a part of each payment. The sums showed that this model weighed more on those who earned less, so that part was removed. Up to 30 bookings a month it is free. Above that, the price is fixed.",
     lab: {
       bookings: "Bookings per month",
       ticket: "Average price of each one",
@@ -422,7 +422,7 @@ export const eloEn: EloContent = {
   },
   payments: {
     title: "How the client pays",
-    body: "Normally people pay at the end, in person. Asking for money first drives people away. But when someone books a long session and does not come, the loss is large. For those cases there is a deposit, which each professional can ask for or not.",
+    body: "Normally people pay at the end, in person, because asking for money first can put clients off. But when someone books a long session and does not come, the loss is large. For those cases a deposit was designed, which each professional can ask for or not.",
     states: [
       { title: "Pay in person", detail: "The money goes from the client to the professional. elo does not touch it.", state: "Working" },
       { title: "Monthly price by Stripe", detail: "The service that charges the card, renews and sends the professional an invoice.", state: "Built" },
@@ -446,8 +446,8 @@ export const eloEn: EloContent = {
     },
   },
   ai: {
-    head: { subject: "Process.", detail: "From idea to code, in ten weeks." },
-    body: "elo was conceived, designed and built by one person. AI came in as a studio tool: to test ideas, speed up the code and look for faults. Direction and judgement stayed with that person throughout.",
+    head: { subject: "Process.", detail: "How elo was made, in ten weeks." },
+    body: "I made elo on my own, from the concept to the code. I used AI to test ideas, speed up the code and look for faults. The decisions were mine.",
     log: {
       title: "The work, day by day",
       label: "Stage",
@@ -518,8 +518,8 @@ export const eloEn: EloContent = {
     note: "No picture is sent from this page.",
   },
   outcome: {
-    head: { subject: "Outcome.", detail: "Live, with its first professionals." },
-    body: "elo is being used and tested by people who live by appointments. The measure of success is set: how many bookings a week clients make on their own, without a single message.",
+    head: { subject: "Outcome.", detail: "What is live and what is left to do." },
+    body: "elo is being used and tested by professionals who live by appointments. The measure chosen to assess it is the number of bookings a week that clients make on their own, without sending a message. That count is still to be done.",
     done: {
       title: "Live",
       items: [
@@ -538,7 +538,7 @@ export const eloEn: EloContent = {
         "Count the bookings made without a conversation",
       ],
     },
-    limitsTitle: "What the tests will answer",
+    limitsTitle: "What is not known",
     limits: [
       "How much elo is worth to someone who works alone, once the paid plans open.",
       "Whether a deposit prevents no-shows without putting clients off.",

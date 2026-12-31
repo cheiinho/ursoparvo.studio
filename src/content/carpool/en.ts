@@ -5,7 +5,7 @@ export const carpoolEn: CarpoolContent = {
   meta: {
     title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
-      "Getting a company car for a weekend could take four months. A new platform was planned, but research showed that the real problem was too few cars.",
+      "UX research on an internal car booking service. This case explains the research, the findings and why the new platform was not built.",
   },
   labels: {
     research: "Research evidence",
@@ -16,27 +16,27 @@ export const carpoolEn: CarpoolContent = {
   },
   opening: {
     subject: "Carpool.",
-    detail: "It needed more cars, not a new platform.",
+    detail: "UX research on booking company cars.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "Getting a company car for a weekend could take four months. The plan was to build a new booking platform.",
+          "An internal service for booking company cars, for work or leisure. Getting a car for a weekend could take four months, and the plan was to build a new platform.",
       },
       {
-        term: "Role",
+        term: "My role",
         detail:
-          "User research and service design, in 2024.",
+          "UX research and service design, in 2024.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "Contextual inquiry, 5 interviews and an expert review. They led to 5 findings with recommendations, a service model and 3 personas.",
+          "Contextual inquiry, 5 interviews and a heuristic evaluation. The work gave 5 findings with recommendations, a service model and 3 personas.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
-          "The platform, expected to take 6 to 12 months, did not go ahead. A new screen would not bring more cars.",
+          "The research concluded that the main problem was the lack of cars. The platform, expected to take 6 to 12 months, was not built.",
       },
     ],
     pictureAlt:
@@ -79,10 +79,10 @@ export const carpoolEn: CarpoolContent = {
     activities: [
       { title: "Contextual inquiry", detail: "With the team that prepares the fleet: charging, inspecting, handing over." },
       { title: "5 interviews", detail: "With people who had booked cars for leisure." },
-      { title: "Expert review", detail: "The live product, reviewed screen by screen." },
+      { title: "Heuristic evaluation", detail: "The live product, reviewed screen by screen." },
       { title: "3 personas", detail: "Leisure, work, and managing the fleet." },
     ],
-    participantsTitle: "One of the five had more cancellations than bookings",
+    participantsTitle: "Bookings and cancellations of each participant",
     headers: {
       participant: "Participant",
       bookings: "Bookings",
@@ -244,7 +244,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   turning: {
-    head: { subject: "Cause.", detail: "There were not enough cars." },
+    head: { subject: "Cause.", detail: "There were too few cars for the demand." },
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteSource: "User III, interview notes",
     body: "When no car was free, a better screen did not help. Usability was a secondary problem.",
@@ -299,7 +299,7 @@ export const carpoolEn: CarpoolContent = {
     note: "The 6 to 12 month estimate is project context, not a research figure. Costs were not calculated in the project.",
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Four unresolved situations." },
+    head: { subject: "Edge cases.", detail: "Four situations the project did not resolve." },
     lede: "The project left them open. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -339,7 +339,7 @@ export const carpoolEn: CarpoolContent = {
       title: "What was delivered",
       items: [
         "Five findings, with evidence, impact and a recommendation",
-        "An expert review in four themes",
+        "A heuristic evaluation, in four themes",
         "Three personas: leisure, work and fleet management",
         "A service model",
       ],

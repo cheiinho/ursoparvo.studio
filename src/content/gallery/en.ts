@@ -5,7 +5,7 @@ export const galleryEn: GalleryContent = {
   meta: {
     title: "Global Gallery · UI design case study · Urso-Parvo Studio",
     description:
-      "One company, sites in at least 79 countries, and a single image gallery designed for all of them. The problem, the rules and a prototype to try.",
+      "An image gallery component designed for one company’s sites in 79 countries. This case explains the problem, the rules of the component and how it was built, with a prototype.",
   },
   labels: {
     research: "Measured data",
@@ -16,26 +16,26 @@ export const galleryEn: GalleryContent = {
   },
   opening: {
     subject: "Global Gallery.",
-    detail: "One component, designed for 79 countries.",
+    detail: "An image component designed for sites in 79 countries.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "One company has its own sites in at least 79 countries, with no gallery in common. Three of them alone add up to 15 components.",
+          "A component that shows photographs and videos on the sites one company has in 79 countries. It is for the teams who build the pages. Three of those sites alone had 15 different components for the same job.",
       },
       {
-        term: "Role",
-        detail: "UI design, as part of a design team, in 2025. With Design System, Marketing and Development.",
+        term: "My role",
+        detail: "UI design, as part of a team, in 2025. Done with Design System, Marketing and Development.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "A single Figma component for every market: the tile, the compositions and the behaviour.",
+          "One Figma component for every market, with three parts defined: the tile, the compositions and the behaviour.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
-          "Validated and built by the Design System team. Each market picks 3 to 8 tiles and attaches its own content.",
+          "Validated and built by the Design System team. It is live, according to contacts in the team. There is no usage data.",
       },
     ],
     pictureAlt: "Gallery of pictures of a car, in three columns that end on the same line.",
@@ -118,7 +118,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   unify: {
-    head: { subject: "Unification.", detail: "One standard for every market." },
+    head: { subject: "Unification.", detail: "One component in place of several." },
     body: "A single component, designed to replace every gallery and to fit what the existing CMS allowed.",
     before: { value: "15", label: "components, on three sites" },
     after: {
@@ -146,7 +146,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   formats: {
-    head: { subject: "Formats.", detail: "Six at the source, three on the grid." },
+    head: { subject: "Formats.", detail: "Which image proportions the component accepts." },
     body: "Content could arrive in six proportions. Mixing all of them leaves gaps in the grid, so each one has a tile that receives it.",
     sourcesLabel: "Each source format and the tile that receives it",
     decimal: ".",
@@ -179,8 +179,8 @@ export const galleryEn: GalleryContent = {
     rule: "The numbers are the reading order: the same on the grid, in the list and from the keyboard.",
   },
   languages: {
-    head: { subject: "Languages.", detail: "The same gallery, adapted to each one." },
-    body: "It starts in Arabic, the most demanding case: the whole grid changes sides. Choose another language to compare.",
+    head: { subject: "Languages.", detail: "What changes in each of the seven languages." },
+    body: "The example starts in Arabic, the language that changes the most: the whole grid switches sides. Choose another language to compare.",
     choose: "See the gallery in",
     notes: {
       pt: "The reference for all the others.",
@@ -230,7 +230,7 @@ export const galleryEn: GalleryContent = {
     ],
   },
   lines: {
-    head: { subject: "Sub-brands.", detail: "Three themes, one component." },
+    head: { subject: "Sub-brands.", detail: "The same component with three visual themes." },
     body: "One site can hold several sub-brands. These three themes were made for this case, each with its own colours, type, photography and texts. The component is always the same, and inherits the theme of the page.",
     themes: {
       core: {
@@ -239,7 +239,7 @@ export const galleryEn: GalleryContent = {
         body: "Photographs and a video of the base model.",
         texts: [
           { overline: "Light", headline: "Front headlight", description: "Daytime running light, with the headlight on." },
-          { overline: "The film", headline: "The car in the city", description: "Ten seconds of driving at night." },
+          { overline: "Video", headline: "The car in the city", description: "Ten seconds of driving at night." },
           { overline: "Display", headline: "Driving modes", description: "The mode is chosen on the central screen." },
           { overline: "Interior", headline: "Dashboard and controls", description: "Steering wheel, screens and centre console." },
         ],
@@ -250,7 +250,7 @@ export const galleryEn: GalleryContent = {
         body: "Brakes, rear and cockpit.",
         texts: [
           { overline: "Brakes", headline: "Wheel and brake", description: "Red calipers, slim spokes." },
-          { overline: "The film", headline: "Night driving", description: "A ten-second video." },
+          { overline: "Video", headline: "Night driving", description: "A ten-second video." },
           { overline: "Rear", headline: "Rear light", description: "One strip across the full width." },
           { overline: "Cockpit", headline: "Driving position", description: "Wheel, instruments and screen." },
         ],
@@ -260,10 +260,10 @@ export const galleryEn: GalleryContent = {
         title: "Luxury version",
         body: "Paintwork, materials and cabin.",
         texts: [
-          { overline: "At dusk", headline: "Paint and reflections", description: "The door mirror at sunset." },
+          { overline: "Paintwork", headline: "Paint and reflections", description: "The door mirror at sunset." },
           { overline: "Cabin", headline: "Leather seats", description: "The front seats in natural light." },
-          { overline: "Presence", headline: "Light signature", description: "The line of light seen from the front." },
-          { overline: "Serenity", headline: "Central screen", description: "Touch controls on the console." },
+          { overline: "Front", headline: "Line of light", description: "The car seen from the front, with its lights on." },
+          { overline: "Controls", headline: "Central screen", description: "Touch controls on the console." },
         ],
       },
     },
@@ -276,8 +276,8 @@ export const galleryEn: GalleryContent = {
     ],
   },
   demo: {
-    head: { subject: "Prototype.", detail: "Build a gallery." },
-    body: "It works for whoever builds the page and for whoever visits it.",
+    head: { subject: "Prototype.", detail: "Build a gallery, step by step." },
+    body: "The prototype has two views: one for whoever builds the page and one for whoever visits it.",
     stepsTitle: "How to explore",
     steps: [
       "Choose the number of tiles.",
@@ -331,7 +331,7 @@ export const galleryEn: GalleryContent = {
   estimate: ESTIMATES.gallery.en,
   outcome: {
     head: { subject: "Outcome.", detail: "Validated and built by the Design System team." },
-    body: "The work was done inside that team, and settles what each market used to decide.",
+    body: "The work was done inside that team. The component sets the formats and the layout, which each market used to decide.",
     limitsTitle: "What is not known",
     limits: [
       "It is live, according to contacts in the team. The author’s work ended before launch, and there is no data on which markets use it or with what results.",
@@ -408,81 +408,81 @@ export const galleryEn: GalleryContent = {
     credit: "AI-generated images and videos.",
     library: {
       film: {
-        overline: "The film",
-        headline: "The city is the stage",
-        description: "Ten seconds on the street, after dark.",
+        overline: "Video",
+        headline: "The car in the city",
+        description: "Ten seconds of driving at night.",
         alt: "Film of a grey coupé: headlamp, wheel, interior, rear and the car driving through a city at night.",
       },
       filmTall: {
-        overline: "In motion",
-        headline: "After sundown",
-        description: "When the city slows down, the road begins.",
+        overline: "Vertical video",
+        headline: "The car on a wet street",
+        description: "A vertical video of a street at night.",
         alt: "Vertical film of a grey coupé: headlamp, wheel, interior, rear and the car on a wet street at night.",
       },
       front: {
         overline: "Exterior design",
-        headline: "Instant presence",
-        description: "Taut lines, clean surfaces. You know it before it arrives.",
+        headline: "Front of the car",
+        description: "Headlamp on, in a studio.",
         alt: "Front of a dark grey car with its headlamp on, in a studio.",
       },
       headlight: {
         overline: "Light",
-        headline: "The night makes way",
-        description: "The light reaches the corner before you do.",
+        headline: "Front headlamp",
+        description: "An angled line of light.",
         alt: "Close-up of a headlamp with an angled line of light.",
       },
       wheel: {
         overline: "Wheels",
-        headline: "Strength on show",
-        description: "Slim spokes, brakes in full view. Power is also measured in stopping.",
+        headline: "Wheel and brake",
+        description: "Slim spokes and a red brake caliper.",
         alt: "Slim-spoked wheel with a red brake caliper on a silver car.",
       },
       mirror: {
         overline: "Surfaces",
-        headline: "It wears the sky well",
-        description: "Every curve is drawn to catch the last light of the day.",
+        headline: "Door mirror",
+        description: "The sunset reflected in the mirror.",
         alt: "Grey door mirror with the sunset reflected in it.",
       },
       spoiler: {
         overline: "Aerodynamics",
-        headline: "The wind on your side",
-        description: "The wing rises and the air obeys. Stability takes shape.",
+        headline: "Rear wing",
+        description: "The wing raised and the tail lamp on.",
         alt: "Raised rear wing and lit tail lamp of a grey car.",
       },
       rear: {
-        overline: "Rear signature",
-        headline: "The last word",
-        description: "One stroke of light, from side to side. That is how to leave a scene.",
+        overline: "Rear",
+        headline: "Rear of the car",
+        description: "A band of red light across the full width.",
         alt: "Rear of a dark grey car with a band of red light.",
       },
       dashboard: {
         overline: "Cockpit",
-        headline: "Everything within reach",
-        description: "Instruments, screen and controls turn towards you. Your eyes stay on the road.",
+        headline: "Dashboard and controls",
+        description: "Steering wheel, screens and red ambient light.",
         alt: "Dark car interior with steering wheel, screens and red ambient light.",
       },
       steeringWheel: {
         overline: "Steering wheel",
-        headline: "The road in your hands",
-        description: "A firm grip, a direct response. Every control within reach of a thumb.",
+        headline: "Sports steering wheel",
+        description: "With a red mark at the top.",
         alt: "Sports steering wheel with a red mark at the top.",
       },
       display: {
         overline: "Drive modes",
-        headline: "One touch, another character",
-        description: "From comfort to sport, the car follows the mood of the moment.",
+        headline: "Drive modes",
+        description: "The mode is chosen on the central screen.",
         alt: "Central screen showing the drive modes, with Sport selected.",
       },
       cabin: {
         overline: "Cabin",
-        headline: "Silence has a seat",
-        description: "Close the door and the rest of the world stays outside.",
+        headline: "Front seats",
+        description: "Dark seats with red stitching.",
         alt: "Dark front seats with red stitching, in late afternoon light.",
       },
       seat: {
         overline: "Materials",
-        headline: "Made to be touched",
-        description: "Perforated leather and exposed stitching. Detail you feel before you see it.",
+        headline: "Leather seat",
+        description: "Perforated leather with exposed stitching.",
         alt: "Perforated leather seat with exposed stitching, in warm light.",
       },
     },

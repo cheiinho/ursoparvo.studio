@@ -8,7 +8,7 @@ import type { IntradayContent, Solution } from "./types";
  */
 const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | "line" | "look" | "explore">> = {
   allow: {
-    head: { subject: "Permitir.", detail: "Um interruptor por fila." },
+    head: { subject: "Permitir.", detail: "O reforecast liga-se ou desliga-se em cada fila." },
     statement: "Um único interruptor na fila, e nenhuma configuração de detecção.",
     line: "O cliente decide que filas podem ser reprevistas, não como a detecção funciona.",
     look: "O interruptor fica por cima das configurações que a fila já tinha.",
@@ -18,7 +18,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
     ],
   },
   announce: {
-    head: { subject: "Anunciar.", detail: "O aviso está onde o planeador trabalha." },
+    head: { subject: "Anunciar.", detail: "Onde aparece o aviso de uma nova previsão." },
     statement: "A reprevisão anuncia-se nas páginas que mostram a previsão e no centro de notificações.",
     line: "As verificações não geram avisos. Só uma reprevisão avisa.",
     look: "O banner nomeia a fila e o período afectados. O sino tem o mesmo aviso, por ler.",
@@ -29,7 +29,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
     ],
   },
   replace: {
-    head: { subject: "Substituir.", detail: "A nova linha passa a ser a previsão." },
+    head: { subject: "Substituir.", detail: "O que acontece quando o reforecast termina." },
     statement: "Quando a reprevisão termina, a nova linha é a previsão, e o aviso aponta o que verificar.",
     line: "Depois da actualização, o planeador ainda tem de decidir se há gente suficiente.",
     look: "O estado diz Previsão actualizada, e o banner leva ao problema.",
@@ -39,7 +39,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
     ],
   },
   compare: {
-    head: { subject: "Comparar.", detail: "A linha anterior continua visível." },
+    head: { subject: "Comparar.", detail: "A previsão anterior e a nova, no mesmo gráfico." },
     statement: "A previsão original fica como referência, para o planeador pôr as duas linhas lado a lado.",
     line: "A linha anterior mostra o tamanho da mudança.",
     look: "A linha tracejada é a previsão que esta substituiu. Desligue a comparação para a perder.",
@@ -49,7 +49,7 @@ const solutionsPt: Record<Solution["id"], Pick<Solution, "head" | "statement" | 
     ],
   },
   locate: {
-    head: { subject: "Localizar.", detail: "A hora certa, com as pessoas no turno." },
+    head: { subject: "Localizar.", detail: "Abrir o período afectado na previsão ou no horário." },
     statement: "A partir do problema, uma acção abre o período afectado na previsão, e outra abre-o no horário.",
     line: "Para agir, o planeador precisa da hora e das pessoas que já estão no turno.",
     look: "Qualquer dos botões leva-o, e ao foco do teclado, directamente às 10:00 a 11:00.",
@@ -75,7 +75,7 @@ export const intradayPt: IntradayContent = {
   meta: {
     title: "Intraday Reforecasting · Caso de estudo de design de produto · Urso-Parvo Studio",
     description:
-      "Num contact centre, a previsão pode mudar a meio do dia. Como o planeador autoriza essa mudança, a vê e confirma o que foi substituído.",
+      "Num contact centre, a previsão de contactos pode ser actualizada a meio do dia. Este caso explica como o planeador activa essa função, vê a mudança e a compara com a previsão anterior.",
   },
   labels: {
     requirement: "Requisito",
@@ -100,7 +100,7 @@ export const intradayPt: IntradayContent = {
     parts: [
       { id: "problem", label: "Problema" },
       { id: "allow", label: "Design" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
     items: [
@@ -111,13 +111,13 @@ export const intradayPt: IntradayContent = {
       { id: "replace", label: "Substituir" },
       { id: "compare", label: "Comparar" },
       { id: "locate", label: "Localizar" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   problem: {
-    head: { subject: "Problema.", detail: "O dia muda e a previsão deixa de servir." },
-    lede: "Um planeador usa a previsão para decidir quantas pessoas trabalham. Reprever corrige os números, mas também altera o plano sem ninguém o pedir.",
+    head: { subject: "Problema.", detail: "A previsão deixa de corresponder ao dia." },
+    lede: "Um planeador usa a previsão para decidir quantas pessoas trabalham. Um reforecast corrige os números a meio do dia, mas também muda o plano sem o planeador o ter pedido.",
     situations: [
       { title: "Falta gente", detail: "São 9:00 e o primeiro turno faltou por doença. Como fica o resto do dia?" },
       { title: "O pico é ao almoço", detail: "O volume sobe durante umas horas e depois cai." },
@@ -128,8 +128,8 @@ export const intradayPt: IntradayContent = {
     storySource: "A necessidade, como está nos requisitos.",
   },
   rules: {
-    head: { subject: "Regras.", detail: "O sistema verifica muito e muda pouco." },
-    lede: "O design tinha de separar as duas coisas: uma verificação passa em silêncio, uma mudança é anunciada.",
+    head: { subject: "Regras.", detail: "Quando o sistema verifica e quando muda a previsão." },
+    lede: "O design tinha de separar as duas coisas. Uma verificação não gera aviso. Uma mudança na previsão gera.",
     facts: [
       { title: "Só o próprio dia", detail: "No fuso horário da conta." },
       { title: "A cada 30 minutos", detail: "Uma verificação. A maioria não muda nada." },
@@ -147,25 +147,25 @@ export const intradayPt: IntradayContent = {
   },
   opening: {
     subject: "Intraday Reforecasting.",
-    detail: "Uma previsão que muda a meio do dia.",
+    detail: "Actualizar a previsão de contactos a meio do dia.",
     summary: [
       {
-        term: "Problema",
+        term: "O que é e para quem",
         detail:
-          "Num contact centre, a previsão decide quantas pessoas trabalham. Quando o dia se afasta dela, tem de mudar, e o planeador tem de saber.",
+          "Uma função para contact centres que substitui a previsão quando o dia se afasta do que estava previsto. É para quem planeia quantas pessoas trabalham em cada hora.",
       },
       {
-        term: "Papel",
+        term: "O meu papel",
         detail:
-          "Design de produto, no segundo trimestre de 2023.",
+          "Product design, no segundo trimestre de 2023.",
       },
       {
-        term: "O que foi feito",
+        term: "Como foi feito",
         detail:
-          "Um protótipo de alta fidelidade: um interruptor por fila, sem configurações de detecção, avisos em três páginas e o período afectado no horário da equipa.",
+          "Um protótipo high-fidelity com um interruptor por fila, avisos em três páginas e o período afectado marcado no horário da equipa.",
       },
       {
-        term: "Resultado",
+        term: "Estado actual",
         detail:
           "A funcionalidade foi lançada. A precisão da nova previsão não está documentada.",
       },
@@ -176,7 +176,7 @@ export const intradayPt: IntradayContent = {
       "Caso anonimizado: os números não são os da empresa. Os ecrãs são reconstruções, com textos revistos.",
   },
   brief: {
-    note: "Os requisitos tratam isto como mitigação. Nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha que a página não finge resolvida: automatizar por fila, ou deixar alguém decidir quando correr.",
+    note: "Os requisitos tratam isto como mitigação: nem todos os clientes o querem todos os dias. Também dizem que faltava investigar uma escolha: automatizar por fila, ou deixar alguém decidir quando correr.",
     constraints: constraintsPt,
   },
   target: {
@@ -269,7 +269,7 @@ export const intradayPt: IntradayContent = {
     ],
   },
   whatifs: {
-    head: { subject: "Imprevistos.", detail: "Quatro perguntas por responder." },
+    head: { subject: "Edge cases.", detail: "Quatro situações que o projecto não resolveu." },
     lede: "O material do projecto deixa-as em aberto. As respostas são propostas de design, por testar com planeadores.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",

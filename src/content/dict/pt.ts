@@ -5,7 +5,7 @@ export const pt: Dict = {
   site: {
     title: "Urso-Parvo Studio",
     description:
-      "Portefólio de João Leite, designer de produto em Coimbra. Design de produto, pesquisa com utilizadores e identidade visual.",
+      "Portefólio de João Leite, product designer em Coimbra. Casos de estudo de product design, UX research e identidade visual.",
   },
 
   header: {
@@ -27,7 +27,7 @@ export const pt: Dict = {
   skipLink: "Saltar para o conteúdo",
 
   home: {
-    statement: "João Leite, designer de produto em Coimbra.",
+    statement: "João Leite, product designer em Coimbra.",
     sceneAlt:
       "Um urso desenhado a caneta enrola o rio numa cana, apanha um peixe, come-o e atira o rio de volta.",
     motion: { pause: "Parar a animação", play: "Retomar a animação" },
@@ -41,9 +41,9 @@ export const pt: Dict = {
     },
     nextCase: "Próximo caso de estudo",
     allWork: "Ver o trabalho",
-    metaTitle: "Urso-Parvo Studio · João Leite, designer de produto",
+    metaTitle: "Urso-Parvo Studio · João Leite, product designer",
     metaDescription:
-      "Portefólio de João Leite, designer de produto em Coimbra. Casos de estudo de design de produto, pesquisa com utilizadores e design systems.",
+      "Portefólio de João Leite, product designer em Coimbra. Casos de estudo de product design, UX research e design systems.",
   },
 
   studio: studioPt,

@@ -5,7 +5,7 @@ export const galleryPt: GalleryContent = {
   meta: {
     title: "Galeria global · Caso de estudo de design de interfaces · Urso-Parvo Studio",
     description:
-      "Uma empresa com sites em pelo menos 79 países, e uma galeria de imagens desenhada para todos. O problema, as regras e um protótipo para experimentar.",
+      "Um componente de galeria de imagens desenhado para os sites de uma empresa em 79 países. Este caso explica o problema, as regras do componente e como foi construído, com um protótipo.",
   },
   labels: {
     research: "Dados medidos",
@@ -16,27 +16,27 @@ export const galleryPt: GalleryContent = {
   },
   opening: {
     subject: "Galeria global.",
-    detail: "Um componente desenhado para 79 países.",
+    detail: "Componente de imagens desenhado para sites de 79 países.",
     summary: [
       {
-        term: "Problema",
+        term: "O que é e para quem",
         detail:
-          "Uma empresa tem sites próprios em pelo menos 79 países, sem uma galeria comum. Só em três deles contam-se 15 componentes.",
+          "Um componente para mostrar fotografias e vídeos nos sites que uma empresa tem em 79 países. É para as equipas que montam as páginas. Só em três desses sites contaram-se 15 componentes diferentes para a mesma função.",
       },
       {
-        term: "Papel",
+        term: "O meu papel",
         detail:
-          "Design de interfaces, numa equipa de design de interface, em 2025. Com Design System, Marketing e Desenvolvimento.",
+          "UI design, dentro de uma equipa, em 2025. Trabalho feito com Design System, Marketing e Desenvolvimento.",
       },
       {
-        term: "O que foi feito",
+        term: "Como foi feito",
         detail:
-          "Um só componente em Figma para todos os mercados: o tile, as composições e o comportamento.",
+          "Um componente em Figma para todos os mercados, com três partes definidas: o tile, as composições e o comportamento.",
       },
       {
-        term: "Resultado",
+        term: "Estado actual",
         detail:
-          "Validado e programado pela equipa de Design System. Cada mercado escolhe de 3 a 8 tiles e associa o seu conteúdo.",
+          "Validado e programado pela equipa de Design System. Está no ar, segundo contactos da equipa. Não há dados de utilização.",
       },
     ],
     pictureAlt: "Galeria de imagens de um carro, em três colunas que acabam na mesma linha.",
@@ -51,7 +51,7 @@ export const galleryPt: GalleryContent = {
       { id: "build", label: "Design" },
       { id: "languages", label: "Adaptação" },
       { id: "component", label: "Protótipo" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
     items: [
@@ -64,7 +64,7 @@ export const galleryPt: GalleryContent = {
       { id: "lines", label: "Sub-marcas" },
       { id: "component", label: "Protótipo" },
       { id: "behaviour", label: "Regras" },
-      { id: "whatifs", label: "Imprevistos" },
+      { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Resultado" },
     ],
   },
@@ -119,7 +119,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   unify: {
-    head: { subject: "Unificação.", detail: "Um padrão para todos os mercados." },
+    head: { subject: "Unificação.", detail: "Um componente no lugar de vários." },
     body: "Um único componente, desenhado para substituir todas as galerias e caber no que o CMS existente permitia.",
     before: { value: "15", label: "componentes, em três sites" },
     after: {
@@ -147,7 +147,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   formats: {
-    head: { subject: "Formatos.", detail: "Seis na origem, três na grelha." },
+    head: { subject: "Formatos.", detail: "Que proporções de imagem o componente aceita." },
     body: "O conteúdo podia chegar em seis proporções. Misturá-las todas deixa buracos na grelha, por isso cada uma tem um tile que a recebe.",
     sourcesLabel: "Cada formato de origem e o tile que o recebe",
     decimal: ",",
@@ -180,8 +180,8 @@ export const galleryPt: GalleryContent = {
     rule: "Os números são a ordem de leitura: a mesma na grelha, na lista e no teclado.",
   },
   languages: {
-    head: { subject: "Línguas.", detail: "A mesma galeria, adaptada a cada uma." },
-    body: "Começa em árabe, o caso mais exigente: a grelha inteira muda de lado. Escolha outra língua para comparar.",
+    head: { subject: "Línguas.", detail: "O que muda em cada uma das sete línguas." },
+    body: "O exemplo começa em árabe, a língua em que mais coisas mudam: a grelha inteira troca de lado. Escolha outra língua para comparar.",
     choose: "Ver a galeria em",
     notes: {
       pt: "A referência para todas as outras.",
@@ -231,7 +231,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   lines: {
-    head: { subject: "Sub-marcas.", detail: "Três temas, o mesmo componente." },
+    head: { subject: "Sub-marcas.", detail: "O mesmo componente com três temas visuais." },
     body: "Um site pode ter várias sub-marcas. Estes três temas foram feitos para este caso, cada um com as suas cores, letra, fotografia e textos. O componente é sempre o mesmo e herda o tema da página.",
     themes: {
       core: {
@@ -240,7 +240,7 @@ export const galleryPt: GalleryContent = {
         body: "Fotografias e um vídeo do modelo base.",
         texts: [
           { overline: "Luz", headline: "Farol dianteiro", description: "Luz diurna em linha, com o farol ligado." },
-          { overline: "O filme", headline: "O carro na cidade", description: "Dez segundos de condução à noite." },
+          { overline: "Vídeo", headline: "O carro na cidade", description: "Dez segundos de condução à noite." },
           { overline: "Ecrã", headline: "Modos de condução", description: "O modo escolhe-se no ecrã central." },
           { overline: "Interior", headline: "Painel e comandos", description: "Volante, ecrãs e consola central." },
         ],
@@ -251,7 +251,7 @@ export const galleryPt: GalleryContent = {
         body: "Travões, traseira e cockpit.",
         texts: [
           { overline: "Travões", headline: "Jante e travão", description: "Pinças vermelhas, raios finos." },
-          { overline: "O filme", headline: "Condução nocturna", description: "Vídeo de dez segundos." },
+          { overline: "Vídeo", headline: "Condução nocturna", description: "Vídeo de dez segundos." },
           { overline: "Traseira", headline: "Luz traseira", description: "Uma faixa a toda a largura." },
           { overline: "Cockpit", headline: "Posto de condução", description: "Volante, instrumentos e ecrã." },
         ],
@@ -261,10 +261,10 @@ export const galleryPt: GalleryContent = {
         title: "Versão de luxo",
         body: "Pintura, materiais e habitáculo.",
         texts: [
-          { overline: "Ao fim do dia", headline: "Pintura e reflexos", description: "O espelho exterior ao pôr do sol." },
+          { overline: "Pintura", headline: "Pintura e reflexos", description: "O espelho exterior ao pôr do sol." },
           { overline: "Habitáculo", headline: "Bancos em pele", description: "Os bancos da frente, com luz natural." },
-          { overline: "Presença", headline: "Assinatura luminosa", description: "A linha de luz vista de frente." },
-          { overline: "Serenidade", headline: "Ecrã central", description: "Comandos tácteis na consola." },
+          { overline: "Frente", headline: "Linha de luz", description: "O carro visto de frente, com as luzes acesas." },
+          { overline: "Comandos", headline: "Ecrã central", description: "Comandos tácteis na consola." },
         ],
       },
     },
@@ -277,8 +277,8 @@ export const galleryPt: GalleryContent = {
     ],
   },
   demo: {
-    head: { subject: "Protótipo.", detail: "Montar uma galeria." },
-    body: "Funciona para quem monta a página e para quem a visita.",
+    head: { subject: "Protótipo.", detail: "Montar uma galeria, passo a passo." },
+    body: "O protótipo tem duas vistas: a de quem monta a página e a de quem a visita.",
     stepsTitle: "Como explorar",
     steps: [
       "Escolha o número de tiles.",
@@ -301,7 +301,7 @@ export const galleryPt: GalleryContent = {
     ],
   },
   whatifs: {
-    head: { subject: "Imprevistos.", detail: "Quatro situações e uma resposta para cada." },
+    head: { subject: "Edge cases.", detail: "Quatro situações e uma resposta para cada." },
     lede: "Um componente usado em muitos mercados encontra ficheiros, textos e ligações que ninguém previu. As respostas são da reconstrução, não da versão do cliente.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
@@ -332,7 +332,7 @@ export const galleryPt: GalleryContent = {
   estimate: ESTIMATES.gallery.pt,
   outcome: {
     head: { subject: "Resultado.", detail: "Validado e programado pela equipa de Design System." },
-    body: "O trabalho foi feito dentro dessa equipa e responde ao que antes se decidia em cada mercado.",
+    body: "O trabalho foi feito dentro dessa equipa. O componente define os formatos e a disposição, que antes eram decididos em cada mercado.",
     limitsTitle: "O que não se sabe",
     limits: [
       "Está no ar, segundo contactos da equipa. A participação terminou antes do lançamento, e não há dados de que mercados o usam nem com que resultados.",
@@ -409,81 +409,81 @@ export const galleryPt: GalleryContent = {
     credit: "Imagens e vídeos gerados por IA.",
     library: {
       film: {
-        overline: "O filme",
-        headline: "A cidade é o palco",
-        description: "Dez segundos na rua, depois de escurecer.",
+        overline: "Vídeo",
+        headline: "O carro na cidade",
+        description: "Dez segundos de condução à noite.",
         alt: "Filme de um coupé cinzento: farol, jante, interior, traseira e o carro a andar numa cidade à noite.",
       },
       filmTall: {
-        overline: "Em movimento",
-        headline: "Depois do pôr-do-sol",
-        description: "Quando a cidade abranda, a estrada começa.",
+        overline: "Vídeo vertical",
+        headline: "O carro numa rua molhada",
+        description: "Vídeo vertical de uma rua à noite.",
         alt: "Filme vertical de um coupé cinzento: farol, jante, interior, traseira e o carro numa rua molhada à noite.",
       },
       front: {
         overline: "Design exterior",
-        headline: "Presença imediata",
-        description: "Linhas tensas, superfícies limpas. Reconhece-se antes de chegar.",
+        headline: "Frente do carro",
+        description: "Farol aceso, em estúdio.",
         alt: "Frente de um carro cinzento-escuro com o farol aceso, num estúdio.",
       },
       headlight: {
         overline: "Luz",
-        headline: "A noite abre caminho",
-        description: "A luz chega à curva antes de si.",
+        headline: "Farol dianteiro",
+        description: "Uma linha de luz em ângulo.",
         alt: "Pormenor de um farol com uma linha de luz em ângulo.",
       },
       wheel: {
         overline: "Jantes",
-        headline: "Força à vista",
-        description: "Raios finos, travões a descoberto. A potência também se mede a parar.",
+        headline: "Jante e travão",
+        description: "Raios finos e pinça de travão vermelha.",
         alt: "Jante de raios finos com pinça de travão vermelha, num carro prateado.",
       },
       mirror: {
         overline: "Superfícies",
-        headline: "O céu fica-lhe bem",
-        description: "Cada curva foi desenhada para apanhar a última luz do dia.",
+        headline: "Espelho exterior",
+        description: "O pôr-do-sol reflectido no espelho.",
         alt: "Espelho retrovisor cinzento com o pôr-do-sol reflectido.",
       },
       spoiler: {
         overline: "Aerodinâmica",
-        headline: "O vento a favor",
-        description: "A asa ergue-se, o ar obedece. A estabilidade ganha forma.",
+        headline: "Asa traseira",
+        description: "A asa levantada e o farolim aceso.",
         alt: "Asa traseira levantada e farolim aceso de um carro cinzento.",
       },
       rear: {
-        overline: "Assinatura traseira",
-        headline: "A última palavra",
-        description: "Um traço de luz, de lado a lado. É assim que se sai de cena.",
+        overline: "Traseira",
+        headline: "Traseira do carro",
+        description: "Uma faixa de luz vermelha a toda a largura.",
         alt: "Traseira de um carro cinzento-escuro com uma faixa de luz vermelha.",
       },
       dashboard: {
         overline: "Posto de condução",
-        headline: "Tudo à mão",
-        description: "Instrumentos, ecrã e comandos virados para si. O olhar fica na estrada.",
+        headline: "Painel e comandos",
+        description: "Volante, ecrãs e luz ambiente vermelha.",
         alt: "Interior escuro de um carro, com volante, ecrãs e luz ambiente vermelha.",
       },
       steeringWheel: {
         overline: "Volante",
-        headline: "A estrada nas mãos",
-        description: "Toque firme, resposta directa. Cada comando ao alcance do polegar.",
+        headline: "Volante desportivo",
+        description: "Com uma marca vermelha no topo.",
         alt: "Volante desportivo com uma marca vermelha no topo.",
       },
       display: {
         overline: "Modos de condução",
-        headline: "Um toque, outro carácter",
-        description: "Do conforto ao desporto, o carro acompanha a vontade do momento.",
+        headline: "Modos de condução",
+        description: "O modo escolhe-se no ecrã central.",
         alt: "Ecrã central com os modos de condução e o modo Sport escolhido.",
       },
       cabin: {
         overline: "Habitáculo",
-        headline: "O silêncio tem lugar",
-        description: "Fecha-se a porta e o resto do mundo fica lá fora.",
+        headline: "Bancos dianteiros",
+        description: "Bancos escuros com costura vermelha.",
         alt: "Bancos dianteiros escuros com costura vermelha, à luz do fim do dia.",
       },
       seat: {
         overline: "Materiais",
-        headline: "Feito para ser tocado",
-        description: "Pele perfurada e costura à vista. O detalhe sente-se antes de se ver.",
+        headline: "Banco em pele",
+        description: "Pele perfurada com costura à vista.",
         alt: "Banco em pele perfurada com costura à vista, em luz quente.",
       },
     },

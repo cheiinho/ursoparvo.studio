@@ -19,7 +19,7 @@ export const desksEn: DesksContent = {
   meta: {
     title: "Wally, desk booking · Product design case study · Urso-Parvo Studio",
     description:
-      "How an internal platform lets thousands of people book a desk: one card for each day, with emails, guests and reports designed around it.",
+      "Wally is an internal platform for booking a desk at the office. This case explains the scenarios, the rules, the screens and the emails, and how they were designed.",
   },
   labels: {
     context: "Project context",
@@ -31,25 +31,25 @@ export const desksEn: DesksContent = {
   guide: "How to explore",
   opening: {
     subject: "Wally.",
-    detail: "A desk for each day at the office.",
+    detail: "An internal platform for booking a desk at the office.",
     summary: [
       {
-        term: "Problem",
+        term: "What it is and who it is for",
         detail:
-          "People who split their week between home and the office could book access to a floor, but had no guaranteed place on it.",
+          "An internal platform for people who split their week between home and the office, and for those who run the space. The previous version booked access to a floor, but did not guarantee a place.",
       },
       {
-        term: "Role",
+        term: "My role",
         detail:
-          "User research and product design, in 2024.",
+          "UX research and product design, in 2024.",
       },
       {
-        term: "What was done",
+        term: "How it was made",
         detail:
-          "9 use scenarios led to one card per day, with 10 days in view and 15 variants, and to 10 emails in four tones. Guests, settings and reports too.",
+          "9 use scenarios defined the main screen: one card per day, with 10 days in view and 15 variants. The work also covered 10 emails, guests, settings and reports.",
       },
       {
-        term: "Outcome",
+        term: "Current status",
         detail:
           "It is live, and thousands of people use it every day.",
       },
@@ -87,7 +87,7 @@ export const desksEn: DesksContent = {
     ],
   },
   brief: {
-    head: { subject: "Problem.", detail: "Access was guaranteed, a desk was not." },
+    head: { subject: "Problem.", detail: "People booked access, but not a place." },
     body: "The previous version gave people access to a floor, but not a place on it. In the new version you book the desk, and there is a map to find it.",
     beforeLabel: "Before",
     before: "Can I go to this floor?",
@@ -178,7 +178,7 @@ export const desksEn: DesksContent = {
     ],
   },
   process: {
-    head: { subject: "Process.", detail: "Each scenario, from screen to email." },
+    head: { subject: "Process.", detail: "How each scenario was designed." },
     body: "Each scenario was designed from start to finish, including the email that arrives afterwards. The work included research and usability testing, and the design was adjusted along the way with the feedback received. Two of those adjustments were documented.",
     steps: [
       { title: "Scenarios", detail: "Who the person is, what they need and what can go wrong." },
@@ -285,7 +285,7 @@ export const desksEn: DesksContent = {
   },
   card: {
     head: { subject: "The card.", detail: "One component for every day." },
-    body: "The card always keeps the same order: the day at the top, the situation in the middle, the actions at the bottom. Once you understand one, you understand the others. On a phone they form one column, starting with today.",
+    body: "The card always keeps the same order: the day at the top, the situation in the middle, the actions at the bottom. On a phone, the cards form one column, starting with today.",
     anatomyTitle: "How it is made",
     anatomy: [
       { title: "How full it is", detail: "How much of the floor is already booked, as a circle and a number." },
@@ -411,7 +411,7 @@ export const desksEn: DesksContent = {
   },
   messages: {
     head: { subject: "Emails.", detail: "Ten messages, four tones." },
-    body: "A booking can change while nobody is looking at the screen. Each email was designed around how it will feel to read and what it has to do: confirm, warn, break bad news or inform the people who run the space.",
+    body: "A booking can change when the person is not looking at the screen, which is why there are emails. The tone of each one depends on what it is for: confirm, warn, give bad news or inform the people who run the space.",
     guide: ["Choose an email from the list. They are grouped by tone."],
     caption: "Reconstruction of the ten emails, with revised text.",
     list: "Emails",
@@ -490,7 +490,7 @@ export const desksEn: DesksContent = {
     ],
   },
   guests: {
-    head: { subject: "Guests.", detail: "A booking with details already saved." },
+    head: { subject: "Guests.", detail: "Booking on behalf of a visitor." },
     body: "People who host visitors book on their behalf. They search for the guest and the form fills itself in. For a first visit, they fill it in by hand.",
     guide: [
       "Type “Pe” and choose a guest, or switch on “Fill in by hand”.",
@@ -588,7 +588,7 @@ export const desksEn: DesksContent = {
     note: "This is a check of the rebuilt screens, made for this case. It is not a certification of the product.",
   },
   whatifs: {
-    head: { subject: "Edge cases.", detail: "Five unresolved situations." },
+    head: { subject: "Edge cases.", detail: "Five situations the project did not resolve." },
     lede: "The project files leave them open. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
@@ -627,7 +627,7 @@ export const desksEn: DesksContent = {
   },
   estimate: ESTIMATES.desks.en,
   outcome: {
-    head: { subject: "Outcome.", detail: "Thousands of people use it every day." },
+    head: { subject: "Outcome.", detail: "It is live and used every day." },
     body: "The design uses the same structure, the same order and the same vocabulary, from the booking to the email.",
     delivered: {
       title: "What was designed",
