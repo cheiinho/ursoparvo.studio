@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Icon from "@/components/case/Icon";
-import { Tag } from "@/components/case/blocks";
 import { fill } from "@/components/case/fill";
 import { timeSpent } from "@/content/elo/pricing";
 import type { EloContent } from "@/content/elo/types";
@@ -66,7 +65,7 @@ export function TimeSpent({ t, tag }: { t: EloContent["need"]["time"]; tag: stri
     <div className="case-group">
       <div className="case-section__head">
         <h3 className="type-h4">{t.title}</h3>
-        <Tag kind="estimate" label={tag} />
+        <span className="evidence-tag">{tag}</span>
       </div>
       <div className="el-lab el-lab--even">
         <Slider label={t.label} value={perWeek} shown={String(perWeek)} min={5} max={80} step={5} onChange={setPerWeek} />

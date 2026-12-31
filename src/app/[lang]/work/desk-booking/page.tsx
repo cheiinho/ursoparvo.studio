@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DesksCaseStudy from "@/components/desks/DesksCaseStudy";
-import CaseStudyNext from "@/components/CaseStudyNext";
+import NextCase from "@/components/case/NextCase";
 import PublicShell from "@/components/PublicShell";
 import { getDesksContent } from "@/content/desks";
 import { getDict } from "@/content/dict";
@@ -44,8 +44,8 @@ export default async function DesksWorkPage({ params }: PageParams) {
       theme={dict.theme}
       langHref={DESKS_PATH.pt}
     >
-      <DesksCaseStudy content={content} />
-      <CaseStudyNext lang="en" current="desk-booking" />
+      <DesksCaseStudy content={content} lang="en" />
+      <NextCase lang="en" current="desk-booking" />
     </PublicShell>
   );
 }

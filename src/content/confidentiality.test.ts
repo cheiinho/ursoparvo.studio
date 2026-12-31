@@ -18,7 +18,8 @@ import { intradayEn } from "@/content/intraday/en";
 /**
  * The case studies describe client work under NDA. Client brands, the
  * company's internal name, internal team names and product codenames must
- * never reach the site, the source or the docs in this repository.
+ * never reach the site, the source or the docs in this repository. The author
+ * allows two platform names, Wally and Carpool: neither belongs on the list.
  *
  * The names are read from a file outside the repository: see blocklist.ts.
  */
@@ -69,7 +70,7 @@ describe("confidentiality", () => {
     for (const content of [carpoolEn, carpoolPt]) {
       assert.ok(content.labels.reconstruction.length > 0);
       assert.ok(content.labels.exploration.length > 0);
-      assert.match(content.cover.disclosure, /anonymi[sz]|anonimiz/i);
+      assert.match(content.opening.disclosure, /anonymi[sz]|anonimiz/i);
       for (const finding of content.findings.items) {
         assert.ok(finding.captionFound.length > 0, finding.id);
         assert.ok(finding.captionExplored.length > 0, finding.id);
@@ -79,7 +80,7 @@ describe("confidentiality", () => {
 
   it("discloses that the gallery is anonymised and rebuilt", () => {
     for (const content of [galleryEn, galleryPt]) {
-      assert.match(content.cover.disclosure, /anonymi[sz]|anonimiz/i);
+      assert.match(content.opening.disclosure, /anonymi[sz]|anonimiz/i);
       assert.ok(content.labels.reconstruction.length > 0);
       assert.ok(content.outcome.limits.length > 0);
     }

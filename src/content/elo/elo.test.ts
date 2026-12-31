@@ -133,8 +133,8 @@ describe("the figures of the elo case", () => {
     const first = Date.parse(COMMITS[0][0]);
     const last = Date.parse(COMMITS[COMMITS.length - 1][0]);
     const weeks = Math.round((last - first) / 6048e5);
-    for (const { cover, ai } of [eloPt, eloEn]) {
-      assert.deepEqual(cover.numbers.map(({ value }) => value), ["0", "0%", String(FREE_LIMIT), String(weeks)]);
+    for (const { opening, ai } of [eloPt, eloEn]) {
+      assert.deepEqual(opening.summary[2].detail.match(/\d+%?/g), [String(weeks), String(FREE_LIMIT), "0%"]);
       assert.ok(ai.steps.some(({ detail }) => detail.includes(String(TESTS))));
       assert.equal(ai.log.stages.length, stageDays.length);
     }

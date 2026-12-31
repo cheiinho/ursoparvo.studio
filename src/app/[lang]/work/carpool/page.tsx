@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CarpoolCaseStudy from "@/components/carpool/CarpoolCaseStudy";
-import CaseStudyNext from "@/components/CaseStudyNext";
+import NextCase from "@/components/case/NextCase";
 import PublicShell from "@/components/PublicShell";
 import { getCarpoolContent } from "@/content/carpool";
 import { getDict } from "@/content/dict";
@@ -44,8 +44,8 @@ export default async function CarpoolWorkPage({ params }: PageParams) {
       theme={dict.theme}
       langHref={CARPOOL_PATH.pt}
     >
-      <CarpoolCaseStudy content={content} />
-      <CaseStudyNext lang="en" current="carpool" />
+      <CarpoolCaseStudy content={content} lang="en" />
+      <NextCase lang="en" current="carpool" />
     </PublicShell>
   );
 }

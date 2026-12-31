@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Urso-Parvo Studio",
+  author: "João Leite",
   email: "olilei@proton.me",
   url: "https://ursoparvo.studio",
 } as const;

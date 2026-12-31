@@ -7,7 +7,9 @@
  * fictional interfaces built from documented behaviour.
  */
 import type { CarId, CarStatus, ChargeState } from "./board";
-import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { TwoTone } from "@/content/dict/types";
+
 export type EvidenceKind =
   | "research"
   | "context"
@@ -47,34 +49,19 @@ export type Participant = {
 };
 
 export type CarpoolContent = {
-  /** The photograph under the cover: alt text and credit line. */
-  photos: { credit: string; parking: string };
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
-  cover: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    lead: string;
-    facts: readonly { term: string; detail: string; tags?: boolean }[];
-    /** Only figures from the research. */
-    numbers: readonly { value: string; label: string }[];
-    resultLabel: string;
-    result: string;
-    disclosure: string;
-  };
+  opening: CaseOpening;
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;
   brief: {
-    kicker: string;
-    statement: string;
+    head: TwoTone;
     body: string;
     chain: readonly string[];
   };
   research: {
-    kicker: string;
-    headline: string;
+    head: TwoTone;
     intro: string;
     activities: readonly { title: string; detail: string }[];
     participantsTitle: string;
@@ -89,8 +76,7 @@ export type CarpoolContent = {
     caveat: string;
   };
   findings: {
-    kicker: string;
-    headline: string;
+    head: TwoTone;
     intro: string;
     /** "Finding {n} of {total}" */
     position: string;
@@ -103,14 +89,11 @@ export type CarpoolContent = {
     items: readonly Finding[];
   };
   review: {
-    kicker: string;
-    headline: string;
-    intro: string;
+    title: string;
     themes: readonly { title: string; points: readonly string[] }[];
   };
   turning: {
-    kicker: string;
-    statement: string;
+    head: TwoTone;
     quote: string;
     /** Set when the quote is not in the page language. */
     quoteLang?: string;
@@ -118,8 +101,7 @@ export type CarpoolContent = {
     body: string;
   };
   service: {
-    kicker: string;
-    statement: string;
+    head: TwoTone;
     body: string;
     steps: readonly string[];
     screenIndex: number;
@@ -129,15 +111,12 @@ export type CarpoolContent = {
     couldNot: { title: string; items: readonly string[] };
   };
   investment: {
-    kicker: string;
-    statement: string;
-    body: string;
+    title: string;
     chain: readonly { title: string; marked?: boolean }[];
     note: string;
   };
   outcome: {
-    kicker: string;
-    statement: string;
+    head: TwoTone;
     beforeLabel: string;
     before: string;
     afterLabel: string;

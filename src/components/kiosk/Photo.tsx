@@ -22,6 +22,8 @@ export default function Photo({
       data-cover={cover || undefined}
       src={picture?.src ?? `/images/kiosk/${PRODUCTS[id].image}.webp`}
       alt=""
+      loading="lazy"
+      decoding="async"
       draggable={false}
     />
   );

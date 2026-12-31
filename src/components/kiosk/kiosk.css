@@ -32,6 +32,8 @@
 
   position: relative;
   container-type: size;
+  /* Its size never depends on what is inside, so out of view it costs nothing */
+  content-visibility: auto;
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: 10px;

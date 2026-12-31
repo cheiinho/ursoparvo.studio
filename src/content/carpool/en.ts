@@ -2,14 +2,10 @@ import { ESTIMATES } from "@/content/estimates";
 import type { CarpoolContent } from "./types";
 
 export const carpoolEn: CarpoolContent = {
-  photos: {
-    credit: "Photo: Unsplash",
-    parking: "A car park seen from above, with a few cars and many empty bays.",
-  },
   meta: {
     title: "Carpool · UX research case study · Urso-Parvo Studio",
     description:
-      "Employees struggled to get a company car. The plan was a new platform. The research showed that the main problem was availability.",
+      "Getting a company car for a weekend could take four months. A new platform was planned, but research showed that the real problem was too few cars.",
   },
   labels: {
     research: "Research evidence",
@@ -18,62 +14,58 @@ export const carpoolEn: CarpoolContent = {
     reconstruction: "Reconstructed interface",
     exploration: "Design exploration",
   },
-  cover: {
-    kicker: "Case study · UX research",
-    title: "Carpool",
-    subtitle: "Research into how employees book company cars.",
-    lead: "Employees could book company cars through an internal service. The plan was a new booking platform. Before designing it, the research looked for what kept people from getting a car.",
-    facts: [
-      { term: "Sector", detail: "Automotive · internal product" },
-      { term: "Year", detail: "2024" },
-      { term: "Role", detail: "UX research, Service design", tags: true },
+  opening: {
+    subject: "Carpool.",
+    detail: "It needed more cars, not a new platform.",
+    summary: [
       {
-        term: "Methods",
-        detail: "Contextual inquiry, 5 user interviews, expert review, personas",
+        term: "Problem",
+        detail:
+          "Getting a company car for a weekend could take four months. The plan was to build a new booking platform.",
       },
       {
-        term: "Deliverables",
-        detail: "5 findings with recommendations, a service model, 3 personas",
+        term: "Role",
+        detail:
+          "User research and service design, in 2024.",
       },
-      { term: "Users", detail: "People booking for leisure or work, and the team preparing the fleet" },
+      {
+        term: "What was done",
+        detail:
+          "Contextual inquiry, 5 interviews and an expert review. They led to 5 findings with recommendations, a service model and 3 personas.",
+      },
+      {
+        term: "Outcome",
+        detail:
+          "The platform, expected to take 6 to 12 months, did not go ahead. A new screen would not bring more cars.",
+      },
     ],
-    numbers: [
-      { value: "4 months", label: "to get a weekend, at worst" },
-      { value: "9 months", label: "ahead, for those who planned the most" },
-      { value: "4 of 5", label: "interviewees had at least one cancellation" },
-      { value: "5", label: "interviews, leisure users only" },
-    ],
-    resultLabel: "Outcome",
-    result:
-      "The new platform did not go ahead. The research showed there was no need to spend time and money on a new interface, with delivery expected to take 6 to 12 months.",
+    pictureAlt:
+      "A key board with three cars, all taken from 12 to 14 October. The nearest free dates are 25 to 27.",
     disclosure:
-      "Anonymised case. The interfaces are reconstructions. No original screenshots are shown.",
+      "Anonymised case, with reconstructed interfaces. The picture is a design exploration based on the recommendations.",
   },
   contents: {
     label: "Parts of the case",
     overview: "Overview",
     parts: [
-      { id: "brief", label: "Problem", icon: "alert" },
-      { id: "findings", label: "Findings", icon: "review" },
-      { id: "turning", label: "Service", icon: "path" },
-      { id: "whatifs", label: "Edge cases", icon: "unknown" },
-      { id: "outcome", label: "Outcome", icon: "flag" },
+      { id: "brief", label: "Problem" },
+      { id: "findings", label: "Findings" },
+      { id: "turning", label: "Service" },
+      { id: "whatifs", label: "Edge cases" },
+      { id: "outcome", label: "Outcome" },
     ],
     items: [
       { id: "brief", label: "Brief" },
       { id: "research", label: "Research" },
       { id: "findings", label: "Findings" },
-      { id: "review", label: "Interface" },
       { id: "turning", label: "Cause" },
       { id: "service", label: "Service" },
-      { id: "investment", label: "Investment" },
       { id: "whatifs", label: "Edge cases" },
       { id: "outcome", label: "Outcome" },
     ],
   },
   brief: {
-    kicker: "The brief",
-    statement: "The plan was to invest in a new platform",
+    head: { subject: "Problem.", detail: "The plan was a new platform." },
     body: "It was an internal service, in a company with thousands of employees. Delivery was expected to take six to twelve months. The plan rested on this reasoning, and the research began by testing it.",
     chain: [
       "The booking experience is the problem",
@@ -82,9 +74,8 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   research: {
-    kicker: "Research",
-    headline: "Methods used",
-    intro: "The people preparing the cars, the people booking them, and the product in between.",
+    head: { subject: "Research.", detail: "Five interviews and the fleet team." },
+    intro: "Those who planned the most booked nine months ahead. Four of the five interviewees had at least one cancellation.",
     activities: [
       { title: "Contextual inquiry", detail: "With the team that prepares the fleet: charging, inspecting, handing over." },
       { title: "5 interviews", detail: "With people who had booked cars for leisure." },
@@ -109,9 +100,8 @@ export const carpoolEn: CarpoolContent = {
     caveat: "As recorded in the interview notes. A small, qualitative, leisure-only sample.",
   },
   findings: {
-    kicker: "Findings",
-    headline: "Five problems with booking a car",
-    intro: "Five findings. Each has a screen to try: as it was found, and an exploration of the recommendation.",
+    head: { subject: "Findings.", detail: "Five problems with booking a car." },
+    intro: "Each has a screen to try: as it was found, and an exploration of the recommendation.",
     position: "Finding {n} of {total}",
     evidenceLabel: "Evidence",
     recommendationLabel: "Recommendation",
@@ -192,7 +182,7 @@ export const carpoolEn: CarpoolContent = {
           "Several users had no explanation, response or alternative.",
           "Some were cancelled because the car went for repair.",
         ],
-        implication: "Months of planning could fail weeks before the trip. It is a service reliability problem.",
+        implication: "Plans made months ahead could fall through weeks before the trip. That is a problem of service reliability.",
         recommendation: ["Explain the reason.", "Offer alternatives.", "Put the person on a waiting list."],
         scene: "cancellation",
         explore: [
@@ -233,9 +223,7 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "Expert review",
-    headline: "Interface problems, in four themes",
-    intro: "Grouped by type.",
+    title: "Interface problems, in four themes",
     themes: [
       {
         title: "Visibility",
@@ -256,15 +244,13 @@ export const carpoolEn: CarpoolContent = {
     ],
   },
   turning: {
-    kicker: "Main cause",
-    statement: "The main problem was the shortage of cars",
+    head: { subject: "Cause.", detail: "There were not enough cars." },
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteSource: "User III, interview notes",
     body: "When no car was free, a better screen did not help. Usability was a secondary problem.",
   },
   service: {
-    kicker: "Service",
-    statement: "Booking is one of the eleven steps in the service",
+    head: { subject: "Service.", detail: "Booking is one of eleven steps." },
     body: "What comes after the booking depends on a physical car, a team and time. The screen only showed the marked step.",
     steps: [
       "Need",
@@ -302,9 +288,7 @@ export const carpoolEn: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "Investment",
-    statement: "A new interface would not add cars to the fleet",
-    body: "If the constraint sits outside the interface, rebuilding the interface may not solve it.",
+    title: "A new interface would not add cars to the fleet",
     chain: [
       { title: "6 to 12 months" },
       { title: "New platform" },
@@ -315,22 +299,21 @@ export const carpoolEn: CarpoolContent = {
     note: "The 6 to 12 month estimate is project context, not a research figure. Costs were not calculated in the project.",
   },
   whatifs: {
-    kicker: "Edge cases",
-    title: "Unresolved situations",
-    lede: "Four situations the project left unsolved. The answers are design proposals, still to be tested.",
+    head: { subject: "Edge cases.", detail: "Four unresolved situations." },
+    lede: "The project left them open. The answers are design proposals, still to be tested.",
     riskLabel: "What could happen",
     answerLabel: "Answer",
     items: [
       {
         title: "What if the car comes back late?",
         risk: "The next person gets to the car park and there is no car.",
-        answer: "The time the car will be ready is worked out again as soon as the delay is known. The next person hears before leaving home, and chooses: another car, or wait.",
+        answer: "The ready time is recalculated as soon as the delay is known. The next person is told before leaving home, and can take another car or wait.",
         look: { label: "Delay the return on the screen", target: "finding-ready" },
       },
       {
         title: "What if nobody turns up?",
         risk: "The car stands still while people wait for a slot.",
-        answer: "After a grace period the booking ends, and the car is offered to the waiting list. How many minutes that is belongs to the fleet team.",
+        answer: "After a grace period the booking ends, and the car is offered to the waiting list. The fleet team decides how long that is.",
       },
       {
         title: "What if two people want the last car?",
@@ -346,13 +329,12 @@ export const carpoolEn: CarpoolContent = {
   },
   estimate: ESTIMATES.carpool.en,
   outcome: {
-    kicker: "Outcome",
-    statement: "The new platform was not built",
+    head: { subject: "Outcome.", detail: "The new platform was not built." },
     beforeLabel: "The question before",
     before: "How do we build a better booking platform?",
     afterLabel: "The question after",
     after: "Why can’t people use the service in the first place?",
-    body: "The recommendation was followed, and the new platform did not go ahead. The main constraint was the shortage of cars, not the screen. The project ended with the decision not to invest in the platform, and with a list of fixes to the existing service.",
+    body: "The recommendation was followed. The project ended with the decision not to invest in the platform, and with a list of fixes to the existing service.",
     delivered: {
       title: "What was delivered",
       items: [

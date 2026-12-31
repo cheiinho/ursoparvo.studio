@@ -3,8 +3,8 @@
   display: grid;
   gap: 0.5rem;
   padding: 0;
-  color: var(--text);
-  font-size: 0.875rem;
+  color: var(--ink);
+  font-size: var(--t-small);
   line-height: 1.5;
 }
 
@@ -13,9 +13,9 @@
   align-items: center;
   gap: 0.375rem;
   margin: 0;
-  font-size: 0.75rem;
-  font-weight: var(--fw-medium);
-  color: var(--text-secondary);
+  font-size: var(--t-small);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-2);
 }
 
 .mock-guide__steps {
@@ -37,6 +37,6 @@
 
 .mock-guide__steps li::before {
   content: counter(guide);
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }

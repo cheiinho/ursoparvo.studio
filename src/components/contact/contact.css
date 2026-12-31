@@ -1,0 +1,51 @@
+.contact {
+  padding-block: var(--space-section);
+}
+
+.contact :is(p, figure) {
+  margin: 0;
+}
+
+.contact__inner {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.contact__inner > img {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+}
+
+.copy-email {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+}
+
+.copy-email__address {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.copy-email [role="status"] {
+  min-height: calc(1em * var(--lh-body));
+}
+
+@media (min-width: 1024px) {
+  .contact__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .contact__inner > img {
+    order: 1;
+    justify-self: end;
+  }
+}

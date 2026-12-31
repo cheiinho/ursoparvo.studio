@@ -1,4 +1,6 @@
-import type { CaseContents, Estimate, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseOpening, Estimate, WhatIfs } from "@/content/case";
+import type { TwoTone } from "@/content/dict/types";
+
 export type EvidenceKind =
   | "requirement"
   | "context"
@@ -32,7 +34,7 @@ export type SceneView = {
 
 export type Solution = {
   id: SolutionId;
-  label: string;
+  head: TwoTone;
   /** What the design does, in one line. */
   statement: string;
   /** Why it is that way, in one line. */
@@ -57,26 +59,17 @@ export type Person = {
   shiftEnd: string;
 };
 
-export type Constraint = {
-  summary: string;
-  body: string;
-};
-
 export type IntradayContent = {
   meta: { title: string; description: string };
   labels: Record<EvidenceKind, string>;
-  legend: EvidenceKind[];
   experience: {
-    /** "Decision {n} of {total}" */
-    position: string;
     solutions: Solution[];
   };
   contents: CaseContents;
   whatifs: WhatIfs;
   estimate: Estimate;
   problem: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     lede: string;
     /** Situations the design material records, in planners' terms. */
     situations: Array<{ title: string; detail: string }>;
@@ -84,47 +77,24 @@ export type IntradayContent = {
     storySource: string;
   };
   rules: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     lede: string;
     facts: Array<{ title: string; detail: string }>;
     morningTitle: string;
     morning: Array<{ title: string; detail: string; marked?: boolean }>;
   };
-  cover: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    lead: string;
-    disclosure: string;
-    heroCaption: string;
-    resultLabel: string;
-    result: string;
-    /** Only figures from the requirements and the design. */
-    numbers: Array<{ value: string; label: string }>;
-    /** Spec sheet: the same fields as every case. Only what the case documents. */
-    facts: Array<{ term: string; detail: string; tags?: boolean }>;
-  };
-  brief: {
-    heading: string;
-    story: string;
-    note: string;
-    constraints: Constraint[];
-  };
+  opening: CaseOpening;
+  brief: { note: string; constraints: string[] };
   target: { label: string; body: string };
   system: {
-    back: string;
-    next: string;
     steps: Array<{
       id: StepId;
       clock: string;
       stateName: string;
     }>;
-    columns: { time: string; forecast: string; actual: string };
   };
   decisionOne: {
     message: string;
-    conflict: string;
     control: string;
     helper: string;
     existingNote: string;
@@ -134,7 +104,6 @@ export type IntradayContent = {
     disclosure: string;
   };
   decisionTwo: {
-    states: Array<{ id: ShellState; label: string; status: string }>;
     surfaces: Array<{ id: SurfaceId; label: string }>;
     start: string;
     completed: string;
@@ -166,32 +135,24 @@ export type IntradayContent = {
     showForecast: string;
     showSchedule: string;
     periodPrefix: string;
-    periodLabel: string;
     scheduleNote: string;
     chartRegion: string;
     columns: { time: string; previous: string; current: string; actual: string };
   };
   validation: {
-    heading: string;
     body: string;
     paragraphs: [string, string];
   };
   outcome: {
-    kicker: string;
-    title: string;
+    head: TwoTone;
     lede: string;
     delivered: { title: string; items: string[] };
-    unknowns: [string, string, string, string];
-  };
-  reflection: {
-    heading: string;
-    body: string;
+    unknowns: string[];
   };
   chart: {
     forecast: string;
     actual: string;
     previous: string;
-    current: string;
     newForecast: string;
     contacts: string;
     /** A quarter-hour that has not happened yet. */
@@ -203,8 +164,6 @@ export type IntradayContent = {
   };
   /** Fixed labels of the case-study page (not of the reconstructed product). */
   caseUi: {
-    domain: string;
-    surfaces: string;
     sessionsMore: string;
     notDocumented: string;
     briefMore: string;
@@ -237,7 +196,5 @@ export type IntradayContent = {
     explore: string;
     region: string;
     product: string;
-    reconstruction: string;
-    sentence: string;
   };
 };

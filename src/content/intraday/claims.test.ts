@@ -77,7 +77,7 @@ describe("intraday claims", () => {
 
   it("keeps the not-shipped line and the reconstruction sentence", () => {
     assert.match(intradayEn.decisionOne.message, /This page does not say the switch shipped/);
-    assert.match(intradayEn.frame.sentence, /^Reconstruction\. The interaction follows the prototype/);
+    assert.match(intradayEn.opening.disclosure, /The screens are reconstructions, with revised text/);
     assert.equal(intradayEn.labels.illustrative, "Illustrative");
   });
 });

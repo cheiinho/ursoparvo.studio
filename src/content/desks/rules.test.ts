@@ -34,17 +34,15 @@ describe("a day", () => {
 
 describe("the content of the case", () => {
   for (const c of [desksPt, desksEn]) {
-    it(`matches the figures on the cover (${c.locale})`, () => {
-      assert.deepEqual(
-        c.cover.numbers.map((n) => n.value),
-        [
-          c.scenarios.items.length,
-          c.day.ui.days.length,
-          c.card.items.reduce((sum, item) => sum + item.variants, 0),
-          c.messages.items.length,
-        ].map(String),
-      );
-      assert.match(c.cover.disclosure, /anonymi[sz]|anonimiz/i);
+    it(`matches the figures in the summary (${c.locale})`, () => {
+      const [, , done] = c.opening.summary;
+      assert.deepEqual(done.detail.match(/\d+/g), [
+        c.scenarios.items.length,
+        c.day.ui.days.length,
+        c.card.items.reduce((sum, item) => sum + item.variants, 0),
+        c.messages.items.length,
+      ].map(String));
+      assert.match(c.opening.disclosure, /anonymi[sz]|anonimiz/i);
     });
 
     it(`never seats a colleague at a free desk (${c.locale})`, () => {

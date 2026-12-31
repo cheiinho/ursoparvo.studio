@@ -35,7 +35,7 @@ export default function Ad({
       <div className="by-ad__pictures" aria-hidden="true">
         {c.pictures.map((id) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={id} src={`/images/kiosk/${PRODUCTS[id].image}.webp`} alt="" />
+          <img key={id} src={`/images/kiosk/${PRODUCTS[id].image}.webp`} alt="" loading="lazy" decoding="async" />
         ))}
       </div>
     </div>

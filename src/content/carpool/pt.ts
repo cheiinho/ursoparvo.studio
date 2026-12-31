@@ -2,14 +2,10 @@ import { ESTIMATES } from "@/content/estimates";
 import type { CarpoolContent } from "./types";
 
 export const carpoolPt: CarpoolContent = {
-  photos: {
-    credit: "Fotografia: Unsplash",
-    parking: "Parque de estacionamento visto de cima, com poucos carros e muitos lugares vazios.",
-  },
   meta: {
-    title: "Carpool · Caso de estudo de UX research · Urso-Parvo Studio",
+    title: "Carpool · Caso de estudo de pesquisa com utilizadores · Urso-Parvo Studio",
     description:
-      "Os colaboradores tinham dificuldade em conseguir um carro da empresa. O plano era uma nova plataforma. A pesquisa mostrou que o problema principal era a disponibilidade.",
+      "Conseguir um carro da empresa para um fim-de-semana podia levar quatro meses. O plano era uma plataforma nova, mas a pesquisa mostrou que faltavam carros.",
   },
   labels: {
     research: "Evidência de pesquisa",
@@ -18,62 +14,58 @@ export const carpoolPt: CarpoolContent = {
     reconstruction: "Interface reconstruída",
     exploration: "Exploração de design",
   },
-  cover: {
-    kicker: "Caso de estudo · UX research",
-    title: "Carpool",
-    subtitle: "Pesquisa sobre a reserva de carros da empresa.",
-    lead: "Os colaboradores podiam reservar carros da empresa num serviço interno. O plano era uma nova plataforma de reservas. Antes de a desenhar, a pesquisa procurou o que impedia as pessoas de conseguir um carro.",
-    facts: [
-      { term: "Sector", detail: "Indústria automóvel · produto interno" },
-      { term: "Ano", detail: "2024" },
-      { term: "Papel", detail: "UX research, Design de serviço", tags: true },
+  opening: {
+    subject: "Carpool.",
+    detail: "Faltavam carros, não uma plataforma nova.",
+    summary: [
       {
-        term: "Métodos",
-        detail: "Inquérito contextual, 5 entrevistas, avaliação heurística, personas",
+        term: "Problema",
+        detail:
+          "Conseguir um carro da empresa para um fim-de-semana podia levar quatro meses. O plano era construir uma nova plataforma de reservas.",
       },
       {
-        term: "Entrega",
-        detail: "5 conclusões com recomendações, um modelo de serviço, 3 personas",
+        term: "Papel",
+        detail:
+          "Pesquisa com utilizadores e design de serviço, em 2024.",
       },
-      { term: "Utilizadores", detail: "Quem reserva para lazer ou trabalho, e a equipa que prepara a frota" },
+      {
+        term: "O que foi feito",
+        detail:
+          "Inquérito contextual, 5 entrevistas e uma avaliação heurística. Daí saíram 5 conclusões com recomendações, um modelo do serviço e 3 personas.",
+      },
+      {
+        term: "Resultado",
+        detail:
+          "A plataforma, prevista para 6 a 12 meses de trabalho, não avançou. Um ecrã novo não trazia mais carros.",
+      },
     ],
-    numbers: [
-      { value: "4 meses", label: "para conseguir um fim-de-semana, no pior caso" },
-      { value: "9 meses", label: "de antecedência, para quem mais planeava" },
-      { value: "4 de 5", label: "entrevistados com pelo menos um cancelamento" },
-      { value: "5", label: "entrevistas, só a quem reserva para lazer" },
-    ],
-    resultLabel: "Resultado",
-    result:
-      "A nova plataforma não avançou. A pesquisa mostrou que não era preciso gastar tempo e dinheiro numa interface nova, com uma entrega prevista de 6 a 12 meses.",
+    pictureAlt:
+      "Painel de chaves com três carros, todos ocupados de 12 a 14 de Outubro. As datas livres mais próximas são 25 a 27.",
     disclosure:
-      "Caso anonimizado. As interfaces são reconstruções. Não há capturas de ecrã originais.",
+      "Caso anonimizado, com interfaces reconstruídas. A imagem é uma exploração de design feita a partir das recomendações.",
   },
   contents: {
     label: "Partes do caso",
     overview: "Resumo",
     parts: [
-      { id: "brief", label: "Problema", icon: "alert" },
-      { id: "findings", label: "Conclusões", icon: "review" },
-      { id: "turning", label: "Serviço", icon: "path" },
-      { id: "whatifs", label: "Imprevistos", icon: "unknown" },
-      { id: "outcome", label: "Resultado", icon: "flag" },
+      { id: "brief", label: "Problema" },
+      { id: "findings", label: "Conclusões" },
+      { id: "turning", label: "Serviço" },
+      { id: "whatifs", label: "Imprevistos" },
+      { id: "outcome", label: "Resultado" },
     ],
     items: [
       { id: "brief", label: "Brief" },
       { id: "research", label: "Pesquisa" },
       { id: "findings", label: "Conclusões" },
-      { id: "review", label: "Interface" },
       { id: "turning", label: "Causa" },
       { id: "service", label: "Serviço" },
-      { id: "investment", label: "Investimento" },
       { id: "whatifs", label: "Imprevistos" },
       { id: "outcome", label: "Resultado" },
     ],
   },
   brief: {
-    kicker: "O brief",
-    statement: "O plano era investir numa nova plataforma",
+    head: { subject: "Problema.", detail: "O plano era uma plataforma nova." },
     body: "Era um serviço interno, numa empresa com milhares de colaboradores. A entrega prevista era de seis a doze meses, e o plano assentava neste raciocínio. A pesquisa começou por o testar.",
     chain: [
       "A experiência de reserva é o problema",
@@ -82,9 +74,8 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   research: {
-    kicker: "Pesquisa",
-    headline: "Métodos usados",
-    intro: "Quem prepara os carros, quem os reserva, e o produto entre os dois.",
+    head: { subject: "Pesquisa.", detail: "Cinco entrevistas e a equipa da frota." },
+    intro: "Quem mais planeava reservava com nove meses de antecedência. Quatro dos cinco entrevistados tiveram pelo menos um cancelamento.",
     activities: [
       { title: "Inquérito contextual", detail: "Com a equipa que prepara a frota: carregar, inspeccionar, entregar." },
       { title: "5 entrevistas", detail: "Com quem já tinha reservado carros para lazer." },
@@ -109,9 +100,8 @@ export const carpoolPt: CarpoolContent = {
     caveat: "Segundo as notas das entrevistas. Amostra pequena, qualitativa e só de lazer.",
   },
   findings: {
-    kicker: "Conclusões",
-    headline: "Cinco problemas na reserva de um carro",
-    intro: "Cinco conclusões. Cada uma tem um ecrã para experimentar: como estava, e uma exploração da recomendação.",
+    head: { subject: "Conclusões.", detail: "Cinco problemas na reserva de um carro." },
+    intro: "Cada uma tem um ecrã para experimentar: como estava, e uma exploração da recomendação.",
     position: "Conclusão {n} de {total}",
     evidenceLabel: "Evidência",
     recommendationLabel: "Recomendação",
@@ -236,9 +226,7 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   review: {
-    kicker: "Avaliação heurística",
-    headline: "Problemas de interface, em quatro temas",
-    intro: "Agrupados por tipo.",
+    title: "Problemas de interface, em quatro temas",
     themes: [
       {
         title: "Visibilidade",
@@ -259,16 +247,14 @@ export const carpoolPt: CarpoolContent = {
     ],
   },
   turning: {
-    kicker: "Causa principal",
-    statement: "O principal problema era a falta de carros",
+    head: { subject: "Causa.", detail: "Não havia carros que chegassem." },
     quote: "“The interface is not a problem as long as vehicles are available.”",
     quoteLang: "en",
     quoteSource: "Utilizador III. «A interface não é um problema desde que haja carros disponíveis.»",
     body: "Quando não havia um carro livre, melhorar o ecrã não resolvia. A usabilidade era um problema secundário.",
   },
   service: {
-    kicker: "Serviço",
-    statement: "A reserva é um dos onze passos do serviço",
+    head: { subject: "Serviço.", detail: "A reserva é um de onze passos." },
     body: "O que vem depois da reserva depende de um carro físico, de uma equipa e de tempo. O ecrã só mostrava o passo marcado.",
     steps: [
       "Necessidade",
@@ -306,9 +292,7 @@ export const carpoolPt: CarpoolContent = {
     },
   },
   investment: {
-    kicker: "Investimento",
-    statement: "Uma nova interface não aumentava a frota",
-    body: "Se a restrição está fora da interface, reconstruir a interface pode não a resolver.",
+    title: "Uma nova interface não aumentava a frota",
     chain: [
       { title: "6 a 12 meses" },
       { title: "Nova plataforma" },
@@ -319,9 +303,8 @@ export const carpoolPt: CarpoolContent = {
     note: "A estimativa de 6 a 12 meses é contexto do projecto, não um dado da pesquisa. Os custos não foram calculados no projecto.",
   },
   whatifs: {
-    kicker: "Imprevistos",
-    title: "Situações por resolver",
-    lede: "Quatro situações que ficaram por resolver no projecto. As respostas são propostas de design, por testar.",
+    head: { subject: "Imprevistos.", detail: "Quatro situações por resolver." },
+    lede: "O projecto deixou-as em aberto. As respostas são propostas de design, por testar.",
     riskLabel: "O que pode acontecer",
     answerLabel: "Resposta",
     items: [
@@ -350,13 +333,12 @@ export const carpoolPt: CarpoolContent = {
   },
   estimate: ESTIMATES.carpool.pt,
   outcome: {
-    kicker: "Resultado",
-    statement: "A nova plataforma não foi construída",
+    head: { subject: "Resultado.", detail: "A plataforma nova não foi construída." },
     beforeLabel: "A pergunta antes",
     before: "Como construímos uma plataforma de reservas melhor?",
     afterLabel: "A pergunta depois",
     after: "Porque é que as pessoas não conseguem usar o serviço?",
-    body: "A recomendação foi seguida e a nova plataforma não avançou. A principal restrição estava na falta de carros, não no ecrã. O projecto terminou com a decisão de não investir na plataforma e com uma lista de correcções ao serviço existente.",
+    body: "A recomendação foi seguida. O projecto terminou com a decisão de não investir na plataforma e com uma lista de correcções ao serviço existente.",
     delivered: {
       title: "O que foi entregue",
       items: [

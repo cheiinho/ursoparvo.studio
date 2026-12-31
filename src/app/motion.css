@@ -65,11 +65,6 @@
     animation: motion-open 800ms var(--ease-out) var(--motion-delay, 0ms) backwards;
   }
 
-  /* The gallery that opens its case: tile by tile */
-  .gg-overture .gg-tile__button {
-    animation: motion-tile 900ms var(--ease-out) var(--motion-delay, 0ms) backwards;
-  }
-
   [data-hold="wait"] {
     opacity: 0;
   }
@@ -115,16 +110,6 @@
   to {
     clip-path: inset(0);
     transform: none;
-  }
-}
-
-@keyframes motion-tile {
-  from {
-    clip-path: inset(100% 0 0 round var(--radius-ui));
-  }
-
-  to {
-    clip-path: inset(0 round var(--radius-ui));
   }
 }
 

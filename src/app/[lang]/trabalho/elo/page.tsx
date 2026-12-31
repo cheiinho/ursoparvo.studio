@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import EloCaseStudy from "@/components/elo/EloCaseStudy";
-import CaseStudyNext from "@/components/CaseStudyNext";
+import NextCase from "@/components/case/NextCase";
 import PublicShell from "@/components/PublicShell";
 import { getEloContent } from "@/content/elo";
 import { getDict } from "@/content/dict";
@@ -45,7 +45,7 @@ export default async function EloTrabalhoPage({ params }: PageParams) {
       langHref={ELO_PATH.en}
     >
       <EloCaseStudy content={content} lang={lang} />
-      <CaseStudyNext lang="pt" current="elo" />
+      <NextCase lang="pt" current="elo" />
     </PublicShell>
   );
 }

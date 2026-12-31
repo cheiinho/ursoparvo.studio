@@ -26,6 +26,6 @@ describe("the estimates", () => {
   });
 
   it("use the number of countries of the case", () => {
-    assert.equal(galleryPt.cover.numbers[0].value, String(ASSUMED.gallery.countries));
+    assert.ok(galleryPt.opening.detail.includes(` ${ASSUMED.gallery.countries} `));
   });
 });

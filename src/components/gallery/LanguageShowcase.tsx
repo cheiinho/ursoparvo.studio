@@ -14,7 +14,6 @@ import {
 import Choice from "./Choice";
 import { fill } from "@/components/case/fill";
 import Gallery from "./Gallery";
-import Icon, { type IconName } from "@/components/case/Icon";
 
 /** Four tiles fit a screen, so the whole grid is in view when it mirrors. */
 const COUNT = 4;
@@ -32,11 +31,10 @@ export default function LanguageShowcase({
   const [language, setLanguage] = useState<Language>("ar");
   const { ui, library } = translations[language];
   const { dir, size, leading } = LANGUAGES[language];
-  const rules: { icon: IconName; term: string; detail: string }[] = [
-    { icon: dir, term: c.headers.direction, detail: c.direction[dir] },
-    { icon: "wrap", term: c.headers.breaks, detail: c.breaks[language] },
+  const rules: { term: string; detail: string }[] = [
+    { term: c.headers.direction, detail: c.direction[dir] },
+    { term: c.headers.breaks, detail: c.breaks[language] },
     {
-      icon: "type",
       term: c.headers.type,
       detail: fill(c.type, {
         size: Math.round(size * 100),
@@ -60,9 +58,8 @@ export default function LanguageShowcase({
       <div className="gg-languages__card" aria-live="polite">
         <p className="type-h4">{c.notes[language]}</p>
         <dl>
-          {rules.map(({ icon, term, detail }) => (
+          {rules.map(({ term, detail }) => (
             <div key={term}>
-              <Icon name={icon} />
               <dt>{term}</dt>
               <dd>{detail}</dd>
             </div>

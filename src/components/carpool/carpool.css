@@ -5,15 +5,15 @@
  */
 
 .cp {
-  --cp-rule: color-mix(in srgb, var(--text) 16%, transparent);
-  --cp-rule-strong: color-mix(in srgb, var(--text) 70%, transparent);
+  --cp-rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --cp-rule-strong: color-mix(in srgb, var(--ink) 70%, transparent);
   --cp-ok-bg: #e3efe7;
   --cp-bad: #8b3a32;
   --cp-bad-bg: #f5e2df;
   /* Brand blue: fills carry white text; the ink variant is for text */
   --cp-accent: #1c69d4;
   --cp-accent-soft: var(--field);
-  --cp-ui-bg: var(--surface);
+  --cp-ui-bg: var(--bg);
 }
 
 .dark .cp {
@@ -30,7 +30,7 @@
     column-gap: var(--space-6);
   }
 
-  .cp-finding > header > .case-section__head {
+  .cp-finding > header > p:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -56,9 +56,9 @@
 }
 
 .cp-people thead th {
-  font-size: var(--fs-label);
+  font-size: var(--t-small);
   font-weight: var(--fw-medium);
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .cp-people tbody th {
@@ -74,7 +74,7 @@
 
 .cp-people__num {
   min-width: 1.5ch;
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
 }
 
 /* Cancellations are hollow, so the difference is shape, not only colour */
@@ -103,6 +103,25 @@
   .cp-marks {
     display: inline-flex;
   }
+}
+
+/* ——— The expert review, four themes ——— */
+
+.cp-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6);
+}
+
+.cp-themes > div,
+.cp-themes ul {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.cp-themes li {
+  color: var(--ink-2);
 }
 
 /* ——— Findings ——— */
@@ -136,8 +155,8 @@
 }
 
 .cp-shift div:last-child {
-  background: var(--text);
-  color: var(--surface);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 @media (min-width: 768px) {
@@ -179,9 +198,9 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
-  font-size: var(--fs-nota);
+  font-size: var(--t-small);
   font-weight: var(--fw-medium);
   cursor: pointer;
 }
@@ -201,8 +220,8 @@
 /* The mockup canvas: shared shadcn layer (src/components/mock/mock.css).
    Scene rules keep their names; their tokens now point at the mock tokens. */
 .cp-figure__stage {
-  --text: var(--foreground);
-  --text-secondary: var(--muted-foreground);
+  --ink: var(--foreground);
+  --ink-2: var(--muted-foreground);
   --field: var(--muted);
   --cp-rule: var(--border);
   --cp-rule-strong: var(--input);
@@ -213,11 +232,11 @@
   --cp-bad: #b91c1c;
   --cp-bad-bg: #fef2f2;
   --focus-ring: var(--ring);
-  --fs-label: 12px;
-  --fs-nota: 14px;
-  --fs-corpo: 15px;
-  --fs-lede: 18px;
-  --lh-nota: 1.5;
+  --t-small: 12px;
+  --t-small: 14px;
+  --t-body: 15px;
+  --t-lead: 18px;
+  --lh-small: 1.5;
   --fw-medium: 500;
   --fw-bold: 600;
 
@@ -246,7 +265,7 @@
 }
 
 .cp-figure__caption {
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 /* ——— Reconstructed interface primitives ——— */
@@ -258,9 +277,9 @@
   padding: var(--space-6) var(--space-5, 20px);
   border-radius: 0.75rem;
   background: var(--card);
-  color: var(--text);
-  font-size: var(--fs-corpo);
-  line-height: var(--lh-nota);
+  color: var(--ink);
+  font-size: var(--t-body);
+  line-height: var(--lh-small);
 }
 
 @media (min-width: 768px) {
@@ -277,7 +296,7 @@
 }
 
 .cp-ui__hint {
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .cp-ui__panel {
@@ -314,20 +333,20 @@
 }
 
 .cp-ui__counter dt {
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
+  color: var(--ink-2);
+  font-size: var(--ui-label);
 }
 
 .cp-ui__counter dd {
   font-size: 1.75rem;
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
 .cp-ui__answer-main {
-  font-size: var(--fs-lede);
-  font-weight: var(--fw-bold);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-semibold);
   line-height: 1.25;
 }
 
@@ -340,7 +359,7 @@
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--cp-rule-strong);
   border-radius: 999px;
-  font-size: var(--fs-label);
+  font-size: var(--ui-label);
 }
 
 .cp-ui__empty {
@@ -375,8 +394,8 @@
 .cp-ui__form li {
   display: grid;
   gap: var(--space-1);
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
+  color: var(--ink-2);
+  font-size: var(--ui-label);
 }
 
 .cp-ui__form li:first-child {
@@ -415,8 +434,8 @@
 
 .cp-cal__wd {
   text-align: center;
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
+  color: var(--ink-2);
+  font-size: var(--ui-label);
 }
 
 .cp-cal__day {
@@ -424,7 +443,7 @@
   border: 1px solid var(--cp-rule-strong);
   border-radius: 4px;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -449,7 +468,7 @@
 .cp-cal__day.is-weekend {
   cursor: not-allowed;
   border-style: dashed;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   background: repeating-linear-gradient(
     135deg,
     transparent 0 5px,
@@ -483,8 +502,8 @@
 .cp-day__labels {
   display: grid;
   grid-template-columns: 8fr 6fr auto;
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
+  color: var(--ink-2);
+  font-size: var(--ui-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -500,7 +519,7 @@
   display: grid;
   gap: 2px;
   padding: 0 0 var(--space-4) var(--space-6);
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .cp-timeline li::before {
@@ -530,7 +549,7 @@
 }
 
 .cp-timeline li.is-reached {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .cp-timeline li.is-reached::before {
@@ -542,11 +561,11 @@
 }
 
 .cp-timeline li[aria-current="step"] .cp-timeline__text {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
 }
 
 .cp-timeline__when {
-  font-size: var(--fs-label);
+  font-size: var(--ui-label);
   font-weight: var(--fw-medium);
   letter-spacing: 0.02em;
 }
@@ -568,7 +587,7 @@
 }
 
 .cp-msg__title {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
 }
 
 .cp-msg__missing {
