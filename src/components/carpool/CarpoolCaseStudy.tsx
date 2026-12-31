@@ -1,6 +1,9 @@
 import { Checklist, EstimateSum, Limits, More, Part, Quote, Steps } from "@/components/case/blocks";
 import CasePicture from "@/components/case/CasePicture";
 import { CaseStudy, Points, Questions, Section } from "@/components/case/model";
+import Notes from "@/components/case/Notes";
+import Rich from "@/components/case/Rich";
+import { term } from "@/content/marks";
 import { fill } from "@/components/case/fill";
 import "./carpool.css";
 
@@ -14,6 +17,8 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
       id="cp"
       slug="carpool"
       className="cp"
+      lang={lang}
+      notes={c.notes}
       opening={c.opening}
       picture={
         <CasePicture
@@ -30,11 +35,11 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
       }}
     >
       <Part>
-        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={c.labels.context}>
+        <Section id="brief" head={c.brief.head} lede={c.brief.body} evidence={term("ev-context", c.labels.context)}>
           <Steps items={c.brief.chain.map((title) => ({ title }))} across={3} />
         </Section>
 
-        <Section id="research" head={c.research.head} lede={c.research.intro} evidence={c.labels.research}>
+        <Section id="research" head={c.research.head} lede={c.research.intro} evidence={term("ev-research", c.labels.research)}>
           <Points items={c.research.activities} />
           <More title={c.research.participantsTitle}>
             <ParticipantTable c={c} />
@@ -48,6 +53,9 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
             <FindingItem key={finding.id} c={c} finding={finding} index={index} />
           ))}
           <More title={c.review.title}>
+            <p>
+              <Rich text={c.review.intro} />
+            </p>
             <div className="cp-themes">
               {c.review.themes.map((theme) => (
                 <div key={theme.title}>
@@ -72,11 +80,13 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
           <div className="case-group">
             <h3 className="type-h4">{c.investment.title}</h3>
             <Steps items={c.investment.chain} across={5} />
-            <p className="type-nota text-secondary case-measure">{c.investment.note}</p>
+            <p className="type-nota text-secondary case-measure">
+              <Rich text={c.investment.note} />
+            </p>
           </div>
         </Section>
 
-        <Section id="service" head={c.service.head} lede={c.service.body} evidence={c.labels.inference}>
+        <Section id="service" head={c.service.head} lede={c.service.body} evidence={term("ev-inference", c.labels.inference)}>
           <Steps
             items={c.service.steps.map((title, index) =>
               index === c.service.screenIndex
@@ -85,7 +95,9 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
             )}
             across={6}
           />
-          <p className="type-nota text-secondary">{c.service.note}</p>
+          <p className="type-nota text-secondary">
+            <Rich text={c.service.note} />
+          </p>
           <div className="case-outcome">
             <Checklist {...c.service.could} />
             <Checklist {...c.service.couldNot} />
@@ -94,7 +106,7 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
       </Part>
 
       <Part>
-        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={c.labels.exploration}>
+        <Section id="whatifs" head={c.whatifs.head} lede={c.whatifs.lede} evidence={term("ev-exploration", c.labels.exploration)}>
           <Questions content={c.whatifs} />
         </Section>
       </Part>
@@ -119,6 +131,7 @@ export default function CarpoolCaseStudy({ content: c, lang }: { content: Carpoo
             <EstimateSum content={c.estimate} />
           </More>
           <Limits title={c.outcome.limitsTitle} items={c.outcome.limits} />
+          <Notes items={c.notes} lang={lang} />
         </Section>
       </Part>
     </CaseStudy>
@@ -139,7 +152,9 @@ function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Findin
         <h3 id={titleId} className="type-h2">
           {finding.title}
         </h3>
-        <p className="type-lede">{finding.implication}</p>
+        <p className="type-lede">
+          <Rich text={finding.implication} />
+        </p>
       </header>
 
       <div className="case-outcome">
@@ -161,7 +176,7 @@ function FindingItem({ c, finding, index }: { c: CarpoolContent; finding: Findin
           explore: finding.explore,
         }}
         ui={c.ui}
-        labels={c.labels}
+        labels={index === 0 ? { ...c.labels, reconstruction: term("ev-reconstruction", c.labels.reconstruction) } : c.labels}
         view={{
           label: `${f.viewLabel}: ${finding.title}`,
           found: f.viewFound,
@@ -217,7 +232,9 @@ function ParticipantTable({ c }: { c: CarpoolContent }) {
           ))}
         </tbody>
       </table>
-      <p className="type-nota text-secondary">{r.caveat}</p>
+      <p className="type-nota text-secondary">
+        <Rich text={r.caveat} />
+      </p>
     </div>
   );
 }

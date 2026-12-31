@@ -240,7 +240,7 @@ export type DesksContent = {
         rows: readonly { desk: string; person: string; office: string; floor: string; presence: number; cancelled?: boolean }[];
       };
     };
-  standards: Detail & { criterion: string; how: string; items: readonly (Titled & { ref: string })[]; note: string };
+  standards: Detail & { criterion: string; how: string; items: readonly (Titled & { ref: string })[] };
   whatifs: WhatIfs;
   estimate: Estimate;
   outcome: Head & {

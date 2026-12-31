@@ -232,6 +232,7 @@ export const carpoolPt: CarpoolContent = {
   },
   review: {
     title: "Problemas de interface, em quatro temas",
+    intro: "Os ecrãs foram revistos segundo quatro temas: visibilidade, prevenção de erros, [[mental-model|mental model]] e UX writing.",
     themes: [
       {
         title: "Visibilidade",

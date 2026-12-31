@@ -20,7 +20,7 @@ const PAGES = {
   elo: { pt: "/trabalho/elo", en: "/work/elo", picture: (lang) => `/images/elo/window-${lang}.webp` },
   carpool: { pt: "/trabalho/carpool", en: "/work/carpool", picture: (lang) => `/images/cases/carpool-wide-${lang}.webp` },
   "desk-booking": { pt: "/trabalho/reserva-de-secretarias", en: "/work/desk-booking", picture: (lang) => `/images/cases/desks-wide-${lang}.webp`, focus: "50% 50%" },
-  "global-gallery": { pt: "/trabalho/galeria-global", en: "/work/global-gallery", picture: (lang) => `/images/cases/gallery-wide-${lang}.webp` },
+  "global-gallery": { pt: "/trabalho/galeria-global", en: "/work/global-gallery", picture: (lang) => `/images/cases/gallery-2-wide-${lang}.webp` },
   "intraday-reforecasting": { pt: "/trabalho/intraday-reforecasting", en: "/work/intraday-reforecasting", chart: ".case-picture svg" },
   kiosk: { pt: "/trabalho/quiosque", en: "/work/kiosk", scheme: ".case-picture .by-scene" },
 };
@@ -91,7 +91,11 @@ try {
             }
             card.append(title);
             document.body.replaceChildren(card);
-            return Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode())]).then(() => undefined);
+            return Promise.all([document.fonts.ready, ...[...document.images].map((image) => image.decode())]).then(() => {
+              // A headline of three lines pushes the picture down
+              const box = card.querySelector(".share__picture");
+              if (box) box.style.top = `${Math.max(216, title.offsetTop + title.offsetHeight + 28)}px`;
+            });
           },
           { name, src: picture?.(lang), chart, scheme, focus, css: CSS },
         );

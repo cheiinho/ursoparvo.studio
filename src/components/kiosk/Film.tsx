@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Rich from "@/components/case/Rich";
 import { SCHEMES, type Scheme } from "./scheme";
 import Stages, { usePlaying, type PlayText } from "./Stages";
 import Wire from "./Wire";
@@ -70,7 +71,9 @@ export default function Film({
         text={text}
         ms={STEP_MS}
       />
-      <figcaption className="type-nota text-secondary">{caption ?? steps[step].detail}</figcaption>
+      <figcaption className="type-nota text-secondary">
+        <Rich text={caption ?? steps[step].detail ?? ""} />
+      </figcaption>
     </figure>
   );
 }

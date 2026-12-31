@@ -91,6 +91,7 @@ export type CarpoolContent = {
   };
   review: {
     title: string;
+    intro: string;
     themes: readonly { title: string; points: readonly string[] }[];
   };
   turning: {

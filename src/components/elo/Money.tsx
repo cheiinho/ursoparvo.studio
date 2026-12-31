@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fill } from "@/components/case/fill";
+import Rich from "@/components/case/Rich";
 import { decimal, money } from "@/content/elo/format";
 import { deposit, monthlyCost, PLANS } from "@/content/elo/pricing";
 import type { EloContent } from "@/content/elo/types";
@@ -42,7 +43,9 @@ export function PriceLab({ t, lang }: { t: EloContent["pricing"]["lab"]; lang: L
             </li>
           ))}
         </ul>
-        <p className="type-nota text-secondary">{t.note}</p>
+        <p className="type-nota text-secondary">
+          <Rich text={t.note} />
+        </p>
       </div>
     </div>
   );
@@ -112,7 +115,9 @@ export function DepositLab({ t, lang }: { t: EloContent["payments"]["lab"]; lang
           ))}
         </dl>
       </div>
-      <p className="type-nota text-secondary case-measure">{t.note}</p>
+      <p className="type-nota text-secondary case-measure">
+        <Rich text={t.note} />
+      </p>
     </div>
   );
 }

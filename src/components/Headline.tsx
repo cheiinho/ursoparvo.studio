@@ -6,7 +6,7 @@ type HeadlineProps = {
   id?: string;
   /** The subject, in one to three words, with its full stop. */
   subject: React.ReactNode;
-  /** One concrete fact, up to about ten words. It must read well without the colour. */
+  /** What the section contains, up to about twelve words. It must read well without the colour. */
   detail: string;
   /** For the headline of a project, which is also the link to it. */
   link?: { href: string; hrefLang?: string };

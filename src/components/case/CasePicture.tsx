@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import Rich from "./Rich";
 import "./case-picture.css";
 
 type CasePictureProps = {
@@ -20,7 +21,9 @@ export default function CasePicture({ name, height, lang, alt, caption }: CasePi
         <source media="(max-width: 719px)" srcSet={file("tall")} width={1080} height={1350} />
         <img src={file("wide")} width={2400} height={height} alt={alt} fetchPriority="high" decoding="async" />
       </picture>
-      <figcaption className="type-nota text-secondary">{caption}</figcaption>
+      <figcaption className="type-nota text-secondary">
+        <Rich text={caption} />
+      </figcaption>
     </figure>
   );
 }

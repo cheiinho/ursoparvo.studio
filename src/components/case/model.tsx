@@ -1,22 +1,28 @@
 import { ViewTransition } from "react";
 import Headline from "@/components/Headline";
-import type { CaseContents, CaseItem, CaseOpening, WhatIfs } from "@/content/case";
+import type { CaseContents, CaseItem, CaseNote, CaseOpening, WhatIfs } from "@/content/case";
 import type { TwoTone } from "@/content/dict/types";
+import type { Lang } from "@/lib/i18n";
 import { caseTitle } from "@/lib/motion";
 import { More } from "./blocks";
 import CaseIndex from "./CaseIndex";
+import { CaseTextProvider } from "./CaseText";
+import Rich from "./Rich";
 import "./model.css";
+import "./term.css";
 
 /**
  * The page of a case: headline and picture, a summary to read in 30 seconds, then the
- * whole case with its index. Only the global gallery uses it; the other cases still
- * open with `CaseStudy` from blocks.tsx.
+ * whole case with its index. All six cases use it.
  */
 type CaseStudyProps = {
   id: string;
   /** Slug of the project, which ties the title to its entry in the list of cases. */
   slug: string;
   className?: string;
+  lang: Lang;
+  /** The notes of the case, in the order the text calls them. */
+  notes: readonly CaseNote[];
   opening: CaseOpening;
   picture: React.ReactNode;
   contents: CaseContents;
@@ -30,6 +36,8 @@ export function CaseStudy({
   id,
   slug,
   className = "",
+  lang,
+  notes,
   opening,
   picture,
   contents,
@@ -37,47 +45,51 @@ export function CaseStudy({
   children,
 }: CaseStudyProps) {
   return (
-    <article
-      className={`case-study case-model ${className} site-container site-container--full`}
-      aria-labelledby={`${id}-title`}
-    >
-      <div id="overview" className="case-opening">
-        <Headline
-          as="h1"
-          id={`${id}-title`}
-          subject={
-            <ViewTransition name={caseTitle(slug)} share="case-title" default="none">
-              <span className="case-name">{opening.subject}</span>
-            </ViewTransition>
-          }
-          detail={opening.detail}
-        />
-        {picture}
-        <dl className="case-brief">
-          {opening.summary.map(({ term, detail }) => (
-            <div key={term}>
-              <dt className="type-nota text-secondary">{term}</dt>
-              <dd className="type-corpo">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <CaseTextProvider lang={lang} notes={notes.map((note) => note.id)}>
+      <article
+        className={`case-study case-model ${className} site-container site-container--full`}
+        aria-labelledby={`${id}-title`}
+      >
+        <div id="overview" className="case-opening">
+          <Headline
+            as="h1"
+            id={`${id}-title`}
+            subject={
+              <ViewTransition name={caseTitle(slug)} share="case-title" default="none">
+                <span className="case-name">{opening.subject}</span>
+              </ViewTransition>
+            }
+            detail={opening.detail}
+          />
+          {picture}
+          <dl className="case-brief">
+            {opening.summary.map(({ term, detail }) => (
+              <div key={term}>
+                <dt className="type-nota text-secondary">{term}</dt>
+                <dd className="type-corpo">
+                  <Rich text={detail} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-      <div className="case-body">
-        <CaseIndex
-          label={contents.label}
-          parts={[
-            { id: "overview", label: contents.overview },
-            ...contents.parts.map((part) => ({
-              id: part.id,
-              label: part.label,
-              pieces: pieces[part.id],
-            })),
-          ]}
-        />
-        <div className="case-main">{children}</div>
-      </div>
-    </article>
+        <div className="case-body">
+          <CaseIndex
+            label={contents.label}
+            parts={[
+              { id: "overview", label: contents.overview },
+              ...contents.parts.map((part) => ({
+                id: part.id,
+                label: part.label,
+                pieces: pieces[part.id],
+              })),
+            ]}
+          />
+          <div className="case-main">{children}</div>
+        </div>
+      </article>
+    </CaseTextProvider>
   );
 }
 
@@ -95,8 +107,14 @@ export function Section({ id, head, lede, evidence, children }: SectionProps) {
     <section id={id} className="case-chapter" aria-labelledby={`${id}-title`}>
       <Headline id={`${id}-title`} {...head} />
       <div className="case-chapter__intro">
-        <p className="type-lede">{lede}</p>
-        {evidence ? <p className="type-nota text-secondary">{evidence}</p> : null}
+        <p className="type-lede">
+          <Rich text={lede} />
+        </p>
+        {evidence ? (
+          <p className="type-nota text-secondary">
+            <Rich text={evidence} />
+          </p>
+        ) : null}
       </div>
       {children}
     </section>
@@ -110,14 +128,16 @@ export function Points({ items }: { items: readonly { title: string; detail: str
       {items.map((item) => (
         <li key={item.title}>
           <h3 className="type-h5">{item.title}</h3>
-          <p className="type-corpo text-secondary">{item.detail}</p>
+          <p className="type-corpo text-secondary">
+            <Rich text={item.detail} />
+          </p>
         </li>
       ))}
     </ul>
   );
 }
 
-/** What could still go wrong, one question per block that opens. */
+/** What could still go wrong, one case per block that opens. */
 export function Questions({
   content: c,
 }: {
@@ -129,9 +149,13 @@ export function Questions({
         <More key={item.title} title={item.title}>
           <dl>
             <dt className="type-nota text-secondary">{c.riskLabel}</dt>
-            <dd>{item.risk}</dd>
+            <dd>
+              <Rich text={item.risk} />
+            </dd>
             <dt className="type-nota text-secondary">{c.answerLabel}</dt>
-            <dd>{item.answer}</dd>
+            <dd>
+              <Rich text={item.answer} />
+            </dd>
           </dl>
           {item.look ? (
             <a href={`#${item.look.target}`} className="text-link">

@@ -229,6 +229,7 @@ export const carpoolEn: CarpoolContent = {
   },
   review: {
     title: "Interface problems, in four themes",
+    intro: "The screens were reviewed under four themes: visibility, error prevention, [[mental-model|mental model]] and UX writing.",
     themes: [
       {
         title: "Visibility",

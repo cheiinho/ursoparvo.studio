@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { ASSUMED } from "@/content/estimates";
 import { fill } from "@/content/kiosk/kiosk";
+import Rich from "@/components/case/Rich";
 import type { KioskContent } from "@/content/kiosk/types";
 import KioskIcon, { type KioskIconName } from "./KioskIcon";
 import Stages, { usePlaying, type PlayText } from "./Stages";
@@ -103,7 +104,9 @@ export default function Timeline({ text: t, play }: { text: KioskContent["proble
         }}
         text={play}
       />
-      <figcaption className="type-nota text-secondary">{t.note}</figcaption>
+      <figcaption className="type-nota text-secondary">
+        <Rich text={t.note} />
+      </figcaption>
     </figure>
   );
 }

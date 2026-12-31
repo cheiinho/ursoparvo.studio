@@ -1,0 +1,94 @@
+/* ——— Words that open their meaning, and the notes ——— */
+
+.term {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.term:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The word keeps the full stop or comma that follows it */
+.term-hold {
+  white-space: nowrap;
+}
+
+.term__box {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: min(20rem, 100vw - 2 * var(--space-4));
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ink-2);
+  border-radius: var(--radius-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: normal;
+}
+
+/* Without the Popover API the meaning stays hidden on screen, and readers still get it */
+@supports not selector(:popover-open) {
+  .term__box {
+    display: none;
+  }
+}
+
+.note-ref {
+  position: relative;
+  top: -0.35em;
+  font-size: var(--t-small);
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.note-ref a {
+  /* A wider place to touch, with no change to the line or to the space around the number */
+  margin-inline: -0.4em;
+  padding: 0.6em 0.5em;
+  color: inherit;
+  scroll-margin-top: 40vh;
+}
+
+.case-footnotes {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure-lede);
+  padding-inline-start: 1.5em;
+  list-style: decimal;
+  color: var(--ink-2);
+}
+
+.case-footnotes li {
+  scroll-margin-top: 40vh;
+}
+
+.case-footnotes li:target {
+  color: var(--ink);
+}
+
+.case-footnotes a {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

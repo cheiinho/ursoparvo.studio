@@ -590,7 +590,6 @@ export const desksEn: DesksContent = {
       { ref: "2.5.8", title: "Target size", detail: "Each target, with its label, is at least 24 pixels high." },
       { ref: "4.1.3", title: "Status messages", detail: "Screen readers announce when a booking is confirmed or cancelled." },
     ],
-    note: "This is a check of the rebuilt screens, made for this case. It is not a certification of the product.",
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Five situations the project did not resolve." },

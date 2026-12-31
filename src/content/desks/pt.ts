@@ -590,7 +590,6 @@ export const desksPt: DesksContent = {
       { ref: "2.5.8", title: "Tamanho dos alvos", detail: "Cada alvo, com a sua etiqueta, tem pelo menos 24 píxeis de altura." },
       { ref: "4.1.3", title: "Mensagens de estado", detail: "A confirmação e o cancelamento são anunciados ao leitor de ecrã." },
     ],
-    note: "É uma verificação dos ecrãs reconstruídos, feita para este caso. Não é uma certificação do produto.",
   },
   whatifs: {
     head: { subject: "Edge cases.", detail: "Cinco situações que o projecto não resolveu." },

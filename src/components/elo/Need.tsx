@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Icon from "@/components/case/Icon";
 import { fill } from "@/components/case/fill";
+import Rich from "@/components/case/Rich";
 import { timeSpent } from "@/content/elo/pricing";
 import type { EloContent } from "@/content/elo/types";
 import { Choice, Slider } from "./controls";
@@ -74,7 +75,9 @@ export function TimeSpent({ t, tag }: { t: EloContent["need"]["time"]; tag: stri
           {afternoons === 0 ? t.resultNone : afternoons === 1 ? t.resultOne : fill(t.result, { afternoons })}
         </p>
       </div>
-      <p className="type-nota text-secondary case-measure">{t.note}</p>
+      <p className="type-nota text-secondary case-measure">
+        <Rich text={t.note} />
+      </p>
     </div>
   );
 }

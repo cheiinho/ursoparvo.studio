@@ -44,7 +44,7 @@ export default async function IntradayWorkPage({ params }: PageParams) {
       langHref={INTRADAY_PATH.pt}
     >
       <Announcer>
-        <IntradayCaseStudy content={content} />
+        <IntradayCaseStudy content={content} lang="en" />
       </Announcer>
       <NextCase lang="en" current="intraday-reforecasting" />
     </PublicShell>

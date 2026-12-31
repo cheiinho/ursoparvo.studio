@@ -1,6 +1,7 @@
 "use client";
 
 import MockGuide from "@/components/case/MockGuide";
+import Rich from "@/components/case/Rich";
 import { useEffect, useId, useRef, useState } from "react";
 import { Badge } from "@/components/mock/ui/badge";
 import { Button } from "@/components/mock/ui/button";
@@ -42,7 +43,9 @@ export function FindingFigure({ finding, ui, labels, view }: FigureProps) {
     <figure className={`cp-figure cp-figure--${mode}`} aria-describedby={captionId}>
       <MockGuide title={view.guide} steps={finding.explore} />
       <div className="cp-figure__bar">
-        <span className={`evidence-tag evidence-tag--${kind}`}>{labels[kind]}</span>
+        <span className={`evidence-tag evidence-tag--${kind}`}>
+          <Rich text={labels[kind]} />
+        </span>
         <div className="cp-switch" role="group" aria-label={view.label}>
           {(["found", "explored"] as const).map((option) => (
             <button
