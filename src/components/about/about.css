@@ -9,7 +9,7 @@
   min-width: 0;
 }
 
-.about :is(h1, h2, p, figure, ul) {
+.about :is(h1, h2, p, ul) {
   margin: 0;
 }
 
@@ -59,24 +59,10 @@
   padding-right: var(--space-4);
 }
 
-.about__strip figure {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .about__strip img {
+  display: block;
   width: auto;
   height: clamp(11rem, 9rem + 6vw, 15rem);
-}
-
-/* The caption never makes a picture wider */
-.about__strip figcaption {
-  width: 0;
-  min-width: 100%;
-}
-
-.about cite {
-  font-style: italic;
 }
 
 .about__pause {

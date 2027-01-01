@@ -32,7 +32,7 @@ export const studioEn = {
  */
 type Linked = { text: string; to: "elo" };
 
-export type Painting = { src: string; width: number; height: number; alt: string; title: string; technique: string };
+export type Painting = { src: string; width: number; height: number; alt: string };
 
 export type Profile = {
   title: string;
@@ -58,9 +58,25 @@ export const profilePt: Profile = {
         src: "/images/about/orfeonista.webp",
         width: 1728,
         height: 2302,
-        alt: "Pintura de um orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
-        title: "Orfeonista",
-        technique: "pastel de óleo",
+        alt: "Orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
+      },
+      {
+        src: "/images/about/homem-de-bigode.webp",
+        width: 900,
+        height: 1261,
+        alt: "Homem de bigode branco, de olhos fechados e camisola verde, sobre fundo verde e ocre.",
+      },
+      {
+        src: "/images/about/vendedor-junto-ao-mar.webp",
+        width: 900,
+        height: 1314,
+        alt: "Figura de casaco escuro junto a uma banca, com o mar agitado por trás.",
+      },
+      {
+        src: "/images/about/ceifeira.webp",
+        width: 900,
+        height: 1261,
+        alt: "Ceifeira de chapéu e lenço, com um molho de trigo e uma foice, num campo dourado.",
       },
     ],
   },
@@ -99,9 +115,25 @@ export const profileEn: Profile = {
         src: "/images/about/orfeonista.webp",
         width: 1728,
         height: 2302,
-        alt: "Painting of a chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
-        title: "Orfeonista",
-        technique: "oil pastel",
+        alt: "A chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
+      },
+      {
+        src: "/images/about/homem-de-bigode.webp",
+        width: 900,
+        height: 1261,
+        alt: "A man with a white moustache, eyes closed, in a green jumper against a green and ochre background.",
+      },
+      {
+        src: "/images/about/vendedor-junto-ao-mar.webp",
+        width: 900,
+        height: 1314,
+        alt: "A figure in a dark coat beside a stall, with a rough sea behind.",
+      },
+      {
+        src: "/images/about/ceifeira.webp",
+        width: 900,
+        height: 1261,
+        alt: "A woman harvesting, in a hat and headscarf, with a sheaf of wheat and a sickle in a golden field.",
       },
     ],
   },

@@ -28,14 +28,9 @@ export default function Paintings({ label, items, motion }: Props) {
           data-paused={!playing || undefined}
           style={{ "--lap": `${lap * SECONDS_EACH}s` } as CSSProperties}
         >
-          {strip.map(({ src, width, height, alt, title, technique }, index) => (
+          {strip.map(({ src, width, height, alt }, index) => (
             <li key={index} aria-hidden={index >= items.length || undefined}>
-              <figure>
-                <Image src={src} alt={index < items.length ? alt : ""} width={width} height={height} sizes="320px" />
-                <figcaption className="type-nota text-secondary">
-                  <cite lang="pt-PT">{title}</cite>, {technique}
-                </figcaption>
-              </figure>
+              <Image src={src} alt={index < items.length ? alt : ""} width={width} height={height} sizes="200px" />
             </li>
           ))}
         </ul>
