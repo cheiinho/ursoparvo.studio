@@ -32,14 +32,21 @@ export const studioEn = {
  */
 type Linked = { text: string; to: "elo" };
 
-export type Painting = { src: string; width: number; height: number; alt: string };
+export type Painting = { src: string; width: number; height: number; alt: string } & PaintingFacts;
+
+/** What the legend says of each painting. A fact left out shows as `legend.missing`. */
+type PaintingFacts = { name?: string; year?: string; technique?: string };
 
 export type Profile = {
   title: string;
   detail: string;
   metaDescription: string;
   /** From two on, they run in a continuous strip. The same ones, in the same order, in both languages. */
-  paintings: { label: string; items: readonly Painting[] };
+  paintings: {
+    label: string;
+    legend: { title: string; picture: string; name: string; year: string; technique: string; missing: string };
+    items: readonly Painting[];
+  };
   /** Each paragraph is text with the odd link in it. */
   paragraphs: readonly (readonly (string | Linked)[])[];
   work: { title: string; note: string };
@@ -53,12 +60,22 @@ export const profilePt: Profile = {
     "Biografia de João Leite, product designer em Coimbra: product design, UX research, identidade visual, fotografia e pintura.",
   paintings: {
     label: "Pinturas",
+    legend: {
+      title: "Legenda das imagens",
+      picture: "Imagem",
+      name: "Nome",
+      year: "Ano",
+      technique: "Técnica",
+      missing: "Por indicar",
+    },
     items: [
       {
         src: "/images/about/orfeonista.webp",
         width: 1728,
         height: 2302,
         alt: "Orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
+        name: "Orfeonista",
+        technique: "Pastel de óleo",
       },
       {
         src: "/images/about/homem-de-bigode.webp",
@@ -110,12 +127,22 @@ export const profileEn: Profile = {
     "Biography of João Leite, a product designer in Coimbra, Portugal: product design, UX research, visual identity, photography and painting.",
   paintings: {
     label: "Paintings",
+    legend: {
+      title: "About the pictures",
+      picture: "Picture",
+      name: "Name",
+      year: "Year",
+      technique: "Technique",
+      missing: "To be added",
+    },
     items: [
       {
         src: "/images/about/orfeonista.webp",
         width: 1728,
         height: 2302,
         alt: "A chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
+        name: "Orfeonista",
+        technique: "Oil pastel",
       },
       {
         src: "/images/about/homem-de-bigode.webp",

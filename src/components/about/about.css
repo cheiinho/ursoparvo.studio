@@ -5,8 +5,9 @@
   padding-bottom: var(--space-section);
 }
 
-.about > * {
-  min-width: 0;
+.about__row {
+  display: grid;
+  gap: var(--space-8);
 }
 
 .about :is(h1, h2, p, ul) {
@@ -41,6 +42,11 @@
 
 .about__paintings {
   padding-block: var(--space-4);
+}
+
+.about__under {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .about__window {
@@ -98,6 +104,11 @@
 @media (prefers-reduced-motion: reduce) {
   .about__window {
     overflow-x: auto;
+    padding-inline: var(--container-gutter);
+  }
+
+  .about__under {
+    padding-top: var(--space-4);
   }
 
   .about__strip li[aria-hidden],
@@ -113,12 +124,39 @@
 }
 
 @media (min-width: 1024px) {
-  .about {
+  .about__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-6);
   }
+}
 
-  .about__paintings {
-    grid-column: 1 / -1;
-  }
+/* ——— Legend: one row for each picture ——— */
+
+.about__legend {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.about__legend :is(th, td) {
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  vertical-align: middle;
+}
+
+.about__legend :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.about__legend tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.about__legend th {
+  font-weight: var(--fw-regular);
+}
+
+.about__legend img {
+  display: block;
+  width: auto;
+  height: 56px;
 }

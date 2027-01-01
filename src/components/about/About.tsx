@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Headline from "@/components/Headline";
+import { More } from "@/components/case/blocks";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import type { Profile } from "@/content/dict/studio";
 import { ELSEWHERE } from "@/content/site";
 import { projectLink, projectsByKind } from "@/data/projects";
 import { ABOUT_PATH, ELO_PATH, OTHER_LANG, type Lang } from "@/lib/i18n";
+import Legend from "./Legend";
 import Paintings from "./Paintings";
 import "./about.css";
 
@@ -27,24 +29,31 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
       theme={dict.theme}
       langHref={ABOUT_PATH[OTHER_LANG[lang]]}
     >
-      <article className="site-container about" aria-labelledby="about-title">
-        <Headline as="h1" id="about-title" subject={profile.title} detail={profile.detail} />
-        <div className="about__text">
-          {profile.paragraphs.map((pieces, index) => (
-            <p key={index} className="type-corpo">
-              {pieces.map((piece) =>
-                typeof piece === "string" ? (
-                  piece
-                ) : (
-                  <Link key={piece.to} href={ELO_PATH[lang]} className="text-link">
-                    {piece.text}
-                  </Link>
-                ),
-              )}
-            </p>
-          ))}
+      <article className="about" aria-labelledby="about-title">
+        <div className="site-container about__row">
+          <Headline as="h1" id="about-title" subject={profile.title} detail={profile.detail} />
+          <div className="about__text">
+            {profile.paragraphs.map((pieces, index) => (
+              <p key={index} className="type-corpo">
+                {pieces.map((piece) =>
+                  typeof piece === "string" ? (
+                    piece
+                  ) : (
+                    <Link key={piece.to} href={ELO_PATH[lang]} className="text-link">
+                      {piece.text}
+                    </Link>
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
         </div>
-        <Paintings {...paintings} motion={dict.home.motion} />
+        <Paintings label={paintings.label} items={paintings.items} motion={dict.home.motion}>
+          <More title={paintings.legend.title}>
+            <Legend {...paintings} />
+          </More>
+        </Paintings>
+        <div className="site-container about__row">
           <section aria-labelledby="about-work">
             <h2 id="about-work" className="type-h4">
               {work.title}
@@ -77,6 +86,7 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
               ))}
             </ul>
           </section>
+        </div>
       </article>
     </PublicShell>
   );
