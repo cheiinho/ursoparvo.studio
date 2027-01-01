@@ -30,17 +30,20 @@ export const studioEn = {
  * above: the companies are named together, without saying what was done for each,
  * and only elo links to its case from the text.
  */
-type Linked = { text: string; to: "elo" | "photography" };
+type Linked = { text: string; to: "elo" };
+
+export type Painting = { src: string; width: number; height: number; alt: string; title: string; technique: string };
 
 export type Profile = {
   title: string;
   detail: string;
   metaDescription: string;
-  painting: { alt: string; title: string; caption: string };
+  /** From two on, they run in a continuous strip. The same ones, in the same order, in both languages. */
+  paintings: { label: string; items: readonly Painting[] };
   /** Each paragraph is text with the odd link in it. */
   paragraphs: readonly (readonly (string | Linked)[])[];
   work: { title: string; note: string };
-  contacts: { title: string; email: string; photography: string };
+  contacts: { title: string };
 };
 
 export const profilePt: Profile = {
@@ -48,10 +51,18 @@ export const profilePt: Profile = {
   detail: "Product designer em Coimbra.",
   metaDescription:
     "Biografia de João Leite, product designer em Coimbra: product design, UX research, identidade visual, fotografia e pintura.",
-  painting: {
-    alt: "Pintura de um orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
-    title: "Orfeonista",
-    caption: "pastel de óleo de João Leite. Cartaz dos 135 anos do Orfeon Académico de Coimbra.",
+  paintings: {
+    label: "Pinturas",
+    items: [
+      {
+        src: "/images/about/orfeonista.webp",
+        width: 1728,
+        height: 2302,
+        alt: "Pintura de um orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
+        title: "Orfeonista",
+        technique: "pastel de óleo",
+      },
+    ],
   },
   paragraphs: [
     [
@@ -66,16 +77,14 @@ export const profilePt: Profile = {
       "Em identidade visual, projectou a marca do Politécnico de Coimbra, entre as de muitas outras instituições. Para os 135 anos do Orfeon Académico de Coimbra, o mais antigo coro do país em actividade, fez o cartaz à mão: é o orfeonista que se vê nesta página.",
     ],
     [
-      "A fotografia é a outra metade do seu trabalho. Fotografa sobretudo na rua, e também em festas populares, atraído pelos dias comuns e pelos lugares com muita memória. As fotografias estão em ",
-      { text: "joaoleite.com", to: "photography" },
-      ".",
+      "A fotografia é a outra metade do seu trabalho. Fotografa sobretudo na rua, e também em festas populares, atraído pelos dias comuns e pelos lugares com muita memória. As fotografias estão em joaoleite.com.",
     ],
     [
       "Pinta, cozinha e gosta de rugby e de boxe. Tem ainda pelo FC Porto um amor frenético que, por agora, não é mais do que um hobby.",
     ],
   ],
   work: { title: "Trabalho", note: "Os casos feitos para clientes são anónimos." },
-  contacts: { title: "Contactos", email: "Email", photography: "Fotografia" },
+  contacts: { title: "Contactos" },
 };
 
 export const profileEn: Profile = {
@@ -83,10 +92,18 @@ export const profileEn: Profile = {
   detail: "Product designer in Coimbra, Portugal.",
   metaDescription:
     "Biography of João Leite, a product designer in Coimbra, Portugal: product design, UX research, visual identity, photography and painting.",
-  painting: {
-    alt: "Painting of a chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
-    title: "Orfeonista",
-    caption: "oil pastel by João Leite. Poster for the 135th anniversary of the Orfeon Académico de Coimbra.",
+  paintings: {
+    label: "Paintings",
+    items: [
+      {
+        src: "/images/about/orfeonista.webp",
+        width: 1728,
+        height: 2302,
+        alt: "Painting of a chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
+        title: "Orfeonista",
+        technique: "oil pastel",
+      },
+    ],
   },
   paragraphs: [
     [
@@ -101,14 +118,12 @@ export const profileEn: Profile = {
       "In visual identity, he designed the brand of the Polytechnic of Coimbra, among those of many other institutions. For the 135th anniversary of the Orfeon Académico de Coimbra, the oldest active choir in Portugal, he made the poster by hand: it is the chorister on this page.",
     ],
     [
-      "Photography is the other half of his work. He photographs mainly in the street, and at local festivals too, drawn to ordinary days and to places with a long memory. The photographs are at ",
-      { text: "joaoleite.com", to: "photography" },
-      ".",
+      "Photography is the other half of his work. He photographs mainly in the street, and at local festivals too, drawn to ordinary days and to places with a long memory. The photographs are at joaoleite.com.",
     ],
     [
       "He paints, cooks, and likes rugby and boxing. He also has a frantic love for FC Porto which, for now, is no more than a hobby.",
     ],
   ],
   work: { title: "Work", note: "The cases made for clients are anonymous." },
-  contacts: { title: "Contacts", email: "Email", photography: "Photography" },
+  contacts: { title: "Contacts" },
 };

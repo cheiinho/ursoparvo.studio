@@ -1,24 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import Headline from "@/components/Headline";
 import PublicShell from "@/components/PublicShell";
 import { getDict } from "@/content/dict";
 import type { Profile } from "@/content/dict/studio";
-import { contactHref, ELSEWHERE, SITE } from "@/content/site";
+import { ELSEWHERE } from "@/content/site";
 import { projectLink, projectsByKind } from "@/data/projects";
 import { ABOUT_PATH, ELO_PATH, OTHER_LANG, type Lang } from "@/lib/i18n";
+import Paintings from "./Paintings";
 import "./about.css";
 
-/** The biography: the painting first, then the text, the cases and where else to find the author. */
+/** The biography: the text, a strip of paintings, the cases and where else to find the author. */
 export default function About({ lang, profile }: { lang: Lang; profile: Profile }) {
   const dict = getDict(lang);
-  const { painting, work, contacts } = profile;
+  const { paintings, work, contacts } = profile;
   const places = [
-    { name: contacts.email, text: SITE.email, href: contactHref(dict.header.contactSubject) },
-    { name: contacts.photography, text: "joaoleite.com", href: ELSEWHERE.photography },
-    { name: "Instagram", text: "@sorryimleite", href: ELSEWHERE.instagram },
-    { name: "Threads", text: "@sorryimleite", href: ELSEWHERE.threads },
-    { name: "LinkedIn", text: "/in/sorryimleite", href: ELSEWHERE.linkedin },
+    { name: "joaoleite.com", href: ELSEWHERE.photography },
+    { name: "Instagram", href: ELSEWHERE.instagram },
+    { name: "LinkedIn", href: ELSEWHERE.linkedin },
   ];
 
   return (
@@ -30,37 +28,23 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
       langHref={ABOUT_PATH[OTHER_LANG[lang]]}
     >
       <article className="site-container about" aria-labelledby="about-title">
-        <figure className="about__painting">
-          <Image
-            src="/images/about/orfeonista.webp"
-            alt={painting.alt}
-            width={1728}
-            height={2302}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-          />
-          <figcaption className="type-nota text-secondary">
-            <cite lang="pt-PT">{painting.title}</cite>, {painting.caption}
-          </figcaption>
-        </figure>
+        <Headline as="h1" id="about-title" subject={profile.title} detail={profile.detail} />
         <div className="about__text">
-          <Headline as="h1" id="about-title" subject={profile.title} detail={profile.detail} />
           {profile.paragraphs.map((pieces, index) => (
             <p key={index} className="type-corpo">
-              {pieces.map((piece) => {
-                if (typeof piece === "string") return piece;
-                return piece.to === "elo" ? (
+              {pieces.map((piece) =>
+                typeof piece === "string" ? (
+                  piece
+                ) : (
                   <Link key={piece.to} href={ELO_PATH[lang]} className="text-link">
                     {piece.text}
                   </Link>
-                ) : (
-                  <a key={piece.to} href={ELSEWHERE.photography} className="text-link">
-                    {piece.text}
-                  </a>
-                );
-              })}
+                ),
+              )}
             </p>
           ))}
+        </div>
+        <Paintings {...paintings} motion={dict.home.motion} />
           <section aria-labelledby="about-work">
             <h2 id="about-work" className="type-h4">
               {work.title}
@@ -83,20 +67,16 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
             <h2 id="about-contacts" className="type-h4">
               {contacts.title}
             </h2>
-            <dl className="type-corpo">
-              {places.map(({ name, text, href }) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd>
-                    <a href={href} className="text-link">
-                      {text}
-                    </a>
-                  </dd>
-                </div>
+            <ul>
+              {places.map(({ name, href }) => (
+                <li key={name}>
+                  <a href={href} className="text-link type-corpo">
+                    {name}
+                  </a>
+                </li>
               ))}
-            </dl>
+            </ul>
           </section>
-        </div>
       </article>
     </PublicShell>
   );

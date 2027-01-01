@@ -5,37 +5,23 @@
   padding-bottom: var(--space-section);
 }
 
-.about :is(h1, h2, p, figure, ul, dl, dd) {
+.about > * {
+  min-width: 0;
+}
+
+.about :is(h1, h2, p, figure, ul) {
   margin: 0;
 }
 
-.about__painting,
-.about__text,
-.about section {
+.about__text {
   display: grid;
-  align-content: start;
   gap: var(--space-4);
 }
 
-/* Whole, never cropped. On a phone it leaves room for the name below it. */
-.about__painting {
-  justify-items: start;
-}
-
-.about__painting img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 68svh;
-}
-
-.about cite {
-  font-style: italic;
-}
-
 .about section {
+  display: grid;
+  align-content: start;
   gap: var(--space-2);
-  padding-top: var(--space-6);
 }
 
 .about ul {
@@ -46,19 +32,98 @@
   list-style: none;
 }
 
-.about :is(li, dd) a {
+.about li a {
   display: inline-block;
   padding-block: var(--space-2);
 }
 
-.about dl div {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  align-items: baseline;
+/* ——— Paintings: one height, each with its own width, never cropped ——— */
+
+.about__paintings {
+  padding-block: var(--space-4);
 }
 
-.about dt {
-  color: var(--ink-2);
+.about__window {
+  overflow: hidden;
+}
+
+/* The space follows each picture, so that half the strip is exactly one lap */
+.about ul.about__strip {
+  flex-wrap: nowrap;
+  column-gap: 0;
+  width: max-content;
+}
+
+.about__strip li {
+  flex: none;
+  padding-right: var(--space-4);
+}
+
+.about__strip figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.about__strip img {
+  width: auto;
+  height: clamp(11rem, 9rem + 6vw, 15rem);
+}
+
+/* The caption never makes a picture wider */
+.about__strip figcaption {
+  width: 0;
+  min-width: 100%;
+}
+
+.about cite {
+  font-style: italic;
+}
+
+.about__pause {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.about__pause svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about__strip[data-runs] {
+    animation: about-strip var(--lap) linear infinite;
+  }
+
+  .about__window:is(:hover, :focus-visible) .about__strip,
+  .about__strip[data-paused] {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__window {
+    overflow-x: auto;
+  }
+
+  .about__strip li[aria-hidden],
+  .about__pause {
+    display: none;
+  }
+}
+
+@keyframes about-strip {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -67,13 +132,7 @@
     column-gap: var(--space-6);
   }
 
-  .about__painting {
-    position: sticky;
-    top: var(--space-8);
-    align-self: start;
-  }
-
-  .about__painting img {
-    max-height: calc(100svh - 10rem);
+  .about__paintings {
+    grid-column: 1 / -1;
   }
 }
