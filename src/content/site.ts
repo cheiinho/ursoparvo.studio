@@ -9,7 +9,6 @@ export const SITE = {
 export const ELSEWHERE = {
   photography: "https://www.joaoleite.com",
   instagram: "https://www.instagram.com/sorryimleite",
-  threads: "https://www.threads.com/@sorryimleite",
   linkedin: "https://www.linkedin.com/in/sorryimleite",
 } as const;
 
