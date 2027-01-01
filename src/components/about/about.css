@@ -1,0 +1,79 @@
+.about {
+  display: grid;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-section);
+}
+
+.about :is(h1, h2, p, figure, ul, dl, dd) {
+  margin: 0;
+}
+
+.about__painting,
+.about__text,
+.about section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+/* Whole, never cropped. On a phone it leaves room for the name below it. */
+.about__painting {
+  justify-items: start;
+}
+
+.about__painting img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 68svh;
+}
+
+.about cite {
+  font-style: italic;
+}
+
+.about section {
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+
+.about ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.about :is(li, dd) a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.about dl div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.about dt {
+  color: var(--ink-2);
+}
+
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .about__painting {
+    position: sticky;
+    top: var(--space-8);
+    align-self: start;
+  }
+
+  .about__painting img {
+    max-height: calc(100svh - 10rem);
+  }
+}

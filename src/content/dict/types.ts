@@ -46,7 +46,7 @@ export type Dict = {
     metaDescription: string;
   };
   /** Who is behind the work, after the cases. */
-  studio: { title: string; about: readonly string[] };
+  studio: { title: string; bioLink: string; about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };

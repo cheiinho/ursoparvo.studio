@@ -15,6 +15,7 @@ const PORT = 3118;
 /** Address in each language, and the picture under the headline. Without one, the card is yellow with the bear. */
 const PAGES = {
   home: { pt: "", en: "" },
+  about: { pt: "/sobre", en: "/about", picture: () => "/images/about/orfeonista.webp", focus: "50% 38%" },
   "this-site": { pt: "/este-site", en: "/this-site" },
   privacy: { pt: "/privacidade", en: "/privacy" },
   elo: { pt: "/trabalho/elo", en: "/work/elo", picture: (lang) => `/images/elo/window-${lang}.webp` },
