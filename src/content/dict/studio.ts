@@ -34,8 +34,8 @@ type Linked = { text: string; to: "elo" };
 
 export type Painting = { src: string; width: number; height: number; alt: string } & PaintingFacts;
 
-/** What the legend says of each painting. The names stay in Portuguese in both languages. */
-type PaintingFacts = { name: string; year: string; technique: string };
+/** What the legend says of each painting. The technique is optional. The names stay in Portuguese in both languages. */
+type PaintingFacts = { name: string; year: string; technique?: string };
 
 export type Profile = {
   title: string;
@@ -75,7 +75,7 @@ export const profilePt: Profile = {
         alt: "Orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
         name: "Orfeonista",
         year: "2015",
-        technique: "Óleo",
+        technique: "Pastel de óleo",
       },
       {
         src: "/images/about/me-tio.webp",
@@ -84,7 +84,6 @@ export const profilePt: Profile = {
         alt: "Homem de bigode branco, de olhos fechados e camisola verde, sobre fundo verde e ocre.",
         name: "Mê tio",
         year: "2025",
-        technique: "Óleo",
       },
       {
         src: "/images/about/bacalhau-a-bras.webp",
@@ -93,7 +92,6 @@ export const profilePt: Profile = {
         alt: "Figura de casaco escuro a cozinhar numa frigideira, com o mar agitado por trás.",
         name: "Bacalhau à Brás",
         year: "2026",
-        technique: "Óleo",
       },
       {
         src: "/images/about/ceifeira.webp",
@@ -102,7 +100,6 @@ export const profilePt: Profile = {
         alt: "Ceifeira de chapéu e lenço, com um molho de trigo e uma foice, num campo dourado.",
         name: "Ceifeira",
         year: "2025",
-        technique: "Óleo",
       },
     ],
   },
@@ -151,7 +148,7 @@ export const profileEn: Profile = {
         alt: "A chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
         name: "Orfeonista",
         year: "2015",
-        technique: "Oil",
+        technique: "Oil pastel",
       },
       {
         src: "/images/about/me-tio.webp",
@@ -160,7 +157,6 @@ export const profileEn: Profile = {
         alt: "A man with a white moustache, eyes closed, in a green jumper against a green and ochre background.",
         name: "Mê tio",
         year: "2025",
-        technique: "Oil",
       },
       {
         src: "/images/about/bacalhau-a-bras.webp",
@@ -169,7 +165,6 @@ export const profileEn: Profile = {
         alt: "A figure in a dark coat cooking in a frying pan, with a rough sea behind.",
         name: "Bacalhau à Brás",
         year: "2026",
-        technique: "Oil",
       },
       {
         src: "/images/about/ceifeira.webp",
@@ -178,7 +173,6 @@ export const profileEn: Profile = {
         alt: "A woman harvesting, in a hat and headscarf, with a sheaf of wheat and a sickle in a golden field.",
         name: "Ceifeira",
         year: "2025",
-        technique: "Oil",
       },
     ],
   },
