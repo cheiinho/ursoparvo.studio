@@ -29,7 +29,7 @@
 
 .about__painting img {
   --painting-height: 68svh;
-  width: min(100%, var(--painting-height) * 1728 / 2302);
+  width: min(100%, var(--painting-height) * 1732 / 2309);
   height: auto;
 }
 

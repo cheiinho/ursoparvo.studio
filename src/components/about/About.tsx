@@ -33,10 +33,10 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
         <div className="about__opening">
           <figure className="about__painting">
             <Image
-              src="/images/about/orfeonista.webp"
+              src="/images/about/orfeonista-original.webp"
               alt={painting.alt}
-              width={1728}
-              height={2302}
+              width={1732}
+              height={2309}
               sizes="(min-width: 1024px) 50vw, 100vw"
               priority
             />
@@ -69,7 +69,7 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
             {paintings.title}
           </h2>
           <ul>
-            {paintings.items.map(({ src, width, height, alt, title, details }) => (
+            {paintings.items.map(({ src, width, height, alt, title, titleLang, details }) => (
               <li key={src}>
                 <figure>
                   <Image
@@ -80,7 +80,7 @@ export default function About({ lang, profile }: { lang: Lang; profile: Profile 
                     sizes="(min-width: 1440px) 632px, (min-width: 1024px) 45vw, 100vw"
                   />
                   <figcaption className="type-nota text-secondary">
-                    <cite>{title}</cite>
+                    <cite lang={titleLang}>{title}</cite>
                     {details ? `, ${details}` : null}
                   </figcaption>
                 </figure>

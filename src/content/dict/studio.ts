@@ -39,6 +39,8 @@ type Painting = {
   /** What is seen, in one sentence, without interpreting it. */
   alt: string;
   title: string;
+  /** The titles the author gave stay in Portuguese on both pages. */
+  titleLang?: "pt-PT";
   /** Technique, size and year, as far as the author gave them. */
   details?: string;
 };
@@ -95,7 +97,9 @@ export const profilePt: Profile = {
         width: 1440,
         height: 2015,
         alt: "Pintura de um homem de bigode branco e olhos fechados, com uma camisola verde, sobre fundo verde e ocre.",
-        title: "Sem título",
+        title: "Mê tio",
+        titleLang: "pt-PT",
+        details: "2025",
       },
       {
         src: "/images/about/figura-junto-ao-mar.webp",
@@ -109,7 +113,9 @@ export const profilePt: Profile = {
         width: 1440,
         height: 2015,
         alt: "Pintura de uma mulher de chapéu preto, lenço e camisa clara, com um molho de trigo nos braços e uma foice na mão, num campo de cereal.",
-        title: "Sem título",
+        title: "Ceifeira",
+        titleLang: "pt-PT",
+        details: "2025",
       },
     ],
   },
@@ -156,7 +162,9 @@ export const profileEn: Profile = {
         width: 1440,
         height: 2015,
         alt: "Painting of a man with a white moustache and closed eyes, in a green jumper, against a green and ochre background.",
-        title: "Untitled",
+        title: "Mê tio",
+        titleLang: "pt-PT",
+        details: "2025",
       },
       {
         src: "/images/about/figura-junto-ao-mar.webp",
@@ -170,7 +178,9 @@ export const profileEn: Profile = {
         width: 1440,
         height: 2015,
         alt: "Painting of a woman in a black hat, headscarf and pale shirt, holding a sheaf of wheat and a sickle, in a field of grain.",
-        title: "Untitled",
+        title: "Ceifeira",
+        titleLang: "pt-PT",
+        details: "2025",
       },
     ],
   },
