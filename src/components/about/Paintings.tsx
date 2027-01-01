@@ -39,15 +39,20 @@ export default function Paintings({ label, items, motion, children }: Props) {
           data-paused={!playing || undefined}
           style={{ "--lap": `${lap * SECONDS_EACH}s` } as CSSProperties}
         >
-          {strip.map(({ src, width, height, alt }, index) => (
+          {strip.map(({ src, width, height, alt, name, year }, index) => (
             <li key={index} aria-hidden={index >= items.length || undefined}>
-              <Image
-                src={src}
-                alt={index < items.length ? alt : ""}
-                width={width}
-                height={height}
-                sizes="200px"
-              />
+              <figure>
+                <Image
+                  src={src}
+                  alt={index < items.length ? alt : ""}
+                  width={width}
+                  height={height}
+                  sizes="200px"
+                />
+                <figcaption className="type-nota text-secondary">
+                  <cite lang="pt-PT">{name}</cite>, {year}
+                </figcaption>
+              </figure>
             </li>
           ))}
         </ul>

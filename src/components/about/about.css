@@ -10,7 +10,7 @@
   gap: var(--space-8);
 }
 
-.about :is(h1, h2, p, ul) {
+.about :is(h1, h2, p, ul, figure) {
   margin: 0;
 }
 
@@ -69,6 +69,15 @@
   display: block;
   width: auto;
   height: clamp(11rem, 9rem + 6vw, 15rem);
+}
+
+.about__strip figcaption {
+  padding-top: var(--space-2);
+  white-space: nowrap;
+}
+
+.about cite {
+  font-style: italic;
 }
 
 .about__pause {
