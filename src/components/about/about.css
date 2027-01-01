@@ -1,70 +1,31 @@
-.about,
-.about__opening {
+.about {
   display: grid;
   gap: var(--space-8);
-}
-
-.about {
   padding-top: var(--space-8);
   padding-bottom: var(--space-section);
 }
 
-.about :is(h1, h2, p, figure, ul, dl, dd) {
+.about__row {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.about :is(h1, h2, p, ul, figure) {
   margin: 0;
 }
 
-.about__painting,
-.about__text,
+.about__text {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .about section {
   display: grid;
   align-content: start;
-  gap: var(--space-4);
-}
-
-/* Whole, never cropped. On a phone it leaves room for the name below it. The
-   width comes from the height it may take, so its place is kept while it loads. */
-.about__painting {
-  justify-items: start;
-}
-
-.about__painting img {
-  --painting-height: 68svh;
-  width: min(100%, var(--painting-height) * 1732 / 2309);
-  height: auto;
-}
-
-.about cite {
-  font-style: italic;
-}
-
-.about section {
   gap: var(--space-2);
-  padding-top: var(--space-6);
 }
 
-/* Whole, each in its own proportion, and never stretched when one is alone in its row. */
-.about .about__gallery {
-  gap: var(--space-6);
-}
-
-.about__gallery ul {
-  display: grid;
-  gap: var(--space-12);
-  padding: 0;
-  list-style: none;
-}
-
-.about__gallery figure {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.about__gallery img {
-  width: 100%;
-  height: auto;
-}
-
-.about section:not(.about__gallery) ul {
+.about ul {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-6);
@@ -72,47 +33,139 @@
   list-style: none;
 }
 
-.about :is(li, dd) a {
+.about li a {
   display: inline-block;
   padding-block: var(--space-2);
 }
 
-.about dl div {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  align-items: baseline;
+/* ——— Paintings: one height, each with its own width, never cropped ——— */
+
+.about__paintings {
+  padding-block: var(--space-4);
 }
 
-.about dt {
-  color: var(--ink-2);
+.about__under {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.about__window {
+  overflow: hidden;
+}
+
+/* The space follows each picture, so that half the strip is exactly one lap */
+.about ul.about__strip {
+  flex-wrap: nowrap;
+  column-gap: 0;
+  width: max-content;
+}
+
+.about__strip li {
+  flex: none;
+  padding-right: var(--space-4);
+}
+
+.about__strip img {
+  display: block;
+  width: auto;
+  height: clamp(11rem, 9rem + 6vw, 15rem);
+}
+
+.about__strip figcaption {
+  padding-top: var(--space-2);
+  white-space: nowrap;
+}
+
+.about cite {
+  font-style: italic;
+}
+
+.about__pause {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.about__pause svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about__strip[data-runs] {
+    animation: about-strip var(--lap) linear infinite;
+  }
+
+  .about__window:is(:hover, :focus-visible) .about__strip,
+  .about__strip[data-paused] {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__window {
+    overflow-x: auto;
+    padding-inline: var(--container-gutter);
+  }
+
+  .about__under {
+    padding-top: var(--space-4);
+  }
+
+  .about__strip li[aria-hidden],
+  .about__pause {
+    display: none;
+  }
+}
+
+@keyframes about-strip {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (min-width: 1024px) {
-  .about,
-  .about__opening {
+  .about__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-6);
   }
+}
 
-  .about__opening,
-  .about__gallery {
-    grid-column: 1 / -1;
-  }
+/* ——— Legend: one row for each picture ——— */
 
-  .about__gallery ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--space-16) var(--space-12);
-  }
+.about__legend {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
 
-  /* Stays beside the biography and stops at the end of the opening. */
-  .about__painting {
-    position: sticky;
-    top: var(--space-8);
-    align-self: start;
-  }
+.about__legend :is(th, td) {
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  vertical-align: middle;
+}
 
-  .about__painting img {
-    --painting-height: calc(100svh - 10rem);
-  }
+.about__legend :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.about__legend tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.about__legend th {
+  font-weight: var(--fw-regular);
+}
+
+.about__legend img {
+  display: block;
+  width: auto;
+  height: 56px;
 }

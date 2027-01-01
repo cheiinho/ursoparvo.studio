@@ -30,32 +30,27 @@ export const studioEn = {
  * above: the companies are named together, without saying what was done for each,
  * and only elo links to its case from the text.
  */
-type Linked = { text: string; to: "elo" | "photography" };
+type Linked = { text: string; to: "elo" };
 
-type Painting = {
-  src: string;
-  width: number;
-  height: number;
-  /** What is seen, in one sentence, without interpreting it. */
-  alt: string;
-  title: string;
-  /** The titles the author gave stay in Portuguese on both pages. */
-  titleLang?: "pt-PT";
-  /** Technique, size and year, as far as the author gave them. */
-  details?: string;
-};
+export type Painting = { src: string; width: number; height: number; alt: string } & PaintingFacts;
+
+/** What the legend says of each painting. The names stay in Portuguese in both languages. */
+type PaintingFacts = { name: string; year: string; technique: string };
 
 export type Profile = {
   title: string;
   detail: string;
   metaDescription: string;
-  painting: { alt: string; title: string; caption: string };
+  /** From two on, they run in a continuous strip. The same ones, in the same order, in both languages. */
+  paintings: {
+    label: string;
+    legend: { title: string; picture: string; name: string; year: string; technique: string };
+    items: readonly Painting[];
+  };
   /** Each paragraph is text with the odd link in it. */
   paragraphs: readonly (readonly (string | Linked)[])[];
-  /** In the order in which they are shown. */
-  paintings: { title: string; items: readonly Painting[] };
   work: { title: string; note: string };
-  contacts: { title: string; email: string; photography: string };
+  contacts: { title: string };
 };
 
 export const profilePt: Profile = {
@@ -63,10 +58,53 @@ export const profilePt: Profile = {
   detail: "Product designer em Coimbra.",
   metaDescription:
     "Biografia de João Leite, product designer em Coimbra: product design, UX research, identidade visual, fotografia e pintura.",
-  painting: {
-    alt: "Pintura de um orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
-    title: "Orfeonista",
-    caption: "pastel de óleo de João Leite. Cartaz dos 135 anos do Orfeon Académico de Coimbra.",
+  paintings: {
+    label: "Pinturas",
+    legend: {
+      title: "Legenda das imagens",
+      picture: "Imagem",
+      name: "Nome",
+      year: "Ano",
+      technique: "Técnica",
+    },
+    items: [
+      {
+        src: "/images/about/orfeonista.webp",
+        width: 1728,
+        height: 2302,
+        alt: "Orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
+        name: "Orfeonista",
+        year: "2015",
+        technique: "Óleo",
+      },
+      {
+        src: "/images/about/me-tio.webp",
+        width: 900,
+        height: 1261,
+        alt: "Homem de bigode branco, de olhos fechados e camisola verde, sobre fundo verde e ocre.",
+        name: "Mê tio",
+        year: "2025",
+        technique: "Óleo",
+      },
+      {
+        src: "/images/about/bacalhau-a-bras.webp",
+        width: 900,
+        height: 1314,
+        alt: "Figura de casaco escuro a cozinhar numa frigideira, com o mar agitado por trás.",
+        name: "Bacalhau à Brás",
+        year: "2026",
+        technique: "Óleo",
+      },
+      {
+        src: "/images/about/ceifeira.webp",
+        width: 900,
+        height: 1261,
+        alt: "Ceifeira de chapéu e lenço, com um molho de trigo e uma foice, num campo dourado.",
+        name: "Ceifeira",
+        year: "2025",
+        technique: "Óleo",
+      },
+    ],
   },
   paragraphs: [
     [
@@ -81,46 +119,14 @@ export const profilePt: Profile = {
       "Em identidade visual, projectou a marca do Politécnico de Coimbra, entre as de muitas outras instituições. Para os 135 anos do Orfeon Académico de Coimbra, o mais antigo coro do país em actividade, fez o cartaz à mão: é o orfeonista que se vê nesta página.",
     ],
     [
-      "A fotografia é a outra metade do seu trabalho. Fotografa sobretudo na rua, e também em festas populares, atraído pelos dias comuns e pelos lugares com muita memória. As fotografias estão em ",
-      { text: "joaoleite.com", to: "photography" },
-      ".",
+      "A fotografia é a outra metade do seu trabalho. Fotografa sobretudo na rua, e também em festas populares, atraído pelos dias comuns e pelos lugares com muita memória. As fotografias estão em joaoleite.com.",
     ],
     [
       "Pinta, cozinha e gosta de rugby e de boxe. Tem ainda pelo FC Porto um amor frenético que, por agora, não é mais do que um hobby.",
     ],
   ],
-  paintings: {
-    title: "Pintura",
-    items: [
-      {
-        src: "/images/about/retrato-homem-bigode.webp",
-        width: 1440,
-        height: 2015,
-        alt: "Pintura de um homem de bigode branco e olhos fechados, com uma camisola verde, sobre fundo verde e ocre.",
-        title: "Mê tio",
-        titleLang: "pt-PT",
-        details: "2025",
-      },
-      {
-        src: "/images/about/figura-junto-ao-mar.webp",
-        width: 1440,
-        height: 2089,
-        alt: "Pintura de uma figura de casaco escuro, de pé junto a uma banca com formas em ocre e laranja, com água azul e espuma branca por trás.",
-        title: "Sem título",
-      },
-      {
-        src: "/images/about/mulher-com-trigo.webp",
-        width: 1440,
-        height: 2015,
-        alt: "Pintura de uma mulher de chapéu preto, lenço e camisa clara, com um molho de trigo nos braços e uma foice na mão, num campo de cereal.",
-        title: "Ceifeira",
-        titleLang: "pt-PT",
-        details: "2025",
-      },
-    ],
-  },
   work: { title: "Trabalho", note: "Os casos feitos para clientes são anónimos." },
-  contacts: { title: "Contactos", email: "Email", photography: "Fotografia" },
+  contacts: { title: "Contactos" },
 };
 
 export const profileEn: Profile = {
@@ -128,10 +134,53 @@ export const profileEn: Profile = {
   detail: "Product designer in Coimbra, Portugal.",
   metaDescription:
     "Biography of João Leite, a product designer in Coimbra, Portugal: product design, UX research, visual identity, photography and painting.",
-  painting: {
-    alt: "Painting of a chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
-    title: "Orfeonista",
-    caption: "oil pastel by João Leite. Poster for the 135th anniversary of the Orfeon Académico de Coimbra.",
+  paintings: {
+    label: "Paintings",
+    legend: {
+      title: "About the pictures",
+      picture: "Picture",
+      name: "Name",
+      year: "Year",
+      technique: "Technique",
+    },
+    items: [
+      {
+        src: "/images/about/orfeonista.webp",
+        width: 1728,
+        height: 2302,
+        alt: "A chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
+        name: "Orfeonista",
+        year: "2015",
+        technique: "Oil",
+      },
+      {
+        src: "/images/about/me-tio.webp",
+        width: 900,
+        height: 1261,
+        alt: "A man with a white moustache, eyes closed, in a green jumper against a green and ochre background.",
+        name: "Mê tio",
+        year: "2025",
+        technique: "Oil",
+      },
+      {
+        src: "/images/about/bacalhau-a-bras.webp",
+        width: 900,
+        height: 1314,
+        alt: "A figure in a dark coat cooking in a frying pan, with a rough sea behind.",
+        name: "Bacalhau à Brás",
+        year: "2026",
+        technique: "Oil",
+      },
+      {
+        src: "/images/about/ceifeira.webp",
+        width: 900,
+        height: 1261,
+        alt: "A woman harvesting, in a hat and headscarf, with a sheaf of wheat and a sickle in a golden field.",
+        name: "Ceifeira",
+        year: "2025",
+        technique: "Oil",
+      },
+    ],
   },
   paragraphs: [
     [
@@ -146,44 +195,12 @@ export const profileEn: Profile = {
       "In visual identity, he designed the brand of the Polytechnic of Coimbra, among those of many other institutions. For the 135th anniversary of the Orfeon Académico de Coimbra, the oldest active choir in Portugal, he made the poster by hand: it is the chorister on this page.",
     ],
     [
-      "Photography is the other half of his work. He photographs mainly in the street, and at local festivals too, drawn to ordinary days and to places with a long memory. The photographs are at ",
-      { text: "joaoleite.com", to: "photography" },
-      ".",
+      "Photography is the other half of his work. He photographs mainly in the street, and at local festivals too, drawn to ordinary days and to places with a long memory. The photographs are at joaoleite.com.",
     ],
     [
       "He paints, cooks, and likes rugby and boxing. He also has a frantic love for FC Porto which, for now, is no more than a hobby.",
     ],
   ],
-  paintings: {
-    title: "Painting",
-    items: [
-      {
-        src: "/images/about/retrato-homem-bigode.webp",
-        width: 1440,
-        height: 2015,
-        alt: "Painting of a man with a white moustache and closed eyes, in a green jumper, against a green and ochre background.",
-        title: "Mê tio",
-        titleLang: "pt-PT",
-        details: "2025",
-      },
-      {
-        src: "/images/about/figura-junto-ao-mar.webp",
-        width: 1440,
-        height: 2089,
-        alt: "Painting of a figure in a dark coat, standing at a stall with ochre and orange shapes on it, with blue water and white foam behind.",
-        title: "Untitled",
-      },
-      {
-        src: "/images/about/mulher-com-trigo.webp",
-        width: 1440,
-        height: 2015,
-        alt: "Painting of a woman in a black hat, headscarf and pale shirt, holding a sheaf of wheat and a sickle, in a field of grain.",
-        title: "Ceifeira",
-        titleLang: "pt-PT",
-        details: "2025",
-      },
-    ],
-  },
   work: { title: "Work", note: "The cases made for clients are anonymous." },
-  contacts: { title: "Contacts", email: "Email", photography: "Photography" },
+  contacts: { title: "Contacts" },
 };
