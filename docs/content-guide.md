@@ -9,7 +9,7 @@ Antes de escrever, dizer de que camada é o texto. Se não se souber, o texto es
 | Camada | Onde | Voz |
 |---|---|---|
 | A. Interface | Menus, botões, formulários, erros, filtros, ajuda, página 404 | Neutra, exacta, breve. Não persuade |
-| B. Estúdio | Início, estúdio, convites ao contacto, «Este site» | Simples, natural e directa, na primeira pessoa quando fala do João. Informa, não vende |
+| B. Estúdio | Início, estúdio, convites ao contacto, «Este site» | Simples, natural e directa, na primeira pessoa quando fala do João, excepto na biografia, que está na terceira. Informa, não vende |
 | C. Caso | Narrativa dos casos de estudo | Factual, de par para par |
 | D. Produto | Textos dentro das galerias e dos protótipos | A voz do próprio produto |
 

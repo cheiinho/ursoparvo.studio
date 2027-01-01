@@ -3,6 +3,7 @@ import { describe, it } from "vitest";
 import { BLOCKLIST, HAS_BLOCKLIST } from "@/content/blocklist";
 import { en as dictEn } from "@/content/dict/en";
 import { pt as dictPt } from "@/content/dict/pt";
+import { profileEn, profilePt } from "@/content/dict/studio";
 import { eloEn } from "@/content/elo/en";
 import { eloPt } from "@/content/elo/pt";
 import { kioskEn } from "@/content/kiosk/en";
@@ -93,7 +94,9 @@ describe("user-facing copy", () => {
     ...stringsOf(intradayEn, "intraday.en"),
     ...stringsOf(intradayPt, "intraday.pt"),
   ];
-  const corpus = [...live, ...caseStudies];
+  /** Names companies, like the studio text, so it is not in `live`. */
+  const profile = [...stringsOf(profilePt, "profile.pt"), ...stringsOf(profileEn, "profile.en")];
+  const corpus = [...live, ...caseStudies, ...profile];
 
   it("does not use em dashes", () => {
     const hits = corpus.filter(({ text }) => text.includes(EM_DASH));

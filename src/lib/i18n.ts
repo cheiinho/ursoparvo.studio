@@ -27,6 +27,11 @@ export const STUDIO_ID = "studio";
 /** The list of cases, also on the home page. */
 export const WORK_ID = "cases";
 
+export const ABOUT_PATH: Record<Lang, string> = {
+  pt: "/pt/sobre",
+  en: "/en/about",
+};
+
 export const SITE_PATH: Record<Lang, string> = {
   pt: "/pt/este-site",
   en: "/en/this-site",

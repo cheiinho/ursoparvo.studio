@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/content/site";
 import {
+  ABOUT_PATH,
   CARPOOL_PATH,
   DESKS_PATH,
   ELO_PATH,
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     DESKS_PATH,
     INTRADAY_PATH,
     KIOSK_PATH,
+    ABOUT_PATH,
     SITE_PATH,
     PRIVACY_PATH,
   ];
