@@ -34,8 +34,8 @@ type Linked = { text: string; to: "elo" };
 
 export type Painting = { src: string; width: number; height: number; alt: string } & PaintingFacts;
 
-/** What the legend says of each painting. A fact left out shows as `legend.missing`. */
-type PaintingFacts = { name?: string; year?: string; technique?: string };
+/** What the legend says of each painting. The names stay in Portuguese in both languages. */
+type PaintingFacts = { name: string; year: string; technique?: string };
 
 export type Profile = {
   title: string;
@@ -44,7 +44,7 @@ export type Profile = {
   /** From two on, they run in a continuous strip. The same ones, in the same order, in both languages. */
   paintings: {
     label: string;
-    legend: { title: string; picture: string; name: string; year: string; technique: string; missing: string };
+    legend: { title: string; picture: string; name: string; year: string; technique: string };
     items: readonly Painting[];
   };
   /** Each paragraph is text with the odd link in it. */
@@ -66,7 +66,6 @@ export const profilePt: Profile = {
       name: "Nome",
       year: "Ano",
       technique: "Técnica",
-      missing: "Por indicar",
     },
     items: [
       {
@@ -75,25 +74,32 @@ export const profilePt: Profile = {
         height: 2302,
         alt: "Orfeonista de perfil, com o rosto em ocre e branco sobre fundo negro, laço e peitilho claro.",
         name: "Orfeonista",
+        year: "2015",
         technique: "Pastel de óleo",
       },
       {
-        src: "/images/about/homem-de-bigode.webp",
+        src: "/images/about/me-tio.webp",
         width: 900,
         height: 1261,
         alt: "Homem de bigode branco, de olhos fechados e camisola verde, sobre fundo verde e ocre.",
+        name: "Mê tio",
+        year: "2025",
       },
       {
-        src: "/images/about/vendedor-junto-ao-mar.webp",
+        src: "/images/about/bacalhau-a-bras.webp",
         width: 900,
         height: 1314,
-        alt: "Figura de casaco escuro junto a uma banca, com o mar agitado por trás.",
+        alt: "Figura de casaco escuro a cozinhar numa frigideira, com o mar agitado por trás.",
+        name: "Bacalhau à Brás",
+        year: "2026",
       },
       {
         src: "/images/about/ceifeira.webp",
         width: 900,
         height: 1261,
         alt: "Ceifeira de chapéu e lenço, com um molho de trigo e uma foice, num campo dourado.",
+        name: "Ceifeira",
+        year: "2025",
       },
     ],
   },
@@ -133,7 +139,6 @@ export const profileEn: Profile = {
       name: "Name",
       year: "Year",
       technique: "Technique",
-      missing: "To be added",
     },
     items: [
       {
@@ -142,25 +147,32 @@ export const profileEn: Profile = {
         height: 2302,
         alt: "A chorister in profile, the face in ochre and white against a black background, with a bow tie and a pale shirt front.",
         name: "Orfeonista",
+        year: "2015",
         technique: "Oil pastel",
       },
       {
-        src: "/images/about/homem-de-bigode.webp",
+        src: "/images/about/me-tio.webp",
         width: 900,
         height: 1261,
         alt: "A man with a white moustache, eyes closed, in a green jumper against a green and ochre background.",
+        name: "Mê tio",
+        year: "2025",
       },
       {
-        src: "/images/about/vendedor-junto-ao-mar.webp",
+        src: "/images/about/bacalhau-a-bras.webp",
         width: 900,
         height: 1314,
-        alt: "A figure in a dark coat beside a stall, with a rough sea behind.",
+        alt: "A figure in a dark coat cooking in a frying pan, with a rough sea behind.",
+        name: "Bacalhau à Brás",
+        year: "2026",
       },
       {
         src: "/images/about/ceifeira.webp",
         width: 900,
         height: 1261,
         alt: "A woman harvesting, in a hat and headscarf, with a sheaf of wheat and a sickle in a golden field.",
+        name: "Ceifeira",
+        year: "2025",
       },
     ],
   },
