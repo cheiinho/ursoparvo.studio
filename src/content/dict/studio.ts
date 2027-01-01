@@ -32,6 +32,17 @@ export const studioEn = {
  */
 type Linked = { text: string; to: "elo" | "photography" };
 
+type Painting = {
+  src: string;
+  width: number;
+  height: number;
+  /** What is seen, in one sentence, without interpreting it. */
+  alt: string;
+  title: string;
+  /** Technique, size and year, as far as the author gave them. */
+  details?: string;
+};
+
 export type Profile = {
   title: string;
   detail: string;
@@ -39,6 +50,8 @@ export type Profile = {
   painting: { alt: string; title: string; caption: string };
   /** Each paragraph is text with the odd link in it. */
   paragraphs: readonly (readonly (string | Linked)[])[];
+  /** In the order in which they are shown. */
+  paintings: { title: string; items: readonly Painting[] };
   work: { title: string; note: string };
   contacts: { title: string; email: string; photography: string };
 };
@@ -74,6 +87,32 @@ export const profilePt: Profile = {
       "Pinta, cozinha e gosta de rugby e de boxe. Tem ainda pelo FC Porto um amor frenético que, por agora, não é mais do que um hobby.",
     ],
   ],
+  paintings: {
+    title: "Pintura",
+    items: [
+      {
+        src: "/images/about/retrato-homem-bigode.webp",
+        width: 1440,
+        height: 2018,
+        alt: "Pintura de um homem de bigode branco e olhos fechados, com uma camisola verde, sobre fundo verde e ocre.",
+        title: "Sem título",
+      },
+      {
+        src: "/images/about/figura-junto-ao-mar.webp",
+        width: 1440,
+        height: 2087,
+        alt: "Pintura de uma figura de casaco escuro, de pé junto a uma banca com formas em ocre e laranja, com água azul e espuma branca por trás.",
+        title: "Sem título",
+      },
+      {
+        src: "/images/about/mulher-com-trigo.webp",
+        width: 1440,
+        height: 2018,
+        alt: "Pintura de uma mulher de chapéu preto, lenço e camisa clara, com um molho de trigo nos braços e uma foice na mão, num campo de cereal.",
+        title: "Sem título",
+      },
+    ],
+  },
   work: { title: "Trabalho", note: "Os casos feitos para clientes são anónimos." },
   contacts: { title: "Contactos", email: "Email", photography: "Fotografia" },
 };
@@ -109,6 +148,32 @@ export const profileEn: Profile = {
       "He paints, cooks, and likes rugby and boxing. He also has a frantic love for FC Porto which, for now, is no more than a hobby.",
     ],
   ],
+  paintings: {
+    title: "Painting",
+    items: [
+      {
+        src: "/images/about/retrato-homem-bigode.webp",
+        width: 1440,
+        height: 2018,
+        alt: "Painting of a man with a white moustache and closed eyes, in a green jumper, against a green and ochre background.",
+        title: "Untitled",
+      },
+      {
+        src: "/images/about/figura-junto-ao-mar.webp",
+        width: 1440,
+        height: 2087,
+        alt: "Painting of a figure in a dark coat, standing at a stall with ochre and orange shapes on it, with blue water and white foam behind.",
+        title: "Untitled",
+      },
+      {
+        src: "/images/about/mulher-com-trigo.webp",
+        width: 1440,
+        height: 2018,
+        alt: "Painting of a woman in a black hat, headscarf and pale shirt, holding a sheaf of wheat and a sickle, in a field of grain.",
+        title: "Untitled",
+      },
+    ],
+  },
   work: { title: "Work", note: "The cases made for clients are anonymous." },
   contacts: { title: "Contacts", email: "Email", photography: "Photography" },
 };
