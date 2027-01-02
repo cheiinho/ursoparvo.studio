@@ -5,26 +5,6 @@
  * The exception is elo, the author's own product, which has its case under its own name.
  */
 
-export const studioPt = {
-  title: "Sobre",
-  bioLink: "Ler a biografia",
-  about: [
-    "Sou o João Leite, product designer em Coimbra. Faço UX research, desenho interfaces e crio identidades visuais.",
-    "Trabalhei com o BMW Group, a Mercedes-Benz.io, a Segurança Social e a Talkdesk. Também faço o elo, uma página de marcações para quem trabalha por conta própria.",
-    "Estou disponível para projectos e para integrar equipas de produto. Pode escrever-me por email.",
-  ],
-};
-
-export const studioEn = {
-  title: "About",
-  bioLink: "Read the biography",
-  about: [
-    "I’m João Leite, a product designer in Coimbra, Portugal. I do UX research, design interfaces and create visual identities.",
-    "I have worked with BMW Group, Mercedes-Benz.io, Portugal’s Social Security and Talkdesk. I also make elo, a booking page for people who work for themselves.",
-    "I am available for projects and to join product teams. You can write to me by email.",
-  ],
-};
-
 /**
  * The biography page, in the third person by the author's choice. Same rule as
  * above: the companies are named together, without saying what was done for each,

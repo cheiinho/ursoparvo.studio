@@ -594,36 +594,6 @@ button.site-footer__item:hover {
   cursor: not-allowed;
 }
 
-/* After the cases: who is behind them */
-.home-studio {
-  display: grid;
-  gap: var(--space-6);
-  padding-bottom: var(--space-16);
-  scroll-margin-top: var(--space-8);
-}
-
-.home-studio h2,
-.home-studio p {
-  margin: 0;
-}
-
-.home-studio > div {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-  max-width: 40rem;
-}
-
-@media (min-width: 1024px) {
-  .home-studio {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.home-studio .home-cta {
-  margin-top: var(--space-4);
-}
-
 .home-cta {
   display: inline-flex;
   align-items: center;

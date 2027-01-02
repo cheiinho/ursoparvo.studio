@@ -22,7 +22,7 @@ export type TwoTone = { subject: string; detail: string };
 export type Dict = {
   site: { title: string; description: string };
   header: HeaderDict;
-  footer: { label: string; site: string; privacy: string };
+  footer: { label: string; about: string; site: string; privacy: string };
   skipLink: string;
   home: {
     /** Page heading for screen readers and search engines; not on screen. */
@@ -45,8 +45,6 @@ export type Dict = {
     metaTitle: string;
     metaDescription: string;
   };
-  /** Who is behind the work, after the cases. */
-  studio: { title: string; bioLink: string; about: readonly string[] };
   theme: ThemeDict;
   notFound: { heading: string; action: string };
 };

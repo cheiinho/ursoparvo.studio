@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Hero from "@/components/hero/Hero";
 import PublicShell from "@/components/PublicShell";
 import { ProductCards } from "@/components/WorkIndex";
 import { getDict } from "@/content/dict";
-import { contactHref, SITE } from "@/content/site";
-import { ABOUT_PATH, hasLang, HOME_PATH, LANGS, OTHER_LANG, STUDIO_ID, WORK_ID, type Lang } from "@/lib/i18n";
+import { SITE } from "@/content/site";
+import { hasLang, HOME_PATH, LANGS, OTHER_LANG, WORK_ID, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -70,28 +69,6 @@ export default async function HomePage({ params }: PageParams) {
           {dict.header.workNav}
         </h2>
         <ProductCards lang={lang} />
-      </section>
-      <section
-        id={STUDIO_ID}
-        className="site-container site-container--full home-studio"
-        aria-labelledby="studio-title"
-      >
-        <h2 id="studio-title" className="type-h2">
-          {dict.studio.title}
-        </h2>
-        <div>
-          {dict.studio.about.map((text) => (
-            <p key={text} className="type-lede">
-              {text}
-            </p>
-          ))}
-          <Link href={ABOUT_PATH[lang]} className="text-link type-corpo">
-            {dict.studio.bioLink}
-          </Link>
-          <a href={contactHref(dict.header.contactSubject)} className="home-cta">
-            {dict.header.contactNav}
-          </a>
-        </div>
       </section>
     </PublicShell>
   );
