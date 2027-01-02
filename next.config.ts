@@ -58,11 +58,11 @@ const nextConfig: NextConfig = {
       { source: "/pt/grafico", destination: "/pt", permanent: true },
       { source: "/en/product", destination: "/en", permanent: true },
       { source: "/en/graphic", destination: "/en", permanent: true },
-      // The studio page became a part of the home
+      // The studio page gave way to the biography
       ...["pt", "en"].flatMap((lang) =>
         ["estudio", "studio"].map((page) => ({
           source: `/${lang}/${page}`,
-          destination: `/${lang}#studio`,
+          destination: lang === "pt" ? "/pt/sobre" : "/en/about",
           permanent: true,
         })),
       ),

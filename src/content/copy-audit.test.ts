@@ -94,7 +94,7 @@ describe("user-facing copy", () => {
     ...stringsOf(intradayEn, "intraday.en"),
     ...stringsOf(intradayPt, "intraday.pt"),
   ];
-  /** Names companies, like the studio text, so it is not in `live`. */
+  /** Names companies, so it is not in `live`. */
   const profile = [...stringsOf(profilePt, "profile.pt"), ...stringsOf(profileEn, "profile.en")];
   const corpus = [...live, ...caseStudies, ...profile];
 
@@ -117,14 +117,13 @@ describe("user-facing copy", () => {
     assert.deepEqual(hits, []);
   });
 
-  it.skipIf(!HAS_BLOCKLIST)("names clients only in the career text of the studio", () => {
-    const hits = live.filter(({ path, text }) => !/^dict\.(pt|en)\.studio\.about\[/.test(path) && BLOCKLIST.some((pattern) => pattern.test(text)));
+  it.skipIf(!HAS_BLOCKLIST)("names clients only in the biography", () => {
+    const hits = live.filter(({ text }) => BLOCKLIST.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
-  it("does not use first person in studio copy", () => {
-    const studio = live.filter(({ path }) => path.includes(".studio"));
-    const hits = studio.filter(({ text }) => FIRST_PERSON.some((pattern) => pattern.test(text)));
+  it("does not use first person in the biography", () => {
+    const hits = profile.filter(({ text }) => FIRST_PERSON.some((pattern) => pattern.test(text)));
     assert.deepEqual(hits, []);
   });
 
@@ -136,12 +135,6 @@ describe("user-facing copy", () => {
   it("shows the work without apologies for its content", () => {
     const hits = corpus.filter(({ text }) => /invent(ad|ed)|fict[íi]ci|fictional|made up|para esta página|for this page/i.test(text));
     assert.deepEqual(hits, []);
-  });
-
-  it("keeps the studio to a short text", () => {
-    for (const { studio } of [dictPt, dictEn]) {
-      assert.ok(studio.about.join(" ").split(/\s+/).length <= 100);
-    }
   });
 
   it("opens an email to discuss a project, with the subject written", () => {

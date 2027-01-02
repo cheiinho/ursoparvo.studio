@@ -1,6 +1,6 @@
 import { getDict } from "@/content/dict";
 import { SITE } from "@/content/site";
-import { PRIVACY_PATH, SITE_PATH, type Lang } from "@/lib/i18n";
+import { ABOUT_PATH, PRIVACY_PATH, SITE_PATH, type Lang } from "@/lib/i18n";
 import Link from "next/link";
 import Icon from "@/components/case/Icon";
 
@@ -16,6 +16,9 @@ export default function PublicFooter({ lang }: { lang: Lang }) {
         </p>
         <div className="site-footer__links">
           <nav aria-label={footer.label} className="site-footer__nav">
+            <Link href={ABOUT_PATH[lang]} className="site-footer__item">
+              {footer.about}
+            </Link>
             <Link href={SITE_PATH[lang]} className="site-footer__item">
               {footer.site}
             </Link>

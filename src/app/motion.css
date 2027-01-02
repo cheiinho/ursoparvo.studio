@@ -7,7 +7,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Titles: uncovered from the first line down */
-  :is(.home-studio h2, .case-section > h2) {
+  .case-section > h2 {
     animation: motion-uncover 720ms var(--ease-out) var(--motion-delay, 0ms) backwards;
   }
 

@@ -1,4 +1,3 @@
-import { studioEn } from "./studio";
 import type { Dict } from "./types";
 
 export const en: Dict = {
@@ -20,6 +19,7 @@ export const en: Dict = {
 
   footer: {
     label: "About the site",
+    about: "About",
     site: "This site",
     privacy: "Privacy",
   },
@@ -45,8 +45,6 @@ export const en: Dict = {
     metaDescription:
       "Portfolio of João Leite, a product designer in Coimbra, Portugal. Case studies in product design, UX research and design systems.",
   },
-
-  studio: studioEn,
 
   theme: {
     toLight: "Switch to the light theme",
